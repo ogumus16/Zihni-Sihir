@@ -1,6 +1,8 @@
-# Kod listesi ve özetler (9 Aralık 2026, 07:58; inceleme_A0B0.py; 02:25: acma_T2.py; 02:00: T2 yardımcıları; 7 Aralık: o6_istila.py sürüm 2)
+# Kod listesi ve özetler (10 Aralık 2026, 11:41: o6_colab_C.ipynb iki özet, o6_bilgi_eksen.py, satır sonu notu; 9 Aralık 07:58: inceleme_A0B0.py; 02:25: acma_T2.py; 02:00: T2 yardımcıları; 7 Aralık: o6_istila.py sürüm 2)
 
 Özet: SHA-256, ilk 16 karakter. Kilitli dosyalar ön kayıtta beyan edilen özetlerle aynıdır ve değiştirilmez.
+
+Satır sonu notu (10 Aralık, D-011 m. 3, §24.61 D): proje bilgisine yükleme dosya sonuna satır sonu ekleyebilir. Bir proje ya da depo kopyasının özeti koşulan kopyanınkinden yalnızca bu yüzden ayrılabilir (örnek: o6_colab_C.ipynb). Koşulan kodun kanıtı künyedeki özetin bu listeyle eşleşmesidir (talimat sürümü 4); iki özet varsa ikisi de yazılır.
 
 | Dosya | Klasör | Grup | Görevi | Durum | SHA-256 (ilk 16) |
 |---|---|---|---|---|---|
@@ -28,7 +30,7 @@
 | o6_bilgi.py | kod/ortam_E | 1b bilgi ölçümü | **Sürüm 2**: geçmişin bilgi değeri (ΔI); izleyiciler sürüm 6 kurallarını taşır; parametreler kapalıyken sürüm 1 ile birebir | Geliştirme | `72fc7c53d951d440` |
 | o6_bilgi_v1.py | kod/ortam_E | 1b bilgi ölçümü | Sürüm 1 (arşiv; aşama A–B bununla çalıştırıldı, §24.20) | Arşiv | `7832c370a8a24cc4` |
 | test_o6_bilgi.py | kod/ortam_E | 1b bilgi ölçümü | o6_bilgi.py sınamaları (16/16) | Geliştirme | `41d047515c771bde` |
-| o6_bilgi_eksen.py | kod/ortam_E | 1b tanı | Duyu gürültüsü ekseninde ΔI (§24.21) | Tanı | projede |
+| o6_bilgi_eksen.py | kod/ortam_E | 1b tanı | Duyu gürültüsü ekseninde ΔI (§24.21) | Tanı | `00875fef842fe090` (yalnızca proje ve depo kopyası; diskte yok, disk özeti doğrulanamaz; D-011, §24.61 D) |
 | tani_alim.py | kod/ortam_E | 1b tanı | Poisson alım ve sıcaklık sızıntısı tanısı (§24.22) | Tanı | `442b1aab7c993f4b` |
 | o6_bilgi_lambda.py | kod/ortam_E | 1b bilgi ölçümü | Algısal sayım ölçeği ekseninde ΔI (§24.25) | Tanı | `bc65c666a12d65b9` |
 | o6_degerC.py | kod/ortam_E | 1b aşama C | **Sürüm 6** (§24.33): ΔF'nin tanımsız durumları (_df; −∞; 'nearest' yüzdelik bootstrap), ozgun_yasanabilir (R15-1). Sürüm 5 (§24.32): yaşanabilirlik bayrağı (R14-3), giriş kazancı 0,01 (R14-4). Sürüm 4 (§24.31): net üretim ve karışık başlangıçla değerlendirme, σ 0,25→0,05, üç başlangıç (rastgele, en iyi el yazımı, öbür kanaldaki en iyi el yazımı). Önceki sürümlerin özellikleri: ΔF ve ΔF_özgün, Adam'lı ES, 12 bağımsız tohum, her λ'da rekabet + kendisiyle denetim, ince gözlem. Diskte özet\surum10 ve özet\T2_istila_v2 (7 Aralık, özet aynı) | Geliştirme | `3e72c2be3898b961` |
@@ -50,7 +52,7 @@
 | acma_T2.py | kod/ortam_E | 1b tanı T2 | **Sürüm 1** (§24.53 D, §24.54 D): T2 sonuçlarının basamaklı açılması (`--basamak` C0–C5); her basamak yalnızca kendi alanlarını yazdırır (AS-43). C0 liste ve özet, C1 günlükleri gunluk/'e taşır ve satır türlerini sayar, C2 künye, C3 λ eşlemesi (10⁻⁵), C4 kilitli öngörü ve bağımsız yeniden hesap (seriden r̂, bootstrap), C5 betimsel. Beklenen değerler o6_istila.py sürüm 2'ye bağlı (T2 × 'kopya' için yeni sürüm gerekir). Standart kütüphane ve NumPy; veri üretmez. Diskte özet\acilis_T2 (özet aynı, 9 Aralık); çıktı acma_cikti.txt `fd0a043b2345bd24` | Yardımcı | `f39f876804a31c19` |
 | test_acma_T2.py | kod/ortam_E | 1b tanı T2 | acma_T2.py sınamaları (31/31; sahte dosyalar o6_istila.py'nin `r_hat`, `r_istila`, `bootstrap_ga`, `ozet` kopyasıyla). Kapsayıcıda ve kullanıcının makinesinde (Python 3.10.12, NumPy 2.2.6). Diskte özet\acilis_T2 | Yardımcı | `f4730526c4053fc6` |
 | inceleme_A0B0.py | kod/ortam_E | 1b tanı | A0B0 genom incelemesi (§24.57 planı, §24.58 sonuçları; VERİ SONRASI, BETİMSEL): `--adim` yapi (genom yapısı, zaman sabitleri, ağırlık büyüklüğü, ES yer değiştirmesi), ekoloji (seyrek / kalabalık / istilacı motor koşuları, kayıtlar), durtu (NumPy denetleyicisiyle dürtü yanıtı, logit biriminde), birebir, ozet. df_lam özetlerini §24.54 C0 ile denetler. o6_jax_e.py sürüm 10, o6_degerC.py sürüm 6, o6_istila.py sürüm 2'yi değiştirmeden kullanır. Bulutta CPU, jax 0.12.1, NumPy 2.5.3. Diskte özet\inceleme_A0B0 (özet aynı, 9 Aralık); çıktılar yapi.json `292780a77df30078`, durtu.json `83a36d7f7890b085`, ozet.json `0bdae774790e5d37` | Yardımcı | `d1d503ceb8bf9f24` |
-| o6_colab_C.ipynb | defterler | 1b aşama C | Aşama C'nin Colab defteri (L4; kayıt noktalı; çıktılar YZDeney/sonuclar/es) | Geliştirme | — |
+| o6_colab_C.ipynb | defterler | 1b aşama C | Aşama C'nin Colab defteri (L4; kayıt noktalı; çıktılar YZDeney/sonuclar/es). İki özet, içerik aynı; fark yalnızca dosya sonundaki satır sonu (D-011 m. 3; disk özeti 10 Aralık'ta yeniden hesaplandı). Diskteki eski sürümler: asamaC `6756dbf96da895c5`, surum7 `c5f471f36d4b9dc4`, surum8 `cd8f87b01c02c85c`, surum9 `925c5d292a3dd4c0` | Geliştirme | disk (özet\surum10) `6f9745cc4242e29d`; proje ve depo `b8b235345837dfd0` |
 | o6_hiz_e.py | kod/ortam_E | Ortam modülü E | Hız ölçümü | Kullanıldı | `1f7e7e91768c7bd8` |
 | o6_k1_guc.py | kod/ortam_E | 1b hazırlık | Kademe 1 ham bellek verisi ve güç hesabı | Kullanıldı | `0531ba0a26f5d670` |
 | o6_uzun_analiz.py | kod/ortam_E | Uzun koşu | Uzun koşu analizi | Kullanıldı | `b867beefdfa6d21a` |
