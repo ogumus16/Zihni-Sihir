@@ -1,27 +1,27 @@
-# Güncel durum (10 Aralık 2026, 15:41; saat araçtan)
+# Güncel durum (11 Aralık 2026, 02:28; saat araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-011. Bekleyen not 4 (N-031…N-034): **denetmen oturumu sırada.** GTX 1650 kullanılmıyor: ekran kartı işleri Colab'da (§24.63 D; 15 Şubat 2027 hatırlatması).
-Kod deposu: GitHub ogumus16/Zihni-Sihir (gizli; eski ad zihni-sihir yönlendiriliyor). Talimat sürümü 4 ayarlarda (denetmen 11:34; yedek diff ile aynı).
+En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-012. Bekleyen not 1 (N-035). Ekran kartı işleri Colab T4'te (talimat sürümü 5; 15 Şubat 2027 GTX hatırlatması).
+Kod deposu: GitHub ogumus16/Zihni-Sihir (gizli). Talimat sürümü 5 ayarlarda; yedek diff ile aynı.
 
 ## Neredeyiz
-1b-bellek, aşama C'den sonra. Kilitli: A1 (b) κ_h = 100 birincil; c = 8,59; tek adımlık geçmiş kopya; zincir A0B0 → A0B0' → A0B1 → A1B1 (+ A1aB1, taban). Sürüm 11 birincilde 'paylas'.
-A0B0 sağlamlık, L3 GEÇMEDİ; r–K (§24.45). T2 kilitli öngörüyle uyumlu (§24.54). T2 × 'kopya' kilitli (§24.56). Genom incelemesi (§24.58, VERİ SONRASI).
-§24.59: iki basamaklı 2c tetiği; 'kopya' tek işlev. §24.60: iş sırası §24.47'ye döndü. §24.61: B2 = (a), D1–D4 ile (kural taslağı; kilit ölçüt tartışmasından sonra; T-ön önce yapılabilir).
-§24.62: motor sürüm 11, red team 20. §24.63: R20-2 (a) ('kopya' Wl = ebeveyn + mutasyonun fenotipik etkisi), sınamalar 62/62 (CPU); gevşeme sınırlılığı; Gemini sorusu G-a…G-c.
+1b-bellek, aşama C'den sonra. Kilitli: A1 (b) κ_h = 100 birincil; c = 8,59; zincir A0B0 → A0B0' → A0B1 → A1B1 (+ A1aB1, taban); sürüm 11 birincilde 'paylas'.
+A0B0 sağlamlık, L3 GEÇMEDİ; r–K (§24.45). T2 kilitli öngörüyle uyumlu (§24.54). T2 × 'kopya' kilitli (§24.56).
+§24.64: D-012 kararları kayıtlı; R20-1 rastgele yuvarlama (motor `b9907bbd15b17ebc`, 71/71 CPU); A0B0 T4 yeniden ölçümünün okuma kuralı (ε = 0,05, jackknife-t); Gemini 8 paketi hazır.
 
-## Denetmene bırakılan (§24.63 E)
-- §24.62 D1 (sürüm 11 tanılarda Gemini'siz); R20-1; §24.63 A–B.
+## Kullanıcı kararı bekleyen (§24.64 J)
+1. R20-1'in `paylas_bol`'a genişletilmesi.
+2. §24.64 F'nin onayı (sonra Colab Hücre 2'de ONAY = True).
+3. Gemini 8'in gönderilmesi (gemini_paketi_8).
 
-## Sıradaki adım (§24.60 A)
-0. Denetmen oturumu (N-031…N-034).
-1. Colab Hücre 1'de test_o6_e11.py (kart künyesi).
-2. o6_istila.py sürüm 3, acma_T2.py sürüm 2 → T1, T3, T2 × 'kopya'.
-3. Koşular sürerken: sürüm 7 bölüm 1; sürüklenme sınaması ve T-ön (R2 eşleşmiş fark, §24.61 A2); bölüm 2 (seçim kuralı işlev olarak, §24.61 A3). Sürüm 7 kilitlenmez.
-4. Tanıların açılması ve yorumu.
-5. Ölçüt tartışması (§24.46 G; AS-44; gündeme §24.61 B).
-6. Ölçüt kararları sürüm 7'ye; C'nin kilidi → red team ve Gemini (sürüm 7 + 11; D-010 B4, §24.63 C G-a…G-c); AS-22 etkin sınır tablosu.
-7. Zincir açılmadan: AS-20 sınırlılık metni; KAR-07 (c) damgası; birebirlik ön kapısı → zincir → koşul seçimi.
-8. A1B1 açılmadan: KAR-05/7B; seri_A0B0.py ve tablo_A0B0.py depoya (T3'ten önce); AS-43. §11 yönlendirmesi; Gemini paketinden önce dayanak_agi yansısı.
+## Sıradaki adım
+1. Colab Hücre 1 (colab_e11.py; dosyalar özet\e11_colab → Drive kod/e11): test_o6_e11.py ve test_olcum_A0B0_T4.py T4'te.
+2. F onayıyla Hücre 2–3 (A0B0 T4 ölçümü ve okuma).
+3. o6_istila.py sürüm 3, acma_T2.py sürüm 2 (device_kind) → T1, T3, T2 × 'kopya' (T4; künyede motor özeti).
+4. Koşular sürerken: sürüm 7 bölüm 1; sürüklenme sınaması ve T-ön; bölüm 2 (seçim kuralı işlev).
+5. Tanıların açılması ve yorumu; Gemini 8 değerlendirmesi (§24.64 E1 m. 3).
+6. Ölçüt tartışması (§24.46 G; AS-44; §24.61 B); Gemini 9 (sürüm 7, ölçüt, seçim işlevi, zincir, AS-20).
+7. Zincir açılmadan: AS-20 metni; KAR-07 (c) damgası; birebirlik ön kapısı. A1B1'den önce: seri_A0B0.py ve tablo_A0B0.py depoya (T3'ten önce); AS-43.
+Denetmen oturumu: N-035 (bootstrap kapsamı açık sorun adayı) — bir not; acil değil.
 
 ## Kritik açık sorunlar (aşama kapısı)
 - AS-20: bedel yarısı (gerekçeli sınırlılık) kaldı.
@@ -29,7 +29,7 @@ A0B0 sağlamlık, L3 GEÇMEDİ; r–K (§24.45). T2 kilitli öngörüyle uyumlu 
 - AS-32: (c) dalı olasılığı yorum ağacında yazılı değil.
 
 ## Öbür açıklar
-AS-44, AS-42, AS-43, AS-15, AS-18, AS-22. Toplam 34.
+AS-44, AS-42, AS-43, AS-15, AS-18, AS-22, AS-27. Toplam 34 (+1 aday, N-035).
 
 ## Kod
-Depo ve KOD_LISTESI.md (satır sonu notu). Disk (Belgeler\YZ_Deney): özet\…, sonuclar_C\T2_A0B0\T2\.
+Depo ve KOD_LISTESI.md. Disk (Belgeler\YZ_Deney): özet\11aralik, özet\e11_colab, özet\Gemini kontrolleri\gemini_paketi_8.

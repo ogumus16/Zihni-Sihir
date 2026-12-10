@@ -77,7 +77,7 @@ Kademe 1'e göre değişiklikler (gerekçeler: o6_deney_tasarimi.md §22):
   * Enerji değişimi algısı: kazanç ve bedel ayrı ayrı sayılır, dEp = (sayım(κ_E·gp) − sayım(κ_E·bedel)) / κ_E.
     Sürüm 9'da dEp = sayım(gp)/κ_E − bedel idi; bedel (sıcaklık stresi dahil) gürültüsüz sızıyordu (R14-1).
   * goreli_kayip: kısıtlı değer alttan 0'da kırpılır (net üretim eksi olabilir; oran 1'i aşmasın; R14-2).
-  Sürüm 11 (§24.36, §24.38 C, §24.39 D–E, §24.40 A ve D, §24.42 B–C, §24.46 D, §24.56 A, §24.59 D; 10 Aralık 2026).
+  Sürüm 11 (§24.36, §24.38 C, §24.39 D–E, §24.40 A ve D, §24.42 B–C, §24.46 D, §24.56 A, §24.59 D; 10 Aralık 2026; §24.64 havuz yuvarlaması 11 Aralık 2026).
   Dört bayrak; hepsi varsayılanda kapalı ve kapalıyken bütün sonuçlar sürüm 10 ile birebir (sınama 1):
   * ic_gurultu ∈ {None, 'sabit', 'lam'}: iç durum iki molekül havuzuyla taşınır (a, b ≥ 0; h = (a − b)/κ_h).
     'sabit': κ_h = 1/sensor_sd² (= 100; A1 (b), birincil); 'lam': κ_h = λ/sensor_sd² (A1 (a), sağlamlık).
@@ -102,8 +102,9 @@ Kademe 1'e göre değişiklikler (gerekçeler: o6_deney_tasarimi.md §22):
   * Yeni rastgelelikler yalnızca fold_in ile türetilir (var olan akışlar değişmez). Yeni durum anahtarları a, b (M×H).
   * make_engine(tani=True): çıktıya bir sütun ekler: bölünme (ya da benzetimde bölünme) anında uyuyan birey sayısı
     (sınama 10). Varsayılan kapalı; kapalıyken çıktı sürüm 10 ile aynı.
-  * Sınırlılık: say ve binom Gauss dalında (ortalama > 30) havuzlar tam sayı olmaz (beklenen değer ve varyans korunur).
-    'kopya'da kalıtılan doğuştan taban yeni hedefine anında geçer (gevşeme yok; anne etkisi gecikmesi modellenmez,
+  * Havuzlar tam sayıdır (§24.64, R20-1): say ve binom Gauss dalında (ortalama > 30) havuz_adim'in sonucu ve paylas_bol'un
+    B'si rastgele yuvarlanır (E korunur, ek varyans ≤ ¼ molekül²; tam dalda etkisiz). say'ın algı ve alım dalı yuvarlanmaz
+    (sürüm 10'da kilitli). 'kopya'da kalıtılan doğuştan taban yeni hedefine anında geçer (gevşeme yok; anne etkisi gecikmesi modellenmez,
     §24.63 B).
 """
 import json as _json
@@ -202,19 +203,32 @@ def kappa_h(p):
     raise ValueError(f'ic_gurultu: {ig!r}')
 
 
+def rastgele_yuvarla(key, x):
+    """Rastgele (olasılıksal) yuvarlama (§24.64, R20-1): ⌊x⌋ + Bernoulli(x − ⌊x⌋). E = x; ek varyans f(1 − f) ≤ ¼
+    (f = x − ⌊x⌋). Tam sayı x'te f = 0 olduğundan sonuç x'in kendisidir (tam dalda etkisiz)."""
+    f = jnp.floor(x)
+    return f + (jax.random.uniform(key, x.shape) < (x - f)).astype(x.dtype)
+
+
 def havuz_adim(key, a, b, tau, pre, kh, duzelt=False):
-    """İki havuzlu üretim–yıkım adımı (§24.38 C): yıkım her molekül için τ, üretim Poisson(κ_h·τ·max(±tanh(pre), 0))."""
+    """İki havuzlu üretim–yıkım adımı (§24.38 C): yıkım her molekül için τ, üretim Poisson(κ_h·τ·max(±tanh(pre), 0)).
+    §24.64 (R20-1): sonuç rastgele yuvarlanır; Gauss dalında da havuzlar tam sayı kalır. Anahtar fold_in(key, 5)'ten;
+    k1…k4 akışları değişmez, tam dalda sonuç önceki hâlle bayt düzeyinde aynı."""
     k1, k2, k3, k4 = jax.random.split(key, 4); t = jnp.tanh(pre)
     a2 = a - binom(k1, a, tau) + say(k2, kh * tau * jnp.maximum(t, 0.0), duzelt)
     b2 = b - binom(k3, b, tau) + say(k4, kh * tau * jnp.maximum(-t, 0.0), duzelt)
-    return a2, b2
+    r1, r2 = jax.random.split(jax.random.fold_in(key, 5))
+    return rastgele_yuvarla(r1, a2), rastgele_yuvarla(r2, b2)
 
 
 def paylas_bol(key, a, b):
     """'paylas' bölünmesi (§24.38 C, §24.42 C): her havuz B ~ Bin(n, ½); yavru 2B, ebeveyn 2(n − B).
-    Döner: (yavru a, yavru b, ebeveyn a, ebeveyn b)."""
+    §24.64 (R20-1): B rastgele yuvarlanır ve [0, n]'de tutulur; Gauss dalında da yavru ve ebeveyn havuzu çift.
+    Anahtar fold_in(key, 5)'ten; tam dalda sonuç önceki hâlle aynı. Döner: (yavru a, yavru b, ebeveyn a, ebeveyn b)."""
     k1, k2 = jax.random.split(key)
     Ba = binom(k1, a, jnp.full_like(a, 0.5)); Bb = binom(k2, b, jnp.full_like(b, 0.5))
+    r1, r2 = jax.random.split(jax.random.fold_in(key, 5))
+    Ba = jnp.clip(rastgele_yuvarla(r1, Ba), 0.0, a); Bb = jnp.clip(rastgele_yuvarla(r2, Bb), 0.0, b)
     return 2.0 * Ba, 2.0 * Bb, 2.0 * (a - Ba), 2.0 * (b - Bb)
 
 

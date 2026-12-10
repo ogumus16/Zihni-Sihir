@@ -1,8 +1,8 @@
-# Proje talimatları (ayarlardaki metnin yedeği; 3 Aralık 2026, belge düzeni kurulumu; 10 Aralık sürümü 4)
+# Proje talimatları (ayarlardaki metnin yedeği; 3 Aralık 2026, belge düzeni kurulumu; 11 Aralık sürümü 5)
 
 Bu dosya, Claude projesinin "Project instructions" alanındaki metnin birebir kopyasıdır. Alan yeniden kesilirse ya da bozulursa buradan geri yüklenir. İki metin ayrışırsa ayarlardaki geçerlidir; bu dosya ayarlar her değiştiğinde güncellenir. Son satır bitiş işaretidir: ayarlarda o satır görünmüyorsa metin kesilmiştir.
 
-Durum: 10 Aralık sürümü 4 (11:39; yedek ayarlardaki metinden yazıldı). Ayarlara yapıştırıldı (kullanıcı); denetmen oturumu 10 Aralık 11:34 mesajında doğruladı; bu çalışma oturumunun bağlamındaki ayar metni bu yedeğin `---` satırından sonraki gövdesiyle `diff` ile karşılaştırıldı: aynı (aktarım elle; bir aktarım hatası fark olarak görünürdü). Sürüm 3'e göre değişenler (D-011 m. 4 ve m. 6 önerileri): (1) Belgeler, kod deposu satırına "Koşulan kodun kanıtı, künyedeki özetin KOD_LISTESI.md ile eşleşmesidir."; (2) Oturum sonu, depo satırı: "yazdığı dosyaları aynı oturumda hem proje bilgisine hem depoya" ve "Kodda depo, belgelerde proje bilgisi esastır."; (3) Çalışma kurallarına saat maddesi; (4) depo adı "ogumus16/Zihni-Sihir" (depo GitHub'da bu adla yeniden adlandırılmış; eski ad `ogumus16/zihni-sihir` yönlendiriliyor). notlar/N-031.md. Önceki sürüm (10 Aralık sürümü 3) arsiv/01_PROJE_TALIMATLARI_arsiv_2026-12-10_s3.md (depo kopyasından birebir); sürüm 2 arsiv/01_PROJE_TALIMATLARI_arsiv_2026-12-10.md; daha öncekiler 3 Aralık ve 1 Aralık arşivleri.
+Durum: 11 Aralık sürümü 5 (yedek ayarlardaki metinden 02:04 ile 02:22 arasında yazıldı; iki uç saat araçtan). Ayarlara yapıştırıldı (kullanıcı, 10 Aralık akşamı; D-012 Ek m. 6). Bu çalışma oturumunun bağlamındaki ayar metni (proje bilgisinin `project_info` çıktısından elle aktarıldı) sürüm 4 yedeğinin `---` satırından sonraki gövdesiyle `diff` ile karşılaştırıldı: tek fark aşağıdaki satır (aktarım hatası fark olarak görünürdü; görünmedi). Sürüm 4'e göre değişen: "Teknik bağlam"a ikinci madde olarak "GTX 1650 deneylerde kullanılmıyor (10 Aralık 2026). Ekran kartı sınamaları ve koşuları Colab'da, T4'te; zincir halkaları ve taban tohumları aynı kart türünde; kart türü (device_kind) her künyede. CPU sınamaları Claude'un bulut kapsayıcısında." (§24.63 D, D-012 m. 4 ve Ek, §24.64 A). notlar/N-035.md. Önceki sürüm (10 Aralık sürümü 4) arsiv/01_PROJE_TALIMATLARI_arsiv_2026-12-11_s4.md (proje bilgisindeki yedeğin birebir kopyası); sürüm 3 arsiv/01_PROJE_TALIMATLARI_arsiv_2026-12-10_s3.md; sürüm 2 arsiv/01_PROJE_TALIMATLARI_arsiv_2026-12-10.md; daha öncekiler 3 Aralık ve 1 Aralık arşivleri.
 
 ---
 
@@ -65,6 +65,7 @@ Sohbet çok uzadıysa, konu ya da aşama değiştiyse, iş öbür oturum türün
 
 ## Teknik bağlam
 - Bilgisayar: Acer Nitro 5, GTX 1650 4 GB, i7-9750H, 16 GB, WSL2 Ubuntu, JAX; XLA_PYTHON_CLIENT_PREALLOCATE=false gerekli. Uzun işler tmux'ta; uzun komut yerine betik dosyası ver. Ağır işler Colab'da (04_DRIVE_DUZENI.md).
+- GTX 1650 deneylerde kullanılmıyor (10 Aralık 2026). Ekran kartı sınamaları ve koşuları Colab'da, T4'te; zincir halkaları ve taban tohumları aynı kart türünde; kart türü (device_kind) her künyede. CPU sınamaları Claude'un bulut kapsayıcısında.
 - Claude bilgisayara Claude uygulamasının Linux kabuğuyla erişir (WSL değil, ekran kartı yok); YZ_Deney klasör izni sohbet başına verilir. Ekran kartı koşularını kullanıcı başlatır.
 - Kademe 1 kodları kilitli (KOD_LISTESI.md); değiştirilmez. Yeni işler o6_jax_e.py üzerinden.
 

@@ -1,5 +1,5 @@
 """
-Sürüm 11 sınamaları (1)–(13) (§24.39 E, §24.42 B, §24.46 D; §24.62). Kullanım: python test_o6_e11.py [--hizli]
+Sürüm 11 sınamaları (1)–(14) (§24.39 E, §24.42 B, §24.46 D; §24.62; (14) ve (7)'nin parite koşulu §24.64, R20-1). Kullanım: python test_o6_e11.py [--hizli]
 Gerekir: o6_jax_e.py (sürüm 11), o6_jax_e_v10.py (sürüm 10, birebirlik), o6_degerC.py (genom düzeni), o6_kademe1.py.
 --hizli: (1)'in tam boy standart sınamasını ve (11)'i atlar (yalnızca geliştirme için; kayıt için tam koşu).
 Ekrana yalnızca sınama adı, geçti/kaldı ve betimsel sayılar yazar; sonuç verisi okumaz.
@@ -227,11 +227,10 @@ qp = dict(qk, yavru_durum='paylas')
 ak, _ = kosu(oe, qk, s, 1, no_repro=True); ap, _ = kosu(oe, qp, s, 1, no_repro=True)
 spl = (np.asarray(s['E']) > qk['e_rep']) & np.asarray(s['alive'])
 nA = np.asarray(ak['a'])[spl]; pA = np.asarray(ap['a'])[spl]
-tam = (nA == np.round(nA)) & (nA <= 2 * oe.SAY_ESIK)   # binom'un tam dalı; Gauss dalında tam sayı olmayabilir (sınırlılık)
-ok = np.all(pA[tam] % 2 == 0) and np.all(pA <= 2 * nA + 1e-3) and np.all(pA >= 0) and not np.array_equal(pA, nA)
+ok = np.all(pA % 2 == 0) and np.all(pA <= 2 * nA + 1e-3) and np.all(pA >= 0) and not np.array_equal(pA, nA)
 ok &= np.array_equal(np.asarray(ak['a'])[~spl], np.asarray(ap['a'])[~spl])
 fark = esit_durum(ak, ap, ['E', 'N', 'S', 'C', 'alive', 'pos', 'shed', 'births'])
-check("(7) benzetimde 'paylas': bölünenlerin havuzu 2(n − B) (tam sayı n'de çift; ≤ 2n), bölünmeyenler ve enerji/tuz 'kopya' ile aynı",
+check("(7) benzetimde 'paylas': bölünenlerin havuzu 2(n − B) (her dalda çift, §24.64; ≤ 2n), bölünmeyenler ve enerji/tuz 'kopya' ile aynı",
       ok and not fark, f'bölünen {int(spl.sum())}, ort 2(n−B)/n {pA.sum() / max(nA.sum(), 1):.3f}' + (f'; farklı {fark}' if fark else ''))
 q0 = dict(qk, yavru_durum=None); a0, _ = kosu(oe, q0, s, 1, no_repro=True)
 check("(7) benzetimde 'kopya' = None (bütün durumlar)", not esit_durum(a0, ak))
@@ -329,6 +328,60 @@ for t in range(20):
 pay = sayi / top; ga = 1.96 * np.sqrt(0.25 / top)
 check("(13) 'yari': sıfırlanan pay ½ (binom %95 aralığında)", abs(pay - 0.5) < ga, f'{sayi}/{top} = {pay:.3f} ± {ga:.3f}')
 check('(13) None: sürüm 10 ile birebir', True, 'sınama (1) ve (12) kapsar')
+
+# ---------------------------------------------------------------- (14) R20-1: havuzlarda rastgele yuvarlama (§24.64)
+def havuz_eski(key, a, b, tau, pre, kh):   # yuvarlamasız hâl, aynı anahtar akışı (§24.62'deki havuz_adim)
+    k1, k2, k3, k4 = jax.random.split(key, 4); t = jnp.tanh(pre)
+    return (np.asarray(a - oe.binom(k1, a, tau) + oe.say(k2, kh * tau * jnp.maximum(t, 0.0), True)),
+            np.asarray(b - oe.binom(k3, b, tau) + oe.say(k4, kh * tau * jnp.maximum(-t, 0.0), True)))
+def paylas_eski(key, a, b):
+    k1, k2 = jax.random.split(key)
+    Ba = oe.binom(k1, a, jnp.full_like(a, 0.5)); Bb = oe.binom(k2, b, jnp.full_like(b, 0.5))
+    return tuple(np.asarray(v) for v in (2.0 * Ba, 2.0 * Bb, 2.0 * (a - Ba), 2.0 * (b - Bb)))
+tamsayi = lambda x: np.all(x == np.round(x))
+rng = np.random.default_rng(14); n = 400000; kh = 400.0; key = jax.random.PRNGKey(14)
+a0 = jnp.asarray(rng.integers(0, 800, (n, 1)).astype(np.float32)); b0 = jnp.asarray(rng.integers(0, 800, (n, 1)).astype(np.float32))
+pre = jnp.asarray(rng.normal(0, 1, (n, 1)).astype(np.float32)); tau = jnp.asarray(rng.uniform(0.02, 0.98, (n, 1)).astype(np.float32))
+a1, b1 = (np.asarray(v) for v in oe.havuz_adim(key, a0, b0, tau, pre, kh, True)); ae, be = havuz_eski(key, a0, b0, tau, pre, kh)
+gauss = ~((ae == np.round(ae)) & (be == np.round(be)))
+check('(14) havuz_adim (κ_h = 400, Gauss dalı dahil): havuzlar tam sayı ve ≥ 0', tamsayi(a1) and tamsayi(b1) and a1.min() >= 0 and b1.min() >= 0,
+      f'yuvarlamasız hâlde tam sayı olmayan pay {gauss.mean():.3f}')
+ok = all(np.all((x1 == np.floor(xe)) | (x1 == np.floor(xe) + 1)) and np.array_equal(x1[xe == np.round(xe)], xe[xe == np.round(xe)])
+         for x1, xe in ((a1, ae), (b1, be)))
+check('(14) havuz_adim: sonuç ⌊x⌋ ya da ⌊x⌋ + 1; tam sayı x\'te x\'in kendisi (k1…k4 akışları değişmedi)', ok and gauss.mean() > 0.05)
+f = ae - np.floor(ae); d = a1 - ae; vb = (f * (1 - f)).mean()
+check('(14) havuz_adim: yuvarlama yansız (E[fark] = 0), varyansı E[f(1 − f)] ≤ ¼', abs(d.mean()) < 4 * d.std() / np.sqrt(n) + 1e-7
+      and abs(d.var() / vb - 1) < 0.03 and vb <= 0.25, f'ortalama fark {d.mean():.1e}, var {d.var():.4f} / {vb:.4f}')
+# tam dal: bütün ortalamalar ≤ 30 → yuvarlama etkisiz, bayt düzeyinde aynı
+a0t = jnp.asarray(rng.integers(0, 60, (n, 1)).astype(np.float32)); b0t = jnp.asarray(rng.integers(0, 60, (n, 1)).astype(np.float32))
+taut = jnp.asarray(rng.uniform(0.02, 0.29, (n, 1)).astype(np.float32))
+a1t, b1t = (np.asarray(v) for v in oe.havuz_adim(key, a0t, b0t, taut, pre, 100.0, True)); aet, bet = havuz_eski(key, a0t, b0t, taut, pre, 100.0)
+check('(14) havuz_adim tam dalda (κ_h = 100, ortalamalar ≤ 30): yuvarlamasız hâlle bayt düzeyinde aynı',
+      np.array_equal(a1t, aet) and np.array_equal(b1t, bet))
+# paylas_bol: Gauss dalı (n = 301, 257) ve tam dal (37, 11)
+a = jnp.full((n, 1), 301.0); b = jnp.full((n, 1), 257.0)
+ya, yb, ea, eb = (np.asarray(v) for v in oe.paylas_bol(jax.random.PRNGKey(141), a, b))
+hy = (ya - yb) / 100.0; he = (301 - 257) / 100.0; vb = 558 / 100.0 ** 2
+check("(14) paylas_bol Gauss dalında: havuzlar tam sayı ve çift, yavru + ebeveyn = 2n, ≥ 0",
+      tamsayi(ya) and np.all(ya % 2 == 0) and np.all(yb % 2 == 0) and np.all(ya + ea == 602) and np.all(yb + eb == 514)
+      and min(ya.min(), yb.min(), ea.min(), eb.min()) >= 0)
+check("(14) paylas_bol Gauss dalında: E[yavru h] = ebeveyn h, var(yavru h) ≈ (a + b)/κ_h² (yuvarlama eki < %1)",
+      abs(hy.mean() - he) < 4 * np.sqrt(vb / n) and abs(hy.var() / vb - 1) < 0.02, f'{hy.mean():.4f} / {he:.4f}; oran {hy.var() / vb:.4f}')
+a = jnp.full((n, 1), 37.0); b = jnp.full((n, 1), 11.0); k = jax.random.PRNGKey(142)
+yeni_ = [np.asarray(v) for v in oe.paylas_bol(k, a, b)]; eski_ = paylas_eski(k, a, b)
+check('(14) paylas_bol tam dalda: yuvarlamasız hâlle bayt düzeyinde aynı', all(np.array_equal(x, y) for x, y in zip(yeni_, eski_)))
+# motorda: A1 ayarı ('lam' λ = 4, κ_h = 400; 'paylas'), ekoloji ve benzetim
+for ad, kw, nr in (("ekoloji 'lam' λ=4 'paylas', 400 adım", dict(nmax=600, n0=150), False),
+                   ("standart sınama benzetimi 'sabit' 'paylas', 1500 adım", dict(nmax=dc.NMAX_TEST), True)):
+    lamq = 4.0 if 'lam' in ad else 1.0
+    q = dict(dc.params(lamq, kucuk=True), condition='0', yavru_durum='paylas', ic_gurultu='lam' if 'lam' in ad else 'sabit', **kw)
+    G, D = genom(q, tohum=14, olcek=1.0)
+    st = oe.init_state(q, 14, G_init=np.repeat(G[None], q['n0'] if not nr else 100, 0))
+    a, o = kosu(oe, q, st, 400 if not nr else 1500, no_repro=nr)
+    A, B = np.asarray(a['a']), np.asarray(a['b']); al = np.asarray(a['alive']); khq = oe.kappa_h(q)
+    check(f'(14) motorda {ad}: havuzlar tam sayı, ≥ 0, h = (a − b)/κ_h', tamsayi(A) and tamsayi(B) and A.min() >= 0 and B.min() >= 0
+          and np.allclose(np.asarray(a['h'])[al], ((A - B) / khq)[al], atol=1e-6),
+          f'doğum/bölünme {int(a["births"])}, en büyük havuz {max(A.max(), B.max()):.0f}')
 
 # ---------------------------------------------------------------- (11) hız
 if not HIZLI:
