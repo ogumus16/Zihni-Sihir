@@ -1,8 +1,8 @@
-# Proje talimatları (ayarlardaki metnin yedeği; 3 Aralık 2026, belge düzeni kurulumu)
+# Proje talimatları (ayarlardaki metnin yedeği; 3 Aralık 2026, belge düzeni kurulumu; 10 Aralık sürümü 3)
 
 Bu dosya, Claude projesinin "Project instructions" alanındaki metnin birebir kopyasıdır. Alan yeniden kesilirse ya da bozulursa buradan geri yüklenir. İki metin ayrışırsa ayarlardaki geçerlidir; bu dosya ayarlar her değiştiğinde güncellenir. Son satır bitiş işaretidir: ayarlarda o satır görünmüyorsa metin kesilmiştir.
 
-Durum: 4 Aralık sürümü 2 (07:20): "Gizlilik ve güvenlik" bölümüne risk notları satırı eklendi (kullanıcı kararı 07:17; notlar/N-019.md). Ayarlara yapıştırıldı: D-007'de (07:20–07:35) ayarlardaki metinde görüldü ve bu metinle satır satır aynı bulundu (göz ile); 4 Aralık 08:30 çalışma oturumunun bağlamında da satır var. Önceki sürüm (4 Aralık sürümü 1, 05:20; ayarlara 06:21'den önce eklendi) bu metnin o satır çıkarılmış hâlidir; ayrı arşiv kopyası yok. Daha önceki sürümler: 3 Aralık arsiv/01_PROJE_TALIMATLARI_arsiv_2026-12-03.md; 1 Aralık arsiv/01_PROJE_TALIMATLARI_arsiv_2026-12-01.md.
+Durum: 10 Aralık sürümü 3 (09:35): kod deposu için üç satır (Belgeler, Oturum sonu, Teknik bağlam; kullanıcı onayı 09:18; notlar/N-029.md, N-030.md). **Ayarlara yapıştırılmayı bekliyor**; yapıştırıldığı bir sonraki oturumda ayarlardaki metinle karşılaştırılarak bu satıra yazılır. Önceki sürüm (4 Aralık sürümü 2, ayarlarda görüldü D-007) arsiv/01_PROJE_TALIMATLARI_arsiv_2026-12-10.md; daha öncekiler 3 Aralık ve 1 Aralık arşivleri.
 
 ---
 
@@ -13,6 +13,7 @@ Bu proje, zekânın doğada ortaya çıkışını açıklayan literatüre dayal�
 - Kataloglar: proje_paketi/katalog_ortak.md (motor, model, ortak araçlar) ve deney başına katalog (proje_paketi/katalog_1b.md …). Kimlik kuralı ve dosya düzeni katalogların başındadır.
 - Deney günlüğü: yeni bölümler proje_paketi/belgeler/gunluk/24_NN.md (bölüm başına bir dosya); §24.39 proje_paketi/belgeler/o6_deney_tasarimi_2.md; §1–§24.38 o6_deney_tasarimi.md (proje kökünde). Bu iki eski dosya değiştirilmez ve eklenmez.
 - Kod ve özetler KOD_LISTESI.md. Varsayım denetimi proje_paketi/belgeler/dayanak_agi.md; dayanak notları proje_paketi/belgeler/notlar/N-NNN.md (N-006'ya kadar olanlar dayanak_agi_notlar.md'de; o dosyaya yeni not eklenmez).
+- Kod deposu: GitHub ogumus16/zihni-sihir (gizli), proje bilgisiyle aynı yollar; ham sonuçlar dışarıda. Kodun kaynağı depodur; belgelerin kaynağı proje bilgisidir, depo onların yansısıdır. Kod özetlerinin kaydı KOD_LISTESI.md olarak kalır.
 
 ## Oturum türleri
 - Çalışma oturumu (varsayılan): tasarım, kod, koşu, belge.
@@ -26,6 +27,7 @@ Bu proje, zekânın doğada ortaya çıkışını açıklayan literatüre dayal�
 - Çalışma: Claude 02_GUNCEL_DURUM.md'yi 3 KB'ı geçmeyecek biçimde günceller (tarihçe yazılmaz). Yeni kayıtlar yeni dosyaya yazılır (günlük bölümü gunluk/24_NN.md, dayanak notu notlar/N-NNN.md); yeni ya da değişen her dosya için ilgili kataloğa satır eklenir ya da satırı güncellenir. Dosyaları proje bilgisine Claude yazar (var olan yolun üstüne; yeni dosyada tam yol); kullanıcı yükleme yapmaz. dayanak_agi.md değiştirilmez.
 - Denetmen: dayanak_agi.md'yi, notlar/ klasöründeki kaydını (D-NNN.md) ve değişen katalog satırlarını proje bilgisine yazar.
 - Windows yansısı (YZ_Deney\özet\<tarih>, YZ_Deney\dayanak_agi) yalnızca aşama geçişlerinde, ön kayıttan önce ve bir Gemini paketi hazırlanmadan önce yazılır; bilgisayar bağlıysa özetlerin aynı olduğu bildirilir.
+- Depo: Claude proje bilgisine yazdığı dosyaları aynı oturumda depoya da yazar (commit ve push; ileti §, not ya da sürümü anar). Bu kural iki oturum türü için de geçerlidir.
 - Sohbetler birbirini görmez; süreklilik bu dosyalarla sağlanır.
 
 ## Dayanak ağı
@@ -62,6 +64,7 @@ Sohbet çok uzadıysa, konu ya da aşama değiştiyse, iş öbür oturum türün
 
 ## Teknik bağlam
 - Bilgisayar: Acer Nitro 5, GTX 1650 4 GB, i7-9750H, 16 GB, WSL2 Ubuntu, JAX; XLA_PYTHON_CLIENT_PREALLOCATE=false gerekli. Uzun işler tmux'ta; uzun komut yerine betik dosyası ver. Ağır işler Colab'da (04_DRIVE_DUZENI.md).
+- Claude bilgisayara Claude uygulamasının Linux kabuğuyla erişir (WSL değil, ekran kartı yok); YZ_Deney klasör izni sohbet başına verilir. Ekran kartı koşularını kullanıcı başlatır.
 - Kademe 1 kodları kilitli (KOD_LISTESI.md); değiştirilmez. Yeni işler o6_jax_e.py üzerinden.
 
 — Talimatların sonu —
