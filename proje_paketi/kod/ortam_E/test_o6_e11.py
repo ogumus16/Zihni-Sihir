@@ -128,7 +128,8 @@ if ok_esle:
     for k in ('h', 'wp', 'pe_f', 'pe_s', 'pred_prev', 'z_prev', 'dE_prev', 'gp', 'bst', 'pos'):
         if not np.array_equal(np.asarray(ak[k])[yv], np.asarray(ak[k])[par]): fark.append(k)
     a_, b_ = oe.layout(q0['H'])[0]['W_in']; H = q0['H']
-    beklenen = np.clip(np.asarray(ak['Wl'])[par] + (np.asarray(ak['G'])[yv, a_:b_] - np.asarray(ak['G'])[par, a_:b_]).reshape(-1, H, oe.I_IN), -5, 5)
+    cG = lambda i: np.clip(np.asarray(ak['G'])[i, a_:b_], -5, 5)
+    beklenen = np.clip(np.asarray(ak['Wl'])[par] + (cG(yv) - cG(par)).reshape(-1, H, oe.I_IN), -5, 5)
     if not np.allclose(np.asarray(ak['Wl'])[yv], beklenen, atol=0): fark.append('Wl')
     if np.any(np.asarray(ak['asleep'])[yv]) or np.any(np.asarray(ak['wake_t'])[yv]) or np.any(np.asarray(ak['age'])[yv]): fark.append('uyanık/yaş')
 check("(3) 'kopya': yavrunun listelenen durumları ebeveyninkiyle aynı, Wl formülü, uyanık, yaş 0", ok_esle and not fark,
@@ -149,11 +150,20 @@ eb = {k: jnp.zeros((n, H)) for k in ('h', 'a', 'b')}
 eb.update({k: jnp.zeros((n,)) for k in ('pe_f', 'pe_s', 'pred_prev', 'dE_prev', 'gp')})
 eb.update({k: jnp.zeros((n, oe.I_IN + H)) for k in ('wp', 'z_prev')}); eb['Wl'] = jnp.asarray(Wle)
 cy = oe.yavru_kopya(eb, jnp.asarray(Gy), jnp.asarray(Gp), H)
-ham = Wle + (Gy[:, a_:b_] - Gp[:, a_:b_]).reshape(n, H, oe.I_IN); W = np.asarray(cy['Wl'])
+cy_ = np.clip(Gy[:, a_:b_], -5, 5).reshape(n, H, oe.I_IN); ce_ = np.clip(Gp[:, a_:b_], -5, 5).reshape(n, H, oe.I_IN)
+ham = Wle + (cy_ - ce_); W = np.asarray(cy['Wl'])
 ic = np.abs(ham) < 5
-check("(4) yavru_kopya: kırpılmayan genlerde Wl_y − W_in(G_y) = Wl_e − W_in(G_e) (öğrenilmiş Δ geçer, mutasyon eklenir)",
-      np.allclose((W - Gy[:, a_:b_].reshape(n, H, oe.I_IN))[ic], (Wle - Gp[:, a_:b_].reshape(n, H, oe.I_IN))[ic], atol=1e-5))
+check("(4) yavru_kopya: kırpılmayan genlerde Wl_y − clip(W_in(G_y)) = Wl_e − clip(W_in(G_e)) (öğrenilmiş Δ geçer, mutasyonun fenotipik etkisi eklenir)",
+      np.allclose((W - cy_)[ic], (Wle - ce_)[ic], atol=1e-5))
 check('(4) yavru_kopya: ±5 sınırı', np.all(np.abs(W) <= 5) and np.all(W[~ic] == np.sign(ham[~ic]) * 5), f'kırpılan {int((~ic).sum())}')
+# §24.63 (R20-2): eta = 0 ebeveynde (Wl_e = clip(W_in(G_e))) yavru = clip(W_in(G_y)); doyum bölgesinde mutasyon sessiz
+cy0 = np.asarray(oe.yavru_kopya(dict(eb, Wl=jnp.asarray(ce_)), jnp.asarray(Gy), jnp.asarray(Gp), H)['Wl'])
+check("(4) eta = 0 ebeveyn: Wl_y = clip(W_in(G_y)) (sürüm 10 yavrusunun bir adım sonraki Wl'si)", np.allclose(cy0, cy_, atol=1e-6),
+      f'en büyük fark {np.abs(cy0 - cy_).max():.1e}')
+Gp1 = np.zeros((2, GL), np.float32); Gp1[:, a_] = 8.5; Gy1 = Gp1.copy(); Gy1[0, a_] = 8.45; Gy1[1, a_] = 8.55
+eb1 = {k: v[:2] for k, v in eb.items()}; eb1['Wl'] = jnp.asarray(np.clip(Gp1[:, a_:b_], -5, 5).reshape(2, H, oe.I_IN))
+w1 = np.asarray(oe.yavru_kopya(eb1, jnp.asarray(Gy1), jnp.asarray(Gp1), H)['Wl'])[:, 0, 0]
+check('(4) doyum bölgesinde (W_in = 8,5) ±0,05 mutasyon fenotipte sessiz: Wl_y = 5', np.all(w1 == 5.0), f'{w1}')
 # motorda: eta > 0 ile ekoloji; öğrenme Wl'yi W_in(G)'den ayırır, kopya yavrular bu farkı taşır
 q, s = zorla(dict(pK, yavru_durum='kopya'), no_repro=False)
 Gq = np.asarray(s['G']).copy(); ea, eb_ = oe.layout(H)[0]['eta']; Gq[:, ea] = 0.5

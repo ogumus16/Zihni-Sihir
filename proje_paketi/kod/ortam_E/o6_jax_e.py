@@ -86,8 +86,9 @@ Kademe 1'e göre değişiklikler (gerekçeler: o6_deney_tasarimi.md §22):
     durumu etkilemez.
   * yavru_durum ∈ {None, 'kopya', 'paylas'}: üremede yavrunun iç durumu (§24.39 D tablosu).
     None = sürüm 10 (yavru h = 0, Wl = W_in(G_yavru), tek adımlık geçmiş ve B modülü durumu 0).
-    'kopya' = `yavru_kopya` (tek kaynak; o6_istila.py sürüm 3 de bunu çağırır, §24.59 D): Wl = Wl_e + (W_in(G_y) −
-    W_in(G_e)) ±5'te kırpılır; h, a, b, wp, pe_f, pe_s, pred_prev, z_prev, dE_prev, gp ebeveynden kopya.
+    'kopya' = `yavru_kopya` (tek kaynak; o6_istila.py sürüm 3 de bunu çağırır, §24.59 D): Wl = clip(Wl_e +
+    (clip(W_in(G_y)) − clip(W_in(G_e)))), clip = ±5 (§24.63: ebeveyn durumu + mutasyonun fenotipik etkisi; R20-2);
+    h, a, b, wp, pe_f, pe_s, pred_prev, z_prev, dE_prev, gp ebeveynden kopya.
     'paylas' (ic_gurultu ister): 'kopya' gibi, ama her havuz B ~ Bin(n, ½) ile bölünür: yavru 2B, ebeveyn 2(n − B)
     (`paylas_bol`). Bölünme benzetiminde ebeveyne aynı gürültü; 'kopya' ve None'da benzetim değişmez.
     Uyanıklık (uyanık, wake_t 0), yön (rastgele), konum, bst, yaş (0) ve E her kipte sürüm 10 ile aynı.
@@ -102,8 +103,8 @@ Kademe 1'e göre değişiklikler (gerekçeler: o6_deney_tasarimi.md §22):
   * make_engine(tani=True): çıktıya bir sütun ekler: bölünme (ya da benzetimde bölünme) anında uyuyan birey sayısı
     (sınama 10). Varsayılan kapalı; kapalıyken çıktı sürüm 10 ile aynı.
   * Sınırlılık: say ve binom Gauss dalında (ortalama > 30) havuzlar tam sayı olmaz (beklenen değer ve varyans korunur).
-    'kopya' Wl formülünde |W_in| > 5 olan genlerde öğrenilmiş fark ile kırpma kaybı ayrılmaz (sürüm 10'da da
-    Wl her adım ±5'te kırpılır).
+    'kopya'da kalıtılan doğuştan taban yeni hedefine anında geçer (gevşeme yok; anne etkisi gecikmesi modellenmez,
+    §24.63 B).
 """
 import json as _json
 import numpy as np
@@ -224,9 +225,11 @@ SIFIR_ANAHTAR = ('h', 'a', 'b', 'wp', 'pred_prev', 'pe_f', 'pe_s', 'z_prev', 'dE
 def yavru_kopya(ebeveyn, G_yavru, G_ebeveyn, H):
     """'kopya' yavru durumu (§24.39 D, §24.56 A; tek kaynak, §24.59 D). ebeveyn: bireylere göre dizinlenmiş durum
     sözlüğü (en az KOPYA_ANAHTAR ve 'Wl'); G_yavru, G_ebeveyn: (n, GL). Döner: KOPYA_ANAHTAR ve 'Wl' için yavru değerleri.
-    Wl = Wl_e + (W_in(G_y) − W_in(G_e)), ±5'te kırpılır; öbürleri kopya. Uyanıklık, yaş, yön, konum, bst ve E çağıranındır."""
+    Wl = clip(Wl_e + (clip(W_in(G_y)) − clip(W_in(G_e)))), clip = ±5 (§24.63; kilitli formül Wl_e + (W_in(G_y) − W_in(G_e))
+    kırpma kaybını yavruya taşıyordu, R20-2). eta = 0'da Wl_e = clip(W_in(G_e)) olduğundan Wl_y = clip(W_in(G_y)).
+    Öbürleri kopya. Uyanıklık, yaş, yön, konum, bst ve E çağıranındır."""
     a, b = layout(H)[0]['W_in']
-    dW = (G_yavru[:, a:b] - G_ebeveyn[:, a:b]).reshape(-1, H, I_IN)
+    dW = (jnp.clip(G_yavru[:, a:b], -5, 5) - jnp.clip(G_ebeveyn[:, a:b], -5, 5)).reshape(-1, H, I_IN)
     out = {k: ebeveyn[k] for k in KOPYA_ANAHTAR}
     out['Wl'] = jnp.clip(ebeveyn['Wl'] + dW, -5, 5)
     return out
