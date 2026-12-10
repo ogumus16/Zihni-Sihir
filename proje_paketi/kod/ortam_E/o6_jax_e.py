@@ -1,5 +1,5 @@
 """
-Ö6 – ortam modülü E (sürüm 10, 29 Kasım 2026; red team düzeltmeleri §24, mağara kipi §24.9, pilot hazırlığı §24.11). Kademe 1-R, Kademe 1b (bellek) ve Ö18 (rampa) için.
+Ö6 – ortam modülü E (sürüm 11, 10 Aralık 2026; sürüm 10, 29 Kasım 2026; red team düzeltmeleri §24, mağara kipi §24.9, pilot hazırlığı §24.11). Kademe 1-R, Kademe 1b (bellek) ve Ö18 (rampa) için.
 Kademe 1 motoru (o6_jax.py) değiştirilmez; bu dosya ondan bağımsızdır.
 
 Kademe 1'e göre değişiklikler (gerekçeler: o6_deney_tasarimi.md §22):
@@ -77,6 +77,33 @@ Kademe 1'e göre değişiklikler (gerekçeler: o6_deney_tasarimi.md §22):
   * Enerji değişimi algısı: kazanç ve bedel ayrı ayrı sayılır, dEp = (sayım(κ_E·gp) − sayım(κ_E·bedel)) / κ_E.
     Sürüm 9'da dEp = sayım(gp)/κ_E − bedel idi; bedel (sıcaklık stresi dahil) gürültüsüz sızıyordu (R14-1).
   * goreli_kayip: kısıtlı değer alttan 0'da kırpılır (net üretim eksi olabilir; oran 1'i aşmasın; R14-2).
+  Sürüm 11 (§24.36, §24.38 C, §24.39 D–E, §24.40 A ve D, §24.42 B–C, §24.46 D, §24.56 A, §24.59 D; 10 Aralık 2026).
+  Dört bayrak; hepsi varsayılanda kapalı ve kapalıyken bütün sonuçlar sürüm 10 ile birebir (sınama 1):
+  * ic_gurultu ∈ {None, 'sabit', 'lam'}: iç durum iki molekül havuzuyla taşınır (a, b ≥ 0; h = (a − b)/κ_h).
+    'sabit': κ_h = 1/sensor_sd² (= 100; A1 (b), birincil); 'lam': κ_h = λ/sensor_sd² (A1 (a), sağlamlık).
+    Güncelleme a' = a − Bin(a, τ) + say(κ_h·τ·max(tanh(pre), 0)), b için −tanh ile (`havuz_adim`). E[h'] sürüm 10'un
+    deterministik güncellemesine eşit; durağan dağılım Poisson. Ablasyon ('h' ve zaman kipleri) a = b = 0. Uyku iç
+    durumu etkilemez.
+  * yavru_durum ∈ {None, 'kopya', 'paylas'}: üremede yavrunun iç durumu (§24.39 D tablosu).
+    None = sürüm 10 (yavru h = 0, Wl = W_in(G_yavru), tek adımlık geçmiş ve B modülü durumu 0).
+    'kopya' = `yavru_kopya` (tek kaynak; o6_istila.py sürüm 3 de bunu çağırır, §24.59 D): Wl = Wl_e + (W_in(G_y) −
+    W_in(G_e)) ±5'te kırpılır; h, a, b, wp, pe_f, pe_s, pred_prev, z_prev, dE_prev, gp ebeveynden kopya.
+    'paylas' (ic_gurultu ister): 'kopya' gibi, ama her havuz B ~ Bin(n, ½) ile bölünür: yavru 2B, ebeveyn 2(n − B)
+    (`paylas_bol`). Bölünme benzetiminde ebeveyne aynı gürültü; 'kopya' ve None'da benzetim değişmez.
+    Uyanıklık (uyanık, wake_t 0), yön (rastgele), konum, bst, yaş (0) ve E her kipte sürüm 10 ile aynı.
+    S koşuluyla birlikte hata (yavrunun genomu başka bireyden gelir; §24.39 D).
+  * say_duzelt (bool): `say`'ın tam dalında sayım son anlamlı terimde kırpılır (k ≤ birikimli F'nin son arttığı
+    terim); float32'de u > F_son olunca dönen SAY_KMAX + 1 = 81'lik aykırı sayım kalkar (AS-15, §24.42 B). Rastgele sayı
+    tüketimi değişmez; u ≤ F_son olan her örnekte sonuç düzeltmesizle aynı.
+  * benzetim_sifirla ∈ {None, 'hep', 'yari'} (T1, §24.46 D): bölünme benzetiminde kalan hücre sürüm 10'un yavru
+    kuralıyla sıfırlanır ('hep' her bölünmede, 'yari' ½ olasılıkla): Wl = W_in(G); h, a, b, wp, pred_prev, pe_f, pe_s,
+    z_prev, dE_prev, gp = 0; uyanık; yön rastgele; E, konum, bst değişmez. yavru_durum = 'paylas' ile hata.
+  * Yeni rastgelelikler yalnızca fold_in ile türetilir (var olan akışlar değişmez). Yeni durum anahtarları a, b (M×H).
+  * make_engine(tani=True): çıktıya bir sütun ekler: bölünme (ya da benzetimde bölünme) anında uyuyan birey sayısı
+    (sınama 10). Varsayılan kapalı; kapalıyken çıktı sürüm 10 ile aynı.
+  * Sınırlılık: say ve binom Gauss dalında (ortalama > 30) havuzlar tam sayı olmaz (beklenen değer ve varyans korunur).
+    'kopya' Wl formülünde |W_in| > 5 olan genlerde öğrenilmiş fark ile kırpma kaybı ayrılmaz (sürüm 10'da da
+    Wl her adım ±5'te kırpılır).
 """
 import json as _json
 import numpy as np
@@ -113,23 +140,96 @@ DEFAULT_E.update(
     bolunme_benzetimi=False,
     # sürüm 9: standart test ölçüsü ve başlangıcı (R12-1, R12-4)
     test_olcusu='kazanc', test_baslangic=None,
+    # sürüm 11: iç gürültü, yavru durumu, sayım düzeltmesi, T1 (hepsi kapalı = sürüm 10)
+    ic_gurultu=None, yavru_durum=None, say_duzelt=False, benzetim_sifirla=None,
 )
 SAY_ESIK, SAY_KMAX = 30.0, 80
 
 
-def say(key, m):
+def say(key, m, duzelt=False):
     """Poisson sayımı (float). m ≤ SAY_ESIK: tam (ters dağılım, SAY_KMAX sabit adım); m > SAY_ESIK: Gauss (m + √m z,
-    alttan 0'da kırpılır). Döngüsüz olduğu için ekran kartında jax.random.poisson'dan hızlı (§24.31 R12-2)."""
+    alttan 0'da kırpılır). Döngüsüz olduğu için ekran kartında jax.random.poisson'dan hızlı (§24.31 R12-2).
+    duzelt (sürüm 11, AS-15): sayım son anlamlı terimde kırpılır (k ≤ birikimli F'nin son arttığı terim). float32'de
+    F_son < 1 olabildiği için u > F_son olunca düzeltmesiz sayım SAY_KMAX + 1 olur; düzeltme yalnızca bu olayı değiştirir."""
     m = jnp.maximum(m, 0.0); k1, k2 = jax.random.split(key)
     u = jax.random.uniform(k1, m.shape); ms = jnp.minimum(m, SAY_ESIK)
     p0 = jnp.exp(-ms)
 
-    def body(i, c):
-        k, pk, F = c; pk = pk * ms / i; F = F + pk
-        return k + (u > F), pk, F
-    k, _, _ = jax.lax.fori_loop(1, SAY_KMAX + 1, body, ((u > p0).astype(jnp.float32), p0, p0))
+    if duzelt:
+        def body(i, c):
+            k, pk, F, son = c; pk = pk * ms / i; Fn = F + pk
+            return k + (u > Fn), pk, Fn, jnp.where(Fn > F, jnp.float32(i), son)
+        k, _, _, son = jax.lax.fori_loop(1, SAY_KMAX + 1, body, ((u > p0).astype(jnp.float32), p0, p0, jnp.zeros_like(m)))
+        k = jnp.minimum(k, son)
+    else:
+        def body(i, c):
+            k, pk, F = c; pk = pk * ms / i; F = F + pk
+            return k + (u > F), pk, F
+        k, _, _ = jax.lax.fori_loop(1, SAY_KMAX + 1, body, ((u > p0).astype(jnp.float32), p0, p0))
     g = jnp.maximum(m + jnp.sqrt(m) * jax.random.normal(k2, m.shape), 0.0)
     return jnp.where(m <= SAY_ESIK, k, g)
+
+
+def binom(key, n, q):
+    """Binom sayımı Bin(n, q) (sürüm 11; float). Ortalama n·q' ≤ SAY_ESIK (q' = min(q, 1 − q)): tam (ters dağılım,
+    SAY_KMAX sabit adım, son anlamlı terimde kırpma, k ≤ n); büyükte Gauss, [0, n]'de kırpılır. q > ½ simetriyle."""
+    n = jnp.maximum(n, 0.0); q = jnp.clip(q, 0.0, 1.0)
+    k1, k2 = jax.random.split(key)
+    flip = q > 0.5; qq = jnp.where(flip, 1.0 - q, q); mu = n * qq
+    u = jax.random.uniform(k1, n.shape)
+    p0 = jnp.exp(n * jnp.log1p(-qq)); r = qq / (1.0 - qq)
+
+    def body(i, c):
+        k, pk, F, son = c; pk = jnp.maximum(pk * (n - (i - 1)) / i * r, 0.0); Fn = F + pk
+        return k + (u > Fn), pk, Fn, jnp.where(Fn > F, jnp.float32(i), son)
+    k, _, _, son = jax.lax.fori_loop(1, SAY_KMAX + 1, body, ((u > p0).astype(jnp.float32), p0, p0, jnp.zeros_like(n)))
+    k = jnp.minimum(jnp.minimum(k, son), n)
+    g = jnp.clip(mu + jnp.sqrt(mu * (1.0 - qq)) * jax.random.normal(k2, n.shape), 0.0, n)
+    x = jnp.where(mu <= SAY_ESIK, k, g)
+    return jnp.where(flip, n - x, x)
+
+
+def kappa_h(p):
+    """Sürüm 11 iç gürültü ölçeği (§24.40 A): 'sabit' κ_h = 1/sensor_sd² (birincil); 'lam' κ_h = λ/sensor_sd²."""
+    ig = p.get('ic_gurultu')
+    if ig == 'sabit':
+        return 1.0 / p['sensor_sd'] ** 2
+    if ig == 'lam':
+        if p.get('perc_scale') is None:
+            raise ValueError("ic_gurultu='lam' perc_scale (λ) ister")
+        return float(p['perc_scale']) / p['sensor_sd'] ** 2
+    raise ValueError(f'ic_gurultu: {ig!r}')
+
+
+def havuz_adim(key, a, b, tau, pre, kh, duzelt=False):
+    """İki havuzlu üretim–yıkım adımı (§24.38 C): yıkım her molekül için τ, üretim Poisson(κ_h·τ·max(±tanh(pre), 0))."""
+    k1, k2, k3, k4 = jax.random.split(key, 4); t = jnp.tanh(pre)
+    a2 = a - binom(k1, a, tau) + say(k2, kh * tau * jnp.maximum(t, 0.0), duzelt)
+    b2 = b - binom(k3, b, tau) + say(k4, kh * tau * jnp.maximum(-t, 0.0), duzelt)
+    return a2, b2
+
+
+def paylas_bol(key, a, b):
+    """'paylas' bölünmesi (§24.38 C, §24.42 C): her havuz B ~ Bin(n, ½); yavru 2B, ebeveyn 2(n − B).
+    Döner: (yavru a, yavru b, ebeveyn a, ebeveyn b)."""
+    k1, k2 = jax.random.split(key)
+    Ba = binom(k1, a, jnp.full_like(a, 0.5)); Bb = binom(k2, b, jnp.full_like(b, 0.5))
+    return 2.0 * Ba, 2.0 * Bb, 2.0 * (a - Ba), 2.0 * (b - Bb)
+
+
+KOPYA_ANAHTAR = ('h', 'a', 'b', 'wp', 'pe_f', 'pe_s', 'pred_prev', 'z_prev', 'dE_prev', 'gp')
+SIFIR_ANAHTAR = ('h', 'a', 'b', 'wp', 'pred_prev', 'pe_f', 'pe_s', 'z_prev', 'dE_prev', 'gp')
+
+
+def yavru_kopya(ebeveyn, G_yavru, G_ebeveyn, H):
+    """'kopya' yavru durumu (§24.39 D, §24.56 A; tek kaynak, §24.59 D). ebeveyn: bireylere göre dizinlenmiş durum
+    sözlüğü (en az KOPYA_ANAHTAR ve 'Wl'); G_yavru, G_ebeveyn: (n, GL). Döner: KOPYA_ANAHTAR ve 'Wl' için yavru değerleri.
+    Wl = Wl_e + (W_in(G_y) − W_in(G_e)), ±5'te kırpılır; öbürleri kopya. Uyanıklık, yaş, yön, konum, bst ve E çağıranındır."""
+    a, b = layout(H)[0]['W_in']
+    dW = (G_yavru[:, a:b] - G_ebeveyn[:, a:b]).reshape(-1, H, I_IN)
+    out = {k: ebeveyn[k] for k in KOPYA_ANAHTAR}
+    out['Wl'] = jnp.clip(ebeveyn['Wl'] + dW, -5, 5)
+    return out
 INIT_TRAITS = {'kimyasal': dict(photo=-1.0, chem=2.0, het=-1.0, pred=-3.0),
                'tarafsiz': dict(photo=0.0, chem=0.0, het=-1.0, pred=-3.0)}
 
@@ -193,8 +293,9 @@ def statics(p):
                 toff=f32(p['temp_gradient'] * (2 * g[1] / max(shape[1] - 1, 1) - 1)))
 
 
-def make_engine(p, ablate=None, freeze=False, no_repro=False, sleep_off=False):
-    """ablate: None, 'h', 'zaman', 'atik', 'hepsi' (zaman + atik) ya da 'zamanE' (zaman + enerji düzeyi girdisi)."""
+def make_engine(p, ablate=None, freeze=False, no_repro=False, sleep_off=False, tani=False):
+    """ablate: None, 'h', 'zaman', 'atik', 'hepsi' (zaman + atik) ya da 'zamanE' (zaman + enerji düzeyi girdisi).
+    tani (sürüm 11): çıktıya bölünme anında uyuyan birey sayısı sütunu eklenir (sınama 10)."""
     cave = p.get('ortam', 'gol') == 'magara'
     shape = tuple(p['shape']); D = len(shape); H = p['H']; M = p['nmax']
     assert D == 3
@@ -209,6 +310,16 @@ def make_engine(p, ablate=None, freeze=False, no_repro=False, sleep_off=False):
         kap_E = float(lam) / (p['sensor_sd'] ** 2 * take_ref(p))
         temp_sd = 2.0 * p['sensor_sd'] / np.sqrt(float(lam))
     ZAMAN = ('zaman', 'hepsi', 'zamanE')
+    # sürüm 11 bayrakları (§24.39 E, §24.42 C, §24.46 D)
+    YD = p.get('yavru_durum'); IG = p.get('ic_gurultu'); SD = bool(p.get('say_duzelt', False))
+    BS = p.get('benzetim_sifirla')
+    if YD not in (None, 'kopya', 'paylas'): raise ValueError(f'yavru_durum: {YD!r}')
+    if IG not in (None, 'sabit', 'lam'): raise ValueError(f'ic_gurultu: {IG!r}')
+    if BS not in (None, 'hep', 'yari'): raise ValueError(f'benzetim_sifirla: {BS!r}')
+    if YD == 'paylas' and IG is None: raise ValueError("yavru_durum='paylas' iç gürültü (ic_gurultu) ister")
+    if YD is not None and cond == 'S': raise ValueError('S koşulunda yavru_durum kullanılamaz (§24.39 D)')
+    if BS is not None and YD == 'paylas': raise ValueError("benzetim_sifirla ile yavru_durum='paylas' birlikte olmaz")
+    kh = kappa_h(p) if IG is not None else None
 
     def gsl(G, k):
         a, b = lay[k]; return G[:, a:b]
@@ -299,12 +410,12 @@ def make_engine(p, ablate=None, freeze=False, no_repro=False, sleep_off=False):
             slm = jnp.where(s['asleep'], p['sleep_noise_mult'], 1.0); z = noise / sd[:, None]
             # sürüm 9 (R12-2): sayım gürültüsü gerçek Poisson örneklemesiyle; uykuda etkin ölçek κ/slm²
             kc = kap_c / slm ** 2; kE = kap_E / slm ** 2
-            chem_o = say(jax.random.fold_in(nkey, 3), kc * jnp.maximum(chem, 0.0)) / kc
+            chem_o = say(jax.random.fold_in(nkey, 3), kc * jnp.maximum(chem, 0.0), SD) / kc
             temp_o = temp_here + z[:, 2] * temp_sd * slm
             gpp = jnp.maximum(s['gp'], 0.0)
             # sürüm 10 (R14-1): bedel de sayılır; gürültüsüz bedel (sıcaklık stresi) sızıntısı kapanır
             cpp = jnp.maximum(gpp - s['dE_prev'], 0.0)
-            dEp = (say(jax.random.fold_in(nkey, 1), kE * gpp) - say(jax.random.fold_in(nkey, 4), kE * cpp)) / kE
+            dEp = (say(jax.random.fold_in(nkey, 1), kE * gpp, SD) - say(jax.random.fold_in(nkey, 4), kE * cpp, SD)) / kE
         dEin = jnp.tanh(p['dE_scale'] * dEp)
         if ablate in ZAMAN: dEin = jnp.zeros_like(dEin)
         Ein = E / p['e_rep']
@@ -320,6 +431,7 @@ def make_engine(p, ablate=None, freeze=False, no_repro=False, sleep_off=False):
 
     def step(s, _):
         ks = jax.random.split(s['key'], 16); key = ks[0]
+        tani_say = jnp.float32(0.0)
         t = s['t']; alive = s['alive']; E = s['E']; G = s['G']
         ph = 2 * jnp.pi * t / p['t_day']
         sd_innov = p['weather_sd'] * np.sqrt(1 - p['weather_rho'] ** 2)
@@ -334,13 +446,18 @@ def make_engine(p, ablate=None, freeze=False, no_repro=False, sleep_off=False):
         P = perceive(s, light, temp, ks[2])
         x = P['x']; fi = P['fi']; light_here = P['light_here']; temp_here = P['temp_here']; waste = P['waste']
         asleep = s['asleep']
-        h = s['h']
-        if ablate in ('h',) + ZAMAN: h = jnp.zeros_like(h)
+        h = s['h']; pa, pb = s['a'], s['b']
+        if ablate in ('h',) + ZAMAN: h = jnp.zeros_like(h); pa = jnp.zeros_like(pa); pb = jnp.zeros_like(pb)
+        if IG is not None: h = (pa - pb) / kh
         tau = sigmoid(gsl(G, 'tau'))
         pre = (jnp.einsum('nhi,ni->nh', s['Wl'], x)
                + jnp.einsum('nhk,nk->nh', gsl(G, 'W_h').reshape(M, H, H), h) + gsl(G, 'b_h'))
-        h = (1 - tau) * h + tau * jnp.tanh(pre)
-        if ablate in ('h',) + ZAMAN: h = jnp.zeros_like(h)
+        if IG is None:
+            h = (1 - tau) * h + tau * jnp.tanh(pre)
+        else:   # sürüm 11 (§24.38 C): iki havuzlu üretim–yıkım; E[h'] = (1 − τ)h + τ·tanh(pre)
+            pa, pb = havuz_adim(jax.random.fold_in(ks[3], 21), pa, pb, tau, pre, kh, SD)
+            h = (pa - pb) / kh
+        if ablate in ('h',) + ZAMAN: h = jnp.zeros_like(h); pa = jnp.zeros_like(pa); pb = jnp.zeros_like(pb)
         z = jnp.concatenate([x, h], 1)
         out = jnp.einsum('noj,nj->no', gsl(G, 'W_out').reshape(M, N_OUT, I_IN + H), z) + gsl(G, 'b_out')
         # uyku: uykuya geçiş anlık; uyanma wake_steps sürer ve bedel öder
@@ -368,7 +485,7 @@ def make_engine(p, ablate=None, freeze=False, no_repro=False, sleep_off=False):
             ar = jnp.arange(M)
             tem = jnp.full(ncell, M, jnp.int32).at[fi].min(jnp.where(alive, ar, M).astype(jnp.int32))
             rep = alive & (tem[fi] == ar)
-            nmol = say(jax.random.fold_in(ks[15], 2), upk * gat(take_ch, fi))   # sürüm 9: hızlı sayım
+            nmol = say(jax.random.fold_in(ks[15], 2), upk * gat(take_ch, fi), SD)   # sürüm 9: hızlı sayım
             take_ch = scat(fi, jnp.minimum(nmol / upk, gat(s['C'], fi)), rep)
         take_he = p['eat_rate'] * s['F'] * jnp.minimum(sum_he, 1.0)
         gain_ch = gat(take_ch, fi) * w_ch / jnp.maximum(gat(sum_ch, fi), 1e-9)
@@ -440,7 +557,7 @@ def make_engine(p, ablate=None, freeze=False, no_repro=False, sleep_off=False):
         d_age = jnp.where(dead, age, 0).sum().astype(jnp.float32); d_n = dead.sum().astype(jnp.float32)
         alive = alive & ~dead
         new = dict(s)
-        new.update(t=t + 1, key=key, weather=weather, alive=alive, E=E, G=G, h=h, Wl=Wl, wp=wp,
+        new.update(t=t + 1, key=key, weather=weather, alive=alive, E=E, G=G, h=h, a=pa, b=pb, Wl=Wl, wp=wp,
                    pred_prev=pred_prev, pe_f=pe_f, pe_s=pe_s, asleep=asleep, wake_t=wk, bst=b, z_prev=z, dE_prev=dE, gp=gp_new,
                    head=head, pos=pos, age=age, kills=kills,
                    starved=s['starved'] + starve.sum(), old_deaths=s['old_deaths'] + old.sum(),
@@ -452,6 +569,19 @@ def make_engine(p, ablate=None, freeze=False, no_repro=False, sleep_off=False):
             ayr = jnp.where(spl, (E + p['body']) / 2, 0.0)            # yavruya giden enerji + gövde
             N = N + scat(fi, p['q_salt'] * ayr, spl)                  # sürüm 9 (R12-5): yavrunun tuzu hücreye döner
             new.update(E=jnp.where(spl, (E - p['body']) / 2, E), births=s['births'] + spl.sum(), shed=s['shed'] + ayr.sum())
+            if tani: tani_say = (spl & new['asleep']).sum().astype(jnp.float32)
+            if YD == 'paylas':   # sürüm 11: benzetimde ebeveyne aynı paylaştırma gürültüsü (§24.40 D)
+                _, _, ea, eb = paylas_bol(jax.random.fold_in(ks[11], 301), new['a'], new['b'])
+                na = jnp.where(spl[:, None], ea, new['a']); nb = jnp.where(spl[:, None], eb, new['b'])
+                new.update(a=na, b=nb, h=jnp.where(spl[:, None], (na - nb) / kh, new['h']))
+            if BS is not None:   # sürüm 11, T1 (§24.46 D): kalan hücre sürüm 10'un yavru kuralıyla sıfırlanır
+                sf = spl if BS == 'hep' else spl & (jax.random.uniform(jax.random.fold_in(ks[12], 201), (M,)) < 0.5)
+                a_, b_ = lay['W_in']
+                upd = {k: jnp.where(sf.reshape((M,) + (1,) * (new[k].ndim - 1)), 0.0, new[k]) for k in SIFIR_ANAHTAR}
+                upd['Wl'] = jnp.where(sf[:, None, None], G[:, a_:b_].reshape(M, H, I_IN), new['Wl'])
+                upd['asleep'] = new['asleep'] & ~sf; upd['wake_t'] = jnp.where(sf, 0, new['wake_t'])
+                upd['head'] = jnp.where(sf, jax.random.randint(jax.random.fold_in(ks[12], 202), (M,), 0, 2 * D), new['head'])
+                new.update(upd)
         if not no_repro:
             rep = alive & (E > p['e_rep'])
             rep_list = jnp.nonzero(rep, size=M, fill_value=M)[0]
@@ -471,14 +601,26 @@ def make_engine(p, ablate=None, freeze=False, no_repro=False, sleep_off=False):
             Gc = G[src_g] + jax.random.normal(ks[11], (M, GL)) * p['mut_sd']
             a, b_ = lay['W_in']
             setd = lambda arr, v: arr.at[slot].set(v, mode='drop')
+            if tani: tani_say = (valid & new['asleep'][parc]).sum().astype(jnp.float32)
+            if YD is None:   # sürüm 10 yavru kuralı
+                cs = dict(Wl=Gc[:, a:b_].reshape(M, H, I_IN), h=0.0, a=0.0, b=0.0, wp=0.0, pred_prev=0.0, pe_f=0.0,
+                          pe_s=0.0, z_prev=0.0, dE_prev=0.0, gp=0.0)
+            else:            # sürüm 11 'kopya' / 'paylas' (§24.39 D, §24.42 C)
+                cs = yavru_kopya({k: new[k][parc] for k in KOPYA_ANAHTAR + ('Wl',)}, Gc, G[parc], H)
+                if YD == 'paylas':
+                    ya, yb, ea, eb = paylas_bol(jax.random.fold_in(ks[11], 101), new['a'][parc], new['b'][parc])
+                    cs.update(a=ya, b=yb, h=(ya - yb) / kh)
+                    na = new['a'].at[par].set(ea, mode='drop'); nb = new['b'].at[par].set(eb, mode='drop')
+                    new.update(a=na, b=nb, h=new['h'].at[par].set((ea - eb) / kh, mode='drop'))
             new.update(
-                E=setd(E, parE), G=setd(G, Gc), Wl=setd(new['Wl'], Gc[:, a:b_].reshape(M, H, I_IN)),
+                E=setd(E, parE), G=setd(G, Gc), Wl=setd(new['Wl'], cs['Wl']),
                 pos=setd(new['pos'], new['pos'][parc]), age=setd(age, 0),
                 head=setd(new['head'], jax.random.randint(ks[12], (M,), 0, 2 * D)),
-                h=setd(new['h'], 0.0), wp=setd(new['wp'], 0.0), pred_prev=setd(new['pred_prev'], 0.0),
-                pe_f=setd(new['pe_f'], 0.0), pe_s=setd(new['pe_s'], 0.0), asleep=setd(new['asleep'], False),
+                h=setd(new['h'], cs['h']), a=setd(new['a'], cs['a']), b=setd(new['b'], cs['b']),
+                wp=setd(new['wp'], cs['wp']), pred_prev=setd(new['pred_prev'], cs['pred_prev']),
+                pe_f=setd(new['pe_f'], cs['pe_f']), pe_s=setd(new['pe_s'], cs['pe_s']), asleep=setd(new['asleep'], False),
                 wake_t=setd(new['wake_t'], 0), bst=setd(new['bst'], new['bst'][parc]),
-                z_prev=setd(new['z_prev'], 0.0), dE_prev=setd(new['dE_prev'], 0.0), gp=setd(new['gp'], 0.0),
+                z_prev=setd(new['z_prev'], cs['z_prev']), dE_prev=setd(new['dE_prev'], cs['dE_prev']), gp=setd(new['gp'], cs['gp']),
                 alive=setd(alive, True),
                 births=s['births'] + valid.sum(),
                 rep_age_w=s['rep_age_w'] + jnp.where(valid, age[parc], 0).sum().astype(jnp.float32),
@@ -510,9 +652,11 @@ def make_engine(p, ablate=None, freeze=False, no_repro=False, sleep_off=False):
         new.update(W=W, C=C, F=F, N=N, S=S, V=V, src=src, src_ang=ang,
                    chem_in_w=s['chem_in_w'] + cin, win_t=s['win_t'] + 1.0)
         aw = new['alive']
-        outv = jnp.stack([aw.sum().astype(jnp.float32),
-                          jnp.where(aw, new['asleep'], False).sum() / jnp.maximum(aw.sum(), 1),
-                          temp, light, alive_start_gain, n_start.astype(jnp.float32)])
+        cols = [aw.sum().astype(jnp.float32),
+                jnp.where(aw, new['asleep'], False).sum() / jnp.maximum(aw.sum(), 1),
+                temp, light, alive_start_gain, n_start.astype(jnp.float32)]
+        if tani: cols.append(tani_say)
+        outv = jnp.stack(cols)
         return new, outv
 
     def chunk(s, n):
@@ -615,7 +759,7 @@ def init_state(p, seed, G_init=None, pos_init=None, src_init=None):
     alive = np.zeros(M, bool); alive[:n] = True
     E = full(M); E[:n] = p['e0']
     s = dict(t=np.int32(0), key=jax.random.PRNGKey(seed), weather=np.float32(0.0), alive=alive, E=E, G=Gf,
-             h=full((M, H)), Wl=Wl, wp=full((M, I_IN + H)), pred_prev=full(M), pe_f=full(M), pe_s=full(M),
+             h=full((M, H)), a=full((M, H)), b=full((M, H)), Wl=Wl, wp=full((M, I_IN + H)), pred_prev=full(M), pe_f=full(M), pe_s=full(M),
              asleep=np.zeros(M, bool), wake_t=np.zeros(M, np.int32), bst=full(M), z_prev=full((M, I_IN + H)), dE_prev=full(M), gp=full(M),
              head=rng.integers(0, 2 * D, M).astype(np.int32), pos=posf, age=np.zeros(M, np.int32),
              kills=np.int32(0), births=np.int32(0), starved=np.int32(0), old_deaths=np.int32(0),

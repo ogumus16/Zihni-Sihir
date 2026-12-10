@@ -1,15 +1,20 @@
-# Güncel durum (10 Aralık 2026, 11:43; saat araçtan)
+# Güncel durum (10 Aralık 2026, 12:21; saat araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-011. Bekleyen not 2 (N-031, N-032).
+En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-011. Bekleyen not 3 (N-031…N-033): denetmen oturumu önerilir.
 Kod deposu: GitHub ogumus16/Zihni-Sihir (gizli; eski ad zihni-sihir yönlendiriliyor). Talimat sürümü 4 ayarlarda (denetmen 11:34; yedek diff ile aynı).
 
 ## Neredeyiz
 1b-bellek, aşama C'den sonra. Kilitli: A1 (b) κ_h = 100 birincil; c = 8,59; tek adımlık geçmiş kopya; zincir A0B0 → A0B0' → A0B1 → A1B1 (+ A1aB1, taban). Sürüm 11 birincilde 'paylas'.
 A0B0 sağlamlık, L3 GEÇMEDİ; r–K (§24.45). T2 kilitli öngörüyle uyumlu (§24.54). T2 × 'kopya' kilitli (§24.56). Genom incelemesi (§24.58, VERİ SONRASI).
 §24.59: iki basamaklı 2c tetiği; 'kopya' tek işlev. §24.60: iş sırası §24.47'ye döndü. §24.61: B2 = (a), D1–D4 ile (kural taslağı; kilit ölçüt tartışmasından sonra; T-ön önce yapılabilir).
+§24.62: motor sürüm 11 yazıldı, sınamalar 60/60 (CPU), red team 20; kilitlenmedi.
+
+## Karar bekleyen (§24.62 D)
+- R20-2: 'kopya' Wl formülü kırpma kaybını taşıyor; düzeltme önerisi (T3 ve T2 × 'kopya'dan önce).
+- Sürüm 11 tanılarda Gemini'siz (birincil kullanım sürüm 7 paketiyle); R20-1 sınırlılık.
 
 ## Sıradaki adım (§24.60 A)
-1. Sürüm 11 kodu ve (1)–(13) sınamaları (T1 bayrağı; 'kopya' tek işlev). Engel yok.
+1. R20-2 kararı (gerekirse `yavru_kopya` ve sınama 3–4); GTX 1650'de test_o6_e11.py (kullanıcı).
 2. o6_istila.py sürüm 3, acma_T2.py sürüm 2 → T1, T3, T2 × 'kopya'.
 3. Koşular sürerken: sürüm 7 bölüm 1; sürüklenme sınaması ve T-ön (R2 eşleşmiş fark, §24.61 A2); bölüm 2 (seçim kuralı işlev olarak, §24.61 A3). Sürüm 7 kilitlenmez.
 4. Tanıların açılması ve yorumu.
