@@ -1,0 +1,18 @@
+# Ham sonuçlar depoya girmez (boyut ve körlük): diskte YZ_Deney\sonuclar*, Drive'da YZDeney/sonuclar
+sonuclar*/
+sonuc_C/
+uzun_koşu/
+*.npz
+*.npy
+*.pkl
+*.log
+
+# Python ve defter artıkları
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# İşletim sistemi
+.DS_Store
+Thumbs.db
+desktop.ini
