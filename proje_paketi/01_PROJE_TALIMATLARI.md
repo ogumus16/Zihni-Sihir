@@ -2,7 +2,7 @@
 
 Bu dosya, Claude projesinin "Project instructions" alanındaki metnin birebir kopyasıdır. Alan yeniden kesilirse ya da bozulursa buradan geri yüklenir. İki metin ayrışırsa ayarlardaki geçerlidir; bu dosya ayarlar her değiştiğinde güncellenir. Son satır bitiş işaretidir: ayarlarda o satır görünmüyorsa metin kesilmiştir.
 
-Durum: 10 Aralık sürümü 3 (09:35): kod deposu için üç satır (Belgeler, Oturum sonu, Teknik bağlam; kullanıcı onayı 09:18; notlar/N-029.md, N-030.md). **Ayarlara yapıştırılmayı bekliyor**; yapıştırıldığı bir sonraki oturumda ayarlardaki metinle karşılaştırılarak bu satıra yazılır. Önceki sürüm (4 Aralık sürümü 2, ayarlarda görüldü D-007) arsiv/01_PROJE_TALIMATLARI_arsiv_2026-12-10.md; daha öncekiler 3 Aralık ve 1 Aralık arşivleri.
+Durum: 10 Aralık sürümü 3 (09:35): kod deposu için üç satır (Belgeler, Oturum sonu, Teknik bağlam; kullanıcı onayı 09:18; notlar/N-029.md, N-030.md). **Ayarlara yapıştırıldı** (kullanıcı, 09:29'dan önce): 10 Aralık 09:29 çalışma oturumunun bağlamındaki ayar metninde üç satır görüldü ve metin bu yedekle satır satır aynı bulundu (göz ile). Önceki sürüm (4 Aralık sürümü 2, ayarlarda görüldü D-007) arsiv/01_PROJE_TALIMATLARI_arsiv_2026-12-10.md; daha öncekiler 3 Aralık ve 1 Aralık arşivleri.
 
 ---
 

@@ -1,7 +1,7 @@
 # Güncel durum (10 Aralık 2026, 09:45; saat araçtan)
 
 En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-010 (satırları yazılmadı). **Bekleyen not 5 (N-026…N-030): denetmen oturumu sırada.**
-Kod deposu: GitHub ogumus16/zihni-sihir (gizli). Talimat sürümü 3 (01) ayarlara yapıştırılmayı bekliyor.
+Kod deposu: GitHub ogumus16/zihni-sihir (gizli). Talimat sürümü 3 ayarlarda (09:29'da görüldü).
 
 ## Neredeyiz
 1b-bellek, aşama C'den sonra. Kilitli: A1 (b) κ_h = 100 birincil; c = 8,59; tek adımlık geçmiş kopya; zincir A0B0 → A0B0' → A0B1 → A1B1 (+ A1aB1, taban). Sürüm 11 birincilde 'paylas'.
