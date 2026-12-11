@@ -1,4 +1,4 @@
-# Güncel durum (11 Aralık 2026, 08:15; saat araçtan)
+# Güncel durum (11 Aralık 2026, 16:18; saat araçtan)
 
 En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-012. Bekleyen not 2 (N-035, N-036). Ekran kartı işleri Colab T4'te (talimat sürümü 5; 15 Şubat 2027 GTX hatırlatması).
 Kod deposu: GitHub ogumus16/Zihni-Sihir (gizli). Talimat sürümü 5 ayarlarda; yedek diff ile aynı.
@@ -13,7 +13,8 @@ paylas_bol yuvarlaması sınırlılıkla tutuldu. §24.64 F onaylandı: zincir t
 
 ## Sıradaki adım
 1. Colab Hücre 1 (colab_e11.py; dosyalar özet\e11_colab → Drive kod/e11): test_o6_e11.py ve test_olcum_A0B0_T4.py T4'te.
-2. Hücre 2 (defterde ONAY = True) ve 3: A0B0 T4 ölçümü ve okuma; `fark_var` ise A0B0 yeniden koşu planı.
+2. Hücre 2 (defterde ONAY = True): A0B0 T4 ölçümü (ekrana sayı yazmaz). Gemini 8 ile paralel.
+   Hücre 3 (okuma) Gemini 8'in S8–S9 yanıtı değerlendirildikten sonra (kural veriden önce düzeltilebilsin); `fark_var` ise A0B0 yeniden koşu planı.
 3. o6_istila.py sürüm 3, acma_T2.py sürüm 2 (device_kind) → T1, T3, T2 × 'kopya' (T4; künyede motor özeti).
 4. Koşular sürerken: sürüm 7 bölüm 1; sürüklenme sınaması ve T-ön; bölüm 2 (seçim kuralı işlev).
 5. Tanıların açılması ve yorumu; Gemini 8 değerlendirmesi (§24.64 E1 m. 3).
