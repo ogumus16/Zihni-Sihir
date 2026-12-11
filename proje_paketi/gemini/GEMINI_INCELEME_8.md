@@ -8,6 +8,7 @@
 - **Ekle (Mesaj 2):** `olcum_A0B0_T4.py` (`9e12e612c6dadccd`; sonuç içermez).
 - **Eklenmeyecekler:** günlükler (o6_deney_tasarimi*.md, gunluk/), dayanak_agi.md ve notlar, 02_GUNCEL_DURUM.md, YZ_Deney\dayanak_agi yansısı, sonuclar_C ve özet\acilis_*, özet\inceleme_A0B0. Bunlarda A0B0'ın ΔF ve rekabet sonuçları, T2'nin sonuçları ve genom incelemesi var.
 - Gemini veri isterse verme: "Bu inceleme bilerek veriye kör tutuluyor."
+- **Ek mesaj (11 Aralık 08:12, §24.65 A):** dosyanın sonunda. Mesaj 1'i henüz göndermediysen Mesaj 1'in sonuna ekle; gönderdiysen Mesaj 2'den önce ayrı mesaj olarak gönder.
 - Yanıtları `GEMINI_INCELEME_8_yanit.md` adıyla sakla ya da sohbete yapıştır. Değerlendirme bir çalışma oturumunda yapılır.
 - **Zamanlama:** tanılar (T1, T3, T2 × 'kopya') yanıtı beklemeden başlayabilir. Yanıt tanıların kod yolunda değişiklik isterse etkilenen tanı yeniden koşulur ve damgalanır (§24.64 E1 m. 3). Zincir ve A1 halkaları (`ic_gurultu` açık) Gemini 8 değerlendirilmeden koşulmaz.
 
@@ -236,3 +237,14 @@ Projenin öbür aralıkları (dF_GA90, ayırt edilme kuralı, tetik taslağını
 - Not: bu yalnızca henüz koşulmamış halkalar için ve veriden önce değiştirilebilir. A0B0'ın raporlanmış aralıkları değişmez, yalnızca yeniden hesaplanabilir.
 
 **S10. Katalogda olmayan bir bağ var mı?**
+
+---
+
+## Ek mesaj (Mesaj 1'e ek; S2 ile birlikte oku)
+
+S2'ye bir ayrıntı: `paylas_bol`'daki rastgele yuvarlama, `havuz_adim`'dekiyle aynı işlev ama etkisi dört kat. B yuvarlanıyor, yavru 2B alıyor; bu yüzden yavru havuzunun ek varyansı 4·f(1 − f) ≤ 1 molekül² (havuz_adim'de f(1 − f) ≤ ¼). Parite için B'nin kendisi tam sayı olmalı; 2B'yi yuvarlamak çiftliği sağlamaz, yani bu çarpan kaçınılmaz.
+
+Büyüklük: yuvarlama yalnızca Gauss dalında (n > 60) iş görür; bölünmenin kendi gürültüsüne (var(2B) = n) göre ek pay en kötü durumda 1/n < %1,7, tipik ~%1,1. Ebeveyn ve yavrunun yuvarlama gürültüsü tam ters ilişkili; toplam molekül korunur. Sonuç, gerçek tam sayılı binomdan %1–2 aşırı yayılma.
+
+Bunu sınırlılık olarak yazdık. S2'deki sorulara ek olarak: birincil yolda ('paylas') bu aşırı yayılma kabul edilebilir mi, yoksa `paylas_bol`'da Gauss dalı olmadan tam binom örneklemek (n ≤ ~400 için ters dağılım adım sayısını artırmak) daha mı doğru?
+
