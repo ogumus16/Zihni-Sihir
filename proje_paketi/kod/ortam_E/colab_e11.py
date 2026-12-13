@@ -1,4 +1,5 @@
-# Sürüm 11 ekran kartı sınaması ve A0B0'ın T4'te yeniden ölçümü: Colab hücreleri (§24.64 H). Yardımcı; veri üretmez.
+# Sürüm 11 ekran kartı sınaması ve A0B0'ın T4'te yeniden ölçümü: Colab hücreleri (§24.64 H, §24.65). Yardımcı; veri üretmez.
+# Aynı hücreler defter olarak: kod/defterler/o6_colab_e11.ipynb (Colab'da Dosya → Not defteri yükle).
 # Her bölümü ayrı hücreye yapıştırın. Çalışma zamanı: T4 GPU.
 # Önkoşul: Drive'da MyDrive/YZDeney/kod/e11/ içinde yedi .py dosyası (YZ_Deney\özet\e11_colab\'dan):
 #   o6_jax_e.py, o6_jax_e_v10.py, test_o6_e11.py, o6_degerC.py, o6_kademe1.py, olcum_A0B0_T4.py, test_olcum_A0B0_T4.py
@@ -42,4 +43,6 @@ OLCUM = f'{KOK}/sonuclar/A0B0_T4'
 !python olcum_A0B0_T4.py --asama olc --girdi {GIRDI} --cikti {OLCUM} 2>&1 | tee -a {OLCUM}_olc.log | grep --line-buffered -v "^WARNING"
 
 # ---- Hücre 3: okuma (§24.64 F; yedi λ ölçüldükten sonra). Çıktı okuma_A0B0_T4.json ve tablo.
+# Gemini 8'in S8–S9 yanıtı değerlendirildikten SONRA (§24.65, 02). Yeni oturumdaysan önce Hücre 1'i çalıştır.
+OLCUM = f'{KOK}/sonuclar/A0B0_T4'
 !python olcum_A0B0_T4.py --asama oku --girdi {GIRDI} --cikti {OLCUM} 2>&1 | tee {OLCUM}/okuma.txt
