@@ -1,8 +1,8 @@
-# Proje talimatları (ayarlardaki metnin yedeği; 3 Aralık 2026, belge düzeni kurulumu; 11 Aralık sürümü 5)
+# Proje talimatları (ayarlardaki metnin yedeği; 3 Aralık 2026, belge düzeni kurulumu; 13 Aralık sürümü 6, ayarlara yapıştırılmayı bekliyor)
 
 Bu dosya, Claude projesinin "Project instructions" alanındaki metnin birebir kopyasıdır. Alan yeniden kesilirse ya da bozulursa buradan geri yüklenir. İki metin ayrışırsa ayarlardaki geçerlidir; bu dosya ayarlar her değiştiğinde güncellenir. Son satır bitiş işaretidir: ayarlarda o satır görünmüyorsa metin kesilmiştir.
 
-Durum: 11 Aralık sürümü 5 (yedek ayarlardaki metinden 02:04 ile 02:22 arasında yazıldı; iki uç saat araçtan). Ayarlara yapıştırıldı (kullanıcı, 10 Aralık akşamı; D-012 Ek m. 6). Bu çalışma oturumunun bağlamındaki ayar metni (proje bilgisinin `project_info` çıktısından elle aktarıldı) sürüm 4 yedeğinin `---` satırından sonraki gövdesiyle `diff` ile karşılaştırıldı: tek fark aşağıdaki satır (aktarım hatası fark olarak görünürdü; görünmedi). Sürüm 4'e göre değişen: "Teknik bağlam"a ikinci madde olarak "GTX 1650 deneylerde kullanılmıyor (10 Aralık 2026). Ekran kartı sınamaları ve koşuları Colab'da, T4'te; zincir halkaları ve taban tohumları aynı kart türünde; kart türü (device_kind) her künyede. CPU sınamaları Claude'un bulut kapsayıcısında." (§24.63 D, D-012 m. 4 ve Ek, §24.64 A). notlar/N-035.md. Önceki sürüm (10 Aralık sürümü 4) arsiv/01_PROJE_TALIMATLARI_arsiv_2026-12-11_s4.md (proje bilgisindeki yedeğin birebir kopyası); sürüm 3 arsiv/01_PROJE_TALIMATLARI_arsiv_2026-12-10_s3.md; sürüm 2 arsiv/01_PROJE_TALIMATLARI_arsiv_2026-12-10.md; daha öncekiler 3 Aralık ve 1 Aralık arşivleri.
+Durum: 13 Aralık sürümü 6 (17:39'da yazıldı; saat araçtan). **Ayarlara henüz yapıştırılmadı (kullanıcı yapıştıracak); o zamana kadar ayarlarda sürüm 5 geçerlidir.** Sürüm 5'e göre değişen tek satır: "Teknik bağlam"ın ikinci maddesi (kart kuralı; kullanıcı kararı 17:39, §24.75, notlar/N-049.md). Eski satır: "GTX 1650 deneylerde kullanılmıyor (10 Aralık 2026). Ekran kartı sınamaları ve koşuları Colab'da, T4'te; zincir halkaları ve taban tohumları aynı kart türünde; kart türü (device_kind) her künyede. CPU sınamaları Claude'un bulut kapsayıcısında." Önceki sürüm (11 Aralık sürümü 5) arsiv/01_PROJE_TALIMATLARI_arsiv_2026-12-13_s5.md (`48a6a672af4ecaaf`); sürüm 4 arsiv/01_PROJE_TALIMATLARI_arsiv_2026-12-11_s4.md; sürüm 3 arsiv/01_PROJE_TALIMATLARI_arsiv_2026-12-10_s3.md; sürüm 2 arsiv/01_PROJE_TALIMATLARI_arsiv_2026-12-10.md; daha öncekiler 3 Aralık ve 1 Aralık arşivleri.
 
 ---
 
@@ -65,7 +65,7 @@ Sohbet çok uzadıysa, konu ya da aşama değiştiyse, iş öbür oturum türün
 
 ## Teknik bağlam
 - Bilgisayar: Acer Nitro 5, GTX 1650 4 GB, i7-9750H, 16 GB, WSL2 Ubuntu, JAX; XLA_PYTHON_CLIENT_PREALLOCATE=false gerekli. Uzun işler tmux'ta; uzun komut yerine betik dosyası ver. Ağır işler Colab'da (04_DRIVE_DUZENI.md).
-- GTX 1650 deneylerde kullanılmıyor (10 Aralık 2026). Ekran kartı sınamaları ve koşuları Colab'da, T4'te; zincir halkaları ve taban tohumları aynı kart türünde; kart türü (device_kind) her künyede. CPU sınamaları Claude'un bulut kapsayıcısında.
+- GTX 1650 deneylerde kullanılmıyor (10 Aralık 2026). Ekran kartı sınamaları ve koşuları Colab'da, varsayılan olarak T4'te (en ucuzu; L4 ve A100 bu motoru hızlandırmıyor, §24.74). Zincir halkaları ve taban aynı ayarla (deterministik işlemler) koşulur; başka kart türü ancak o koşunun kodu için kartlar arası birebirlik bir kart sınamasıyla gösterildiyse kullanılır (§24.73–§24.75). Kart türü (device_kind) ve XLA_FLAGS her künyede. CPU sınamaları Claude'un bulut kapsayıcısında.
 - Claude bilgisayara Claude uygulamasının Linux kabuğuyla erişir (WSL değil, ekran kartı yok); YZ_Deney klasör izni sohbet başına verilir. Ekran kartı koşularını kullanıcı başlatır.
 - Kademe 1 kodları kilitli (KOD_LISTESI.md); değiştirilmez. Yeni işler o6_jax_e.py üzerinden.
 
