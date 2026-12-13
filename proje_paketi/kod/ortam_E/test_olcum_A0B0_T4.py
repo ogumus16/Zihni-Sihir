@@ -95,7 +95,7 @@ with tempfile.TemporaryDirectory() as td:
     check('(5) olc --kucuk: iki λ ölçüldü, ekranda yalnızca künye ve ilerleme', r1.returncode == 0 and yazim
           and dosya == ['olcum_lam0.00390625.json', 'olcum_lam4.json'], (r1.stderr[-300:] if r1.returncode else f'{len(satirlar)} satır'))
     o = json.load(open(os.path.join(cikti, 'olcum_lam4.json')))
-    check('(5) künye: device_kind, kod özetleri, girdi özeti, 12 tohum', 'device_kind' in o['kunye']
+    check('(5) künye: device_kind, XLA_FLAGS, kod özetleri, girdi özeti, 12 tohum', 'device_kind' in o['kunye'] and 'xla_flags' in o['kunye']
           and o['kunye']['kod']['o6_jax_e_v10.py'] == 'feddeaec49eec69c' and len(o['G_bellekli']) == 12
           and o['girdi_ozet'] == om.ozet(os.path.join(girdi, 'df_lam4.json')), o['kunye']['device_kind'])
     # sürüm 10'a bağlanma: aynı ölçüm sürüm 11'le (bayraklar kapalı) CPU'da birebir aynı olmalı

@@ -1,6 +1,6 @@
-# Güncel durum (11 Aralık 2026, 16:18; saat araçtan)
+# Güncel durum (13 Aralık 2026, 11:16; saat araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-012. Bekleyen not 2 (N-035, N-036). Ekran kartı işleri Colab T4'te (talimat sürümü 5; 15 Şubat 2027 GTX hatırlatması).
+En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-012. Bekleyen not 3 (N-035…N-037): denetmen oturumu önerilir. Ekran kartı işleri Colab T4'te (talimat sürümü 5; 15 Şubat 2027 GTX hatırlatması).
 Kod deposu: GitHub ogumus16/Zihni-Sihir (gizli). Talimat sürümü 5 ayarlarda; yedek diff ile aynı.
 
 ## Neredeyiz
@@ -11,16 +11,17 @@ A0B0 sağlamlık, L3 GEÇMEDİ; r–K (§24.45). T2 kilitli öngörüyle uyumlu 
 ## Kararlar (§24.65)
 paylas_bol yuvarlaması sınırlılıkla tutuldu. §24.64 F onaylandı: zincir tabanı her durumda A0B0 genomlarının T4 ölçümü; `fark_var` ise A0B0 T4'te yeniden koşulur. Gemini 8 kullanıcıda (ek mesajla).
 
+## §24.66 (13 Aralık)
+T4 Hücre 1: 69/71 + 26/26. Kalan (1) ekoloji: ekran kartında atomik toplama belirlenimsizliği (v10 kendisiyle de); deterministik işlemlerle v11↔v10 birebir. A1B1 T4'te 3,48× yavaş. **Karar bekliyor:** bütün ekran kartı koşuları `--xla_gpu_deterministic_ops=true` ile.
+
 ## Sıradaki adım
-1. Colab Hücre 1 (colab_e11.py; dosyalar özet\e11_colab → Drive kod/e11): test_o6_e11.py ve test_olcum_A0B0_T4.py T4'te.
-2. Hücre 2 (defterde ONAY = True): A0B0 T4 ölçümü (ekrana sayı yazmaz). Gemini 8 ile paralel.
-   Hücre 3 (okuma) Gemini 8'in S8–S9 yanıtı değerlendirildikten sonra (kural veriden önce düzeltilebilsin); `fark_var` ise A0B0 yeniden koşu planı.
-3. o6_istila.py sürüm 3, acma_T2.py sürüm 2 (device_kind) → T1, T3, T2 × 'kopya' (T4; künyede motor özeti).
-4. Koşular sürerken: sürüm 7 bölüm 1; sürüklenme sınaması ve T-ön; bölüm 2 (seçim kuralı işlev).
-5. Tanıların açılması ve yorumu; Gemini 8 değerlendirmesi (§24.64 E1 m. 3).
-6. Ölçüt tartışması (§24.46 G; AS-44; §24.61 B); Gemini 9 (sürüm 7, ölçüt, seçim işlevi, zincir, AS-20).
-7. Zincir açılmadan: AS-20 metni; KAR-07 (c) damgası; birebirlik ön kapısı. A1B1'den önce: seri_A0B0.py ve tablo_A0B0.py depoya (T3'ten önce); AS-43.
-Denetmen oturumu: N-035 (bootstrap kapsamı açık sorun adayı), N-036; acil değil.
+1. Onaylanırsa yeni çalışma zamanında Hücre 1 (o6_colab_e11.ipynb `0964de8e339acb48`; Drive'a olcum_A0B0_T4.py ve test_olcum_A0B0_T4.py yeni hâlleri): 71/71, 26/26 beklenir.
+2. Hücre 2 (ONAY = True). Hücre 3 Gemini 8 değerlendirmesinden sonra; `fark_var` ise A0B0 yeniden koşu planı.
+3. o6_istila.py sürüm 3, acma_T2.py sürüm 2 (device_kind, XLA_FLAGS) → T1, T3, T2 × 'kopya'.
+4. Koşular sürerken: sürüm 7 bölüm 1; sürüklenme sınaması, T-ön; bölüm 2. A1B1 hız ölçümü (zincir süresi).
+5. Tanıların açılması; Gemini 8 değerlendirmesi (§24.64 E1 m. 3).
+6. Ölçüt tartışması; Gemini 9.
+7. Zincir açılmadan: AS-20 metni; KAR-07 (c) damgası; birebirlik ön kapısı (deterministik ayarla). seri_A0B0.py, tablo_A0B0.py depoya; AS-43.
 
 ## Kritik açık sorunlar (aşama kapısı)
 - AS-20: bedel yarısı (gerekçeli sınırlılık) kaldı.

@@ -13,7 +13,7 @@ Kullanım (Colab, T4):
   * Her λ'da df_lam<λ>.json'dan yalnızca üç genom (G_bellekli_genom, G_belleksiz_genom, G_ozgun_bellekli_genom) okunur;
     eski G değerleri, ΔF ve aralıklar bu aşamada okunmaz.
   * Her λ ayrı dosyaya yazılır (olcum_lam<λ>.json); var olan λ atlanır (kayıt noktası). Künye: jax sürümü, aygıt türü
-    (device_kind), kod özetleri, girdi özeti, başlama zamanı (UTC).
+    (device_kind), XLA_FLAGS (§24.66), kod özetleri, girdi özeti, başlama zamanı (UTC).
 Okuma (oku): §24.64 F'nin kuralı (EPS, eşleşmiş jackknife-t aralıkları, sınıflama); kural ölçümden önce yazıldı ve
 değiştirilmez. Eşleşmiş yüzdelik bootstrap aralığı yalnızca betimsel olarak yazılır.
 """
@@ -59,10 +59,11 @@ def olc(a):
         dc.KISA, dc.TAM, dc.N_KLON = 60, 120, 30
     dev = jax.devices()[0]
     kunye = dict(jax=jax.__version__, aygit=dev.platform, device_kind=getattr(dev, 'device_kind', '?'),
+                 xla_flags=os.environ.get('XLA_FLAGS', ''),   # §24.66: ekran kartında deterministik işlemler
                  kod={f: ozet(f) for f in BEKLENEN} | {'olcum_A0B0_T4.py': ozet(__file__)},
                  baslama_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),
                  TAM=dc.TAM, N_KLON=dc.N_KLON, tohumlar=list(dc.BAG_TOHUM), kucuk=a.kucuk)
-    print(f"jax {kunye['jax']}, aygıt {kunye['aygit']}, kart {kunye['device_kind']}, kod {kunye['kod']}", flush=True)
+    print(f"jax {kunye['jax']}, aygıt {kunye['aygit']}, kart {kunye['device_kind']}, XLA_FLAGS '{kunye['xla_flags']}', kod {kunye['kod']}", flush=True)
     os.makedirs(a.cikti, exist_ok=True)
     dosyalar = df_dosyalari(a.girdi)
     lams = [float(x) for x in a.lambdalar.split(',')] if a.lambdalar else sorted(dosyalar)
@@ -172,7 +173,7 @@ def oku(a):
         if dT['kunye']['kucuk'] and not a.kucuk: sys.exit('DUR: --kucuk ölçüm okunmaz')
         for k in OLCU.values():
             if len(dL[k]) != 12 or len(dT[k]) != 12: sys.exit(f'DUR: {et(lam)} {k} 12 tohum değil')
-        kunyeler.add(json.dumps({k: dT['kunye'][k] for k in ('jax', 'device_kind', 'kod')}, sort_keys=True))
+        kunyeler.add(json.dumps({k: dT['kunye'].get(k) for k in ('jax', 'device_kind', 'xla_flags', 'kod')}, sort_keys=True))
         tablo[lam] = lam_oku(dL, dT)
     if len(kunyeler) != 1: sys.exit(f'DUR: λ\'lar farklı künyelerle ölçülmüş: {kunyeler}')
     sonuc = dict(kural='§24.64 F', EPS=EPS, kunye=json.loads(kunyeler.pop()),
