@@ -1,6 +1,6 @@
-# Güncel durum (13 Aralık 2026, 11:32; saat araçtan)
+# Güncel durum (13 Aralık 2026, 13:26; saat araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-012. Bekleyen not 4 (N-035…N-038): denetmen oturumu önerilir. Ekran kartı işleri Colab T4'te (talimat sürümü 5; 15 Şubat 2027 GTX hatırlatması).
+En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-012. Bekleyen not 5 (N-035…N-039): denetmen oturumu önerilir. Ekran kartı işleri Colab T4'te (talimat sürümü 5; 15 Şubat 2027 GTX hatırlatması).
 Kod deposu: GitHub ogumus16/Zihni-Sihir (gizli). Talimat sürümü 5 ayarlarda; yedek diff ile aynı.
 
 ## Neredeyiz
@@ -11,12 +11,12 @@ A0B0 sağlamlık, L3 GEÇMEDİ; r–K (§24.45). T2 kilitli öngörüyle uyumlu 
 ## Kararlar (§24.65)
 paylas_bol yuvarlaması sınırlılıkla tutuldu. §24.64 F onaylandı: zincir tabanı her durumda A0B0 genomlarının T4 ölçümü; `fark_var` ise A0B0 T4'te yeniden koşulur. Gemini 8 kullanıcıda (ek mesajla).
 
-## §24.66 (13 Aralık)
-T4 Hücre 1: 69/71 + 26/26. Kalan (1) ekoloji: ekran kartında atomik toplama belirlenimsizliği (v10 kendisiyle de); deterministik işlemlerle v11↔v10 birebir. A1B1 T4'te 3,48× yavaş. §24.67: deterministik işlemler bu kod (Hücre 1–3) için onaylı; genel kural değil, her deneyde veriden önce seçilir.
+## §24.66–§24.68 (13 Aralık)
+Varsayılan ayarda ekran kartı atomik toplaması belirlenimsiz (v10 kendisiyle de). Deterministik işlemlerle T4: 71/71 + 26/26 (D-012 m. 3 koşul 1 karşılandı); hız bedeli yok. A1B1 T4'te 3,45×. Ayar her deneyde veriden önce seçilir (§24.67).
 
 ## Sıradaki adım
-1. Yeni çalışma zamanında Hücre 1 (o6_colab_e11.ipynb `0964de8e339acb48`; Drive'a olcum_A0B0_T4.py ve test_olcum_A0B0_T4.py yeni hâlleri): 71/71, 26/26 beklenir.
-2. Hücre 2 (ONAY = True). Hücre 3 Gemini 8 değerlendirmesinden sonra; `fark_var` ise A0B0 yeniden koşu planı.
+1. Hücre 2 (ONAY = True; deterministik): A0B0 T4 ölçümü.
+2. Hücre 3 Gemini 8 değerlendirmesinden sonra; `fark_var` ise A0B0 yeniden koşu planı.
 3. o6_istila.py sürüm 3, acma_T2.py sürüm 2 (device_kind, XLA_FLAGS; ayar tasarımda seçilir) → T1, T3, T2 × 'kopya'.
 4. Koşular sürerken: sürüm 7 bölüm 1; sürüklenme sınaması, T-ön; bölüm 2. A1B1 hız ölçümü (zincir süresi).
 5. Tanıların açılması; Gemini 8 değerlendirmesi (§24.64 E1 m. 3).
