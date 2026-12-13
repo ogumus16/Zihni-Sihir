@@ -1,6 +1,6 @@
-# Güncel durum (13 Aralık 2026, 15:14; saat araçtan)
+# Güncel durum (13 Aralık 2026, 16:19; saat araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-013. Bekleyen not 4 (N-043…N-046): **denetmen oturumu önerilir.** Ekran kartı işleri Colab T4'te (talimat sürümü 5; 15 Şubat 2027 GTX hatırlatması).
+En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-013. Bekleyen not 5 (N-043…N-047): **denetmen oturumu önerilir.** Ekran kartı işleri Colab T4'te (talimat sürümü 5; 15 Şubat 2027 GTX hatırlatması).
 Kod deposu: GitHub ogumus16/Zihni-Sihir (gizli). Talimat sürümü 5 ayarlarda; yedek diff ile aynı.
 
 ## Neredeyiz
@@ -16,7 +16,7 @@ Varsayılan ayarda ekran kartı atomik toplaması belirlenimsiz (v10 kendisiyle 
 
 ## Sıradaki adım
 1. §24.72: A0B0 T4 okuması `fark_yok` (D 4 ondalıkta 0); zincir tabanı T4 ölçümü; yeniden koşu yok. Kart türü tartışması gündemde.
-   **§24.73 (+Ek): betimsel kart sınaması** T4 dışı her kartta (o6_colab_kart.ipynb; L4 ilk); okuma kuralı C1–C5; sonuç §24.74. Kart seçmez.
+   **§24.74: L4 sınaması** fark_yok, T4 ile bayt düzeyinde aynı, ölçümde ~1,22×; L4 aday; kart kuralı gevşetme önerisi; A100/G4 aynı defterle (isteğe bağlı).
 2. §24.71 kararları (K1–K4) o6_istila.py sürüm 3'e (K1 tablo, K2 bootstrap + t aralığı, T1 betiğine benzetim_sifirla denetimi) ve sürüm 7 taslağına (K3) işlenir; K4 ölçüt tartışmasına.
 3. o6_istila.py sürüm 3, acma_T2.py sürüm 2 (device_kind, XLA_FLAGS; ayar tasarımda seçilir) → T1, T3, T2 × 'kopya'.
 4. Koşular sürerken: sürüm 7 bölüm 1; sürüklenme sınaması, T-ön; bölüm 2. A1B1 hız ölçümü (zincir süresi).
