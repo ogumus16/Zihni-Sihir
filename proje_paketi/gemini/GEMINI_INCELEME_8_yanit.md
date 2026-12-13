@@ -79,6 +79,77 @@ Kod yolları arasında sonuçları gizlice bozacak katalog dışı bir bağ gör
 
 Mesaj 2'deki tanı tasarımlarını incelemeye hazırım.
 
-## Mesaj 2 yanıtı
+## Mesaj 2 yanıtı (kullanıcı sohbete 13 Aralık 2026, 13:39'da yapıştırdı; Gemini ek dosyayı olcum_A0B0_T4_2.py adıyla anıyor: kullanıcının yüklediği ce610a4905b0f14e hâli)
 
-(bekleniyor)
+### S6. Tanı Tasarımları (T1, T3, T2 × `'kopya'`)
+
+T1, T3 ve T2 × `'kopya'` üçlüsü, A1 (yoğunluk) ile A2 (yavru belleği) açıklamalarını ayırmak için genel olarak iyi kurgulanmış. Ancak kilitli okumalarda ve yorum sınırlarında üç nokta düzeltme veya netleştirme gerektiriyor:
+
+* **T2 × `'kopya'` tablosu — Satır 2 ("0'ı içerir → A2'nin katkısı büyük, ayrım zayıf"):** Burada iki sorun var:
+1. Düşük istatistiksel güçte (geniş aralık) GA90'ın 0'ı içermesi, A2'nin katkısının büyük olduğunu göstermez; yalnızca `Δ_kopya`'nın 0'dan ayırt edilemediğini gösterir.
+2. Aralık dar ve `Δ_kopya ≈ 0` olsa bile bu, yavru belleği eklendiğinde istilacının gerilemekten kurtulup *nötr* hâle geldiğini gösterir — yani kalabalıkta bellek hâlâ **üstünlük sağlamıyordur**. Bu sonuç A1'in "kalabalıkta bellek yaramaz" iddiasıyla da uyumludur; dolayısıyla "ayrım zayıf" yerine "A2 gerilemeyi gideriyor ama kalabalıkta üstünlük hâlâ yok (A1 dışlanamaz)" okuması daha doğrudur.
+
+
+* **T2 × `'kopya'` tablosu — Satır 1 ("alt uç > 0 → yoğunluk mekanizması gerekmiyor"):** "Gerekmiyor" ifadesi fazla güçlü. A1 yoğunluk mekanizması belleğin üstünlüğünü azaltıyor ama sıfırın altına çekmiyor olabilir (A1 + A2 birlikte). "A2 tek başına istilayı pozitif yapmaya yetiyor; yoğunluk mekanizması istilayı engelleyici değil" demek daha isabetlidir.
+* **T1'in yorum sınırı:** Standart sınamadaki bölünme sıklığı (~28 adım) uyarısı yerinde. Ek olarak, `benzetim_sifirla` yalnızca belleği değil yönü (`head`) de rastgeleleştirdiği için, ölçülen düşüş saf bellek kaybı değil "yenidoğan başlangıç bedeli"nin tamamıdır (gerçek bölünmede de yön rastgele olduğundan A2 kapsamına girer, ama yorumda not edilebilir).
+
+
+* **T3'ün mutasyonsuz rekabeti:** A2'yi sınamak için **uygundur**. `mut_sd = 0` olması evrimsel sapmayı ve R20-2'deki gevşeme sorununu dışlayarak yalnızca mevcut A0B0 genomları arasındaki saf ekolojik rekabeti izole eder. Tek kısıt, 3 tohumun (777–779) yalnızca büyük ve tutarlı işaret değişimlerini yakalayabilmesidir.
+
+---
+
+### S7. İki Basamaklı 2c Tetiği Taslağı
+
+* **Muafiyet koşulları yeterince tutucu değil (Koşul 1 tersliği):** Koşul 1'de "GA90'ın 0'ı içermesi" muafiyet şartı yapılmış. Bu klasik bir istatistiksel tersliktir: gürültü arttıkça (güç düştükçe) aralık genişler, 0'ı daha kolay içerir ve muafiyeti kolaylaştırır. Koşul 2 (`GA90 ⊂ [-T, T]`) bu açığı eşdeğerlik testi mantığıyla kapatıyor; ancak karar anında T yoksa geriye dönük denetime bırakılması riskli. Ayrıca `[-T, T]` içine sığan çok küçük ama 0'ı dışlayan bir farkta Koşul 1 gereksiz yere tam basamağı tetikler.
+* *Öneri:* Koşul 1'deki "0'ı içerir" şartını kaldırıp muafiyeti doğrudan eşdeğerlik bandına (`GA90 ⊂ [-T, T]`) bağlayın. Karar anında T yoksa ya güvenli bir ön-eşik belirleyin ya da muafiyet vermeyin. Aralık yöntemi olarak da S9 gereği eşleşmiş yüzdelik bootstrap yerine **eşleşmiş jackknife-t** kullanın.
+
+
+* **R2 pozitif denetimi:** Uygun ve yerinde bir doğrulama (uyku sapmasının gerçekten değiştiğini ve ölçünün buna duyarlı olduğunu kanıtlar).
+* **Düzeltilmesi gereken sınır durumu:** Taslak, S yalnızca `b_out[1]`'den oluşuyorsa `b_out[1] := -2c` uyguluyor. Eğer `b_out[1]` **pozitif** sınıra (`+0.99c`, sürekli uyku) dayanmışsa onu `-2c` (uyanıklık) yapmak yanlıştır. Ucuz basamak açıkça yalnızca `b_out[1] <= -0.99c` koşuluyla sınırlandırılmalıdır.
+
+---
+
+### S8. Kart Türü ve Yeniden Ölçüm Kuralı (`olcum_A0B0_T4_2.py`)
+
+* **ε = 0,05, jackknife-t ve sınıflama:** `olcum_A0B0_T4_2.py` kodunda `jack_t`, `sinifla`, `karar` ve `xla_flags` künyesi belirtimle uyumlu. 12 tohumluk oran farkı (`ΔF`) için eşleşmiş jackknife-t (sd = 11) uygun bir seçim. `ε = 0,05` eşdeğerlik bandı pratik olarak makul; sınıflamadaki "yaşanabilirlik → eşdeğerlik → Bonferroni fark" sırası tutarlı.
+
+
+* **"Eşdeğerlik gösterilemedi" karşılığı (T4 değerini taban almak):** **Doğru ve tutucu bir kural.** Zincirin geri kalanı T4'te koşulacaksa, L4 ile T4 arasında eşdeğerlik kanıtlanamadığı her durumda (fark var veya belirsiz) taban halkanın da T4 ölçümüyle temsil edilmesi aygıt karıştırıcısını zincirden çıkarır. L4 değerlerinin yan yana raporlanması şeffaflık için yeterlidir.
+* **TF32 sorusunu L4 olmadan doğrulama:**
+* Motordaki `einsum` boyutları küçük (`H = 4`, `I_IN = 9`, `N_OUT = 4`, `M = 100`). L4'e erişim yoksa bile, mevcut `olcum_A0B0_T4.py` protokolü zaten TF32 + cuBLAS + derleyici farklarının **toplam net etkisini** doğrudan ölçüyor. Ayrı bir TF32 testi için yalnızca Colab'da L4/A100 denk gelirse aynı 10 adımlık koşuyu `jax_default_matmul_precision='default'` vs `'highest'` ile karşılaştırmak yeterli olur.
+
+
+
+
+* **İleride T4 dışı kartta `jax_default_matmul_precision='highest'` yeterli mi?** En büyük sapma kaynağını (TF32) kapatır ama **tek başına tam yeterli değildir**. Farklı GPU mimarileri arasında kayan nokta toplama sırası (özellikle `scat` içindeki `at[fi].add` atomik işlemleri) küçük yuvarlama farkları yaratır ve 3000 adımlık kaotik bir simülasyonda yörüngeleri ayırabilir. `highest` precision + `XLA_FLAGS=--xla_gpu_deterministic_ops=true` birlikte kullanılmalı, ancak asıl güvence yine aynı kart türünde (T4) kalmaktır.
+
+
+
+---
+
+### S9. Bootstrap Bulgusu
+
+* **12 tohumda düşük kapsam bilinen bir sonuç mu?** **Evet.** Küçük örneklemde ($n = 12$) yüzdelik bootstrap, varyansı $n/(n-1)$ oranında küçümser, $t$-dağılımının kalın kuyruklarını yakalayamaz ve oran gibi doğrusal olmayan istatistiklerde yanlılık/çarpıklık düzeltmesi yapmaz. Doğrulamanız için temel kaynaklar:
+* Efron, B., & Tibshirani, R. J. (1993). *An Introduction to the Bootstrap*. Chapman & Hall/CRC (Bölüm 13–14).
+* Hesterberg, T. C. (2015). "What Teachers Should Know About the Bootstrap: Resampling in the Undergraduate Statistics Curriculum." *The American Statistician*, 69(4), 371–386.
+* Hall, P. (1988). "Theoretical Comparison of Bootstrap Confidence Intervals." *The Annals of Statistics*, 16(3), 927–953.
+
+
+* **Ayırt edilme kuralı (`|fark| > T` ve `dF_GA90`'ların ayrıklığı) için anlamı:** İki bağımsız %90 güven aralığının tamamen ayrık olması normalde oldukça tutucu bir testtir ($\alpha \approx 0.02$). Yüzdelik bootstrap'ın dar kalması (%86 kapsam) bu testi biraz gevşetir; ancak `|fark| > T` (ES tekrar aralığı) koşuluyla birlikte kullanıldığı için halka karşılaştırmasında büyük bir yanlış pozitif patlamasına yol açmaz. Asıl risk, eşleşmiş fark aralıklarında (ör. 2c tetik taslağının muafiyetinde) şişmiş Tip I hata veya yapay olarak dar aralık üretmesidir.
+* **Aralık yöntemi değiştirilmeli mi? Hangisi?** **Evet**, henüz koşulmamış halkalar ve tetik taslağı için değiştirilmelidir.
+* **Öneri: `jackknife-t`.** $n = 12$'de **BCa** kararsızdır (kuyruk yüzdelikleri ve ivme tahmini gürültülüdür); **studentized bootstrap** ise oran istatistiğinde ($G_{\text{bellekli}} \le 0$ sınırında) payda sıfıra yaklaştığında patlayabilir. `olcum_A0B0_T4_2.py`'de zaten uyguladığınız **jackknife-t** deterministiktir, $t_{11}$ kuyruklarını doğru kullanır ve sahte verinizde de nominal kapsama oturmuştur.
+
+
+
+
+
+---
+
+### S10. Katalogda Olmayan Bağlar
+
+İki ikincil bağ not edilmeli:
+
+1. **`XLA_FLAGS` ve L4–T4 karşılaştırması:** `olcum_A0B0_T4_2.py` künyeye `XLA_FLAGS` eklemiş. Eğer A0B0 (L4) deterministik XLA bayrağı olmadan koşulduysa ve T4 yeniden ölçümü bu bayrakla koşulursa, ölçülen fark yalnızca donanım değil "donanım + XLA determinizm ayarı" farkı olur. Zincirin tabanını T4'e hizalamak açısından bu bir sorun değil, ama raporda "saf kart farkı" yerine "çalıştırma ortamı farkı" olarak adlandırılmalıdır.
+
+
+2. **T2 × `'kopya'` ile birincil halka (`'paylas'`) bağı:** Metinde T3 için `'paylas'` ayrımı açıkça not edilmiş. Aynı sınır T2 × `'kopya'` için de geçerlidir: T2 × `'kopya'` iç gürültüsüz A0B0 genomlarıyla koşulduğundan, buradan çıkacak "A2 yeterli" sonucu, bölünme gürültüsü taşıyan A1B1 (`'paylas'`) halkasına doğrudan genellenemez.

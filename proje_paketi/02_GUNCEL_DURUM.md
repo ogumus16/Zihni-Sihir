@@ -1,6 +1,6 @@
-# Güncel durum (13 Aralık 2026, 13:37; saat araçtan)
+# Güncel durum (13 Aralık 2026, 13:41; saat araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-012. Bekleyen not 6 (N-035…N-040): denetmen oturumu önerilir. Ekran kartı işleri Colab T4'te (talimat sürümü 5; 15 Şubat 2027 GTX hatırlatması).
+En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-012. Bekleyen not 7 (N-035…N-041): denetmen oturumu önerilir. Ekran kartı işleri Colab T4'te (talimat sürümü 5; 15 Şubat 2027 GTX hatırlatması).
 Kod deposu: GitHub ogumus16/Zihni-Sihir (gizli). Talimat sürümü 5 ayarlarda; yedek diff ile aynı.
 
 ## Neredeyiz
@@ -15,8 +15,8 @@ paylas_bol yuvarlaması sınırlılıkla tutuldu. §24.64 F onaylandı: zincir t
 Varsayılan ayarda ekran kartı atomik toplaması belirlenimsiz (v10 kendisiyle de). Deterministik işlemlerle T4: 71/71 + 26/26 (D-012 m. 3 koşul 1 karşılandı); hız bedeli yok. A1B1 T4'te 3,45×. Ayar her deneyde veriden önce seçilir (§24.67).
 
 ## Sıradaki adım
-1. Hücre 2 (A0B0 T4 ölçümü) sürüyor. Gemini 8 Mesaj 1 değerlendirildi (§24.69: hata yok, tanılar yeniden koşulmaz); Mesaj 2 gönderilecek.
-2. Hücre 3 Gemini 8 değerlendirmesinden sonra; `fark_var` ise A0B0 yeniden koşu planı.
+1. Hücre 2 (A0B0 T4 ölçümü) sürüyor; bitince Hücre 3 (Gemini 8 değerlendirildi, §24.69–§24.70; kural değişmedi). `fark_var` ise A0B0 yeniden koşu planı.
+2. Karar bekleyen (§24.70 E): T2 × 'kopya' tablosu yeni metni; T2 × 'kopya' aralık yöntemi; tetik taslağı düzeltmeleri; genel aralık yöntemi (ölçüt tartışmasına).
 3. o6_istila.py sürüm 3, acma_T2.py sürüm 2 (device_kind, XLA_FLAGS; ayar tasarımda seçilir) → T1, T3, T2 × 'kopya'.
 4. Koşular sürerken: sürüm 7 bölüm 1; sürüklenme sınaması, T-ön; bölüm 2. A1B1 hız ölçümü (zincir süresi).
 5. Tanıların açılması; Gemini 8 değerlendirmesi (§24.64 E1 m. 3).
