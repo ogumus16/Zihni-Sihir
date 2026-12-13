@@ -1,6 +1,6 @@
-# Güncel durum (13 Aralık 2026, 14:11; saat araçtan)
+# Güncel durum (13 Aralık 2026, 14:20; saat araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-013. Bekleyen not 2 (N-043, N-044). **D-013'ün katalog satırları kayboldu (N-044); denetmen yeniden yazmalı.** Ekran kartı işleri Colab T4'te (talimat sürümü 5; 15 Şubat 2027 GTX hatırlatması).
+En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-013. Bekleyen not 3 (N-043, N-044, N-045): **denetmen oturumu önerilir.** Ekran kartı işleri Colab T4'te (talimat sürümü 5; 15 Şubat 2027 GTX hatırlatması).
 Kod deposu: GitHub ogumus16/Zihni-Sihir (gizli). Talimat sürümü 5 ayarlarda; yedek diff ile aynı.
 
 ## Neredeyiz
@@ -15,7 +15,8 @@ paylas_bol yuvarlaması sınırlılıkla tutuldu. §24.64 F onaylandı: zincir t
 Varsayılan ayarda ekran kartı atomik toplaması belirlenimsiz (v10 kendisiyle de). Deterministik işlemlerle T4: 71/71 + 26/26 (D-012 m. 3 koşul 1 karşılandı); hız bedeli yok. A1B1 T4'te 3,45×. Ayar her deneyde veriden önce seçilir (§24.67).
 
 ## Sıradaki adım
-1. §24.72: A0B0 T4 okuması `fark_yok` (D 4 ondalıkta 0); zincir tabanı T4 ölçümü; yeniden koşu yok. Kart türü tartışması gündemde (acelesi yok).
+1. §24.72: A0B0 T4 okuması `fark_yok` (D 4 ondalıkta 0); zincir tabanı T4 ölçümü; yeniden koşu yok. Kart türü tartışması gündemde.
+   **§24.73: A100 betimsel sınaması hazır** (o6_colab_A100.ipynb; Drive'a karsilastir_kart.py ve sınaması); kullanıcı A100 bulunca koşar; okuma kuralı C1–C5; sonuç §24.74. Kart seçmez.
 2. §24.71 kararları (K1–K4) o6_istila.py sürüm 3'e (K1 tablo, K2 bootstrap + t aralığı, T1 betiğine benzetim_sifirla denetimi) ve sürüm 7 taslağına (K3) işlenir; K4 ölçüt tartışmasına.
 3. o6_istila.py sürüm 3, acma_T2.py sürüm 2 (device_kind, XLA_FLAGS; ayar tasarımda seçilir) → T1, T3, T2 × 'kopya'.
 4. Koşular sürerken: sürüm 7 bölüm 1; sürüklenme sınaması, T-ön; bölüm 2. A1B1 hız ölçümü (zincir süresi).
