@@ -1,4 +1,5 @@
-"""acma_T2.py sinamalari: sahte kucuk dosyalarla (sonuc verisi degildir). python3 test_acma_T2.py"""
+"""acma_T2.py surum 2 sinamalari: sahte kucuk dosyalarla (sonuc verisi degildir). python3 test_acma_T2.py
+1-7: surum 1 sinamalari (--tani T2); R: surum 1 ile cikti birebirligi (acma_T2_v1.py); K: T2 x 'kopya' (§24.79 C)."""
 import io, json, math, os, shutil, subprocess, sys, tempfile, contextlib
 import numpy as np
 
@@ -85,7 +86,7 @@ def kur(kok, degistir=None, eksik=None, ekle=None, disarida=0):
         for y in ('belleksiz', 'bellekli'):
             ad = f'istila_lam{lam:g}_{y}'
             gad = f'df_lam{lam:g}.json'
-            k = dict(halka='A0B0', tani='T2', surum=2, motor_surumu=10, kod=dict(A.KOD), girdi={gad: A.sha16(os.path.join(gk, gad))},
+            k = dict(halka='A0B0', tani='T2', surum=2, motor_surumu=10, kod=dict(A.KOD_T2), girdi={gad: A.sha16(os.path.join(gk, gad))},
                      aygit='Tesla T4', platform='gpu', jax_surumu='0.11.1', numpy_surumu='2.0.2', asama='kos', lam=lam,
                      yerlesik=y, tohumlar=list(range(801, 849)), R=8, m=10, W=1000, E=48, ayar=dict(AYAR), kucuk=False,
                      baslama_utc=f'2026-12-08T02:{28 + saat:02d}:00+00:00', surdurme=[])
@@ -116,19 +117,142 @@ def kur(kok, degistir=None, eksik=None, ekle=None, disarida=0):
     return sk, gk
 
 
-def kos(basamak, sk, gk):
+def kos(basamak, sk, gk, *ek):
     tampon = io.StringIO()
     with contextlib.redirect_stdout(tampon):
-        kod = A.main(['--basamak', basamak, '--klasor', sk, '--girdi', gk])
+        kod = A.main(['--tani', 'T2', '--basamak', basamak, '--klasor', sk, '--girdi', gk] + list(ek))
     return kod, tampon.getvalue()
+
+
+# --- o6_istila.py surum 3'ten olduğu gibi (t_ga, tukenen, ozet); sinama K11 kaynakla aynılığını denetler
+T95 = A.T95
+
+
+def t_ga(x):
+    x = np.asarray(x, float)
+    if len(x) < 2:
+        return [float('nan'), float('nan')]
+    h = T95[len(x) - 2] * float(np.std(x, ddof=1)) / math.sqrt(len(x))
+    m = float(np.mean(x))
+    return [m - h, m + h]
+
+
+def tukenen(dengeler, kol, W):
+    say = 0
+    for d in dengeler:
+        if d['disarida'] is not None:
+            continue
+        sr = d[kol]['seri']; i = sr['adim'].index(W)
+        if float(np.asarray(sr['n'], float)[i, :, 0].sum()) == 0.0:
+            say += 1
+    return say
+
+
+def ozet3(dengeler, a, kollar):
+    ic = [d for d in dengeler if d['disarida'] is None]
+    out = dict(denge_sayisi=len(dengeler), disarida=len(dengeler) - len(ic))
+    for W in (a['W'],) + tuple(a['W_betimsel']):
+        w = str(W); o = {}
+        for kol in kollar:
+            x = [d[kol]['r_hat'][w] for d in ic]
+            o[f'r_{kol}_ort'] = float(np.mean(x)) if x else float('nan')
+            o[f'r_{kol}_sd'] = float(np.std(x, ddof=1)) if len(x) > 1 else float('nan')
+            o[f'tukenen_{kol}'] = tukenen(dengeler, kol, W)
+        if 'sinanan' in kollar:
+            dl = [d['sinanan']['r_hat'][w] - d['kontrol']['r_hat'][w] for d in ic]
+            ga = bootstrap_ga(dl, a['bootstrap'], a['bootstrap_tohum'])
+            gt = t_ga(dl)
+            o.update(Delta_ort=float(np.mean(dl)) if dl else float('nan'), Delta_GA90=ga,
+                     GA90_genislik=float(ga[1] - ga[0]),
+                     ayirt_edildi=bool(np.isfinite(ga[0]) and (ga[0] > 0 or ga[1] < 0)),
+                     Delta_GA90_t=gt, GA90_t_genislik=float(gt[1] - gt[0]),
+                     ayirt_edildi_t=bool(np.isfinite(gt[0]) and (gt[0] > 0 or gt[1] < 0)))
+        out[f'W{w}'] = o
+    return out
+
+
+ORT = dict(aygit='Tesla T4', platform='gpu', jax_surumu='0.12.9', jaxlib_surumu='0.12.9',
+           xla_flags='--xla_gpu_deterministic_ops=true')
+KAYDIR_K = {0.00390625: 0.0, 4.0: 0.45}          # kilitli hucrelerde sahte Delta_kopya: ~0 ve > 0
+
+
+def kur_kopya(kok, degistir=None, eksik=None, ekle=None, tuken=None):
+    sk = os.path.join(kok, 'T2kopya'); gk = os.path.join(kok, 'es'); gg = os.path.join(kok, 'gunluk'); t2 = os.path.join(kok, 'T2')
+    os.makedirs(sk); os.makedirs(gk); os.makedirs(gg)
+    rng = np.random.default_rng(7)
+    for lam in LAMS:
+        with open(os.path.join(gk, f'df_lam{lam:g}.json'), 'w') as f:
+            json.dump(dict(G_belleksiz_genom=[0.0], G_ozgun_bellekli_genom=[1.0], x=lam), f)
+    saat = 0
+    for lam in A.LAMBDALAR:
+        for y in ('belleksiz', 'bellekli'):
+            ad = f'istila_lam{lam:g}_{y}'; gad = f'df_lam{lam:g}.json'
+            k = dict(halka='A0B0', tani='T2_kopya', nakil='kopya', surum=3, motor_surumu=11, bayraklar=dict(A.BAYRAK_KOPYA),
+                     kod=dict(A.KOD_KOPYA), girdi={gad: A.sha16(os.path.join(gk, gad))}, **ORT, numpy_surumu='2.0.2',
+                     python_surumu='3.12.0', matmul_hassasiyeti='None', argv=['o6_istila.py', '--nakil', 'kopya'],
+                     asama='kos', lam=lam, lam_dizge=None, yerlesik=y, tohumlar=list(range(801, 849)), R=8, m=10, W=1000,
+                     E=48, ayar=dict(AYAR), kucuk=False, baslama_utc=f'2026-12-20T02:{10 + saat:02d}:00+00:00', surdurme=[])
+            saat += 1
+            kd = KAYDIR_K.get(lam, -0.2) if y == 'belleksiz' else 0.1
+            dl = sahte_hucre(lam, y, kd, rng)
+            if tuken and ad in tuken:
+                n0 = np.zeros_like(np.asarray(dl[0]['sinanan']['seri']['n'], np.float32))
+                dl[0]['sinanan']['seri']['n'] = n0.tolist()
+                sr = dict(adim=dl[0]['sinanan']['seri']['adim'], n=n0)
+                dl[0]['sinanan']['r_hat'] = {str(W): r_istila(sr, 8, 10, W) for W in (1000, 2000, 3000)}
+            obj = json.loads(json.dumps(dict(kosul=k, kollar=['kontrol', 'sinanan'], dengeler=dl,
+                                             ozet=ozet3(dl, AYAR, ('kontrol', 'sinanan'))), default=float))
+            if degistir and ad in degistir:
+                degistir[ad](obj)
+            if eksik and ad in eksik:
+                continue
+            with open(os.path.join(sk, ad + '.json'), 'w') as f:
+                json.dump(obj, f)
+    with open(os.path.join(gg, 'kos_2026-12-20T021000Z.log'), 'w', encoding='utf-8') as f:
+        f.write("jax 0.12.9, jaxlib 0.12.9, kart Tesla T4 (gpu), XLA_FLAGS '--xla_gpu_deterministic_ops=true', nakil kopya, kod {}\n")
+        for e in range(3):
+            f.write(f'[λ 0.000976562 belleksiz] denge {e + 1}/48 bitti ({e * 1.5:.1f} dk)\n')
+        f.write('bitti\n')
+    for a in (ekle or []):
+        open(os.path.join(sk, a), 'w').write('{}')
+    # T2 karsilik klasoru (surum 1 sahte dosyalari) ve REF_T2'nin sahte degerleri
+    t2k, _ = kur(os.path.join(kok, 't2kok'))
+    return sk, gk, gg, t2k
+
+
+def kosk(basamak, sk, gk, *ek):
+    tampon = io.StringIO()
+    with contextlib.redirect_stdout(tampon):
+        kod = A.main(['--tani', 'T2kopya', '--basamak', basamak, '--klasor', sk, '--girdi', gk] + list(ek))
+    return kod, tampon.getvalue()
+
+
+def ref_kur(t2k):
+    ref = {}
+    for x in A.KILITLI:
+        d = json.load(open(os.path.join(t2k, f'istila_lam{x:g}_belleksiz.json')))
+        w = d['ozet']['W1000']
+        ref[f'{x:g}'] = dict(Delta_ort=w['Delta_ort'], Delta_GA90=w['Delta_GA90'], GA90_genislik=w['GA90_genislik'])
+    return ref
+
+
+def kaynak_fonk(yol, ad):
+    import ast
+    src = open(yol, encoding='utf-8').read(); agac = ast.parse(src)
+    for n in agac.body:
+        if isinstance(n, ast.FunctionDef) and n.name == ad:
+            if n.body and isinstance(n.body[0], ast.Expr) and isinstance(getattr(n.body[0], 'value', None), ast.Constant):
+                n.body = n.body[1:]            # belge dizgesi karşılaştırılmaz
+            return ast.dump(n)
+    return None
 
 
 SONUC = []
 
 
-def sina(ad, kosul):
+def sina(ad, kosul, bilgi=''):
     SONUC.append((ad, bool(kosul)))
-    print(('GECTI ' if kosul else 'KALDI ') + ad)
+    print(('GECTI ' if kosul else 'KALDI ') + ad + (f' {bilgi}' if bilgi else ''))
 
 
 def main():
@@ -217,6 +341,127 @@ def main():
 
         # 7. karar tablosu sinirlari
         sina('7a karar', A.karar([0.1, 0.2])[0] == 1 and A.karar([-0.1, 0.2])[0] == 2 and A.karar([-0.3, -0.1])[0] == 3 and A.karar([0.0, 0.2])[0] == 2)
+
+        # R. surum 1 ile cikti birebirligi (--tani T2; baslik satiri haric)
+        import importlib
+        A1 = importlib.import_module('acma_T2_v1')
+        for b in ('C0', 'C1', 'C2', 'C3', 'C4', 'C5'):
+            k1d = os.path.join(t, f'r1_{b}'); k2d = os.path.join(t, f'r2_{b}')
+            s1, g1 = kur(k1d); s2, g2 = kur(k2d)
+            t1 = io.StringIO(); t2 = io.StringIO()
+            with contextlib.redirect_stdout(t1):
+                c1 = A1.main(['--basamak', b, '--klasor', s1, '--girdi', g1])
+            with contextlib.redirect_stdout(t2):
+                c2 = A.main(['--tani', 'T2', '--basamak', b, '--klasor', s2, '--girdi', g2])
+            o1 = '\n'.join(t1.getvalue().splitlines()[1:]).replace(k1d, 'K'); o2 = '\n'.join(t2.getvalue().splitlines()[1:]).replace(k2d, 'K')
+            sina(f'R {b} surum 2 (--tani T2) ciktisi surum 1 ile ayni', c1 == c2 and o1 == o2)
+
+        # K. T2 x 'kopya'
+        sk, gk, gg, t2k = kur_kopya(os.path.join(t, 'K'))
+        k, o = kosk('C0', sk, gk)
+        sina('K1a C0 14 sonuc, gunluk beklenmez, sonuc alani yazdirmaz', k == 0 and 'beklenen sonuc 14/14 (gunlukler sonuc klasorunde beklenmez)' in o
+             and 'beklenmeyen (acilmaz): yok' in o and 'Delta' not in o)
+        open(os.path.join(sk, 'kos_x.log'), 'w').write('x')
+        k, o = kosk('C0', sk, gk)
+        sina('K1b sonuc klasorundeki gunluk beklenmeyen', "kos_x.log" in o.split('beklenmeyen')[1])
+        os.remove(os.path.join(sk, 'kos_x.log'))
+        k, o = kosk('C1', sk, gk)
+        sina('K2a C1 --gunluk olmadan DUR', k == 2 and '--gunluk' in o)
+        k, o = kosk('C1', sk, gk, '--gunluk', gg)
+        sina('K2b C1 gunluk satir turleri; kunye satiri yazilir; tasima yok', k == 0 and "'ilerleme': 3" in o and "'kunye': 1" in o
+             and 'kunye: jax 0.12.9, jaxlib' in o and os.path.exists(os.path.join(gg, 'kos_2026-12-20T021000Z.log')))
+        k, o = kosk('C2', sk, gk)
+        sina('K3a C2 14 gecerli, ortam hepsinde ayni, sonuc alani yazdirmaz', k == 0 and o.count(': GECERLI;') == 14
+             and 'gecersiz: yok' in o and 'hepsinde ayni' in o and 'Delta' not in o and 'kesin artan: True' in o)
+        k, o = kosk('C2', sk, gk, '--jax', '0.12.9')
+        sina('K3b beklenen jax ayniysa gecerli', o.count(': GECERLI;') == 14)
+        k, o = kosk('C2', sk, gk, '--jax', '0.13.0')
+        sina('K3c beklenen jax farkliysa gecersiz', o.count(': GECERSIZ;') == 14 and 'J)' in o)
+
+        def kart(o): o['kosul']['aygit'] = 'NVIDIA L4'
+        def xla(o): o['kosul']['xla_flags'] = ''
+        def bay(o): o['kosul']['bayraklar']['yavru_durum'] = None
+        def nak(o): o['kosul']['nakil'] = 'sifir'
+        def kod_b(o): o['kosul']['kod']['o6_jax_e.py'] = 'x'
+        def sur_k(o): o['kosul']['surdurme'] = [dict(utc='u', ilk_denge=5, **dict(ORT, jax_surumu='0.11.1'))]
+        def sur_i(o): o['kosul']['surdurme'] = [dict(utc='u', ilk_denge=5, **ORT)]
+        sk2, gk2, _, _ = kur_kopya(os.path.join(t, 'K3'), degistir={'istila_lam0.000976562_belleksiz': kart,
+            'istila_lam0.000976562_bellekli': xla, 'istila_lam0.015625_belleksiz': bay, 'istila_lam0.015625_bellekli': nak,
+            'istila_lam0.0625_belleksiz': kod_b, 'istila_lam0.0625_bellekli': sur_k, 'istila_lam0.25_belleksiz': sur_i})
+        k, o = kosk('C2', sk2, gk2)
+        def gecersiz(ad): return f'{ad}.json: GECERSIZ' in o
+        sina('K3d kart L4, XLA bayraksiz, bayrak, nakil, kod, surdurme ortami farkli -> gecersiz',
+             all(gecersiz(a) for a in ('istila_lam0.000976562_belleksiz', 'istila_lam0.000976562_bellekli',
+                                       'istila_lam0.015625_belleksiz', 'istila_lam0.015625_bellekli',
+                                       'istila_lam0.0625_belleksiz', 'istila_lam0.0625_bellekli')))
+        sina('K3e ayni ortamla surdurme gecerli, sinirlilik', 'istila_lam0.25_belleksiz.json: GECERLI' in o and 'sinirlilik: surdurme' in o)
+        k, o = kosk('C3', sk, gk)
+        sina('K4a C3 kanonik λ, ham dizge yazilir', k == 0 and o.count('-> λ_') == 14 and 'ham dizge' in o and 'Delta' not in o)
+        def lam_k(o): o['kosul']['lam'] = 0.000976562
+        sk3, gk3, _, _ = kur_kopya(os.path.join(t, 'K4'), degistir={'istila_lam0.000976562_belleksiz': lam_k})
+        k, o = kosk('C3', sk3, gk3)
+        sina('K4b kanonik olmayan λ -> DUR', k == 2 and 'kanonik degil' in o)
+        # C4
+        k, o = kosk('C4', sk, gk)
+        sina('K5a C4 --t2_klasor olmadan DUR', k == 2 and 'T2 karsilik' in o)
+        k, o = kosk('C4', sk, gk, '--t2_klasor', t2k)
+        sina('K5b T2 hucresi §24.54 C4 degerleriyle ayni degilse DUR', k == 2 and '§24.54 C4' in o)
+        eski_ref = A.REF_T2; A.REF_T2 = ref_kur(t2k)
+        try:
+            k, o = kosk('C4', sk, gk, '--t2_klasor', t2k)
+        finally:
+            A.REF_T2 = eski_ref
+        sina('K5c C4 iki kilitli dosya, yeniden hesap (bootstrap, t, tukenen) ayni', k == 0 and o.count('ozet ile ayni') == 2)
+        sina('K5d C4 yalniz W1000 ve iki dosya; t araligi, oran, Delta_T2 satiri, tukenen',
+             'W2000' not in o and 'bellekli.json' not in o and '0.015625' not in o and o.count('GA90 (t, betimsel)') == 2
+             and o.count('genislik orani') == 2 and o.count('Delta_T2 Delta_kopya') == 2 and o.count('tukenen denge') == 2)
+        dd = {x: json.load(open(os.path.join(sk, f'istila_lam{x:g}_belleksiz.json')))['ozet']['W1000'] for x in A.KILITLI}
+        tt = {x: json.load(open(os.path.join(t2k, f'istila_lam{x:g}_belleksiz.json')))['ozet']['W1000'] for x in A.KILITLI}
+        bek = [A.k1_satir(dd[x]['Delta_GA90'], tt[x]['Delta_GA90'][1], dd[x]['GA90_genislik'], tt[x]['GA90_genislik']) for x in A.KILITLI]
+        sina('K5e C4 K1 satirlari beklenen hesapla ayni ve ortak karar', all(f'K1 satir {b} (bootstrap)' in o for b in bek)
+             and (('KARISIK' in o) == (bek[0] != bek[1])), str(bek))
+        sina('K5f sahte veride kilitli satirlar 0\'i iceren ve > 0', bek[1] == '1' and bek[0] in ('2', '2g', '3'), str(bek))
+        def ozet_t(o): o['ozet']['W1000']['Delta_GA90_t'][0] += 1e-6
+        sk4, gk4, _, t2k4 = kur_kopya(os.path.join(t, 'K7'), degistir={'istila_lam4_belleksiz': ozet_t})
+        A.REF_T2 = ref_kur(t2k4)
+        try:
+            k, o = kosk('C4', sk4, gk4, '--t2_klasor', t2k4)
+        finally:
+            A.REF_T2 = eski_ref
+        sina('K7 ozetin t araligi bozuk -> DUR', k == 2 and 'bootstrap, t, tukenen' in o)
+        sk5, gk5, _, t2k5 = kur_kopya(os.path.join(t, 'K9'), tuken=['istila_lam0.00390625_belleksiz'])
+        A.REF_T2 = ref_kur(t2k5)
+        try:
+            k, o = kosk('C4', sk5, gk5, '--t2_klasor', t2k5)
+            k9, o9 = kosk('C5', sk5, gk5, '--t2_klasor', t2k5)
+        finally:
+            A.REF_T2 = eski_ref
+        sina('K9a tukenen denge varsa Delta_kopya - Delta_T2 yazilmaz; yoksa yazilir',
+             k == 0 and o.count('yazilmaz (tukenen denge var') == 1 and o.count('(iki hucrede tukenen 0)') == 1)
+        sina('K9b C5 14 hucre, t ve tukenen, fark tablosu', k9 == 0 and o9.count('W3000:') == 14 and o9.count('t GA90') == 42
+             and 'Delta_kopya - Delta_T2, W = 1000' in o9 and '0.00390625 belleksiz: yazilmaz' in o9 and 'VERI SONRASI' in o9)
+        # K6 k1_satir dallari (genislik esigi kesin buyuk)
+        sina('K6 k1_satir dallari', A.k1_satir([0.1, 0.3], -1, 0.2, 0.3) == '1' and A.k1_satir([-0.3, -0.1], -1, 0.2, 0.3) == '4'
+             and A.k1_satir([-0.1, 0.1], -1.0, 0.6, 0.3) == '2' and A.k1_satir([-0.1, 0.1], -1.0, 0.6000001, 0.3) == '2g'
+             and A.k1_satir([-0.1, 0.1], 0.2, 0.2, 0.3) == '3' and A.k1_satir([float('nan')] * 2, -1, 0.2, 0.3) == 'tanimsiz'
+             and A.k1_satir([0.0, 0.1], -1, 0.1, 0.3) == '2')
+        # K10-K12 o6_istila.py ile tutarlilik (jax gerekmez: kaynak metinden)
+        oi = os.path.join(BURA, 'o6_istila.py')
+        import ast
+        agac = ast.parse(open(oi, encoding='utf-8').read())
+        T95_oi = [ast.literal_eval(n.value) for n in agac.body if isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', '') == 'T95'][0]
+        try:
+            from scipy.stats import t as _t
+            sc = all(abs(A.T95[d - 1] - _t.ppf(0.95, d)) < 1e-10 for d in range(1, 48))
+        except ImportError:
+            sc = True
+        sina('K10 T95 o6_istila.py ile ayni (ve scipy varsa onunla)', tuple(T95_oi) == A.T95 and sc)
+        ayni_f = all(kaynak_fonk(oi, ad) == kaynak_fonk(os.path.abspath(__file__), ad2)
+                     for ad, ad2 in (('t_ga', 't_ga'), ('tukenen', 'tukenen'), ('r_hat', 'r_hat'), ('r_istila', 'r_istila'),
+                                     ('bootstrap_ga', 'bootstrap_ga')))
+        oz_oi = kaynak_fonk(oi, 'ozet'); oz_t = kaynak_fonk(os.path.abspath(__file__), 'ozet3')
+        sina('K11 sahte dosyalari ureten islevler o6_istila.py surum 3\'unkilerle ayni (ast)', ayni_f and oz_oi == oz_t.replace("name='ozet3'", "name='ozet'"))
+        sina('K12 KOD_KOPYA o6_istila.py ozeti klasordeki dosyayla ayni', A.KOD_KOPYA['o6_istila.py'] == A.sha16(oi))
     finally:
         shutil.rmtree(t)
     gecen = sum(s for _, s in SONUC)

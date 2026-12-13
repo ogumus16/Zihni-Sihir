@@ -1,69 +1,97 @@
 """
-Ö6 – 1b-bellek, tanı T2: taşıma kapasitesinde istila uygunluğu (§24.35 T2; tasarım §24.46 C; kararlar §24.47, §24.49).
-Sürüm 2, 7 Aralık 2026. Birincil veri üretmez (tanı; betimsel). o6_jax_e.py sürüm 10'u ve o6_degerC.py sürüm 6'yı
+Ö6 – 1b-bellek, tanı T2 ve T2 × 'kopya': taşıma kapasitesinde istila uygunluğu (§24.35 T2; tasarım §24.46 C;
+kararlar §24.47, §24.49; T2 × 'kopya' §24.56, §24.59 D, §24.71 K1–K2; kayıt §24.79).
+Sürüm 3, 14 Aralık 2026. Birincil veri üretmez (tanı; betimsel). o6_jax_e.py sürüm 11'i ve o6_degerC.py sürüm 6'yı
 DEĞİŞTİRMEDEN kullanır; motor değişikliği yoktur (istila analiz katmanında, nötr gen etiketiyle).
 
-Sürüm 2'de değişenler (§24.49 B):
-  * E = 48 sabit (D3); güç pilotu kaldırıldı (--asama pilot, pilot_ozeti, E kuralı). --E yalnızca --kucuk ile değişir.
-  * R = 8 kilitli (D5); --R yalnızca --kucuk ile değişir.
-  * --hiz: pilot satırı yok; E = 48'de 7, 4 ve 2 λ'nın toplam süresi ve D1/D2'ye göre λ kümesi önerisi.
-  * Denge düzeyinde kayıt noktası: her dengeden sonra <ad>.parca.json; yeniden başlatmada kalınan dengeden sürer.
-    --en_cok_denge N: bir çağrı en çok N yeni denge koşar (D2'nin parça parça koşusu). Sürdürme kod özeti, R, E,
-    kollar ya da ayar farklıysa durur. Sürdürmeler kosul['surdurme']'ye yazılır.
+Sürüm 3'te değişenler (§24.79):
+  * Motor sürüm 11 (o6_jax_e.py `b9907bbd15b17ebc`). --nakil zorunlu:
+      'kopya' (T2 × 'kopya', §24.56 A): motor yavru_durum='kopya', ic_gurultu None, say_duzelt kapalı, benzetim_sifirla
+              None (denge evresinde de); çatalda seçilen yerleşiğin durumu oe.yavru_kopya ile istilacıya geçer (tek kaynak,
+              §24.59 D): Wl = clip(Wl_i + (clip(W_in(G_ist)) − clip(W_in(G_i)))), KOPYA_ANAHTAR kopya; uyanık, wake_t 0,
+              yaş 0; E, konum, yön, bst yerleşikten.
+      'sifir' (sürüm 2'nin kuralı; bayraklar kapalı = sürüm 10): yalnızca sürüm 2 ile birebirlik sınaması ve karşılaştırma
+              içindir; kosul['tani'] 'T2'.
+  * K2 (§24.71): özette yüzdelik bootstrap aralığının yanına t aralığı (ortalama ± t(0,95; n − 1)·s/√n), betimsel.
+  * Ortam (talimat sürüm 7, tür (1): bir koşunun kolları ve kesilen koşunun sürdürülmesi): --kucuk olmadan yalnızca
+    ekran kartında, kart 'Tesla T4' ve XLA_FLAGS'te --xla_gpu_deterministic_ops=true ise koşar; değilse durur.
+  * Künye: device_kind (aygit), platform, jax ve jaxlib sürümü, XLA_FLAGS, matmul hassasiyeti, Python sürümü, sys.argv,
+    --lambdalar'ın ham dizgesi; λ kanonik değere göreli 1e-5 toleransla eşlenir (§24.53 E1, E3, E5).
+  * Sürdürme: kayda utc, ilk_denge, aygıt, jax/jaxlib, XLA_FLAGS yazılır; biri ilk başlatmadan farklıysa durur (§24.53 E2;
+    tür (1)).
+  * --gunluk KLASOR: ilerleme satırları ayrıca KLASOR/kos_<başlama UTC>.log dosyasına eklenir (sonuç klasörünün dışında;
+    başlama zamanlı ad; üzerine yazılmaz; §24.53 E4, D-014 m. 8.4).
 
-Düzenek (§24.46 C3)
+Düzenek (§24.46 C3; sürüm 2 ile aynı)
   ayar      : o6_degerC.params(λ), condition '0', mut_sd 0, üreme açık, kaynak merkezde (test_src), nmax 3000.
   denge     : yerleşik genomun 200 klonu, karışık başlangıç (test_pos), 5000 adım; 3000. adımda reset_window;
-              N serisi 100 adımda bir. Denge tohumları 801–848 (seçim 777–779 ve bağımsız 780–791 ile örtüşmez).
+              N serisi 100 adımda bir. Denge tohumları 801–848.
   çatal     : denge durumundan R kopya. Kopya k'da yaşayan yerleşiklerden m tanesi default_rng(100·tohum + k) ile,
-              yerine koymadan seçilir; genomları istilacınınkiyle değişir (nötr gen +1; yerleşikler −1). Seçilenlerin
-              durumu sürüm 10'un yenidoğan kuralıyla kurulur (Wl = W_in(G); h, wp, pred_prev, pe_f, pe_s, z_prev, dE_prev,
-              gp = 0; uyanık; yaş 0); E, konum, yön, bst yerleşikten kalır. Kopyanın anahtarı fold_in(anahtar, 1000 + k).
+              yerine koymadan seçilir; genomları istilacınınkiyle değişir (nötr gen +1; yerleşikler −1); iç durum nakil
+              kipine göre. Kopyanın anahtarı fold_in(anahtar, 1000 + k).
   kollar    : kontrol (istilacı = yerleşik genom) ve sınanan (istilacı = öbür aile); aynı denge, aynı seçilen bireyler,
               aynı anahtar (ortak rastgele sayılar).
   süre      : 3000 adım, gözlem 100 adımda bir; ölçü W = 1000 (2000 ve 3000 betimsel).
 Ölçü (§24.46 C4)
   r̂ = (1000 / W) · ln(Σ_k n_k(W) / (R·m)), Σ = 0 ise 0,5;  Δ_e = r̂_sınanan,e − r̂_kontrol,e;
-  dengeler üzerinde 10 000 bootstrap, %90 yüzdelik aralık. Yerleşik tükenmiş ya da m'den az canlısı kalmış denge
-  dışarıda kalır ve raporlanır (R19-14).
+  dengeler üzerinde 10 000 bootstrap, %90 yüzdelik aralık (karar; §24.71 K2); t aralığı betimsel.
 Adımlar
-  --asama kos : ana koşu; E = 48. Çıktı istila_<λ>_<yerlesik>.json.
-  --hiz       : adım hızını ölçer, §24.47 m. 3 / §24.49 D1–D2 için süre kestirimi (yalnızca L4'te kural için geçerli).
-  --kucuk     : küçük gölette uçtan uca deneme (sonuçlar veri değildir).
+  --asama kos : ana koşu; E = 48. Çıktı istila_lam<λ>_<yerlesik>.json.
+  --hiz       : adım hızını ölçer, süre kestirimi (veri değildir).
+  --kucuk     : küçük gölette uçtan uca deneme (sonuçlar veri değildir; ortam denetimi yapılmaz).
 Ekrana yalnızca ilerleme satırı yazılır; sonuç sayısı yazılmaz (AS-43). Her JSON'da `kosul` künyesi vardır (AS-42).
 """
-import argparse, datetime, hashlib, json, math, os, time
+import argparse, datetime, hashlib, json, math, os, platform as _platform, sys, time
 import numpy as np
 import jax, jax.numpy as jnp
 import o6_jax_e as oe
 import o6_degerC as dc
 
-SURUM = 2
-MOTOR_SURUMU = 10
-BEKLENEN_OZET = {'o6_jax_e.py': 'feddeaec49eec69c', 'o6_degerC.py': '3e72c2be3898b961',
-                 'o6_kademe1.py': '1cbec5d3da7f0aa3'}            # KOD_LISTESI.md (3 Aralık 2026)
+SURUM = 3
+MOTOR_SURUMU = 11
+BEKLENEN_OZET = {'o6_jax_e.py': 'b9907bbd15b17ebc', 'o6_degerC.py': '3e72c2be3898b961',
+                 'o6_kademe1.py': '1cbec5d3da7f0aa3'}            # KOD_LISTESI.md (11 Aralık 2026)
 LAMBDALAR = dc.LAMBDALAR                                         # yedi λ (§24.47 m. 3)
-KILITLI_LAMBDALAR = (1 / 256, 4.0)                               # kilitli öngörü yalnızca bunlarda okunur
+KILITLI_LAMBDALAR = (1 / 256, 4.0)                               # kilitli okuma yalnızca bunlarda
 GERI_CEKILME = (1 / 1024, 1 / 256, 1 / 16, 4.0)                  # 12 saat kuralı (§24.47 m. 3)
 SAAT_BUTCESI = 12 * 3600
+LAM_TOLERANS = 1e-5                                              # §24.53 C3
 E_SABIT, R_SABIT = 48, 8                                         # §24.49 D3, D5
-YERLESIKLER = ('belleksiz', 'bellekli')                          # (a) §24.35'in yerleşiği; (b) damgalı ek
+YERLESIKLER = ('belleksiz', 'bellekli')
 GENOM = {'belleksiz': 'G_belleksiz_genom', 'bellekli': 'G_ozgun_bellekli_genom'}
 OBUR = {'belleksiz': 'bellekli', 'bellekli': 'belleksiz'}
+NAKILLER = ('kopya', 'sifir')
+TANI = {'kopya': 'T2_kopya', 'sifir': 'T2'}
+KART = 'Tesla T4'                                                # §24.79 A1 (kart sınaması yok)
+DET_BAYRAK = '--xla_gpu_deterministic_ops=true'                  # §24.79 A2
+BAYRAK_ADLARI = ('ic_gurultu', 'yavru_durum', 'say_duzelt', 'benzetim_sifirla')
 
 AYAR = dict(n0=200, denge_adim=5000, pencere=3000, goz=100, istila_adim=3000, W=1000, W_betimsel=(2000, 3000),
             R=R_SABIT, m=10, ilk_tohum=801, E=E_SABIT, bootstrap=10000, bootstrap_tohum=0)
 KUCUK = dict(n0=40, denge_adim=600, pencere=300, goz=50, istila_adim=300, W=100, W_betimsel=(200, 300),
              R=2, m=3, E=2)
-DURUM_SIFIR = ('h', 'wp', 'pred_prev', 'pe_f', 'pe_s', 'z_prev', 'dE_prev', 'gp')   # sürüm 10 yenidoğan kuralı
-KOSUL_ANAHTARLARI = ('halka', 'tani', 'surum', 'motor_surumu', 'kod', 'girdi', 'aygit', 'platform', 'jax_surumu',
-                     'numpy_surumu', 'asama', 'lam', 'yerlesik', 'tohumlar', 'R', 'm', 'W', 'E', 'ayar', 'kucuk',
+# t(0,95; sd), sd = 1..47 (scipy.stats.t.ppf; sınamada denetlenir). K2'nin t aralığı için.
+T95 = (6.313751514675, 2.919985580354, 2.353363434802, 2.131846786327, 2.015048373333, 1.943180280515, 1.89457860509,
+       1.859548037531, 1.833112932656, 1.812461122812, 1.795884818704, 1.782287555649, 1.770933395987, 1.761310135775,
+       1.753050355693, 1.745883676276, 1.739606726075, 1.734063606618, 1.729132811521, 1.724718242921, 1.720742902812,
+       1.71714437438, 1.713871527747, 1.710882079909, 1.708140761252, 1.705617919759, 1.703288445722, 1.701130934266,
+       1.699127026533, 1.697260886594, 1.695518782546, 1.693888748384, 1.69236030903, 1.690924255187, 1.68957245778,
+       1.688297714117, 1.687093619596, 1.685954460167, 1.684875121711, 1.683851013336, 1.682878002133, 1.681952357468,
+       1.681070703203, 1.680229976572, 1.679427392652, 1.678660413557, 1.677926721642)
+KOSUL_ANAHTARLARI = ('halka', 'tani', 'nakil', 'surum', 'motor_surumu', 'bayraklar', 'kod', 'girdi', 'aygit', 'platform',
+                     'jax_surumu', 'jaxlib_surumu', 'numpy_surumu', 'python_surumu', 'xla_flags', 'matmul_hassasiyeti',
+                     'argv', 'asama', 'lam', 'lam_dizge', 'yerlesik', 'tohumlar', 'R', 'm', 'W', 'E', 'ayar', 'kucuk',
                      'baslama_utc', 'surdurme')
+ORTAM_ALANLARI = ('aygit', 'platform', 'jax_surumu', 'jaxlib_surumu', 'xla_flags')   # sürdürmede aynı olmalı (tür (1))
 
 
 # ------------------------------------------------------------------ ayarlar ve künye
-def params(lam, kucuk=False):
-    p = dict(dc.params(lam, kucuk), condition='0', mut_sd=0.0)
+def params(lam, kucuk=False, nakil='kopya'):
+    if nakil not in NAKILLER:
+        raise ValueError(f'nakil: {nakil!r}')
+    p = dict(dc.params(lam, kucuk), condition='0', mut_sd=0.0,
+             ic_gurultu=None, say_duzelt=False, benzetim_sifirla=None,
+             yavru_durum='kopya' if nakil == 'kopya' else None)
     if kucuk:
         p['nmax'] = 300
     return p
@@ -84,11 +112,46 @@ def simdi():
     return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
 
 
-def kosul(asama, lam, yerlesik, tohumlar, R, m, W, E, girdi, a, kucuk):
+def ortam():
+    """Çalıştırma ortamının künyesi (talimat sürüm 7: kart türü, jax sürümü ve XLA_FLAGS her künyede)."""
     dv = jax.devices()[0]
-    return dict(halka='A0B0', tani='T2', surum=SURUM, motor_surumu=MOTOR_SURUMU, kod=kod_ozeti(), girdi=girdi,
-                aygit=getattr(dv, 'device_kind', str(dv)), platform=dv.platform, jax_surumu=jax.__version__,
-                numpy_surumu=np.__version__, asama=asama, lam=lam, yerlesik=yerlesik, tohumlar=list(tohumlar),
+    try:
+        import jaxlib
+        jl = getattr(jaxlib, '__version__', None) or jaxlib.version.__version__
+    except Exception:                     # pragma: no cover
+        jl = None
+    return dict(aygit=getattr(dv, 'device_kind', str(dv)), platform=dv.platform, jax_surumu=jax.__version__,
+                jaxlib_surumu=jl, numpy_surumu=np.__version__, python_surumu=_platform.python_version(),
+                xla_flags=os.environ.get('XLA_FLAGS', ''),
+                matmul_hassasiyeti=str(jax.config.jax_default_matmul_precision))
+
+
+def ortam_denetimi(o, kucuk):
+    """§24.79 A1–A2: ana koşu yalnızca T4'te ve deterministik işlemlerle. Döner: hata listesi (boşsa geçer)."""
+    if kucuk:
+        return []
+    h = []
+    if o['platform'] != 'gpu':
+        h.append(f"platform {o['platform']!r} (beklenen 'gpu')")
+    if o['aygit'] != KART:
+        h.append(f"kart {o['aygit']!r} (beklenen {KART!r}; başka kart için kart sınaması yok)")
+    if DET_BAYRAK not in o['xla_flags'].split():
+        h.append(f"XLA_FLAGS {o['xla_flags']!r} ({DET_BAYRAK} yok)")
+    return h
+
+
+def eslem(x):
+    """λ'yı kanonik kümeye eşler (§24.53 C3 ve E1): |x − λ_k| / λ_k ≤ 1e-5 olan tek λ_k; yoksa ya da birden çoksa hata."""
+    es = [L for L in LAMBDALAR if abs(x - L) / L <= LAM_TOLERANS]
+    if len(es) != 1:
+        raise ValueError(f'λ {x!r}: {len(es)} kanonik eşleşme')
+    return es[0]
+
+
+def kosul(asama, lam, lam_dizge, yerlesik, tohumlar, R, m, W, E, girdi, a, kucuk, nakil, q, ort, argv):
+    return dict(halka='A0B0', tani=TANI[nakil], nakil=nakil, surum=SURUM, motor_surumu=MOTOR_SURUMU,
+                bayraklar={k: q.get(k) for k in BAYRAK_ADLARI}, kod=kod_ozeti(), girdi=girdi, **ort,
+                argv=list(argv), asama=asama, lam=lam, lam_dizge=lam_dizge, yerlesik=yerlesik, tohumlar=list(tohumlar),
                 R=R, m=m, W=W, E=E, ayar=dict(a), kucuk=bool(kucuk), baslama_utc=simdi(), surdurme=[])
 
 
@@ -98,6 +161,18 @@ def genomlar(girdi, lam):
     with open(yol) as f:
         d = json.load(f)
     return {k: np.asarray(d[v], np.float32) for k, v in GENOM.items()}, {os.path.basename(yol): sha16(yol)}
+
+
+# ------------------------------------------------------------------ ilerleme satırı ve günlük
+_GUNLUK = None
+
+
+def satir(m):
+    """İlerleme satırı: ekrana ve (--gunluk verildiyse) başlama zamanlı günlüğe eklenir. Sonuç sayısı taşımaz."""
+    print(m, flush=True)
+    if _GUNLUK:
+        with open(_GUNLUK, 'a', encoding='utf-8') as f:
+            f.write(m + '\n')
 
 
 # ------------------------------------------------------------------ derlenmiş işlevler
@@ -169,28 +244,38 @@ def secim(s, tohum, k, m):
     return np.sort(rng.choice(np.flatnonzero(np.asarray(s['alive'])), m, replace=False))
 
 
-def catal(q, s, Gi, tohum, k, m, sifirla=True, anahtar=True):
-    """Kopya k: m yerleşiğin genomu Gi (nötr +1) olur; sifirla: yenidoğan durumu; anahtar: fold_in(1000 + k).
-    sifirla=False ve anahtar=False yalnızca sınama (1) içindir."""
+def catal(q, s, Gi, tohum, k, m, nakil='kopya', anahtar=True):
+    """Kopya k: m yerleşiğin genomu Gi (nötr +1) olur; iç durum nakil kipine göre; anahtar: fold_in(1000 + k).
+    nakil: 'kopya' (§24.56 A; oe.yavru_kopya), 'sifir' (sürüm 2: yenidoğan durumu), 'yok' (durum değişmez; yalnızca
+    sınama 1). anahtar=False yalnızca sınama 1 içindir."""
+    if nakil not in NAKILLER + ('yok',):
+        raise ValueError(f'nakil: {nakil!r}')
     lay, _ = oe.layout(q['H']); nt = lay['neutral'][0]; a_, b_ = lay['W_in']
     idx = secim(s, tohum, k, m)
     c = {kk: np.array(v) for kk, v in s.items()}
+    G_eski = c['G'][idx].copy()
     g = np.asarray(Gi, np.float32).copy(); g[nt] = 1.0
     c['G'][idx] = g
-    if sifirla:
+    if nakil == 'sifir':                   # sürüm 2 / sürüm 10 yenidoğan kuralı (Wl = W_in(G), kırpılmadan)
         c['Wl'][idx] = g[a_:b_].reshape(q['H'], oe.I_IN)
-        for kk in DURUM_SIFIR:
+        for kk in oe.SIFIR_ANAHTAR:
             c[kk][idx] = 0.0
+    elif nakil == 'kopya':                 # sürüm 11 'kopya' yavru kuralı, tek kaynak (§24.59 D)
+        eb = {kk: jnp.asarray(c[kk][idx]) for kk in oe.KOPYA_ANAHTAR + ('Wl',)}
+        cs = oe.yavru_kopya(eb, jnp.asarray(c['G'][idx]), jnp.asarray(G_eski), q['H'])
+        for kk, v in cs.items():
+            c[kk][idx] = np.asarray(v)
+    if nakil != 'yok':
         c['asleep'][idx] = False; c['wake_t'][idx] = 0; c['age'][idx] = 0
     if anahtar:
         c['key'] = np.asarray(jax.random.fold_in(jnp.asarray(s['key']), 1000 + k))
     return jax.tree_util.tree_map(jnp.asarray, c), idx
 
 
-def istila(q, s, Gi, tohum, R, a, sifirla=True, anahtar=True):
-    """R kopyada istila; 100 (goz) adımda bir gözlem. Döner: dizi sözlüğü, her öğe (gözlem, R, ...)."""
+def istila(q, s, Gi, tohum, R, a, nakil='kopya', anahtar=True):
+    """R kopyada istila; goz adımda bir gözlem. Döner: dizi sözlüğü, her öğe (gözlem, R, ...)."""
     F = fonksiyonlar(q, a['goz'])
-    st = oe.stack_states([catal(q, s, Gi, tohum, k, a['m'], sifirla, anahtar)[0] for k in range(R)])
+    st = oe.stack_states([catal(q, s, Gi, tohum, k, a['m'], nakil, anahtar)[0] for k in range(R)])
     seri = {k: [] for k in ('n', 'E', 'uzaklik', 'C_toplam', 'C_disk')}; zaman = []
     t = 0
     while t < a['istila_adim']:
@@ -200,7 +285,7 @@ def istila(q, s, Gi, tohum, R, a, sifirla=True, anahtar=True):
     return dict(adim=zaman, **{kk: np.stack(v) for kk, v in seri.items()})
 
 
-# ------------------------------------------------------------------ kestirici
+# ------------------------------------------------------------------ kestirici ve aralıklar
 def r_hat(n_toplam, R, m, W):
     """Havuzlanmış soy büyüme hızı, 1000 adım başına (§24.46 C4); Σ = 0 ise 0,5 düzeltmesi."""
     return (1000.0 / W) * math.log(max(float(n_toplam), 0.5) / (R * m))
@@ -212,7 +297,7 @@ def r_istila(sonuc, R, m, W):
 
 
 def bootstrap_ga(x, n=10000, tohum=0):
-    """Dengeler üzerinde ortalamanın %90 yüzdelik aralığı."""
+    """Dengeler üzerinde ortalamanın %90 yüzdelik aralığı (karar yöntemi; §24.71 K2)."""
     x = np.asarray(x, float)
     if len(x) == 0:
         return [float('nan'), float('nan')]
@@ -220,6 +305,28 @@ def bootstrap_ga(x, n=10000, tohum=0):
     bs = x[rng.integers(0, len(x), (n, len(x)))].mean(1)
     lo, hi = np.percentile(bs, [5, 95])
     return [float(lo), float(hi)]
+
+
+def t_ga(x):
+    """Betimsel %90 t aralığı: ortalama ± t(0,95; n − 1)·s/√n (§24.71 K2). n < 2 ise nan."""
+    x = np.asarray(x, float)
+    if len(x) < 2:
+        return [float('nan'), float('nan')]
+    h = T95[len(x) - 2] * float(np.std(x, ddof=1)) / math.sqrt(len(x))
+    m = float(np.mean(x))
+    return [m - h, m + h]
+
+
+def tukenen(dengeler, kol, W):
+    """W'de istilacı soyu R kopyanın hepsinde tükenmiş (havuzlanmış n = 0) denge sayısı (§24.56 B)."""
+    say = 0
+    for d in dengeler:
+        if d['disarida'] is not None:
+            continue
+        sr = d[kol]['seri']; i = sr['adim'].index(W)
+        if float(np.asarray(sr['n'], float)[i, :, 0].sum()) == 0.0:
+            say += 1
+    return say
 
 
 # ------------------------------------------------------------------ dosya
@@ -248,21 +355,27 @@ def _seri_json(r):
     return {k: (v.tolist() if isinstance(v, np.ndarray) else v) for k, v in r.items()}
 
 
-SURDURME_ALANLARI = ('kod', 'girdi', 'lam', 'yerlesik', 'tohumlar', 'R', 'm', 'W', 'E', 'ayar', 'kucuk', 'surum')
+SURDURME_ALANLARI = ('kod', 'girdi', 'lam', 'yerlesik', 'tohumlar', 'R', 'm', 'W', 'E', 'ayar', 'kucuk', 'surum',
+                     'nakil', 'tani', 'motor_surumu', 'bayraklar')
 
 
-def hucre(lam, yerlesik, gen, ks, a, kollar, kucuk, cikti, ad, butce=None, ilerleme=''):
+def hucre(lam, yerlesik, gen, ks, a, kollar, kucuk, cikti, ad, butce=None, ilerleme='', nakil='kopya'):
     """Bir hücre, denge düzeyinde kayıt noktasıyla. ks: bu çağrının künyesi. butce: bu çağrıda en çok kaç yeni denge
-    (None = sınırsız). Döner: (dengeler, bitti mi, koşulan denge sayısı)."""
-    q = params(lam, kucuk); Gy = gen[yerlesik]; Gi = {'kontrol': Gy, 'sinanan': gen[OBUR[yerlesik]]}
+    (None = sınırsız). Döner: (künye, dengeler, bitti mi, koşulan denge sayısı)."""
+    q = params(lam, kucuk, nakil); Gy = gen[yerlesik]; Gi = {'kontrol': Gy, 'sinanan': gen[OBUR[yerlesik]]}
     parca = ad + '.parca'; dengeler = []
     if var(cikti, parca):
         p = oku(cikti, parca); eski = p['kosul']; yeni = _json(ks)
         fark = [k for k in SURDURME_ALANLARI if eski.get(k) != yeni.get(k)] + ([] if p['kollar'] == list(kollar) else ['kollar'])
         if fark:
             raise SystemExit(f'{ilerleme} kayıt noktası bu koşuyla uyuşmuyor ({fark}); {parca}.json elle incelenmeli')
+        of = [k for k in ORTAM_ALANLARI if eski.get(k) != yeni.get(k)]
+        if of and not kucuk:
+            raise SystemExit(f'{ilerleme} sürdürme ortamı ilk başlatmadan farklı ({of}); tür (1): aynı kart, jax ve '
+                             f'XLA_FLAGS ile sürdürülür (§24.79 A3)')
         ks = eski; dengeler = p['dengeler']
-        ks['surdurme'] = list(ks.get('surdurme', [])) + [dict(utc=simdi(), ilk_denge=len(dengeler))]
+        ks['surdurme'] = list(ks.get('surdurme', [])) + [dict(utc=simdi(), ilk_denge=len(dengeler), argv=yeni['argv'],
+                                                              **{k: yeni.get(k) for k in ORTAM_ALANLARI})]
     E = ks['E']; R = ks['R']; kosulan = 0; t0 = time.time()
     for e in range(len(dengeler), E):
         if butce is not None and kosulan >= butce:
@@ -274,12 +387,12 @@ def hucre(lam, yerlesik, gen, ks, a, kollar, kucuk, cikti, ad, butce=None, ilerl
         else:
             kay['disarida'] = None
             for kol in kollar:
-                r = istila(q, s, Gi[kol], tohum, R, a)
+                r = istila(q, s, Gi[kol], tohum, R, a, nakil)
                 kay[kol] = dict(seri=_seri_json(r), r_hat={str(W): r_istila(r, R, a['m'], W)
                                                           for W in (a['W'],) + tuple(a['W_betimsel'])})
         dengeler.append(_json(kay)); kosulan += 1
         yaz(cikti, parca, dict(kosul=ks, kollar=list(kollar), dengeler=dengeler))
-        print(f'{ilerleme} denge {e + 1}/{E} bitti ({(time.time() - t0) / 60:.1f} dk)', flush=True)
+        satir(f'{ilerleme} denge {e + 1}/{E} bitti ({(time.time() - t0) / 60:.1f} dk)')
     return ks, dengeler, True, kosulan
 
 
@@ -292,12 +405,16 @@ def ozet(dengeler, a, kollar):
             x = [d[kol]['r_hat'][w] for d in ic]
             o[f'r_{kol}_ort'] = float(np.mean(x)) if x else float('nan')
             o[f'r_{kol}_sd'] = float(np.std(x, ddof=1)) if len(x) > 1 else float('nan')
+            o[f'tukenen_{kol}'] = tukenen(dengeler, kol, W)
         if 'sinanan' in kollar:
             dl = [d['sinanan']['r_hat'][w] - d['kontrol']['r_hat'][w] for d in ic]
             ga = bootstrap_ga(dl, a['bootstrap'], a['bootstrap_tohum'])
+            gt = t_ga(dl)
             o.update(Delta_ort=float(np.mean(dl)) if dl else float('nan'), Delta_GA90=ga,
                      GA90_genislik=float(ga[1] - ga[0]),
-                     ayirt_edildi=bool(np.isfinite(ga[0]) and (ga[0] > 0 or ga[1] < 0)))
+                     ayirt_edildi=bool(np.isfinite(ga[0]) and (ga[0] > 0 or ga[1] < 0)),
+                     Delta_GA90_t=gt, GA90_t_genislik=float(gt[1] - gt[0]),
+                     ayirt_edildi_t=bool(np.isfinite(gt[0]) and (gt[0] > 0 or gt[1] < 0)))
         out[f'W{w}'] = o
     return out
 
@@ -319,9 +436,9 @@ def lambda_kumesi(T7, T4):
     return list(KILITLI_LAMBDALAR), True
 
 
-def hiz(a, girdi, kucuk, lam=4.0, tekrar=3):
-    """Adım hızı ölçümü ve toplam T2 süresi kestirimi, E = 48 (§24.49 D1–D2). Sonuç sayısı değildir; ortam hızı."""
-    q = params(lam, kucuk)
+def hiz(a, girdi, kucuk, nakil='kopya', lam=4.0, tekrar=3):
+    """Adım hızı ölçümü ve toplam süre kestirimi, E = 48. Sonuç sayısı değildir; ortam hızı."""
+    q = params(lam, kucuk, nakil)
     if girdi:
         gen, _ = genomlar(girdi, lam)
     else:
@@ -334,8 +451,8 @@ def hiz(a, girdi, kucuk, lam=4.0, tekrar=3):
     for _ in range(tekrar):
         s, _ = F['tek'](s)
     jax.block_until_ready(s); td = (time.time() - t) / tekrar
-    istila(q, s, gen['bellekli'], a['ilk_tohum'], a['R'], dict(a, istila_adim=a['goz']))   # derleme
-    t = time.time(); istila(q, s, gen['bellekli'], a['ilk_tohum'], a['R'], dict(a, istila_adim=a['goz'] * tekrar))
+    istila(q, s, gen['bellekli'], a['ilk_tohum'], a['R'], dict(a, istila_adim=a['goz']), nakil)   # derleme
+    t = time.time(); istila(q, s, gen['bellekli'], a['ilk_tohum'], a['R'], dict(a, istila_adim=a['goz'] * tekrar), nakil)
     tf = (time.time() - t) / tekrar
     dn = a['denge_adim'] / a['goz'] * td; kol = a['istila_adim'] / a['goz'] * tf
     E = a['E']
@@ -343,23 +460,29 @@ def hiz(a, girdi, kucuk, lam=4.0, tekrar=3):
     def ana(nl): return nl * len(YERLESIKLER) * E * (dn + 2 * kol)
     T7, T4, T2 = ana(len(LAMBDALAR)), ana(len(GERI_CEKILME)), ana(len(KILITLI_LAMBDALAR))
     kume, parca = lambda_kumesi(T7, T4)
-    dv = jax.devices()[0]
-    print(f'jax {jax.__version__}, aygıt {getattr(dv, "device_kind", dv)} ({dv.platform}), kod {kod_ozeti()}', flush=True)
-    print(f'denge: {a["goz"]} adım {td:.3f} s -> denge başına {dn / 60:.1f} dk; istila (R = {a["R"]}, vmap): '
-          f'{a["goz"]} adım {tf:.3f} s -> kol başına {kol / 60:.1f} dk', flush=True)
-    print(f'E = {E}: 7 λ {T7 / 3600:.2f} saat; 4 λ {T4 / 3600:.2f} saat; 2 λ {T2 / 3600:.2f} saat', flush=True)
-    print(f'§24.49 D1–D2 önerisi: λ = {[f"{x:g}" for x in kume]}' + (' (12 saati aşıyor: --en_cok_denge ile parça parça)'
-          if parca else '') + '. Kural yalnızca L4 ölçümüyle geçerlidir; karar koşudan önce yeni bölüme yazılır.', flush=True)
+    o = ortam()
+    satir(f"jax {o['jax_surumu']}, jaxlib {o['jaxlib_surumu']}, kart {o['aygit']} ({o['platform']}), "
+          f"XLA_FLAGS '{o['xla_flags']}', nakil {nakil}, kod {kod_ozeti()}")
+    satir(f'denge: {a["goz"]} adım {td:.3f} s -> denge başına {dn / 60:.1f} dk; istila (R = {a["R"]}, vmap): '
+          f'{a["goz"]} adım {tf:.3f} s -> kol başına {kol / 60:.1f} dk')
+    satir(f'E = {E}: 7 λ {T7 / 3600:.2f} saat; 4 λ {T4 / 3600:.2f} saat; 2 λ {T2 / 3600:.2f} saat')
+    satir(f'§24.49 D1–D2 önerisi: λ = {[f"{x:g}" for x in kume]}' + (' (12 saati aşıyor: --en_cok_denge ile parça parça)'
+          if parca else '') + '. Karar koşudan önce yeni bölüme yazılır.')
     return dict(denge_s=dn, kol_s=kol, T7_s=T7, T4_s=T4, T2_s=T2, kume=kume, parca=parca)
 
 
 # ------------------------------------------------------------------ çalıştırıcı
 def main(argv=None):
+    global _GUNLUK
+    _GUNLUK = None
+    argv_kayit = list(sys.argv if argv is None else ['o6_istila.py'] + list(argv))
     ap = argparse.ArgumentParser()
     ap.add_argument('--asama', choices=['kos'])
+    ap.add_argument('--nakil', choices=list(NAKILLER), help="'kopya' (T2 × 'kopya') ya da 'sifir' (sürüm 2'nin kuralı)")
     ap.add_argument('--girdi', help="A0B0 klasörü (df_lam<λ>.json)")
-    ap.add_argument('--cikti', default='sonuc_T2')
-    ap.add_argument('--lambdalar', default=None, help='virgüllü; varsayılan yedi λ (--hiz önerisine göre verilir)')
+    ap.add_argument('--cikti', default='sonuc_T2kopya')
+    ap.add_argument('--gunluk', default=None, help='ilerleme günlüğünün klasörü (sonuç klasörünün dışında)')
+    ap.add_argument('--lambdalar', default=None, help='virgüllü; kanonik değere eşlenir; varsayılan yedi λ')
     ap.add_argument('--yerlesikler', default=','.join(YERLESIKLER))
     ap.add_argument('--E', type=int, default=None, help='yalnızca --kucuk ile; ana koşuda 48 sabit (§24.49 D3)')
     ap.add_argument('--R', type=int, default=None, help='yalnızca --kucuk ile; ana koşuda 8 sabit (§24.49 D5)')
@@ -376,34 +499,50 @@ def main(argv=None):
             if not g.kucuk and deger != sabit:
                 ap.error(f'--{ad} {deger}: ana koşuda {ad} = {sabit} kilitli (§24.49); yalnızca --kucuk ile değişir')
             a[ad] = deger
+    if not g.nakil:
+        ap.error("--nakil gerekli ('kopya' ya da 'sifir')")
+    try:
+        lams = [(eslem(float(x)), x) for x in g.lambdalar.split(',')] if g.lambdalar else [(L, None) for L in LAMBDALAR]
+    except ValueError as e:
+        ap.error(str(e))
     oz = ozet_denetimi(g.kucuk, g.izin_farkli_ozet)
+    ort = ortam()
+    if g.gunluk:
+        os.makedirs(g.gunluk, exist_ok=True)
+        _GUNLUK = os.path.join(g.gunluk, f"kos_{simdi().replace(':', '').replace('+0000', 'Z')}.log")
     if g.hiz:
-        return hiz(a, g.girdi, g.kucuk)
+        return hiz(a, g.girdi, g.kucuk, g.nakil)
     if not g.asama or not g.girdi:
         ap.error('--asama kos ve --girdi gerekli (ya da --hiz)')
+    h = ortam_denetimi(ort, g.kucuk)
+    if h:
+        raise SystemExit('ortam denetimi geçmedi (§24.79 A1–A2): ' + '; '.join(h))
     yerl = g.yerlesikler.split(',')
-    lams = [float(x) for x in g.lambdalar.split(',')] if g.lambdalar else list(LAMBDALAR)
     E, R, kollar = a['E'], a['R'], ('kontrol', 'sinanan')
     butce = g.en_cok_denge
-    print(f'jax {jax.__version__}, aygıt {jax.devices()[0].platform}, kod {oz}', flush=True)
-    for lam in lams:
+    satir(f"jax {ort['jax_surumu']}, jaxlib {ort['jaxlib_surumu']}, kart {ort['aygit']} ({ort['platform']}), "
+          f"XLA_FLAGS '{ort['xla_flags']}', nakil {g.nakil}, kod {oz}")
+    for lam, dizge in lams:
         gen, gir = genomlar(g.girdi, lam)
         for y in yerl:
             ad = f'istila_lam{lam:g}_{y}'
             if var(g.cikti, ad):
                 continue
             if butce is not None and butce <= 0:
-                print('denge bütçesi doldu; kayıt noktasından sürdürülecek', flush=True); return
-            ks = kosul(g.asama, lam, y, [a['ilk_tohum'] + e for e in range(E)], R, a['m'], a['W'], E, gir, a, g.kucuk)
-            ks, dl, bitti, n = hucre(lam, y, gen, ks, a, kollar, g.kucuk, g.cikti, ad, butce, ilerleme=f'[λ {lam:g} {y}]')
+                satir('denge bütçesi doldu; kayıt noktasından sürdürülecek'); return
+            q = params(lam, g.kucuk, g.nakil)
+            ks = kosul(g.asama, lam, dizge, y, [a['ilk_tohum'] + e for e in range(E)], R, a['m'], a['W'], E, gir, a,
+                       g.kucuk, g.nakil, q, ort, argv_kayit)
+            ks, dl, bitti, n = hucre(lam, y, gen, ks, a, kollar, g.kucuk, g.cikti, ad, butce,
+                                     ilerleme=f'[λ {lam:g} {y}]', nakil=g.nakil)
             if butce is not None:
                 butce -= n
             if not bitti:
-                print(f'[λ {lam:g} {y}] denge bütçesi doldu; kayıt noktası: {ad}.parca.json', flush=True); return
+                satir(f'[λ {lam:g} {y}] denge bütçesi doldu; kayıt noktası: {ad}.parca.json'); return
             yaz(g.cikti, ad, dict(kosul=ks, kollar=list(kollar), dengeler=dl, ozet=ozet(dl, a, kollar)))
             os.remove(os.path.join(g.cikti, ad + '.parca.json'))
-            print(f'[λ {lam:g} {y}] yazıldı: {ad}.json', flush=True)
-    print('bitti', flush=True)
+            satir(f'[λ {lam:g} {y}] yazıldı: {ad}.json')
+    satir('bitti')
 
 
 if __name__ == '__main__':
