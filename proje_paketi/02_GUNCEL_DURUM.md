@@ -1,6 +1,6 @@
-# Güncel durum (13 Aralık 2026, 14:07; saat araçtan)
+# Güncel durum (13 Aralık 2026, 14:11; saat araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-012. Bekleyen not 9 (N-035…N-043): **denetmen oturumu sırada.** Ekran kartı işleri Colab T4'te (talimat sürümü 5; 15 Şubat 2027 GTX hatırlatması).
+En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-013. Bekleyen not 2 (N-043, N-044). **D-013'ün katalog satırları kayboldu (N-044); denetmen yeniden yazmalı.** Ekran kartı işleri Colab T4'te (talimat sürümü 5; 15 Şubat 2027 GTX hatırlatması).
 Kod deposu: GitHub ogumus16/Zihni-Sihir (gizli). Talimat sürümü 5 ayarlarda; yedek diff ile aynı.
 
 ## Neredeyiz
@@ -29,7 +29,7 @@ Varsayılan ayarda ekran kartı atomik toplaması belirlenimsiz (v10 kendisiyle 
 - AS-32: (c) dalı olasılığı yorum ağacında yazılı değil.
 
 ## Öbür açıklar
-AS-44, AS-42, AS-43, AS-15, AS-18, AS-22, AS-27. Toplam 34 (+1 aday, N-035).
+AS-45 (bootstrap kapsamı, Önemli), AS-44, AS-42, AS-43, AS-18, AS-22, AS-27. Toplam 33 (AS-15, AS-24 kapandı; D-013).
 
 ## Kod
 Depo ve KOD_LISTESI.md. Disk (Belgeler\YZ_Deney): özet\11aralik, özet\e11_colab, özet\Gemini kontrolleri\gemini_paketi_8.
