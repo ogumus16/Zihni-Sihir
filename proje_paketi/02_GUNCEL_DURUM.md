@@ -1,7 +1,7 @@
 # Güncel durum (14 Aralık 2026, 02:12; saat araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-014. Bekleyen not 2 (N-050, N-051).
-Kod deposu: GitHub ogumus16/Zihni-Sihir (gizli). Talimat: ayarlarda sürüm 7 (iki küçük eksik, karar bekliyor; 01 Durum). 15 Şubat 2027 GTX hatırlatması.
+En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-014. Bekleyen not 3 (N-050…N-052): **denetmen oturumu önerilir.**
+Kod deposu: GitHub ogumus16/Zihni-Sihir (gizli). Talimat: ayarlarda sürüm 7, biçimi bozuk (N-052); üç madde ön kontrolden sonra karara. 15 Şubat 2027 GTX hatırlatması.
 
 ## Neredeyiz
 1b-bellek, aşama C'den sonra. Kilitli: A1 (b) κ_h = 100 birincil; c = 8,59; zincir A0B0 → A0B0' → A0B1 → A1B1 (+ A1aB1, taban); sürüm 11 birincilde 'paylas'.
