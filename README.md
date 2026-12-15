@@ -27,7 +27,7 @@
 
 **Safety.** The project's long-term aim is a roadmap toward machine implementation. Risk notes are kept in `proje_paketi/belgeler/risk_notlari.md`, and an independent safety audit is required before any application. The current work is limited to small simulated agents.
 
-**License.** See the LICENSE file.
+**License.** Code (`*.py`, `*.ipynb`, `*.sh`): MIT, see `LICENSE`. Documents (`*.md`): Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/.
 
 ---
 
