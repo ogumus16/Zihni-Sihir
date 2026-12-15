@@ -1,9 +1,18 @@
 """
 Ö6 – 1b-bellek, tanı T1: bölünme benzetiminde kalan hücrenin sıfırlanması (§24.35 T1; tasarım §24.46 D; denetim §24.69 B1;
-kayıt §24.79 B; A1–A4 ve B3 dalı §24.80 A, §24.81 B, §24.84; okuma kuralı §24.83; yeniden tabanlama dalı §24.87).
-Sürüm 3, 15 Aralık 2026 (sürüm 2 `bfc6145c35625ae4`, 14 Aralık; hiç koşulmadı).
+kayıt §24.79 B; A1–A4 ve B3 dalı §24.80 A, §24.81 B, §24.84; okuma kuralı §24.83; yeniden tabanlama dalı §24.87, §24.90).
+Sürüm 4, 16 Aralık 2026 (sürüm 3 `1c1946e277513e64`, sürüm 2 `bfc6145c35625ae4`; ikisi de hiç koşulmadı).
 Birincil veri üretmez (tanı; betimsel). o6_jax_e.py sürüm 11'i, o6_jax_e_v10.py'yi ve o6_degerC.py sürüm 6'yı DEĞİŞTİRMEDEN
 kullanır.
+
+Sürüm 4'te değişenler (§24.90; kullanıcı kararları 16 Aralık 01:26–01:27; ölçüm, referans, ayrım, okuma aynen):
+  * Ortam J0 kimliğiyle tanınır (ortam_J.j0_kimligi: liste.json'ın SHA-256'sı, ilk 16). olc --j0 <liste.json> (--kucuk
+    dışında zorunlu; liste.json'un X'i bu oturumun jax'ı olmalı); künyeye `j0` (klasör, kimlik, X, tekerlek özeti).
+  * yarim: --jax_yeni yerine --j0_yeni <X' J0'ının liste.json'u>. Koşul X' ≠ X yerine J0 kimlikleri farklı (X' = X
+    olabilir: aynı jax, yeni J0 kaydı). tekerlekler_ayni betimsel. --onceki: bu oturumun J0 kimliği yarım kaydının
+    j0_yeni'si olmalı. Karışık klasör denetimi J0 kimliğini de karşılaştırır.
+  * (i): ayrım kararı 'ortam_farki' doğrudan §24.81 C (iii)'e gider ("iz kalıcı değişti"; J'nin yeni oturumlarda geçmesi
+    beklenmez); ileti buna göre.
 
 Sürüm 3'te değişenler (§24.87; kullanıcı kararı D-016 Ek m. 4; ölçüm, referans, ayrım ve okuma kuralı aynen):
   * --asama yarim: ayrım kararı 'ortam_farki' (§24.81 B (a1)) ve yeniden tabanlama (§24.81 C (iii)) dalında X ile ölçülmüş
@@ -38,7 +47,7 @@ Ortam (§24.79 A): --kucuk olmadan yalnızca 'gpu', 'Tesla T4' ve XLA_FLAGS dete
 import argparse, datetime, hashlib, json, os, platform as _platform, sys, time
 import numpy as np
 
-SURUM = 3
+SURUM = 4
 BEKLENEN = {'o6_jax_e.py': 'b9907bbd15b17ebc', 'o6_degerC.py': '3e72c2be3898b961', 'o6_kademe1.py': '1cbec5d3da7f0aa3',
             'kunye_ortak.py': '5772753bcb2cde50'}
 BEKLENEN_V10 = {'o6_jax_e_v10.py': 'feddeaec49eec69c'}                   # yalnızca --asama ayrim
@@ -52,12 +61,14 @@ LAM_TOLERANS = 1e-5
 KART = 'Tesla T4'
 DET_BAYRAK = '--xla_gpu_deterministic_ops=true'
 KUNYE_KARSILASTIR = ('jax', 'kart', 'xla_flags')                        # ortak adlar (kunye_ortak); §24.79 B3
-ZORUNLU_T1 = ('yok', 'hep', 'yari', 'kunye', 'lam', 'girdi_ozet', 'denetim')          # t1_lam*.json, sürüm 3
-ZORUNLU_KUNYE_T1 = ('surum', 'kod', 'ortam', 'kucuk', 'tohumlar', 'TAM', 'N_KLON', 'TOPLU', 'onceki')
-ZORUNLU_YARIM = ('durum', 'neden', 'jax_eski', 'jax_yeni', 'ayrim_karari', 'kucuk', 'utc', 'surum')   # t1_yarim.json
+ZORUNLU_T1 = ('yok', 'hep', 'yari', 'kunye', 'lam', 'girdi_ozet', 'denetim')          # t1_lam*.json, sürüm 4
+ZORUNLU_KUNYE_T1 = ('surum', 'kod', 'ortam', 'kucuk', 'tohumlar', 'TAM', 'N_KLON', 'TOPLU', 'onceki', 'j0')
+ZORUNLU_YARIM = ('durum', 'neden', 'jax_eski', 'jax_yeni', 'j0_eski', 'j0_yeni', 'ayrim_karari', 'kucuk', 'utc',
+                 'surum')                                                                      # t1_yarim.json, sürüm 4
+ZORUNLU_LISTE = ('X', 'utc', 'dosyalar')                                                   # J0 liste.json (ortam_J)
 YARIM = 't1_yarim.json'
-YARIM_NEDENI = ("§24.81 B (a1) ayrım kararı ortam_farki → J4 'iz değişti' → §24.81 C (iii) yeniden tabanlama; "
-                "T1 X ile yarım, X' ile baştan (§24.87; D-016 Ek m. 4)")
+YARIM_NEDENI = ("§24.81 B (a1) ayrım kararı ortam_farki → iz kalıcı değişti (§24.90 (i)) → §24.81 C (iii) yeniden "
+                "tabanlama; T1 X ile yarım, X' ile baştan (§24.87; D-016 Ek m. 4)")
 ZORUNLU_REF = ('G_bellekli', 'G_belleksiz', 'G_ozgun', 'kunye', 'girdi_ozet', 'lam')  # olcum_lam*.json (ce610a…)
 ESIK_B3 = 1e-4                                                          # §24.81 B (kullanıcı kararı)
 EPS = 0.05                                                              # §24.64 F, §24.83 C2
@@ -184,6 +195,18 @@ def kod_denetimi(d, beklenen):
             raise Dur(f'{f} özeti {ozet(yol)}, beklenen {h}')
 
 
+def j0_oku(yol):
+    """§24.90: J0 kaydı (ortam_J liste.json). Döner: klasör, kimlik (dosyanın SHA-256'sı, ilk 16; ortam_J.j0_kimligi), X,
+    tekerlek özeti."""
+    if not yol or not os.path.isfile(yol):
+        raise Dur(f'J0 kaydı yok: {yol!r}')
+    L = yukle(yol)
+    zorunlu(L, ZORUNLU_LISTE, os.path.basename(yol))
+    to = hashlib.sha256(json.dumps(L['dosyalar'], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
+    return dict(klasor=os.path.basename(os.path.dirname(os.path.abspath(yol))), kimlik=ozet(yol), X=L['X'],
+                tekerlek_ozeti=to)
+
+
 def yarim_denetimi(klasor):
     """§24.87: yarım sayılmış (X) klasör ölçülmez, referansa, ayrıma ve okumaya girmez."""
     if os.path.exists(os.path.join(klasor, YARIM)):
@@ -191,7 +214,7 @@ def yarim_denetimi(klasor):
                   f'(--asama olc --onceki {os.path.basename(os.path.normpath(klasor))})')
 
 
-def onceki_kur(a, jax_simdi):
+def onceki_kur(a, jax_simdi, j0_simdi):
     """--onceki: yarım X klasörünü denetler, künyeye yazılacak `onceki` sözlüğünü döndürür (§24.87)."""
     if not a.onceki:
         return None
@@ -207,13 +230,16 @@ def onceki_kur(a, jax_simdi):
         raise Dur(f"{YARIM}: durum {y['durum']!r}, ayrım kararı {y['ayrim_karari']!r}")
     if y['jax_yeni'] != jax_simdi:
         raise Dur(f"{YARIM}: jax_yeni {y['jax_yeni']!r}, bu oturum {jax_simdi!r} (X' ile ölçülmeli)")
+    if not j0_simdi or j0_simdi['kimlik'] != (y['j0_yeni'] or {}).get('kimlik'):
+        raise Dur(f"{YARIM}: j0_yeni {(y['j0_yeni'] or {}).get('kimlik')!r}, bu oturumun J0'ı "
+                  f"{(j0_simdi or {}).get('kimlik')!r} (X' J0'ıyla ölçülmeli; --j0)")
     if bool(y['kucuk']) != bool(a.kucuk):
         raise Dur(f"{YARIM}: kucuk={y['kucuk']} (bu çağrı {a.kucuk})")
     return dict(klasor=os.path.basename(os.path.normpath(P)), jax_eski=y['jax_eski'], jax_yeni=y['jax_yeni'],
-                yarim_ozet=ozet(yp), neden=y['neden'])
+                j0_eski=y['j0_eski']['kimlik'], j0_yeni=y['j0_yeni']['kimlik'], yarim_ozet=ozet(yp), neden=y['neden'])
 
 
-def karisik_denetimi(cikti, jax_simdi, onceki):
+def karisik_denetimi(cikti, jax_simdi, onceki, j0):
     """Bütünlük (§24.87): klasördeki t1 dosyaları başka bir jax sürümüyle ya da başka bir `onceki` ile ölçülmüşse durur
     (X ve X' karışmaz; sürdürülen ölçüm aynı koşunun devamı olmalı)."""
     if not os.path.isdir(cikti):
@@ -226,6 +252,8 @@ def karisik_denetimi(cikti, jax_simdi, onceki):
                 raise Dur(f'{f}: jax {j!r}, bu oturum {jax_simdi!r}; aynı klasörde iki jax sürümü olmaz (§24.87)')
             if 'onceki' not in ku or ku['onceki'] != onceki:
                 raise Dur(f'{f}: `onceki` alanı bu çağrınınkiyle aynı değil (§24.87); aynı koşunun devamı değil')
+            if 'j0' not in ku or ku['j0'] != j0:
+                raise Dur(f'{f}: J0 kaydı bu çağrınınkiyle aynı değil (§24.90); aynı klasörde iki J0 olmaz')
 
 
 def kunye_kur(dc, a, argv):
@@ -239,7 +267,7 @@ def kunye_kur(dc, a, argv):
                 matmul_hassasiyeti=str(jax.config.jax_default_matmul_precision), ortam=ko.ortam(),
                 kod={f: ozet(os.path.join(d, f)) for f in BEKLENEN} | {'tani_T1.py': ozet(os.path.abspath(__file__))},
                 argv=list(argv), TAM=dc.TAM, N_KLON=dc.N_KLON, TOPLU=dc.TOPLU, tohumlar=list(dc.BAG_TOHUM),
-                kipler=dict(KIPLER), kucuk=bool(a.kucuk), onceki=None, baslama_utc=simdi())
+                kipler=dict(KIPLER), kucuk=bool(a.kucuk), onceki=None, j0=None, baslama_utc=simdi())
 
 
 def _yukle_motor(a):
@@ -264,11 +292,17 @@ def olc(a, argv):
     o = kunye['ortam']
     if os.path.isdir(a.cikti):
         yarim_denetimi(a.cikti)
-    kunye['onceki'] = onceki_kur(a, o['jax'])
-    karisik_denetimi(a.cikti, o['jax'], kunye['onceki'])
+    if a.j0:
+        kunye['j0'] = j0_oku(a.j0)
+        if not a.kucuk and kunye['j0']['X'] != o['jax']:
+            raise Dur(f"J0 kaydının X'i {kunye['j0']['X']!r}, bu oturumun jax'ı {o['jax']!r} (§24.90)")
+    elif not a.kucuk:
+        raise Dur('--j0 gerekli: ölçüm J0 kaydına bağlanır (ortam_J liste.json; §24.90)')
+    kunye['onceki'] = onceki_kur(a, o['jax'], kunye['j0'])
+    karisik_denetimi(a.cikti, o['jax'], kunye['onceki'], kunye['j0'])
     if kunye['onceki']:
-        satir(f"yeniden tabanlama (§24.87): T1 baştan, X' = {o['jax']}; yarım X klasörü {kunye['onceki']['klasor']} "
-              f"(X = {kunye['onceki']['jax_eski']})")
+        satir(f"yeniden tabanlama (§24.87, §24.90): T1 baştan, X' = {o['jax']} (J0 {kunye['onceki']['j0_yeni']}); yarım X "
+              f"klasörü {kunye['onceki']['klasor']} (X = {kunye['onceki']['jax_eski']}, J0 {kunye['onceki']['j0_eski']})")
     satir(f"jax {o['jax']}, jaxlib {o['jaxlib']}, kart {o['kart']} ({o['platform']}), XLA_FLAGS '{o['xla_flags']}', "
           f"kod {kunye['kod']}")
     os.makedirs(a.cikti, exist_ok=True)
@@ -449,6 +483,9 @@ def ayrim(a):
         json.dump(dict(karar=karar, esik=ESIK_B3, tablo=tablo, ortam=o, utc=simdi(), surum=SURUM), f,
                   ensure_ascii=False, indent=1)
     satir(f'ayrım (§24.81 B): {karar}')
+    if karar == 'ortam_farki':
+        satir("ortam_farki: iz kalıcı değişti sayılır (§24.90 (i)) → §24.81 C (iii) yeniden tabanlama (yeni J0, J3, A1); "
+              "T1 bu klasörde --asama yarim ile yarım sayılır")
     return 0 if karar == 'program_farki_esik_alti' else 2
 
 
@@ -472,14 +509,21 @@ def yarim(a):
     if len(jaxlar) != 1 or None in jaxlar:
         raise Dur(f'T1 dosyalarının jax sürümü tek değil: {sorted(map(str, jaxlar))}')
     X = jaxlar.pop()
-    if not a.jax_yeni or a.jax_yeni == X:
-        raise Dur(f"--jax_yeni {a.jax_yeni!r}: X' yeni J0'ın sürümü olmalı ve X = {X!r} ile aynı olmamalı")
-    kayit = dict(durum='yarim', neden=YARIM_NEDENI, jax_eski=X, jax_yeni=a.jax_yeni, ayrim_karari=ka,
+    j0lar = {json.dumps(t1['kunye']['j0'], sort_keys=True) for t1 in t1s.values()}
+    if len(j0lar) != 1 or any(t1['kunye']['j0'] is None for t1 in t1s.values()):
+        raise Dur('T1 dosyalarının J0 kaydı tek değil ya da yok (§24.90)')
+    j0_eski = next(iter(t1s.values()))['kunye']['j0']
+    j0_yeni = j0_oku(a.j0_yeni)
+    if j0_yeni['kimlik'] == j0_eski['kimlik']:
+        raise Dur(f"--j0_yeni: J0 kimliği {j0_yeni['kimlik']} T1'inkiyle aynı; X' yeni bir J0 kaydı olmalı (§24.90)")
+    kayit = dict(durum='yarim', neden=YARIM_NEDENI, jax_eski=X, jax_yeni=j0_yeni['X'], j0_eski=j0_eski, j0_yeni=j0_yeni,
+                 tekerlekler_ayni=j0_yeni['tekerlek_ozeti'] == j0_eski['tekerlek_ozeti'], ayrim_karari=ka,
                  kucuk=bool(a.kucuk), lambdalar=[et(L) for L in sorted(t1s)], utc=simdi(), surum=SURUM)
     with open(yp, 'w') as f:
         json.dump(kayit, f, ensure_ascii=False, indent=1)
-    satir(f"T1 (X = {X}) yarım sayıldı (§24.87); X' = {a.jax_yeni} ile yeni klasörde baştan: --asama olc --onceki "
-          f"{os.path.basename(os.path.normpath(a.cikti))}")
+    satir(f"T1 (X = {X}, J0 {j0_eski['kimlik']}) yarım sayıldı (§24.87, §24.90); X' = {j0_yeni['X']} (J0 "
+          f"{j0_yeni['klasor']}, {j0_yeni['kimlik']}; tekerlekler aynı: {kayit['tekerlekler_ayni']}) ile yeni klasörde "
+          f"baştan: --asama olc --j0 <X' liste.json> --onceki {os.path.basename(os.path.normpath(a.cikti))}")
     return 0
 
 
@@ -619,19 +663,22 @@ def main(argv=None):
     ap.add_argument('--gunluk', default=None, help='ilerleme günlüğünün klasörü (sonuç klasörünün dışında)')
     ap.add_argument('--kucuk', action='store_true')
     ap.add_argument('--onceki', default=None, help="yalnızca olc, §24.87: yarım sayılmış X klasörü (X' ile baştan)")
-    ap.add_argument('--jax_yeni', default=None, help="yalnızca yarim, §24.87: yeniden tabanlamanın X' sürümü")
+    ap.add_argument('--j0', default=None, help='yalnızca olc, §24.90: J0 kaydı (tekerlekler/<J0 klasörü>/liste.json)')
+    ap.add_argument('--j0_yeni', default=None, help="yalnızca yarim, §24.90: X' J0'ının liste.json'u")
     a = ap.parse_args(argv)
     if a.gunluk:
         os.makedirs(a.gunluk, exist_ok=True)
         _GUNLUK = os.path.join(a.gunluk, f"t1_{a.asama}_{simdi().replace(':', '').replace('+0000', 'Z')}.log")
-    gerekli = dict(olc=('girdi',), referans=('referans',), ayrim=('girdi', 'referans'), oku=(), yarim=('jax_yeni',))[a.asama]
+    gerekli = dict(olc=('girdi',), referans=('referans',), ayrim=('girdi', 'referans'), oku=(), yarim=('j0_yeni',))[a.asama]
     for x in gerekli:
         if not getattr(a, x):
             ap.error(f'--{x} gerekli')
     if a.onceki and a.asama != 'olc':
         ap.error('--onceki yalnızca --asama olc ile')
-    if a.jax_yeni and a.asama != 'yarim':
-        ap.error('--jax_yeni yalnızca --asama yarim ile')
+    if a.j0_yeni and a.asama != 'yarim':
+        ap.error('--j0_yeni yalnızca --asama yarim ile')
+    if a.j0 and a.asama != 'olc':
+        ap.error('--j0 yalnızca --asama olc ile')
     try:
         return dict(olc=lambda: olc(a, argv_kayit), referans=lambda: referans(a), ayrim=lambda: ayrim(a),
                     oku=lambda: oku(a), yarim=lambda: yarim(a))[a.asama]()

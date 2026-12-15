@@ -1,7 +1,7 @@
-"""tani_T1.py sürüm 3 sınamaları (sürüm 2'nin 45'i + §24.87 yeniden tabanlama dalı, 7a–7n) (küçük gölet, CPU; sonuçlar veri değildir). python3 test_tani_T1.py
+"""tani_T1.py sürüm 4 sınamaları (sürüm 2'nin 45'i + §24.87 ve §24.90 yeniden tabanlama dalı, 7.0–7q) (küçük gölet, CPU; sonuçlar veri değildir). python3 test_tani_T1.py
 o6_jax_e_v10.py ve olcum_A0B0_T4.py aynı klasörde olmalı. Referans dosyaları gerçek üreticisiyle (olcum_A0B0_T4.py --kucuk,
 alt süreç) kurulur (A1, §24.80 A; sürüm 1'in 5b zayıflığı)."""
-import contextlib, glob, io, json, os, re, shutil, subprocess, sys, tempfile
+import contextlib, glob, io, json, os, re, shutil, subprocess, sys, tempfile, time
 import numpy as np
 import o6_jax_e as oe
 import o6_degerC as dc
@@ -54,7 +54,7 @@ try:
         and set(ku['ortam']) == set(ko.ORTAK_ADLAR)
         and all(x in ku for x in ('device_kind', 'jax', 'jaxlib', 'xla_flags', 'matmul_hassasiyeti', 'numpy', 'python',
                                    'argv', 'kipler', 'baslama_utc') + T.ZORUNLU_KUNYE_T1)
-        and all(x in d for x in T.ZORUNLU_T1) and ku['surum'] == 3 and ku['onceki'] is None and d['denetim'] == 'gecti')
+        and all(x in d for x in T.ZORUNLU_T1) and ku['surum'] == 4 and ku['onceki'] is None and ku['j0'] is None and d['denetim'] == 'gecti')
     satirlar = [s for s in o.splitlines() if s.strip()]
     kalip = [r'^jax \S+, jaxlib \S+, kart .*', r'^\[lam\S+\] denetim geçti .*', r'^\[lam\S+\] bitti \(\d+\.\d dk\)$', r'^bitti$']
     chk('1d ekran yalnızca künye, denetim ve ilerleme satırları (sonuç sayısı yok)',
@@ -259,63 +259,87 @@ try:
         bil = True
     chk('6h kunye_ortak: eksik alan ve bilinmeyen aile durdurur (A2)', ek and bil)
 
-    # 7. §24.81 B (a1) → C (iii) yeniden tabanlama dalı (§24.87). Dosyalar gerçek üreticiyle (olc, referans, ayrım);
-    # X yalnızca t1 künyesindeki jax alanı değiştirilerek taklit edilir (bu kapsayıcıda tek jax var).
-    import jax as _jax
+    # 7. §24.81 B (a1) → C (iii) yeniden tabanlama dalı (§24.87, §24.90). Dosyalar gerçek üreticiyle (olc, referans, ayrım;
+    # J0 kayıtları ortam_J.j0_hedefi + liste_yaz). X' = X gerçek durum: aynı jax, iki ayrı J0 kaydı.
+    import jax as _jax, ortam_J as OJ
     JX = _jax.__version__
+    tek = os.path.join(tmp, 'tekerlekler')
+    def j0_kur(yeniden):
+        ad, onc = OJ.j0_hedefi(tek, JX, yeniden); h = os.path.join(tek, ad); os.makedirs(h)
+        open(os.path.join(h, 'jax-0-py3-none-any.whl'), 'wb').write(b'tekerlek')
+        OJ.liste_yaz(h, JX, yeniden, onc); return os.path.join(h, 'liste.json')
+    LA = j0_kur(False); time.sleep(1.1); LB = j0_kur(True)
+    chk('7.0 J0 kimliği: ortam_J ile tani_T1 aynı tanım; iki kayıt ayrı kimlik, tekerlek özeti aynı; t2 klasörü',
+        T.j0_oku(LA)['kimlik'] == OJ.j0_kimligi(LA) and T.j0_oku(LA)['kimlik'] != T.j0_oku(LB)['kimlik']
+        and T.j0_oku(LA)['tekerlek_ozeti'] == T.j0_oku(LB)['tekerlek_ozeti']
+        == OJ.tekerlek_ozeti(json.load(open(LA))['dosyalar']) and os.path.basename(os.path.dirname(LB)) == f'jax_{JX}_t2')
     cx = os.path.join(tmp, 't1_X'); cy = os.path.join(tmp, 't1_Xp')
-    k, o = kos(['--asama', 'olc', '--girdi', gir, '--cikti', cx, '--kucuk', '--lambdalar', '4'])
+    k, o = kos(['--asama', 'olc', '--girdi', gir, '--cikti', cx, '--kucuk', '--lambdalar', '4', '--j0', LA])
     dc.KISA, dc.TAM, dc.N_KLON = KISA0, TAM0, NK0
-    k, o = kos(['--asama', 'yarim', '--cikti', cx, '--jax_yeni', '9.9.9', '--kucuk'])
+    d0 = json.load(open(os.path.join(cx, 't1_lam4.json')))
+    chk('7.1 olc --j0: künyede j0 (klasör, kimlik, X)', k == 0 and d0['kunye']['j0']['kimlik'] == OJ.j0_kimligi(LA)
+        and d0['kunye']['j0']['X'] == JX, o[-200:])
+    k, o = kos(['--asama', 'yarim', '--cikti', cx, '--j0_yeni', LB, '--kucuk'])
     chk('7a ayrım yokken yarım yazılmaz (DUR)', k == 2 and 't1_ayrim.json yok' in o and not os.path.exists(os.path.join(cx, T.YARIM)))
-    k, o = kos(['--asama', 'yarim', '--cikti', cik2, '--jax_yeni', '9.9.9', '--kucuk'])
+    k, o = kos(['--asama', 'yarim', '--cikti', cik2, '--j0_yeni', LB, '--kucuk'])
     chk('7b ayrım kararı program_farki_esik_alti iken yarım yazılmaz (DUR)', k == 2 and 'yalnızca ortam_farki' in o, o[-200:])
     b = json.loads(json.dumps(asil)); b['G_bellekli'][0] += 1e-7; jw(yol, b)
     kos(['--asama', 'referans', '--cikti', cx, '--referans', rk, '--kucuk'])
     k, o = kos(['--asama', 'ayrim', '--cikti', cx, '--referans', rk, '--girdi', gir, '--kucuk'])
     dc.KISA, dc.TAM, dc.N_KLON = KISA0, TAM0, NK0
     jw(yol, asil)
-    chk('7c kurulum: ayrım ortam_farki (gerçek üretici)', json.load(open(os.path.join(cx, 't1_ayrim.json')))['karar'] == 'ortam_farki')
-    tx = os.path.join(cx, 't1_lam4.json'); d0 = json.load(open(tx)); d0['kunye']['ortam']['jax'] = '0.0.X'; jw(tx, d0)
-    k, o = kos(['--asama', 'yarim', '--cikti', cx, '--jax_yeni', '0.0.X', '--kucuk'])
-    chk("7d X' = X ise yarım yazılmaz (DUR)", k == 2 and 'aynı olmamalı' in o)
-    k, o = kos(['--asama', 'yarim', '--cikti', cx, '--jax_yeni', JX, '--kucuk'])
+    chk('7c kurulum: ayrım ortam_farki (gerçek üretici); ileti doğrudan yeniden tabanlamayı gösterir (§24.90 (i))',
+        json.load(open(os.path.join(cx, 't1_ayrim.json')))['karar'] == 'ortam_farki' and '§24.90 (i)' in o, o[-200:])
+    k, o = kos(['--asama', 'yarim', '--cikti', cx, '--j0_yeni', LA, '--kucuk'])
+    chk("7d X' J0'ı X'inkiyle aynı kayıt ise yarım yazılmaz (DUR)", k == 2 and 'yeni bir J0 kaydı' in o)
+    k, o = kos(['--asama', 'yarim', '--cikti', cx, '--j0_yeni', LB, '--kucuk'])
     y = json.load(open(os.path.join(cx, T.YARIM)))
-    chk('7e ortam_farki dalında yarım kaydı (0): zorunlu alanlar, X, X\', hiçbir dosya silinmez',
-        k == 0 and all(x in y for x in T.ZORUNLU_YARIM) and y['jax_eski'] == '0.0.X' and y['jax_yeni'] == JX
-        and y['ayrim_karari'] == 'ortam_farki' and {'t1_lam4.json', 't1_referans.json', 't1_ayrim.json'} <= set(os.listdir(cx)), o[-200:])
-    k, o = kos(['--asama', 'yarim', '--cikti', cx, '--jax_yeni', JX, '--kucuk'])
+    chk("7e X' = X (aynı jax, yeni J0) yarım kaydı (0): zorunlu alanlar, iki kimlik, tekerlekler aynı; dosyalar yerinde",
+        k == 0 and all(x in y for x in T.ZORUNLU_YARIM) and y['jax_eski'] == y['jax_yeni'] == JX
+        and y['j0_eski']['kimlik'] == OJ.j0_kimligi(LA) and y['j0_yeni']['kimlik'] == OJ.j0_kimligi(LB)
+        and y['tekerlekler_ayni'] is True and y['ayrim_karari'] == 'ortam_farki'
+        and {'t1_lam4.json', 't1_referans.json', 't1_ayrim.json'} <= set(os.listdir(cx)), o[-200:])
+    k, o = kos(['--asama', 'yarim', '--cikti', cx, '--j0_yeni', LB, '--kucuk'])
     chk('7f yarım kaydı bir kez (ikinci çağrı DUR)', k == 2 and 'bir kez' in o)
     k1, o1 = kos(['--asama', 'oku', '--cikti', cx, '--kucuk'])
     k2, o2 = kos(['--asama', 'referans', '--cikti', cx, '--referans', rk, '--kucuk'])
-    k3, o3 = kos(['--asama', 'olc', '--girdi', gir, '--cikti', cx, '--kucuk', '--lambdalar', '4'])
+    k3, o3 = kos(['--asama', 'olc', '--girdi', gir, '--cikti', cx, '--kucuk', '--lambdalar', '4', '--j0', LA])
     dc.KISA, dc.TAM, dc.N_KLON = KISA0, TAM0, NK0
     chk('7g yarım klasör okunmaz, referansa ve ölçüme girmez (DUR)', (k1, k2, k3) == (2, 2, 2)
         and all('yarım sayıldı' in x for x in (o1, o2, o3)))
-    k, o = kos(['--asama', 'olc', '--girdi', gir, '--cikti', os.path.join(tmp, 'x7'), '--kucuk', '--onceki', cik])
+    k, o = kos(['--asama', 'olc', '--girdi', gir, '--cikti', os.path.join(tmp, 'x7'), '--kucuk', '--j0', LB, '--onceki', cik])
     dc.KISA, dc.TAM, dc.N_KLON = KISA0, TAM0, NK0
     chk('7h --onceki yarım kaydı olmayan klasör -> DUR', k == 2 and f'{T.YARIM} yok' in o)
-    k, o = kos(['--asama', 'olc', '--girdi', gir, '--cikti', cx, '--kucuk', '--onceki', cx])
+    k, o = kos(['--asama', 'olc', '--girdi', gir, '--cikti', cx, '--kucuk', '--j0', LB, '--onceki', cx])
     dc.KISA, dc.TAM, dc.N_KLON = KISA0, TAM0, NK0
     chk('7i --cikti yarım klasörün kendisi (--onceki ile aynı) -> DUR', k == 2 and 'yarım sayıldı' in o)
-    yy = dict(y, jax_yeni='8.8.8'); cw = os.path.join(tmp, 't1_W'); shutil.copytree(cx, cw); jw(os.path.join(cw, T.YARIM), yy)
-    k, o = kos(['--asama', 'olc', '--girdi', gir, '--cikti', os.path.join(tmp, 'x8'), '--kucuk', '--onceki', cw])
+    k, o = kos(['--asama', 'olc', '--girdi', gir, '--cikti', os.path.join(tmp, 'x8'), '--kucuk', '--lambdalar', '4',
+                '--j0', LA, '--onceki', cx])
     dc.KISA, dc.TAM, dc.N_KLON = KISA0, TAM0, NK0
-    chk("7j yarım kaydının X'i bu oturumun jax'ı değil -> DUR", k == 2 and "X' ile ölçülmeli" in o)
-    k, o = kos(['--asama', 'olc', '--girdi', gir, '--cikti', cy, '--kucuk', '--lambdalar', '4', '--onceki', cx])
+    chk("7j bu oturumun J0'ı yarım kaydının j0_yeni'si değil -> DUR", k == 2 and "X' J0'ıyla ölçülmeli" in o, o[-200:])
+    cw = os.path.join(tmp, 't1_W'); shutil.copytree(cx, cw); jw(os.path.join(cw, T.YARIM), dict(y, jax_yeni='8.8.8'))
+    k, o = kos(['--asama', 'olc', '--girdi', gir, '--cikti', os.path.join(tmp, 'x9'), '--kucuk', '--j0', LB, '--onceki', cw])
+    dc.KISA, dc.TAM, dc.N_KLON = KISA0, TAM0, NK0
+    chk("7j2 yarım kaydının jax_yeni'si bu oturumun jax'ı değil -> DUR", k == 2 and "X' ile ölçülmeli" in o)
+    k, o = kos(['--asama', 'olc', '--girdi', gir, '--cikti', cy, '--kucuk', '--lambdalar', '4', '--j0', LB, '--onceki', cx])
     dc.KISA, dc.TAM, dc.N_KLON = KISA0, TAM0, NK0
     dy = json.load(open(os.path.join(cy, 't1_lam4.json')))
     on = dy['kunye']['onceki']
-    chk("7k X' ile baştan (0): künyede onceki (klasör, X, X', yarım özeti); ölçüm --onceki'siz ölçümle aynı",
-        k == 0 and on['klasor'] == 't1_X' and on['jax_eski'] == '0.0.X' and on['jax_yeni'] == JX
+    chk("7k X' ile baştan (0): künyede onceki (klasör, X, X', iki J0 kimliği, yarım özeti), j0 = B; değerler aynı",
+        k == 0 and on['klasor'] == 't1_X' and on['jax_eski'] == on['jax_yeni'] == JX and on['j0_eski'] == OJ.j0_kimligi(LA)
+        and on['j0_yeni'] == OJ.j0_kimligi(LB) == dy['kunye']['j0']['kimlik']
         and on['yarim_ozet'] == T.ozet(os.path.join(cx, T.YARIM)) and all(dy[kip] == d0[kip] for kip in T.KIPLER)
         and 'yeniden tabanlama' in o, o[-300:])
-    k, o = kos(['--asama', 'olc', '--girdi', gir, '--cikti', cy, '--kucuk', '--lambdalar', '4'])
-    cz = os.path.join(tmp, 't1_Z'); os.makedirs(cz); shutil.copy(tx, cz)
-    k2, o2 = kos(['--asama', 'olc', '--girdi', gir, '--cikti', cz, '--kucuk', '--lambdalar', '4'])
+    k, o = kos(['--asama', 'olc', '--girdi', gir, '--cikti', cy, '--kucuk', '--lambdalar', '4', '--j0', LB])
+    cz = os.path.join(tmp, 't1_Z'); os.makedirs(cz); shutil.copy(os.path.join(cx, 't1_lam4.json'), cz)
+    k2, o2 = kos(['--asama', 'olc', '--girdi', gir, '--cikti', cz, '--kucuk', '--lambdalar', '4', '--j0', LB])
+    cq = os.path.join(tmp, 't1_Q'); os.makedirs(cq); dq = json.loads(json.dumps(d0)); dq['kunye']['ortam']['jax'] = '0.0.X'
+    jw(os.path.join(cq, 't1_lam4.json'), dq)
+    k3, o3 = kos(['--asama', 'olc', '--girdi', gir, '--cikti', cq, '--kucuk', '--lambdalar', '4', '--j0', LA])
     dc.KISA, dc.TAM, dc.N_KLON = KISA0, TAM0, NK0
-    chk("7l karışık klasör: onceki'siz sürdürme ve başka jax'lı dosya -> DUR", k == 2 and 'aynı koşunun devamı değil' in o
-        and k2 == 2 and 'iki jax sürümü' in o2, o[-150:] + ' | ' + o2[-150:])
+    chk("7l karışık klasör: onceki'siz sürdürme, başka J0'lı dosya, başka jax'lı dosya -> DUR",
+        k == 2 and 'aynı koşunun devamı değil' in o and k2 == 2 and 'iki J0' in o2 and k3 == 2 and 'iki jax' in o3,
+        o[-120:] + ' | ' + o2[-120:] + ' | ' + o3[-120:])
     kos(['--asama', 'referans', '--cikti', cy, '--referans', rk, '--kucuk'])
     k, o = kos(['--asama', 'oku', '--cikti', cy, '--kucuk'])
     ok7 = json.load(open(os.path.join(cy, 't1_okuma.json')))
@@ -327,12 +351,31 @@ try:
     dc.KISA, dc.TAM, dc.N_KLON = KISA0, TAM0, NK0
     jw(yol, asil)
     ay7 = json.load(open(os.path.join(cy, 't1_ayrim.json')))
-    k, o = kos(['--asama', 'yarim', '--cikti', cy, '--jax_yeni', '7.7.7', '--kucuk'])
+    LC = os.path.join(tmp, 'baska', 'liste.json'); os.makedirs(os.path.dirname(LC)); shutil.copy(LB, LC)
+    d_ = json.load(open(LC)); d_['utc'] = 'baska'; jw(LC, d_)
+    k, o = kos(['--asama', 'yarim', '--cikti', cy, '--j0_yeni', LC, '--kucuk'])
     chk("7n X' klasöründe ayrım sayacı yeniden başlar (ayrım koşar); ikinci yeniden tabanlama yok (DUR)",
         ay7['karar'] == 'ortam_farki' and k == 2 and 'ikinci yeniden tabanlama yok' in o
         and not os.path.exists(os.path.join(cy, T.YARIM)), o[-200:])
-    k, o = kos(['--asama', 'oku', '--cikti', cy, '--kucuk', '--onceki', cx])
-    chk('7o --onceki yalnızca olc ile (argparse, 2)', k == 2)
+    ka, _ = kos(['--asama', 'oku', '--cikti', cy, '--kucuk', '--onceki', cx])
+    kb, _ = kos(['--asama', 'oku', '--cikti', cy, '--kucuk', '--j0', LB])
+    kc, _ = kos(['--asama', 'yarim', '--cikti', cy, '--kucuk'])
+    chk('7o --onceki ve --j0 yalnızca olc ile, --j0_yeni yarim için zorunlu (argparse, 2)', (ka, kb, kc) == (2, 2, 2))
+    eski_od = T.ortam_denetimi; T.ortam_denetimi = lambda o_, k_: []
+    try:
+        k1, o1 = kos(['--asama', 'olc', '--girdi', gir, '--cikti', os.path.join(tmp, 'x10'), '--lambdalar', '4'])
+        dq = json.load(open(LA)); dq['X'] = '0.0.0'; LD = os.path.join(tmp, 'eskiX', 'liste.json')
+        os.makedirs(os.path.dirname(LD)); jw(LD, dq)
+        k2, o2 = kos(['--asama', 'olc', '--girdi', gir, '--cikti', os.path.join(tmp, 'x11'), '--lambdalar', '4', '--j0', LD])
+    finally:
+        T.ortam_denetimi = eski_od; dc.KISA, dc.TAM, dc.N_KLON = KISA0, TAM0, NK0
+    chk("7p ana ölçüm (--kucuk değil) --j0'sız ya da X'i bu oturumun jax'ı olmayan J0 ile durur (ölçmeden)",
+        k1 == 2 and '--j0 gerekli' in o1 and k2 == 2 and "J0 kaydının X'i" in o2
+        and not os.path.exists(os.path.join(tmp, 'x10', 't1_lam4.json')), o1[-150:] + ' | ' + o2[-150:])
+    dq = json.load(open(LA)); del dq['dosyalar']; LE = os.path.join(tmp, 'eksik', 'liste.json'); os.makedirs(os.path.dirname(LE)); jw(LE, dq)
+    k, o = kos(['--asama', 'olc', '--girdi', gir, '--cikti', os.path.join(tmp, 'x12'), '--kucuk', '--lambdalar', '4', '--j0', LE])
+    dc.KISA, dc.TAM, dc.N_KLON = KISA0, TAM0, NK0
+    chk('7q J0 kaydında zorunlu alan eksik -> DUR (A2)', k == 2 and 'zorunlu alan eksik' in o)
 finally:
     shutil.rmtree(tmp)
 print(f'\n{sum(SONUC)}/{len(SONUC)} geçti', flush=True)

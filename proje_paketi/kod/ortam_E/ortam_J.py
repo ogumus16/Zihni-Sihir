@@ -1,5 +1,18 @@
 """
-Ortam sınaması J (§24.78 A4; ekler D-015 m. 4, m. 10.4; sınırlar §24.81 C; kod §24.84 F). Sürüm 1, 14 Aralık 2026.
+Ortam sınaması J (§24.78 A4; ekler D-015 m. 4, m. 10.4; sınırlar §24.81 C; kod §24.84 F; sürüm 2 §24.90). Sürüm 2,
+16 Aralık 2026 (sürüm 1 `07dbd09d73aa98b2`, hiç koşulmadı).
+
+Sürüm 2'de değişenler (§24.90; kullanıcı kararları 16 Aralık 01:26–01:27, veriden önce):
+  * J0 kimliği: liste.json dosyasının SHA-256'sının ilk 16 hanesi (j0_kimligi). Ortam jax sürüm dizgesiyle değil bununla
+    tanınır; liste.json zamanı içerdiği için her J0 kaydı ayrı kimlik taşır. Tekerlek kümesinin özeti (tekerlek_ozeti)
+    ayrıca yazılır: iki J0'da aynıysa yazılım aynıdır, fark sürücü ya da görüntüdedir (betimsel).
+  * --asama tekerlek --yeniden: §24.81 C (iii) yeniden tabanlamasının J0'ı. Klasörde önceki bir J0 olmalı; ikinci yeniden
+    tabanlama yok (liste.json'unda yeniden=True olan bir J0 varsa DUR). Hedef jax_<X'>; X' = X ise jax_<X>_t2.
+    liste.json'a yeniden ve onceki_j0 (önceki J0'ın klasörü ve kimliği) yazılır.
+  * --j0ad: kur ve denetle için J0 klasörünün adı (varsayılan jax_<X>). J1 künyesine j0_klasor ve j0_kimligi yazılır.
+  * J2'ye a1_yolu: olcum_A0B0_T4.py'nin kendisi (A1'in ölçüm yolu: sürüm 10, BAG_TOHUM, TOPLU, TAM, N_KLON) sentetik
+    genomlarla λ = 4'te, alt süreçte; --kucuk olmadan tam boyda. §24.81 B (a1)'in yakalayamadığı farkı J'nin görmesi için.
+  * iz --kucuk (yalnızca sınama); iz dosyasında `kucuk`; karsilastir kucuk alanı karışık iz dosyalarında durur.
 Yardımcı; birincil veri üretmez. Bütün yollar SENTETİK genomlarla ve küçük gölette koşar (A0B0 ya da tanı verisi okunmaz).
 
   --asama tekerlek  J0: Colab'ın o günkü jax sürümü X için tekerlekler Drive'a indirilir (`pip download "jax[cuda12]==X"`),
@@ -14,7 +27,8 @@ Yardımcı; birincil veri üretmez. Bütün yollar SENTETİK genomlarla ve küç
                       istila_kopya           : o6_istila.py sürüm 4 --kucuk --nakil kopya (çatal ve nakil);
                       t1_yolu                : tani_T1.py sürüm 2 --kucuk ölçüm yolu (üç kip);
                       t3_yolu                : tani_T3.py --kucuk ölçüm yolu (iki kol);
-                      v10_standart           : sürüm 10 standart sınama yolu (olcum_A0B0_T4.py'nin yolu: dc.oe = sürüm 10).
+                      v10_standart           : sürüm 10 standart sınama yolu (olcum_A0B0_T4.py'nin yolu: dc.oe = sürüm 10);
+                      a1_yolu                : olcum_A0B0_T4.py --asama olc (alt süreç; --kucuk değilse tam boy; §24.90).
                     iz_<UTC>.json yazılır. Ek: test_o6_e11.py hücrede ayrıca koşulur (colab_J.py).
   --asama kesik_basla / kesik_bitir   J3'ün sürdürme sınaması: istila yolu --en_cok_denge 1 ile kesilir, başka oturumda
                     sürdürülür; kesik_bitir son çıktının özetini iz_kesik_<UTC>.json'a yazar.
@@ -26,12 +40,13 @@ import argparse, datetime, glob, hashlib, io, json, os, platform as _platform, s
 import contextlib
 import numpy as np
 
-SURUM = 1
+SURUM = 2
 KOD = ('o6_jax_e.py', 'o6_jax_e_v10.py', 'o6_degerC.py', 'o6_kademe1.py', 'kunye_ortak.py', 'o6_istila.py', 'tani_T1.py',
-       'tani_T3.py', 'ortam_J.py')
+       'tani_T3.py', 'ortam_J.py', 'olcum_A0B0_T4.py')
 KART = 'Tesla T4'
 DET_BAYRAK = '--xla_gpu_deterministic_ops=true'
-YOLLAR = ('e11_paylas', 'e11_kopya', 'es_adimi', 'istila_kopya', 't1_yolu', 't3_yolu', 'v10_standart')
+YOLLAR = ('e11_paylas', 'e11_kopya', 'es_adimi', 'istila_kopya', 't1_yolu', 't3_yolu', 'v10_standart', 'a1_yolu')
+ZORUNLU_LISTE = ('X', 'python', 'utc', 'dosyalar', 'yeniden', 'onceki_j0', 'surum')     # liste.json, sürüm 2
 ZAMAN_ESIKLERI_SAAT = (24, 72)                                          # §24.78 J3
 EN_COK_ARDISIK_DENEME = 3                                               # §24.81 C (i)
 _BURA = os.path.dirname(os.path.abspath(__file__))
@@ -75,20 +90,70 @@ def json_ozeti(obj):
 
 
 # ------------------------------------------------------------------ J0 ve kurulum
+def j0_kimligi(liste_yolu):
+    """§24.90: J0 kaydının kimliği = liste.json'ın SHA-256'sının ilk 16 hanesi (tani_T1.j0_oku ile aynı tanım)."""
+    return sha(liste_yolu)[:16]
+
+
+def tekerlek_ozeti(dosyalar):
+    return json_ozeti(dosyalar)[:16]
+
+
+def onceki_j0lar(klasor):
+    """Klasördeki J0 kayıtları: [(klasör adı, liste sözlüğü, kimlik)]."""
+    out = []
+    if os.path.isdir(klasor):
+        for d in sorted(os.listdir(klasor)):
+            y = os.path.join(klasor, d, 'liste.json')
+            if os.path.isfile(y):
+                out.append((d, json.load(open(y)), j0_kimligi(y)))
+    return out
+
+
+def liste_yaz(hedef, X, yeniden=False, onceki=None):
+    """J0 kaydını yazar (pip download'dan sonra; sınamalar da bu üreticiyi kullanır). Döner: kimlik."""
+    dosyalar = {f: sha(os.path.join(hedef, f)) for f in sorted(os.listdir(hedef)) if f != 'liste.json'}
+    yol = os.path.join(hedef, 'liste.json')
+    with open(yol, 'w') as f:
+        json.dump(dict(X=X, python=_platform.python_version(), utc=simdi(), dosyalar=dosyalar,
+                       tekerlek_ozeti=tekerlek_ozeti(dosyalar), yeniden=bool(yeniden), onceki_j0=onceki, surum=SURUM),
+                  f, indent=1)
+    return j0_kimligi(yol)
+
+
+def j0_hedefi(klasor, X, yeniden):
+    """Hedef klasör adı (§24.90). Döner: (ad, onceki_j0 ya da None)."""
+    var_ = onceki_j0lar(klasor)
+    if not yeniden:
+        if os.path.exists(os.path.join(klasor, f'jax_{X}')):
+            raise Dur(f'{klasor}/jax_{X} var: J0 bir kez yapılır, üzerine yazılmaz (yeniden tabanlamada --yeniden)')
+        return f'jax_{X}', None
+    if not var_:
+        raise Dur('--yeniden: klasörde önceki J0 yok (yeniden tabanlama ancak bir J0\'dan sonra)')
+    if any(L.get('yeniden') for _, L, _ in var_):
+        raise Dur('ikinci yeniden tabanlama yok: bütün T koşuları ve zincir durur; karar kullanıcının (§24.81 C (iii))')
+    ilk = [(d, L, k) for d, L, k in var_ if not L.get('yeniden')]
+    if len(ilk) != 1:
+        raise Dur(f'önceki J0 tek değil: {[d for d, _, _ in ilk]}')
+    ad = f'jax_{X}' if not os.path.exists(os.path.join(klasor, f'jax_{X}')) else f'jax_{X}_t2'
+    if os.path.exists(os.path.join(klasor, ad)):
+        raise Dur(f'{ad} var')
+    return ad, dict(klasor=ilk[0][0], kimlik=ilk[0][2], X=ilk[0][1]['X'])
+
+
 def tekerlek(a):
     import jax
     X = a.jax or jax.__version__
-    hedef = os.path.join(a.klasor, f'jax_{X}')
-    if os.path.exists(hedef):
-        raise Dur(f'{hedef} var: J0 bir kez yapılır, üzerine yazılmaz')
+    ad, onceki = j0_hedefi(a.klasor, X, a.yeniden)
+    hedef = os.path.join(a.klasor, ad)
     os.makedirs(hedef)
     r = subprocess.run([sys.executable, '-m', 'pip', 'download', f'jax[cuda12]=={X}', '-d', hedef], capture_output=True, text=True)
     if r.returncode != 0:
         raise Dur(f'pip download başarısız: {r.stderr[-500:]}')
-    liste = {f: sha(os.path.join(hedef, f)) for f in sorted(os.listdir(hedef))}
-    with open(os.path.join(hedef, 'liste.json'), 'w') as f:
-        json.dump(dict(X=X, python=_platform.python_version(), utc=simdi(), dosyalar=liste), f, indent=1)
-    print(f'J0: {len(liste)} tekerlek, jax {X}, Python {_platform.python_version()} -> {hedef}')
+    k = liste_yaz(hedef, X, a.yeniden, onceki)
+    n = len(os.listdir(hedef)) - 1
+    print(f'J0: {n} tekerlek, jax {X}, Python {_platform.python_version()} -> {hedef}; J0 klasörü {ad}, kimlik {k}'
+          + (f"; yeniden tabanlama, önceki {onceki['klasor']} ({onceki['kimlik']})" if onceki else ''))
     return 0
 
 
@@ -97,7 +162,7 @@ def liste_denetimi(hedef):
     if not os.path.exists(yol):
         raise Dur(f'liste.json yok: {hedef}')
     L = json.load(open(yol))
-    for k in ('X', 'python', 'dosyalar'):
+    for k in ZORUNLU_LISTE:
         if k not in L:
             raise Dur(f'liste.json alanı eksik: {k}')
     var_ = sorted(f for f in os.listdir(hedef) if f != 'liste.json')
@@ -110,16 +175,23 @@ def liste_denetimi(hedef):
     return L
 
 
+def j0_klasoru(a):
+    return os.path.join(a.klasor, a.j0ad or f'jax_{a.jax}')
+
+
 def kur(a):
-    hedef = os.path.join(a.klasor, f'jax_{a.jax}')
+    hedef = j0_klasoru(a)
     L = liste_denetimi(hedef)
+    if L['X'] != a.jax:
+        raise Dur(f"liste.json X {L['X']} ≠ --jax {a.jax}")
     if L['python'].rsplit('.', 1)[0] != _platform.python_version().rsplit('.', 1)[0]:
         raise Dur(f"Python {_platform.python_version()} ≠ J0'ın {L['python']} (tekerlekler kurulmaz; güvenli yön)")
     r = subprocess.run([sys.executable, '-m', 'pip', 'install', '--no-index', '--find-links', hedef, f'jax[cuda12]=={a.jax}'],
                        capture_output=True, text=True)
     if r.returncode != 0:
         raise Dur(f'kurulum başarısız: {r.stderr[-500:]}')
-    print(f'kuruldu: jax {a.jax} ({len(L["dosyalar"])} tekerlek, özetler aynı). Çalışma zamanını yeniden başlatın, sonra J1.')
+    print(f'kuruldu: jax {a.jax} ({len(L["dosyalar"])} tekerlek, özetler aynı; J0 {os.path.basename(hedef)}, kimlik '
+          f'{j0_kimligi(os.path.join(hedef, "liste.json"))}). Çalışma zamanını yeniden başlatın, sonra J1.')
     return 0
 
 
@@ -152,15 +224,21 @@ def denetle(a):
         if DET_BAYRAK not in str(o['xla_flags']).split():
             h.append(f"XLA_FLAGS {o['xla_flags']!r}")
         try:
-            liste_denetimi(os.path.join(a.klasor, f'jax_{a.jax}'))
+            L = liste_denetimi(j0_klasoru(a))
+            if L['X'] != a.jax:
+                h.append(f"liste.json X {L['X']} ≠ --jax {a.jax}")
+            k['j0_klasor'] = os.path.basename(j0_klasoru(a))
+            k['j0_kimligi'] = j0_kimligi(os.path.join(j0_klasoru(a), 'liste.json'))
         except Dur as e:
             h.append(str(e))
+    k.setdefault('j0_klasor', None); k.setdefault('j0_kimligi', None)
     k['hatalar'] = h; k['gecti'] = not h
     os.makedirs(a.cikti, exist_ok=True)
     with open(os.path.join(a.cikti, f'j1_{utc_ad()}.json'), 'w') as f:
         json.dump(k, f, ensure_ascii=False, indent=1)
     print(f"J1: jax {o['jax']}, jaxlib {o['jaxlib']}, eklenti {o['cuda_eklentisi']}, kart {o['kart']}, sürücü {k['surucu']}, "
           f"CUDA {k['cuda']}, NumPy {o['numpy']}, Python {o['python']}, matmul {o['matmul_hassasiyeti']}")
+    print(f"J1 J0: {k['j0_klasor']} ({k['j0_kimligi']})")
     print('J1 ' + ('GEÇTİ' if not h else 'KALDI: ' + '; '.join(h)))
     return 0 if not h else 2
 
@@ -198,7 +276,18 @@ def _istila_ozeti(klasor):
 ISTILA_ARGV = ['--asama', 'kos', '--nakil', 'kopya', '--kucuk', '--lambdalar', '4', '--E', '2']
 
 
-def izler(tmp):
+def a1_yolu(tmp, gir, kucuk):
+    """§24.90: A1'in ölçüm yolu, olcum_A0B0_T4.py'nin kendisi (alt süreç, bu klasörde; λ = 4; sentetik genom)."""
+    c = os.path.join(tmp, 'a1')
+    r = subprocess.run([sys.executable, 'olcum_A0B0_T4.py', '--asama', 'olc', '--girdi', gir, '--cikti', c,
+                        '--lambdalar', '4'] + (['--kucuk'] if kucuk else []), cwd=_BURA, capture_output=True, text=True)
+    if r.returncode != 0:
+        raise Dur(f'a1_yolu: olcum_A0B0_T4.py başarısız: {(r.stdout + r.stderr)[-400:]}')
+    d = json.load(open(os.path.join(c, 'olcum_lam4.json')))
+    return json_ozeti({k: d[k] for k in ('G_bellekli', 'G_belleksiz', 'G_ozgun')})
+
+
+def izler(tmp, kucuk=False):
     import o6_jax_e as oe, o6_degerC as dc, o6_jax_e_v10 as o10
     import o6_istila as I, tani_T1 as T1, tani_T3 as T3
     K0 = (dc.KISA, dc.TAM, dc.N_KLON); ES0 = dict(dc.ES)
@@ -231,6 +320,8 @@ def izler(tmp):
                                              for k, G in (('bellekli', Gb), ('belleksiz', Gn))})
         finally:
             dc.oe = eski; dc._FN.clear()
+        dc.KISA, dc.TAM, dc.N_KLON = K0
+        out['a1_yolu'] = a1_yolu(tmp, gir, kucuk)
     finally:
         dc.KISA, dc.TAM, dc.N_KLON = K0; dc.ES.clear(); dc.ES.update(ES0)
     if sorted(out) != sorted(YOLLAR):
@@ -242,12 +333,13 @@ def iz(a):
     import kunye_ortak as ko
     o = ko.ortam(); tmp = tempfile.mkdtemp()
     try:
-        z = izler(tmp)
+        z = izler(tmp, a.kucuk)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     os.makedirs(a.cikti, exist_ok=True)
     with open(os.path.join(a.cikti, f'iz_{utc_ad()}.json'), 'w') as f:
-        json.dump(dict(iz=z, ortam=o, kod=kod_ozetleri(), utc=simdi(), surum=SURUM), f, ensure_ascii=False, indent=1)
+        json.dump(dict(iz=z, ortam=o, kod=kod_ozetleri(), kucuk=bool(a.kucuk), utc=simdi(), surum=SURUM), f,
+                  ensure_ascii=False, indent=1)
     for k in YOLLAR:
         print(f'J2 {k}: {z[k][:16]}')
     return 0
@@ -293,6 +385,10 @@ def karsilastir(a):
         eks = [k for k in YOLLAR if k not in d.get('iz', {})]
         if eks:
             raise Dur(f'{os.path.basename(f)}: yol eksik {eks}')
+        if 'kucuk' not in d:
+            raise Dur(f'{os.path.basename(f)}: kucuk alanı yok (sürüm 1 izi)')
+    if len({bool(d['kucuk']) for d in izs}) != 1:
+        raise Dur('iz dosyalarının kucuk alanı karışık (sınama izi ile Colab izi karşılaştırılmaz)')
     fark = {k: sorted({d['iz'][k] for d in izs}) for k in YOLLAR}
     farkli = [k for k, v in fark.items() if len(v) > 1]
     kesik = sorted(glob.glob(os.path.join(a.cikti, 'iz_kesik_*.json')))
@@ -324,13 +420,19 @@ def main(argv=None):
     ap.add_argument('--klasor', help='tekerlek deposu (Drive: tekerlekler/)')
     ap.add_argument('--jax', help='X (J0\'da sabitlenen sürüm)')
     ap.add_argument('--cikti', help='J kayıt klasörü (j1_*, iz_*)')
-    ap.add_argument('--kucuk', action='store_true', help='yalnızca sınama: J1 sürüm ve kart denetimi yapılmaz')
+    ap.add_argument('--kucuk', action='store_true', help='yalnızca sınama: J1 sürüm ve kart denetimi yapılmaz; iz küçük boy')
+    ap.add_argument('--yeniden', action='store_true', help='yalnızca tekerlek: §24.81 C (iii) yeniden tabanlaması (§24.90)')
+    ap.add_argument('--j0ad', default=None, help='kur ve denetle: J0 klasörünün adı (varsayılan jax_<X>; ör. jax_<X>_t2)')
     a = ap.parse_args(argv)
     gerek = dict(tekerlek=('klasor',), kur=('klasor', 'jax'), denetle=('cikti',) + (() if a.kucuk else ('klasor', 'jax')),
                  iz=('cikti',), kesik_basla=('cikti',), kesik_bitir=('cikti',), karsilastir=('cikti',))[a.asama]
     for x in gerek:
         if not getattr(a, x):
             ap.error(f'--{x} gerekli')
+    if a.yeniden and a.asama != 'tekerlek':
+        ap.error('--yeniden yalnızca --asama tekerlek ile')
+    if a.j0ad and a.asama not in ('kur', 'denetle'):
+        ap.error('--j0ad yalnızca kur ve denetle ile')
     try:
         return dict(tekerlek=tekerlek, kur=kur, denetle=denetle, iz=iz, kesik_basla=kesik_basla, kesik_bitir=kesik_bitir,
                     karsilastir=karsilastir)[a.asama](a)
