@@ -1,9 +1,9 @@
 # Ortam sınaması J ve tanı koşuları (A1 tabanı, T1, T3, T2 × 'kopya'): Colab hücreleri (§24.78 A4, §24.79 A5 b, §24.80 B,
-# §24.81, §24.84 G). Yardımcı; veri üretmez. Sürüm 1, 14 Aralık 2026. Çalışma zamanı: T4 GPU. Her bölüm ayrı hücre.
+# §24.81, §24.84 G, §24.85). Yardımcı; veri üretmez. Sürüm 2, 15 Aralık 2026 (A1 ve T3 okuma hücreleri; sürüm 1 `12b12a51549bffe7`). Çalışma zamanı: T4 GPU. Her bölüm ayrı hücre.
 # Önkoşul: Drive'da MyDrive/YZDeney/kod/tani/ içinde KOD dosyaları (depodan; özetleri KOD_LISTESI.md); A0B0 df_lam*.json
 #   MyDrive/YZDeney/sonuclar/es_v3/ içinde.
 # Sıra (§24.80 B, §24.81): J0 (bir kez) → her oturum: K (kurulum) → çalışma zamanını yeniden başlat → B (J1 + J2) →
-#   J3 (üç oturum: aynı gün, ≥ 24 saat, ≥ 72 saat; kesik sınama) → A1 → T1 → T3 → T2 × 'kopya'.
+#   J3 (üç oturum: aynı gün, ≥ 24 saat, ≥ 72 saat; kesik sınama) → A1 → A1o → T1 → T3 → T3o → T2 × 'kopya'.
 # Sınırlar (§24.81 C): J1 ya da J2 geçmeyen oturum kullanılmaz; arka arkaya en çok 3 yeni çalışma zamanı; sonra yeniden
 #   tabanlama (bir kez) ya da karar kullanıcının. Günlükler `tee -a`, başlama zamanlı ad, sonuç klasörünün dışında; hiçbiri silinmez.
 
@@ -39,7 +39,12 @@ BEKLENEN = {
     'tani_T3.py': '540743421e7a15a1',
     'ortam_J.py': '07dbd09d73aa98b2',
     'olcum_A0B0_T4.py': 'ce610a4905b0f14e',
-    'test_o6_e11.py': 'b985401c9323cab8'}   # KOD_LISTESI.md (§24.84)
+    'karsilastir_kart.py': '1418c40ad8896e96',
+    'okuma_A1.py': '417bf3e1484174d7',
+    'o6_onkosul.py': '15c9961d3ddf5dd1',
+    'okuma_T3.py': 'ee71a047dab213fd',
+    'seri_A0B0.py': '2e4ec385bd776204',
+    'test_o6_e11.py': 'b985401c9323cab8'}   # KOD_LISTESI.md (§24.84, §24.85)
 tutmayan = [f for f, h in BEKLENEN.items() if hashlib.sha256(open(f, 'rb').read()).hexdigest()[:16] != h]
 assert BEKLENEN and not tutmayan, f'özet tutmuyor: {tutmayan}'
 def utc(): return datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H%M%SZ')
@@ -63,7 +68,15 @@ assert kos('J', 'J4', f'python ortam_J.py --asama karsilastir --cikti {JK}') == 
 # ---- Hücre A1 (J4 GEÇTİ'den sonra): A0B0 genomlarının jax X ile T4'te yeniden ölçümü (§24.78 A1; T1'in referansı, §24.80 B)
 A1 = f'{KOK}/sonuclar/A0B0_T4_jax{X}'
 assert kos('A1', 'olcum', f'python olcum_A0B0_T4.py --asama olc --girdi {GIRDI} --cikti {A1}') == 0
-# Okuma (§24.78 A2) ayrı hücrede, karar kullanıcının; ekrana sayı yazılmaz.
+# Okuma (§24.78 A2) Hücre A1o'da.
+
+# ---- Hücre A1o (A1'den hemen sonra, aynı oturum; §24.78 A2 kuralı, §24.85 B). Taban her durumda yeni ölçüm; karar
+# yalnızca raporlanır. A0B0 açık veri (körlük yok). DUR bütünlüktür (§24.81 E): T1'e geçilmez, neden kaydı ve yeni sürüm.
+import json
+A1 = f'{KOK}/sonuclar/A0B0_T4_jax{X}'; A1T = f'{KOK}/sonuclar/A0B0_T4'   # A1T: 13 Aralık T4 ölçümü (§24.72)
+assert kos('A1', 'oku', f'python okuma_A1.py --taban {A1T} --yeni {A1} --girdi {GIRDI} --jax {X}') == 0, 'A1 okuması DUR'
+s = json.load(open(f'{A1}/okuma_A1.json')); print('karar:', s['karar']); print(s['ileti'])
+# 'fark_var': §24.65 B karşılığı zincir tasarım kaydına (yeni bölüm); T1, T3, T2 × 'kopya' yine A0B0 genomlarıyla sürer.
 
 # ---- Hücre T1 (A1'den sonra): ölçüm ve referans denetimi (§24.79 B, §24.81 B). Ekrana sayı yazmaz.
 T1 = f'{KOK}/sonuclar/T1'
@@ -80,9 +93,20 @@ kos('T1', 'oku', f'python tani_T1.py --asama oku --cikti {T1} --girdi {GIRDI}')
 # ---- Hücre T3 (T1'den sonra; okuma kuralı veriden önce yazıldıktan sonra). Önce --hiz, kestirim yeni bölüme (§24.81 A3).
 T3 = f'{KOK}/sonuclar/T3'
 kos('T3', 'hiz', f'python tani_T3.py --hiz --girdi {GIRDI}')
-ONAY_T3 = False     # kestirim ve T3 okuma kuralı yazıldıktan sonra
+ONAY_T3 = False     # kestirim yeni bölüme yazıldıktan sonra (okuma kuralı §24.85 A'da)
 assert ONAY_T3
 assert kos('T3', 'olc', f'python tani_T3.py --asama olc --girdi {GIRDI} --cikti {T3} --gunluk {GUN}/T3') == 0
+
+# ---- Hücre T3o (T3 ölçümü bittikten sonra; okuma §24.85 A; kullanıcı onayıyla). Önce karar (okuma_T3.py), sonra betimsel
+# seri özetleri (iki kol ve A0B0; tür (2) karşılaştırması 'çalıştırma ortamı farkı'). DUR bütünlüktür (§24.81 E).
+T3 = f'{KOK}/sonuclar/T3'
+ONAY_T3_OKU = False
+assert ONAY_T3_OKU
+assert kos('T3', 'oku', f'python okuma_T3.py --cikti {T3} --girdi {GIRDI} --a0b0 {GIRDI}') == 0, 'T3 okuması DUR'
+assert kos('T3', 'ayir', f'python tani_T3.py --asama ayir --cikti {T3}') == 0
+for kol in ('kopya', 'yok'):
+    kos('T3', f'seri_{kol}', f'python seri_A0B0.py {T3}/ayrik/{kol}')
+kos('T3', 'seri_A0B0', f'python seri_A0B0.py {GIRDI}')   # A0B0 rekabeti (betimsel; es_v3'te rekabet_lam*.json)
 
 # ---- Hücre T2k (T3'ten sonra): T2 × 'kopya'. Önce --hiz; λ kümesi kararı yeni bölüme (§24.81 A4). Parça başına bütçe:
 # BUTCE denge; her parça yeni bir oturumda Hücre K ve B'den sonra (en çok 6 parça, ≤ 20 birim; o6_istila.py durdurur).
