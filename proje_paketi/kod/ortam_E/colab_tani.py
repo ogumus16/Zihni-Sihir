@@ -1,5 +1,5 @@
 # Ortam sınaması J ve tanı koşuları (A1 tabanı, T1, T3, T2 × 'kopya'): Colab hücreleri (§24.78 A4, §24.79 A5 b, §24.80 B,
-# §24.81, §24.84 G, §24.85). Yardımcı; veri üretmez. Sürüm 2, 15 Aralık 2026 (A1 ve T3 okuma hücreleri; sürüm 1 `12b12a51549bffe7`). Çalışma zamanı: T4 GPU. Her bölüm ayrı hücre.
+# §24.81, §24.84 G, §24.85, §24.87). Yardımcı; veri üretmez. Sürüm 3, 15 Aralık 2026 (tani_T1.py sürüm 3, Hücre T1y; sürüm 2 `11141d08fa60ac2a`, sürüm 1 `12b12a51549bffe7`). Çalışma zamanı: T4 GPU. Her bölüm ayrı hücre.
 # Önkoşul: Drive'da MyDrive/YZDeney/kod/tani/ içinde KOD dosyaları (depodan; özetleri KOD_LISTESI.md); A0B0 df_lam*.json
 #   MyDrive/YZDeney/sonuclar/es_v3/ içinde.
 # Sıra (§24.80 B, §24.81): J0 (bir kez) → her oturum: K (kurulum) → çalışma zamanını yeniden başlat → B (J1 + J2) →
@@ -35,7 +35,7 @@ BEKLENEN = {
     'o6_kademe1.py': '1cbec5d3da7f0aa3',
     'kunye_ortak.py': '5772753bcb2cde50',
     'o6_istila.py': 'e6c9e420e9b48b05',
-    'tani_T1.py': 'bfc6145c35625ae4',
+    'tani_T1.py': '1c1946e277513e64',
     'tani_T3.py': '540743421e7a15a1',
     'ortam_J.py': '07dbd09d73aa98b2',
     'olcum_A0B0_T4.py': 'ce610a4905b0f14e',
@@ -44,7 +44,7 @@ BEKLENEN = {
     'o6_onkosul.py': '15c9961d3ddf5dd1',
     'okuma_T3.py': 'ee71a047dab213fd',
     'seri_A0B0.py': '2e4ec385bd776204',
-    'test_o6_e11.py': 'b985401c9323cab8'}   # KOD_LISTESI.md (§24.84, §24.85)
+    'test_o6_e11.py': 'b985401c9323cab8'}   # KOD_LISTESI.md (§24.84, §24.85, §24.87)
 tutmayan = [f for f, h in BEKLENEN.items() if hashlib.sha256(open(f, 'rb').read()).hexdigest()[:16] != h]
 assert BEKLENEN and not tutmayan, f'özet tutmuyor: {tutmayan}'
 def utc(): return datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H%M%SZ')
@@ -85,6 +85,15 @@ k = kos('T1', 'referans', f'python tani_T1.py --asama referans --cikti {T1} --re
 print('referans çıkış kodu', k, '(2 ise t1_referans.json: DUR_B3 -> Hücre T1b, bir kez; kunye_farkli -> T1 okunmaz)')
 # ---- Hücre T1b (yalnızca DUR_B3'te, bir kez; §24.81 B)
 # kos('T1', 'ayrim', f'python tani_T1.py --asama ayrim --cikti {T1} --referans {A1} --girdi {GIRDI}')
+# ---- Hücre T1y (yalnızca §24.81 B (a1) ayrım kararı ortam_farki → J4 'iz değişti' → §24.81 C (iii) yeniden tabanlama
+# dalında; bir kez; §24.87). Önce yeni J0 (X'), J3 baştan, A1 ve A1o X' ile (Hücre J0, K, B, J3a/b, A1, A1o; X değişkeni
+# artık X'). T1 X ile yarım sayılır (dosyaları silinmez); X' ile yeni klasörde baştan, §24.81 C (ii)'nin sayacına girmez.
+# Ayrım sayacı X' klasöründe yeniden başlar; ikinci yeniden tabanlama yok (tani_T1.py durdurur; karar kullanıcının).
+# kos('T1', 'yarim', f'python tani_T1.py --asama yarim --cikti {T1} --jax_yeni {X}')
+# T1 = f'{KOK}/sonuclar/T1_jax{X}'
+# kos('T1', 'olc', f'python tani_T1.py --asama olc --girdi {GIRDI} --cikti {T1} --onceki {KOK}/sonuclar/T1 --gunluk {GUN}/T1')
+# kos('T1', 'referans', f'python tani_T1.py --asama referans --cikti {T1} --referans {A1}')
+# Sonra DUR_B3'te Hücre T1b, okuma Hücre T1c; ikisi de T1 = T1_jax{X'} ile.
 # ---- Hücre T1c (okuma, §24.83; kullanıcı onayıyla)
 ONAY_T1_OKU = False
 assert ONAY_T1_OKU
