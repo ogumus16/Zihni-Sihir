@@ -1,42 +1,56 @@
 """
 Ö6 – 1b-bellek, tanı T1: bölünme benzetiminde kalan hücrenin sıfırlanması (§24.35 T1; tasarım §24.46 D; denetim §24.69 B1;
-kayıt §24.79). Sürüm 1, 14 Aralık 2026. Birincil veri üretmez (tanı; betimsel). o6_jax_e.py sürüm 11'i ve o6_degerC.py
-sürüm 6'yı DEĞİŞTİRMEDEN kullanır.
+kayıt §24.79 B; A1–A4 ve B3 dalı §24.80 A, §24.81 B, §24.84; okuma kuralı §24.83). Sürüm 2, 14 Aralık 2026.
+Birincil veri üretmez (tanı; betimsel). o6_jax_e.py sürüm 11'i, o6_jax_e_v10.py'yi ve o6_degerC.py sürüm 6'yı DEĞİŞTİRMEDEN
+kullanır.
+
+Sürüm 2'de değişenler (§24.84 B):
+  * A2: referans dosyası olmayan λ, eksik t1 dosyası, boş klasör, eksik zorunlu alan, eksik künye alanı → DUR (sürüm 1
+    sessizce geçiyordu). Zorunlu alanlar dosya türü ve sürümü başına (ZORUNLU_T1, ZORUNLU_REF).
+  * Künye: sürüm 1 alanları + `ortam` (kunye_ortak.ORTAK_ADLAR; CUDA eklentisi sürümü dahil). Referansla karşılaştırma
+    kunye_ortak.karsilastir ile (aile 'ortak' ↔ 'olcum'; `aygit` alanının iki anlamı, D-015 m. 6 (c)).
+  * B3 kararı t1_referans.json'a yazılır: birebir / kunye_farkli / DUR_B3. DUR_B3 dalı: --asama ayrim (§24.81 B; bir kez;
+    eşik 1e-4).
+  * --asama oku: §24.83'ün okuma kuralı.
 
 Ölçüm (--asama olc)
-  * Her λ'da df_lam<λ>.json'dan yalnızca üç genom (G_bellekli_genom, G_belleksiz_genom, G_ozgun_bellekli_genom) okunur.
-  * Standart sınama: o6_degerC.tam_kazanc (BAG_TOHUM 780–791, TAM = 3000 adım, N_KLON = 100, üreme yok, bölünme benzetimi
-    açık; params_1b). Motor bayrakları: ic_gurultu None, yavru_durum None, say_duzelt kapalı; benzetim_sifirla üç kipte:
-      'yok'  (None; sürüm 10 ile birebir olmalı: A0B0 T4 ölçümüyle denetim, --referans),
-      'hep'  (§24.35'in T1'i), 'yari' (½ olasılıkla; R19-6).
-  * Her λ ayrı dosyaya yazılır (t1_lam<λ>.json); var olan λ atlanır (kayıt noktası). Ekrana sonuç sayısı yazılmaz.
-Denetim (§24.69 B1; ölçümden önce, her λ ve her kipte)
-  * Ayar: p['bolunme_benzetimi'] açık, yavru_durum None (aksi hâlde benzetim_sifirla sessizce etkisiz ya da hatalı).
-  * Etkinlik: ölçümün derlenmiş işleviyle (o6_degerC._fn: cached_engine(no_repro=True)) bellekli genom, ilk tohum, TAM adım:
-    (a) 'yok' kipinde ayrılan enerji (shed) > 0 (bölünme benzetimi çalıştı; yalnızca no_repro ve bolunme_benzetimi ile olur);
-    (b) canlı sayısı hiçbir zaman N_KLON'u aşmaz (üreme yok);
-    (c) 'hep' ve 'yari' kiplerinde son enerji dizisi 'yok'unkinden farklı (bayrak etkili).
-    Biri tutmazsa durur.
-Ortam (§24.79 A): --kucuk olmadan yalnızca ekran kartında, 'Tesla T4' ve XLA_FLAGS deterministik ise koşar.
-Künye: kod özetleri, girdi özeti, kart (device_kind), platform, jax/jaxlib, XLA_FLAGS, matmul hassasiyeti, Python, argv,
-λ ham dizgesi ve kanonik değeri, TOPLU, TAM, N_KLON, tohumlar, başlama ve bitiş zamanı (UTC).
---referans KLASOR: 'yok' kipinin G'lerini A0B0 T4 ölçümünün (olcum_lam<λ>.json) G'leriyle karşılaştırır; t1_referans.json'a
-yazar; ekrana yalnızca birebir mi ve künyelerin aynı olup olmadığı yazılır (§24.79 B3).
+  * Her λ'da df_lam<λ>.json'dan yalnızca üç genom okunur. Standart sınama o6_degerC.tam_kazanc (BAG_TOHUM 780–791,
+    TAM = 3000, N_KLON = 100, üreme yok, bölünme benzetimi açık). Motor bayrakları: ic_gurultu None, yavru_durum None,
+    say_duzelt kapalı; benzetim_sifirla üç kipte: 'yok' (None), 'hep', 'yari'.
+  * Her λ ayrı dosya (t1_lam<λ>.json); var olan λ atlanır. Ekrana sonuç sayısı yazılmaz.
+Denetim (§24.69 B1; ölçümden önce, her λ'da): bölünme benzetimi açık, yavru_durum None; derlenmiş işlevle 'yok'ta shed > 0,
+  canlı sayısı ≤ N_KLON, 'hep' ve 'yari' son enerjisi 'yok'tan farklı. Biri tutmazsa durur.
+Ortam (§24.79 A): --kucuk olmadan yalnızca 'gpu', 'Tesla T4' ve XLA_FLAGS deterministik.
+Çıkış kodu: 0 geçti / okunabilir; 2 DUR ya da "T1 okunmaz".
 """
 import argparse, datetime, hashlib, json, os, platform as _platform, sys, time
 import numpy as np
 
-SURUM = 1
-BEKLENEN = {'o6_jax_e.py': 'b9907bbd15b17ebc', 'o6_degerC.py': '3e72c2be3898b961', 'o6_kademe1.py': '1cbec5d3da7f0aa3'}
+SURUM = 2
+BEKLENEN = {'o6_jax_e.py': 'b9907bbd15b17ebc', 'o6_degerC.py': '3e72c2be3898b961', 'o6_kademe1.py': '1cbec5d3da7f0aa3',
+            'kunye_ortak.py': '5772753bcb2cde50'}
+BEKLENEN_V10 = {'o6_jax_e_v10.py': 'feddeaec49eec69c'}                   # yalnızca --asama ayrim
+REF_KOD = {'olcum_A0B0_T4.py': 'ce610a4905b0f14e', 'o6_jax_e_v10.py': 'feddeaec49eec69c'}   # referansın künyesinde olmalı
 GENOMLAR = ('G_bellekli_genom', 'G_belleksiz_genom', 'G_ozgun_bellekli_genom')
 OLCU = {'G_bellekli_genom': 'G_bellekli', 'G_belleksiz_genom': 'G_belleksiz', 'G_ozgun_bellekli_genom': 'G_ozgun'}
 KIPLER = {'yok': None, 'hep': 'hep', 'yari': 'yari'}
 LAMBDALAR = (1 / 1024, 1 / 256, 1 / 64, 1 / 16, 1 / 4, 1.0, 4.0)      # o6_degerC.LAMBDALAR (sınanır)
+KILITLI = (1 / 256, 4.0)                                                # §24.35, §24.83 C1
 LAM_TOLERANS = 1e-5
 KART = 'Tesla T4'
 DET_BAYRAK = '--xla_gpu_deterministic_ops=true'
-KUNYE_KARSILASTIR = ('jax', 'device_kind', 'xla_flags')                 # referansla birebirlik için aynı olmalı (§24.79 B3)
+KUNYE_KARSILASTIR = ('jax', 'kart', 'xla_flags')                        # ortak adlar (kunye_ortak); §24.79 B3
+ZORUNLU_T1 = ('yok', 'hep', 'yari', 'kunye', 'lam', 'girdi_ozet', 'denetim')          # t1_lam*.json, sürüm 2
+ZORUNLU_KUNYE_T1 = ('surum', 'kod', 'ortam', 'kucuk', 'tohumlar', 'TAM', 'N_KLON', 'TOPLU')
+ZORUNLU_REF = ('G_bellekli', 'G_belleksiz', 'G_ozgun', 'kunye', 'girdi_ozet', 'lam')  # olcum_lam*.json (ce610a…)
+ESIK_B3 = 1e-4                                                          # §24.81 B (kullanıcı kararı)
+EPS = 0.05                                                              # §24.64 F, §24.83 C2
+T90 = 1.7958848187040433                                                # t(0,95; 11)
 _GUNLUK = None
+
+
+class Dur(Exception):
+    pass
 
 
 def ozet(yol):
@@ -66,16 +80,28 @@ def eslem(x):
     return es[0]
 
 
-def ortam_denetimi(k, kucuk):
+def yukle(yol):
+    with open(yol) as f:
+        return json.load(f)
+
+
+def zorunlu(d, alanlar, ad):
+    eksik = [a for a in alanlar if a not in d]
+    if eksik:
+        raise Dur(f'{ad}: zorunlu alan eksik {eksik}')
+
+
+def ortam_denetimi(o, kucuk):
+    """o: ortak adlı ortam sözlüğü (kunye_ortak.ortam())."""
     if kucuk:
         return []
     h = []
-    if k['aygit'] != 'gpu':
-        h.append(f"platform {k['aygit']!r}")
-    if k['device_kind'] != KART:
-        h.append(f"kart {k['device_kind']!r} (beklenen {KART!r})")
-    if DET_BAYRAK not in k['xla_flags'].split():
-        h.append(f"XLA_FLAGS {k['xla_flags']!r} ({DET_BAYRAK} yok)")
+    if o.get('platform') != 'gpu':
+        h.append(f"platform {o.get('platform')!r}")
+    if o.get('kart') != KART:
+        h.append(f"kart {o.get('kart')!r} (beklenen {KART!r})")
+    if DET_BAYRAK not in str(o.get('xla_flags', '')).split():
+        h.append(f"XLA_FLAGS {o.get('xla_flags')!r} ({DET_BAYRAK} yok)")
     return h
 
 
@@ -85,7 +111,7 @@ def ayar(dc, lam, kucuk, kip):
 
 
 def ayar_denetimi(p):
-    """§24.69 B1, statik yarı: benzetim_sifirla yalnızca bölünme benzetimi açıkken ve yavru_durum None iken etkili."""
+    """§24.69 B1, statik yarı."""
     h = []
     if not p.get('bolunme_benzetimi', False):
         h.append('bolunme_benzetimi kapalı (benzetim_sifirla sessizce etkisiz kalır)')
@@ -95,8 +121,7 @@ def ayar_denetimi(p):
 
 
 def etkinlik(dc, oe, p, G, tohum):
-    """Ölçümün derlenmiş işleviyle (dc._fn → cached_engine(no_repro=True)) tek tohum, TAM adım. Döner: (shed, en çok canlı,
-    son E). TOPLU'ya doldurulur (ölçümle aynı derleme)."""
+    """Ölçümün derlenmiş işleviyle tek tohum, TAM adım. Döner: (shed, en çok canlı, son E)."""
     q = dict(p, nmax=dc.NMAX_TEST, condition='0'); f = dc._fn(q, dc.TAM)
     pos = oe.test_pos(q, tohum, dc.N_KLON) if q.get('test_baslangic') == 'karisik' else None
     s = oe.init_state(q, tohum, G_init=np.repeat(np.asarray(G, np.float32)[None], dc.N_KLON, 0), pos_init=pos)
@@ -123,60 +148,86 @@ def etkinlik_denetimi(dc, oe, lam, kucuk, G, tohum):
 
 
 def df_dosyalari(girdi):
+    if not girdi or not os.path.isdir(girdi):
+        raise Dur(f'girdi klasörü yok: {girdi!r}')
     out = {}
     for f in sorted(os.listdir(girdi)):
         if f.startswith('df_lam') and f.endswith('.json'):
             out[eslem(float(f[len('df_lam'):-len('.json')]))] = os.path.join(girdi, f)
+    if not out:
+        raise Dur(f'girdi klasöründe df_lam*.json yok: {girdi}')
     return out
+
+
+def kod_denetimi(d, beklenen):
+    for f, h in beklenen.items():
+        yol = os.path.join(d, f)
+        if not os.path.exists(yol):
+            raise Dur(f'{f} yok')
+        if ozet(yol) != h:
+            raise Dur(f'{f} özeti {ozet(yol)}, beklenen {h}')
 
 
 def kunye_kur(dc, a, argv):
     import jax, jaxlib
+    import kunye_ortak as ko
     dev = jax.devices()[0]
     d = os.path.dirname(os.path.abspath(__file__))
     return dict(tani='T1', surum=SURUM, motor_surumu=11, jax=jax.__version__,
                 jaxlib=getattr(jaxlib, '__version__', None), numpy=np.__version__, python=_platform.python_version(),
                 aygit=dev.platform, device_kind=getattr(dev, 'device_kind', '?'), xla_flags=os.environ.get('XLA_FLAGS', ''),
-                matmul_hassasiyeti=str(jax.config.jax_default_matmul_precision),
+                matmul_hassasiyeti=str(jax.config.jax_default_matmul_precision), ortam=ko.ortam(),
                 kod={f: ozet(os.path.join(d, f)) for f in BEKLENEN} | {'tani_T1.py': ozet(os.path.abspath(__file__))},
                 argv=list(argv), TAM=dc.TAM, N_KLON=dc.N_KLON, TOPLU=dc.TOPLU, tohumlar=list(dc.BAG_TOHUM),
                 kipler=dict(KIPLER), kucuk=bool(a.kucuk), baslama_utc=simdi())
 
 
-# ------------------------------------------------------------------ ölçüm
-def olc(a, argv):
+def _yukle_motor(a):
     d = os.path.dirname(os.path.abspath(__file__))
-    for f, h in BEKLENEN.items():
-        if ozet(os.path.join(d, f)) != h:
-            sys.exit(f'DUR: {f} özeti {ozet(os.path.join(d, f))}, beklenen {h}')
+    kod_denetimi(d, BEKLENEN)
     import o6_jax_e as oe
     import o6_degerC as dc
     if dc.LAMBDALAR != LAMBDALAR:
-        sys.exit('DUR: o6_degerC.LAMBDALAR beklenen yedi λ değil')
+        raise Dur('o6_degerC.LAMBDALAR beklenen yedi λ değil')
     if a.kucuk:
         dc.KISA, dc.TAM, dc.N_KLON = 60, 120, 30
+    return d, oe, dc
+
+
+# ------------------------------------------------------------------ ölçüm
+def olc(a, argv):
+    d, oe, dc = _yukle_motor(a)
     kunye = kunye_kur(dc, a, argv)
-    h = ortam_denetimi(kunye, a.kucuk)
+    h = ortam_denetimi(kunye['ortam'], a.kucuk)
     if h:
-        sys.exit('DUR: ortam denetimi geçmedi (§24.79 A): ' + '; '.join(h))
-    satir(f"jax {kunye['jax']}, jaxlib {kunye['jaxlib']}, kart {kunye['device_kind']} ({kunye['aygit']}), "
-          f"XLA_FLAGS '{kunye['xla_flags']}', kod {kunye['kod']}")
+        raise Dur('ortam denetimi geçmedi (§24.79 A): ' + '; '.join(h))
+    o = kunye['ortam']
+    satir(f"jax {o['jax']}, jaxlib {o['jaxlib']}, kart {o['kart']} ({o['platform']}), XLA_FLAGS '{o['xla_flags']}', "
+          f"kod {kunye['kod']}")
     os.makedirs(a.cikti, exist_ok=True)
     dosyalar = df_dosyalari(a.girdi)
-    lams = [(eslem(float(x)), x) for x in a.lambdalar.split(',')] if a.lambdalar else [(L, None) for L in sorted(dosyalar)]
+    if a.lambdalar:
+        lams = [(eslem(float(x)), x) for x in a.lambdalar.split(',')]
+    else:
+        if not a.kucuk and sorted(dosyalar) != sorted(LAMBDALAR):
+            raise Dur(f'girdide yedi λ yok: {[et(x) for x in sorted(dosyalar)]}')
+        lams = [(L, None) for L in sorted(dosyalar)]
+    eksik = [et(L) for L, _ in lams if L not in dosyalar]
+    if eksik:
+        raise Dur(f'df_lam dosyası yok: {eksik}')
     t0 = time.time()
     for lam, dizge in lams:
         hedef = os.path.join(a.cikti, f't1_{et(lam)}.json')
         if os.path.exists(hedef):
             satir(f'[{et(lam)}] var, atlandı'); continue
-        with open(dosyalar[lam]) as f:
-            dd = json.load(f)
+        dd = yukle(dosyalar[lam])
+        zorunlu(dd, GENOMLAR, os.path.basename(dosyalar[lam]))
         genom = {k: np.asarray(dd[k], np.float32) for k in GENOMLAR}   # yalnızca genomlar okunur
         del dd
         hatalar = [x for kip in KIPLER for x in ayar_denetimi(ayar(dc, lam, a.kucuk, kip)) if kip != 'yok']
         hatalar += etkinlik_denetimi(dc, oe, lam, a.kucuk, genom['G_bellekli_genom'], dc.BAG_TOHUM[0])
         if hatalar:
-            sys.exit(f'DUR [{et(lam)}]: T1 denetimi (§24.69 B1): ' + '; '.join(hatalar))
+            raise Dur(f'[{et(lam)}] T1 denetimi (§24.69 B1): ' + '; '.join(hatalar))
         satir(f'[{et(lam)}] denetim geçti (bölünme benzetimi çalışıyor, üreme yok, benzetim_sifirla etkili)')
         sonuc = {kip: {OLCU[k]: dc.tam_kazanc(ayar(dc, lam, a.kucuk, kip), genom[k], dc.BAG_TOHUM).tolist()
                        for k in GENOMLAR} for kip in KIPLER}
@@ -188,40 +239,262 @@ def olc(a, argv):
         os.replace(tmp, hedef)
         satir(f'[{et(lam)}] bitti ({(time.time() - t0) / 60:.1f} dk)')   # sayı yazılmaz (körlük)
     satir('bitti')
+    return 0
 
 
-# ------------------------------------------------------------------ referansla birebirlik ('yok' kipi; §24.79 B3)
+# ------------------------------------------------------------------ t1 dosyaları (A2)
+def t1_dosyalari(cikti, kucuk):
+    """{λ: t1 sözlüğü}. Boş klasör, eksik λ (yedi λ; --kucuk dışında), eksik alan → Dur."""
+    if not os.path.isdir(cikti):
+        raise Dur(f't1 klasörü yok: {cikti}')
+    out = {}
+    for f in sorted(os.listdir(cikti)):
+        if f.startswith('t1_lam') and f.endswith('.json'):
+            t1 = yukle(os.path.join(cikti, f))
+            zorunlu(t1, ZORUNLU_T1, f)
+            zorunlu(t1['kunye'], ZORUNLU_KUNYE_T1, f + ' künye')
+            if t1['kunye']['surum'] != SURUM:
+                raise Dur(f"{f}: tani_T1 sürümü {t1['kunye']['surum']} (beklenen {SURUM})")
+            if t1['denetim'] != 'gecti':
+                raise Dur(f'{f}: denetim {t1["denetim"]!r}')
+            if bool(t1['kunye']['kucuk']) != bool(kucuk):
+                raise Dur(f'{f}: kucuk={t1["kunye"]["kucuk"]} (bu çağrı {kucuk})')
+            for kip in KIPLER:
+                zorunlu(t1[kip], tuple(OLCU.values()), f'{f} {kip}')
+            out[eslem(float(t1['lam']))] = t1
+    if not out:
+        raise Dur(f't1 klasöründe t1_lam*.json yok: {cikti}')
+    if not kucuk and sorted(out) != sorted(LAMBDALAR):
+        raise Dur(f'yedi λ yok: {[et(x) for x in sorted(out)]}')
+    return out
+
+
+# ------------------------------------------------------------------ referansla birebirlik (§24.79 B3; §24.81 B)
 def referans(a):
-    sonuc, kunyeler = {}, set()
-    for f in sorted(os.listdir(a.cikti)):
-        if not (f.startswith('t1_lam') and f.endswith('.json')):
-            continue
-        with open(os.path.join(a.cikti, f)) as fh:
-            t1 = json.load(fh)
-        lam = t1['lam']; yr = os.path.join(a.referans, f'olcum_{et(lam)}.json')
+    import kunye_ortak as ko
+    t1s = t1_dosyalari(a.cikti, a.kucuk)
+    if not a.referans or not os.path.isdir(a.referans):
+        raise Dur(f'referans klasörü yok: {a.referans!r}')
+    sonuc, kararlar = {}, []
+    for lam, t1 in sorted(t1s.items()):
+        yr = os.path.join(a.referans, f'olcum_{et(lam)}.json')
         if not os.path.exists(yr):
-            sonuc[et(lam)] = dict(referans='yok'); continue
-        with open(yr) as fh:
-            r = json.load(fh)
+            raise Dur(f'{et(lam)}: referans dosyası yok ({yr})')
+        r = yukle(yr)
+        zorunlu(r, ZORUNLU_REF, os.path.basename(yr))
+        rk = r['kunye'].get('kod') or {}
+        yanlis = {f: rk.get(f) for f, h in REF_KOD.items() if rk.get(f) != h}
+        if yanlis:
+            raise Dur(f'{et(lam)}: referansın kodu beklenen değil {yanlis} (olcum_A0B0_T4.py, sürüm 10)')
+        if bool(r['kunye'].get('kucuk')) != bool(t1['kunye']['kucuk']):
+            raise Dur(f'{et(lam)}: referans ve t1 kucuk alanı farklı')
         if r['girdi_ozet'] != t1['girdi_ozet']:
-            sys.exit(f'DUR: {et(lam)} girdi özeti referanstan farklı')
-        ayni_kunye = all(t1['kunye'].get(k) == r['kunye'].get(k) for k in KUNYE_KARSILASTIR)
+            raise Dur(f'{et(lam)}: girdi özeti referanstan farklı')
+        try:
+            fark_k = ko.karsilastir(t1['kunye'], 'ortak', r['kunye'], 'olcum', KUNYE_KARSILASTIR)
+        except ko.EksikKunye as e:
+            raise Dur(f'{et(lam)}: {e}')
         bir = {k: bool(np.array_equal(np.asarray(t1['yok'][k], np.float64), np.asarray(r[k], np.float64)))
                for k in OLCU.values()}
-        fark = {k: float(np.max(np.abs(np.asarray(t1['yok'][k], float) - np.asarray(r[k], float)))) for k in OLCU.values()}
-        sonuc[et(lam)] = dict(birebir=bir, en_buyuk_mutlak_fark=fark, kunye_ayni=ayni_kunye,
-                              kunye_t1={k: t1['kunye'].get(k) for k in KUNYE_KARSILASTIR},
-                              kunye_referans={k: r['kunye'].get(k) for k in KUNYE_KARSILASTIR})
-        kunyeler.add(ayni_kunye)
-        satir(f"[{et(lam)}] 'yok' kipi referansla birebir: {all(bir.values())}; künye (jax, kart, XLA_FLAGS) aynı: {ayni_kunye}")
+        fark = {k: float(np.max(np.abs(np.asarray(t1['yok'][k], float) - np.asarray(r[k], float))))
+                for k in OLCU.values()}
+        k_l = 'kunye_farkli' if fark_k else ('birebir' if all(bir.values()) else 'DUR_B3')
+        kararlar.append(k_l)
+        sonuc[et(lam)] = dict(karar=k_l, birebir=bir, en_buyuk_mutlak_fark=fark, kunye_farkli_alanlar=fark_k,
+                              kunye_t1=ko.normal(t1['kunye'], 'ortak'), kunye_referans=ko.normal(r['kunye'], 'olcum'))
+        satir(f"[{et(lam)}] 'yok' kipi referansla birebir: {all(bir.values())}; künye (jax, kart, XLA_FLAGS) aynı: "
+              f"{not fark_k}")
+    karar = 'DUR_B3' if 'DUR_B3' in kararlar else 'kunye_farkli' if 'kunye_farkli' in kararlar else 'birebir'
     with open(os.path.join(a.cikti, 't1_referans.json'), 'w') as f:
-        json.dump(sonuc, f, ensure_ascii=False, indent=1)
-    durum = [v for v in sonuc.values() if 'birebir' in v]
-    bozuk = [k for k, v in sonuc.items() if 'birebir' in v and v['kunye_ayni'] and not all(v['birebir'].values())]
-    if bozuk:
-        satir(f'DUR (§24.79 B3): künyesi aynı olduğu hâlde birebir olmayan λ: {bozuk}; T1 okunmaz, neden aranır')
+        json.dump(dict(karar=karar, tablo=sonuc, utc=simdi(), surum=SURUM), f, ensure_ascii=False, indent=1)
+    if karar == 'DUR_B3':
+        satir(f'DUR (§24.79 B3): künyesi aynı olduğu hâlde birebir olmayan λ: '
+              f'{[k for k, v in sonuc.items() if v["karar"] == "DUR_B3"]}; sonraki adım --asama ayrim (§24.81 B), bir kez')
         return 2
-    satir(f'referans karşılaştırması: {len(durum)} λ; karar §24.79 B3 kuralıyla')
+    if karar == 'kunye_farkli':
+        satir('referansın künyesi (jax, kart, XLA_FLAGS) farklı: T1 okunmaz (§24.83 A1); referans §24.78 A1 ölçümü olmalı')
+        return 2
+    satir(f'referans karşılaştırması: {len(sonuc)} λ birebir')
+    return 0
+
+
+def _df(a, b):
+    """o6_degerC._df / olcum_A0B0_T4.df_tanim ile aynı tanım (R15-1)."""
+    if a > 0:
+        return (a - max(b, 0.0)) / a
+    return float('-inf') if b > 0 else float('nan')
+
+
+def ayrim(a):
+    """§24.81 B (a): aynı oturumda sürüm 10 ↔ referans (a1), sürüm 11 'yok' ↔ t1 (a2), ΔF farkı (a3). Bir kez."""
+    rp = os.path.join(a.cikti, 't1_referans.json')
+    if not os.path.exists(rp):
+        raise Dur('t1_referans.json yok: önce --asama referans')
+    rr = yukle(rp)
+    if rr.get('karar') != 'DUR_B3':
+        raise Dur(f"ayrım yalnızca DUR_B3 dalında koşulur (t1_referans karar {rr.get('karar')!r})")
+    hedef = os.path.join(a.cikti, 't1_ayrim.json')
+    if os.path.exists(hedef):
+        raise Dur('t1_ayrim.json var: ayrım koşusu bir kez yapılır (§24.81 B); yeniden koşulmaz')
+    d, oe, dc = _yukle_motor(a)
+    kod_denetimi(d, BEKLENEN_V10)
+    import kunye_ortak as ko
+    o = ko.ortam()
+    h = ortam_denetimi(o, a.kucuk)
+    if h:
+        raise Dur('ortam denetimi geçmedi (§24.79 A): ' + '; '.join(h))
+    import o6_jax_e_v10 as o10
+    t1s = t1_dosyalari(a.cikti, a.kucuk)
+    lams = [lam for lam in sorted(t1s) if rr['tablo'][et(lam)]['karar'] == 'DUR_B3']
+    tablo = {}
+    for lam in lams:
+        t1 = t1s[lam]
+        r = yukle(os.path.join(a.referans, f'olcum_{et(lam)}.json'))
+        dosya = os.path.join(a.girdi, f'df_{et(lam)}.json')
+        if ozet(dosya) != t1['girdi_ozet']:
+            raise Dur(f'{et(lam)}: girdi özeti t1 ile aynı değil')
+        dd = yukle(dosya); genom = {k: np.asarray(dd[k], np.float32) for k in GENOMLAR}; del dd
+        eski = dc.oe
+        try:
+            dc.oe = o10; dc._FN.clear()
+            v10 = {OLCU[k]: dc.tam_kazanc(dc.params(lam, a.kucuk), genom[k], dc.BAG_TOHUM).tolist() for k in GENOMLAR}
+        finally:
+            dc.oe = eski; dc._FN.clear()
+        v11 = {OLCU[k]: dc.tam_kazanc(ayar(dc, lam, a.kucuk, 'yok'), genom[k], dc.BAG_TOHUM).tolist() for k in GENOMLAR}
+        a1 = all(v10[k] == r[k] for k in OLCU.values())
+        a2 = all(v11[k] == t1['yok'][k] for k in OLCU.values())
+        m = {k: float(np.mean(v)) for k, v in v10.items()}; n = {k: float(np.mean(v)) for k, v in v11.items()}
+        dF = abs(_df(n['G_bellekli'], n['G_belleksiz']) - _df(m['G_bellekli'], m['G_belleksiz']))
+        dFo = abs(_df(n['G_ozgun'], n['G_belleksiz']) - _df(m['G_ozgun'], m['G_belleksiz']))
+        tablo[et(lam)] = dict(a1_v10_referansla_birebir=a1, a2_v11_t1_ile_birebir=a2, dF_fark=dF, dF_ozgun_fark=dFo)
+    if not all(v['a1_v10_referansla_birebir'] for v in tablo.values()):
+        karar = 'ortam_farki'              # J4'ün "iz değişti" dalı (§24.81 C)
+    elif not all(v['a2_v11_t1_ile_birebir'] for v in tablo.values()):
+        karar = 'yeniden_uretilemedi'      # bütünlük DUR (§24.81 E)
+    elif all(np.isfinite(v['dF_fark']) and np.isfinite(v['dF_ozgun_fark']) and v['dF_fark'] <= ESIK_B3
+             and v['dF_ozgun_fark'] <= ESIK_B3 for v in tablo.values()):
+        karar = 'program_farki_esik_alti'
+    else:
+        karar = 'program_farki_esik_ustu'
+    with open(hedef, 'w') as f:
+        json.dump(dict(karar=karar, esik=ESIK_B3, tablo=tablo, ortam=o, utc=simdi(), surum=SURUM), f,
+                  ensure_ascii=False, indent=1)
+    satir(f'ayrım (§24.81 B): {karar}')
+    return 0 if karar == 'program_farki_esik_alti' else 2
+
+
+# ------------------------------------------------------------------ okuma kuralı (§24.83)
+def _jack(stat, diziler):
+    """Eşleşmiş jackknife-t %90: bir tohum bütün dizilerden birlikte çıkarılır. stat: ortalamalar sözlüğü → sayı."""
+    X = {k: np.asarray(v, float) for k, v in diziler.items()}; n = len(next(iter(X.values())))
+    D = stat({k: v.mean() for k, v in X.items()})
+    m = ~np.eye(n, dtype=bool)
+    Dj = np.array([stat({k: v[r].mean() for k, v in X.items()}) for r in m])
+    if not np.isfinite(D) or not np.all(np.isfinite(Dj)):
+        return float(D), float('nan'), [float('nan')] * 2
+    se = float(np.sqrt((n - 1) / n * ((Dj - Dj.mean()) ** 2).sum()))
+    return float(D), se, [float(D - T90 * se), float(D + T90 * se)]
+
+
+def sinif(Gm_yok, Gm_hep, ga):
+    """§24.83 C2 (sırayla)."""
+    if Gm_hep <= 0 < Gm_yok:
+        return 'yasanamaz'
+    if Gm_yok <= 0 or not np.all(np.isfinite(ga)):
+        return 'tanimsiz'
+    if -EPS <= ga[0] and ga[1] <= EPS:
+        return 'esdeger'
+    if ga[1] < 0:
+        return 'dustu'
+    if ga[0] > 0:
+        return 'artti'
+    return 'belirsiz'
+
+
+OKUMA = {'dustu': "A2'nin öngörüsüyle uyumlu (bölünmede bellek kaybı ΔF'yi düşürüyor)",
+         'yasanamaz': "A2'nin öngörüsüyle uyumlu (sıfırlamayla bellekli yaşanamaz)",
+         'esdeger': "A1'in öngörüsüyle uyumlu (ΔF az değişti; ±0,05 içinde)",
+         'artti': 'iki öngörüyle de uyumsuz (raporlanır; yorum ölçüt tartışmasında)',
+         'belirsiz': 'ayırt edilmedi', 'tanimsiz': 'ayırt edilmedi (tanımsız)'}
+
+
+def lam_oku(t1):
+    y, hp, yr = t1['yok'], t1['hep'], t1['yari']
+    out = {}
+    for km, ad in (('G_bellekli', ''), ('G_ozgun', '_ozgun')):
+        dz = dict(my=y[km], mh=hp[km], mr=yr[km], ny=y['G_belleksiz'], nh=hp['G_belleksiz'], nr=yr['G_belleksiz'])
+        tab = lambda s: _df(s['my'], s['ny'])
+        Dm = _jack(lambda s: _df(s['mh'], s['ny']) - _df(s['my'], s['ny']), dz)
+        D2 = _jack(lambda s: _df(s['mh'], s['nh']) - _df(s['my'], s['ny']), dz)
+        Dr = _jack(lambda s: _df(s['mr'], s['ny']) - _df(s['my'], s['ny']), dz)
+        D2r = _jack(lambda s: _df(s['mr'], s['nr']) - _df(s['my'], s['ny']), dz)
+        mm = {k: float(np.mean(v)) for k, v in dz.items()}
+        out['dF' + ad] = dict(dF_yok=tab(mm), dF_sifir_m=_df(mm['mh'], mm['ny']), dF_sifir=_df(mm['mh'], mm['nh']),
+                              dF_yari_m=_df(mm['mr'], mm['ny']), dF_yari=_df(mm['mr'], mm['nr']),
+                              D_m=dict(D=Dm[0], SE=Dm[1], GA90=Dm[2], sinif=sinif(mm['my'], mm['mh'], Dm[2])),
+                              D_2=dict(D=D2[0], SE=D2[1], GA90=D2[2]), D_yari_m=dict(D=Dr[0], SE=Dr[1], GA90=Dr[2]),
+                              D_yari_2=dict(D=D2r[0], SE=D2r[1], GA90=D2r[2]))
+    aile = {}
+    for ad, k in (('bellekli', 'G_bellekli'), ('belleksiz', 'G_belleksiz'), ('ozgun', 'G_ozgun')):
+        for kip in ('hep', 'yari'):
+            g = _jack(lambda s: (s['k'] - s['y']) / abs(s['y']) if s['y'] != 0 else float('nan'),
+                      dict(k=t1[kip][k], y=y[k]))
+            aile[f'{ad}_{kip}'] = dict(g=g[0], SE=g[1], GA90=g[2])
+    out['aile_degisimi'] = aile
+    return out
+
+
+def oku(a):
+    t1s = t1_dosyalari(a.cikti, a.kucuk)
+    rp = os.path.join(a.cikti, 't1_referans.json')
+    if not os.path.exists(rp):
+        raise Dur('t1_referans.json yok: önce --asama referans (§24.83 A1)')
+    rr = yukle(rp)
+    if rr.get('karar') == 'DUR_B3':
+        ap_ = os.path.join(a.cikti, 't1_ayrim.json')
+        if not os.path.exists(ap_):
+            raise Dur('DUR_B3: önce --asama ayrim (§24.81 B)')
+        ka = yukle(ap_).get('karar')
+        if ka != 'program_farki_esik_alti':
+            raise Dur(f'ayrım kararı {ka!r}: T1 okunmaz (§24.81 B (c), §24.83 D)')
+        not_ = 'program farkı (sürüm 10 ↔ sürüm 11 bayraklar kapalı), eşik altında; çalıştırma ortamı farkı'
+    elif rr.get('karar') == 'birebir':
+        not_ = "'yok' kipi referansla bayt düzeyinde birebir"
+    else:
+        raise Dur(f"referans kararı {rr.get('karar')!r}: T1 okunmaz (§24.83 A1)")
+    for lam, t1 in t1s.items():
+        for kip in KIPLER:
+            for k in OLCU.values():
+                if len(t1[kip][k]) != len(t1['kunye']['tohumlar']):
+                    raise Dur(f'{et(lam)} {kip} {k}: tohum sayısı {len(t1[kip][k])}')
+        if a.girdi:
+            yol = os.path.join(a.girdi, f'df_{et(lam)}.json')
+            if not os.path.exists(yol) or ozet(yol) != t1['girdi_ozet']:
+                raise Dur(f'{et(lam)}: girdi özeti diskteki df dosyasıyla aynı değil')
+    kunyeler = {json.dumps({k: t1['kunye']['ortam'].get(k) for k in ('jax', 'kart', 'xla_flags')} |
+                           {'kod': t1['kunye']['kod']}, sort_keys=True) for t1 in t1s.values()}
+    tablo = {et(lam): lam_oku(t1) for lam, t1 in sorted(t1s.items())}
+    kilitli = {et(L): tablo[et(L)]['dF']['D_m']['sinif'] for L in KILITLI if et(L) in tablo}
+    gruplar = {'dustu': 'A2', 'yasanamaz': 'A2', 'esdeger': 'A1'}
+    ortak = None
+    if len(kilitli) == 2:
+        g = [gruplar.get(s, s) for s in kilitli.values()]
+        ortak = f'ortak: {g[0]}' if g[0] == g[1] else f'karışık {kilitli}; ortak karar türetilmez'
+    sonuc = dict(kural='§24.83', EPS=EPS, referans_notu=not_, kunye_birligi=len(kunyeler) == 1,
+                 kilitli=kilitli, ortak=ortak, tablo=tablo, utc=simdi(), surum=SURUM)
+    with open(os.path.join(a.cikti, 't1_okuma.json'), 'w') as f:
+        json.dump(sonuc, f, ensure_ascii=False, indent=1)
+    satir(f'referans: {not_}; künye birliği (R22-9): {len(kunyeler) == 1}'
+          + ('' if len(kunyeler) == 1 else ' (λ\'lar arası tablo betimsel, çalıştırma ortamı farkı)'))
+    satir(f"{'λ':>9} | {'ΔF_yok':>7} {'ΔF_sıf^m':>8} {'D_m':>8} {'GA90 (jk-t)':>18} sınıf | D_2 (betimsel)")
+    for e, v in tablo.items():
+        x = v['dF']
+        satir(f"{e:>9} | {x['dF_yok']:7.4f} {x['dF_sifir_m']:8.4f} {x['D_m']['D']:+8.4f} "
+              f"[{x['D_m']['GA90'][0]:+.4f}; {x['D_m']['GA90'][1]:+.4f}] {x['D_m']['sinif']} | {x['D_2']['D']:+.4f}")
+    for e, s in kilitli.items():
+        satir(f'kilitli {e}: {s} -> {OKUMA[s]}')
+    if ortak:
+        satir(ortak)
     return 0
 
 
@@ -230,10 +503,10 @@ def main(argv=None):
     _GUNLUK = None
     argv_kayit = list(sys.argv if argv is None else ['tani_T1.py'] + list(argv))
     ap = argparse.ArgumentParser()
-    ap.add_argument('--asama', required=True, choices=['olc', 'referans'])
+    ap.add_argument('--asama', required=True, choices=['olc', 'referans', 'ayrim', 'oku'])
     ap.add_argument('--girdi', help='A0B0 klasörü (df_lam*.json)')
     ap.add_argument('--cikti', required=True)
-    ap.add_argument('--referans', help='A0B0 T4 ölçümünün klasörü (olcum_lam*.json)')
+    ap.add_argument('--referans', help='§24.78 A1 ölçümünün klasörü (olcum_lam*.json)')
     ap.add_argument('--lambdalar', default=None)
     ap.add_argument('--gunluk', default=None, help='ilerleme günlüğünün klasörü (sonuç klasörünün dışında)')
     ap.add_argument('--kucuk', action='store_true')
@@ -241,13 +514,16 @@ def main(argv=None):
     if a.gunluk:
         os.makedirs(a.gunluk, exist_ok=True)
         _GUNLUK = os.path.join(a.gunluk, f"t1_{a.asama}_{simdi().replace(':', '').replace('+0000', 'Z')}.log")
-    if a.asama == 'olc':
-        if not a.girdi:
-            ap.error('--girdi gerekli')
-        return olc(a, argv_kayit)
-    if not a.referans:
-        ap.error('--referans gerekli')
-    return referans(a)
+    gerekli = dict(olc=('girdi',), referans=('referans',), ayrim=('girdi', 'referans'), oku=())[a.asama]
+    for x in gerekli:
+        if not getattr(a, x):
+            ap.error(f'--{x} gerekli')
+    try:
+        return dict(olc=lambda: olc(a, argv_kayit), referans=lambda: referans(a), ayrim=lambda: ayrim(a),
+                    oku=lambda: oku(a))[a.asama]()
+    except Dur as e:
+        satir(f'DUR: {e}')
+        return 2
 
 
 if __name__ == '__main__':

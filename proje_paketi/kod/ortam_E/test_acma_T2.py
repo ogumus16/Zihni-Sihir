@@ -1,4 +1,4 @@
-"""acma_T2.py surum 2 sinamalari: sahte kucuk dosyalarla (sonuc verisi degildir). python3 test_acma_T2.py
+"""acma_T2.py surum 3 sinamalari (surum 2 sinamalari + §24.84 D: K3f, K13a-K13c, K14a-K14d): sahte kucuk dosyalarla (sonuc verisi degildir). python3 test_acma_T2.py
 1-7: surum 1 sinamalari (--tani T2); R: surum 1 ile cikti birebirligi (acma_T2_v1.py); K: T2 x 'kopya' (§24.79 C)."""
 import io, json, math, os, shutil, subprocess, sys, tempfile, contextlib
 import numpy as np
@@ -171,8 +171,10 @@ def ozet3(dengeler, a, kollar):
     return out
 
 
-ORT = dict(aygit='Tesla T4', platform='gpu', jax_surumu='0.12.9', jaxlib_surumu='0.12.9',
-           xla_flags='--xla_gpu_deterministic_ops=true')
+ORT = dict(aygit='Tesla T4', platform='gpu', jax_surumu='0.12.9', jaxlib_surumu='0.12.9', cuda_eklentisi='jax-cuda12-plugin 0.12.9',
+           numpy_surumu='2.0.2', matmul_hassasiyeti='None', xla_flags='--xla_gpu_deterministic_ops=true')
+ORTAM_ORTAK = dict(kart='Tesla T4', platform='gpu', jax='0.12.9', jaxlib='0.12.9', cuda_eklentisi='jax-cuda12-plugin 0.12.9',
+                   numpy='2.0.2', python='3.12.0', xla_flags='--xla_gpu_deterministic_ops=true', matmul_hassasiyeti='None')
 KAYDIR_K = {0.00390625: 0.0, 4.0: 0.45}          # kilitli hucrelerde sahte Delta_kopya: ~0 ve > 0
 
 
@@ -187,9 +189,9 @@ def kur_kopya(kok, degistir=None, eksik=None, ekle=None, tuken=None):
     for lam in A.LAMBDALAR:
         for y in ('belleksiz', 'bellekli'):
             ad = f'istila_lam{lam:g}_{y}'; gad = f'df_lam{lam:g}.json'
-            k = dict(halka='A0B0', tani='T2_kopya', nakil='kopya', surum=3, motor_surumu=11, bayraklar=dict(A.BAYRAK_KOPYA),
-                     kod=dict(A.KOD_KOPYA), girdi={gad: A.sha16(os.path.join(gk, gad))}, **ORT, numpy_surumu='2.0.2',
-                     python_surumu='3.12.0', matmul_hassasiyeti='None', argv=['o6_istila.py', '--nakil', 'kopya'],
+            k = dict(halka='A0B0', tani='T2_kopya', nakil='kopya', surum=4, motor_surumu=11, bayraklar=dict(A.BAYRAK_KOPYA),
+                     kod=dict(A.KOD_KOPYA), girdi={gad: A.sha16(os.path.join(gk, gad))}, **ORT, ortam=dict(ORTAM_ORTAK),
+                     python_surumu='3.12.0', argv=['o6_istila.py', '--nakil', 'kopya'],
                      asama='kos', lam=lam, lam_dizge=None, yerlesik=y, tohumlar=list(range(801, 849)), R=8, m=10, W=1000,
                      E=48, ayar=dict(AYAR), kucuk=False, baslama_utc=f'2026-12-20T02:{10 + saat:02d}:00+00:00', surdurme=[])
             saat += 1
@@ -208,6 +210,9 @@ def kur_kopya(kok, degistir=None, eksik=None, ekle=None, tuken=None):
                 continue
             with open(os.path.join(sk, ad + '.json'), 'w') as f:
                 json.dump(obj, f)
+    with open(os.path.join(sk, 'parcalar.json'), 'w') as f:     # o6_istila.py surum 4 Parcalar._yaz bicimi (K13c)
+        json.dump([dict(no=1, baslama_utc='2026-12-20T02:10:00+00:00', son_utc='2026-12-20T09:00:00+00:00', sure_s=6.5 * 3600,
+                        argv=['o6_istila.py'], **ORT)], f, ensure_ascii=False, indent=1)
     with open(os.path.join(gg, 'kos_2026-12-20T021000Z.log'), 'w', encoding='utf-8') as f:
         f.write("jax 0.12.9, jaxlib 0.12.9, kart Tesla T4 (gpu), XLA_FLAGS '--xla_gpu_deterministic_ops=true', nakil kopya, kod {}\n")
         for e in range(3):
@@ -223,7 +228,8 @@ def kur_kopya(kok, degistir=None, eksik=None, ekle=None, tuken=None):
 def kosk(basamak, sk, gk, *ek):
     tampon = io.StringIO()
     with contextlib.redirect_stdout(tampon):
-        kod = A.main(['--tani', 'T2kopya', '--basamak', basamak, '--klasor', sk, '--girdi', gk] + list(ek))
+        jx = [] if '--jax' in ek or basamak not in ('C2', 'C4', 'C5') else ['--jax', '0.12.9']
+        kod = A.main(['--tani', 'T2kopya', '--basamak', basamak, '--klasor', sk, '--girdi', gk] + list(ek) + jx)
     return kod, tampon.getvalue()
 
 
@@ -377,6 +383,24 @@ def main():
         sina('K3b beklenen jax ayniysa gecerli', o.count(': GECERLI;') == 14)
         k, o = kosk('C2', sk, gk, '--jax', '0.13.0')
         sina('K3c beklenen jax farkliysa gecersiz', o.count(': GECERSIZ;') == 14 and 'J)' in o)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                A.main(['--tani', 'T2kopya', '--basamak', 'C2', '--klasor', sk, '--girdi', gk]); kj = 0
+        except SystemExit as e:
+            kj = e.code
+        sina('K3f T2kopya C2 --jax olmadan reddedilir (A2)', kj == 2)
+        sina('K14a C2 parca kaydini yazar (1 parca, ~8,58 birim)', '1 parca, kestirilen ~8.58 birim' in o or
+             '1 parca, kestirilen ~8.58 birim' in kosk('C2', sk, gk)[1])
+        pj = os.path.join(sk, 'parcalar.json'); asil_p = open(pj).read()
+        os.remove(pj)
+        k, o = kosk('C2', sk, gk)
+        sina('K14b parcalar.json yoksa C2 DUR (butunluk)', k == 2 and 'parcalar.json yok' in o)
+        k0, o0 = kosk('C0', sk, gk)
+        sina('K14c C0 parcalar.json yoksa YOK yazar', 'parcalar.json: YOK' in o0)
+        json.dump([dict(json.loads(asil_p)[0], no=i + 1) for i in range(7)], open(pj, 'w'))
+        k, o = kosk('C2', sk, gk)
+        sina('K14d 7 parca -> DUR', k == 2 and '7 parca > 6' in o)
+        open(pj, 'w').write(asil_p)
 
         def kart(o): o['kosul']['aygit'] = 'NVIDIA L4'
         def xla(o): o['kosul']['xla_flags'] = ''
@@ -461,7 +485,21 @@ def main():
                                      ('bootstrap_ga', 'bootstrap_ga')))
         oz_oi = kaynak_fonk(oi, 'ozet'); oz_t = kaynak_fonk(os.path.abspath(__file__), 'ozet3')
         sina('K11 sahte dosyalari ureten islevler o6_istila.py surum 3\'unkilerle ayni (ast)', ayni_f and oz_oi == oz_t.replace("name='ozet3'", "name='ozet'"))
-        sina('K12 KOD_KOPYA o6_istila.py ozeti klasordeki dosyayla ayni', A.KOD_KOPYA['o6_istila.py'] == A.sha16(oi))
+        sina('K12 KOD_KOPYA o6_istila.py ve kunye_ortak.py ozeti klasordeki dosyalarla ayni', A.KOD_KOPYA['o6_istila.py'] == A.sha16(oi)
+             and A.KOD_KOPYA['kunye_ortak.py'] == A.sha16(os.path.join(BURA, 'kunye_ortak.py')))
+        # K13 gercek ureticinin bicimi (A1): alan listeleri o6_istila.py kaynagindan (ast), sahte kunye bunlarla kurulu
+        def sabit(ad):
+            return [ast.literal_eval(n.value) for n in agac.body if isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', '') == ad][0]
+        sina('K13a KOSUL_KOPYA = o6_istila.KOSUL_ANAHTARLARI; ORTAM = o6_istila.ORTAM_ALANLARI; PARCA_DOSYASI, EN_COK_PARCA, BIRIM_SAAT ayni',
+             tuple(sabit('KOSUL_ANAHTARLARI')) == A.KOSUL_KOPYA and tuple(sabit('ORTAM_ALANLARI')) == A.ORTAM
+             and sabit('PARCA_DOSYASI') == A.PARCA_DOSYASI and sabit('EN_COK_PARCA') == A.EN_COK_PARCA and sabit('BIRIM_SAAT') == A.BIRIM_SAAT
+             and sabit('SURUM') == A.SABIT_KOPYA['surum'])
+        kk = json.load(open(os.path.join(sk, 'istila_lam4_belleksiz.json')))['kosul']
+        sina('K13b sahte kunye anahtarlari uretici listesiyle ayni (fazla ya da eksik yok)', set(kk) == set(sabit('KOSUL_ANAHTARLARI')))
+        pk = json.load(open(os.path.join(sk, 'parcalar.json')))[0]
+        sina('K13c sahte parca kaydi Parcalar.baslat alanlariyla ayni', set(pk) == {'no', 'baslama_utc', 'son_utc', 'sure_s', 'argv'}
+             | set(sabit('ORTAM_ALANLARI')) and 'self.kayit = dict(no=len(liste) + 1, baslama_utc=simdi(), son_utc=simdi(), sure_s=0.0, '
+             'argv=self.argv,' in open(oi, encoding='utf-8').read())
     finally:
         shutil.rmtree(t)
     gecen = sum(s for _, s in SONUC)

@@ -1,9 +1,16 @@
 """
 Ö6 – 1b-bellek, tanı T2 ve T2 × 'kopya': taşıma kapasitesinde istila uygunluğu (§24.35 T2; tasarım §24.46 C;
 kararlar §24.47, §24.49; T2 × 'kopya' §24.56, §24.59 D, §24.71 K1–K2; kayıt §24.79).
-Sürüm 3, 14 Aralık 2026. Birincil veri üretmez (tanı; betimsel). o6_jax_e.py sürüm 11'i ve o6_degerC.py sürüm 6'yı
+Sürüm 4, 14 Aralık 2026 (sürüm 3 aynı gün, hiç koşulmadı). Birincil veri üretmez (tanı; betimsel). o6_jax_e.py sürüm 11'i ve o6_degerC.py sürüm 6'yı
 DEĞİŞTİRMEDEN kullanır; motor değişikliği yoktur (istila analiz katmanında, nötr gen etiketiyle).
 
+Sürüm 4'te değişenler (§24.81, §24.84 C; A1–A4, §24.80 A):
+  * Sürdürmede aynı olması gereken ortam alanlarına NumPy sürümü, matmul hassasiyeti ve CUDA eklentisi sürümü eklendi
+    (D-015 m. 2 (b), kullanıcı kararı 10:47). Künyeye ortak adlarla `ortam` (kunye_ortak.py; `aygit` sorunu, AS-42).
+  * 12 saat kuralının yerine (§24.81 A): yedi λ, parçalı koşu; toplam ≤ 20 Colab birimi (T4 1,32 birim/saat), en çok 6 parça.
+    Her parça sonuç klasöründeki parcalar.json'a yazılır (başlama, son denge zamanı, süre); sınır dolunca yeni parça
+    başlamadan durur. --hiz kestirimi birimle verir.
+  * Bütünlük DUR'u (§24.81 E): kayıt noktası uyuşmazlığında "elle incelenmeli" yerine neden kaydı ve yeni sürüm kuralı.
 Sürüm 3'te değişenler (§24.79):
   * Motor sürüm 11 (o6_jax_e.py `b9907bbd15b17ebc`). --nakil zorunlu:
       'kopya' (T2 × 'kopya', §24.56 A): motor yavru_durum='kopya', ic_gurultu None, say_duzelt kapalı, benzetim_sifirla
@@ -46,15 +53,19 @@ import numpy as np
 import jax, jax.numpy as jnp
 import o6_jax_e as oe
 import o6_degerC as dc
+import kunye_ortak as ko
 
-SURUM = 3
+SURUM = 4
 MOTOR_SURUMU = 11
 BEKLENEN_OZET = {'o6_jax_e.py': 'b9907bbd15b17ebc', 'o6_degerC.py': '3e72c2be3898b961',
-                 'o6_kademe1.py': '1cbec5d3da7f0aa3'}            # KOD_LISTESI.md (11 Aralık 2026)
+                 'o6_kademe1.py': '1cbec5d3da7f0aa3', 'kunye_ortak.py': '5772753bcb2cde50'}   # KOD_LISTESI.md
 LAMBDALAR = dc.LAMBDALAR                                         # yedi λ (§24.47 m. 3)
 KILITLI_LAMBDALAR = (1 / 256, 4.0)                               # kilitli okuma yalnızca bunlarda
-GERI_CEKILME = (1 / 1024, 1 / 256, 1 / 16, 4.0)                  # 12 saat kuralı (§24.47 m. 3)
-SAAT_BUTCESI = 12 * 3600
+GERI_CEKILME = (1 / 1024, 1 / 256, 1 / 16, 4.0)                  # geri çekilme sırası (§24.47 m. 3; §24.81 A4)
+BIRIM_SINIRI = 20.0                                              # toplam Colab birimi (§24.81 A3; kullanıcı kararı)
+BIRIM_SAAT = 1.32                                                # T4 birim/saat (§24.76 E)
+EN_COK_PARCA = 6                                                 # ilk başlatma + en çok 5 sürdürme (§24.81 A3)
+PARCA_DOSYASI = 'parcalar.json'
 LAM_TOLERANS = 1e-5                                              # §24.53 C3
 E_SABIT, R_SABIT = 48, 8                                         # §24.49 D3, D5
 YERLESIKLER = ('belleksiz', 'bellekli')
@@ -80,9 +91,10 @@ T95 = (6.313751514675, 2.919985580354, 2.353363434802, 2.131846786327, 2.0150483
        1.681070703203, 1.680229976572, 1.679427392652, 1.678660413557, 1.677926721642)
 KOSUL_ANAHTARLARI = ('halka', 'tani', 'nakil', 'surum', 'motor_surumu', 'bayraklar', 'kod', 'girdi', 'aygit', 'platform',
                      'jax_surumu', 'jaxlib_surumu', 'numpy_surumu', 'python_surumu', 'xla_flags', 'matmul_hassasiyeti',
-                     'argv', 'asama', 'lam', 'lam_dizge', 'yerlesik', 'tohumlar', 'R', 'm', 'W', 'E', 'ayar', 'kucuk',
-                     'baslama_utc', 'surdurme')
-ORTAM_ALANLARI = ('aygit', 'platform', 'jax_surumu', 'jaxlib_surumu', 'xla_flags')   # sürdürmede aynı olmalı (tür (1))
+                     'cuda_eklentisi', 'ortam', 'argv', 'asama', 'lam', 'lam_dizge', 'yerlesik', 'tohumlar', 'R', 'm', 'W',
+                     'E', 'ayar', 'kucuk', 'baslama_utc', 'surdurme')
+ORTAM_ALANLARI = ('aygit', 'platform', 'jax_surumu', 'jaxlib_surumu', 'cuda_eklentisi', 'numpy_surumu', 'matmul_hassasiyeti',
+                  'xla_flags')                                   # sürdürmede aynı olmalı (tür (1); §24.84 C)
 
 
 # ------------------------------------------------------------------ ayarlar ve künye
@@ -104,7 +116,7 @@ def sha16(yol):
 
 def kod_ozeti():
     d = os.path.dirname(os.path.abspath(__file__))
-    return {f: sha16(os.path.join(d, f)) for f in ('o6_istila.py', 'o6_jax_e.py', 'o6_degerC.py', 'o6_kademe1.py')
+    return {f: sha16(os.path.join(d, f)) for f in ('o6_istila.py', 'o6_jax_e.py', 'o6_degerC.py', 'o6_kademe1.py', 'kunye_ortak.py')
             if os.path.exists(os.path.join(d, f))}
 
 
@@ -113,17 +125,12 @@ def simdi():
 
 
 def ortam():
-    """Çalıştırma ortamının künyesi (talimat sürüm 7: kart türü, jax sürümü ve XLA_FLAGS her künyede)."""
-    dv = jax.devices()[0]
-    try:
-        import jaxlib
-        jl = getattr(jaxlib, '__version__', None) or jaxlib.version.__version__
-    except Exception:                     # pragma: no cover
-        jl = None
-    return dict(aygit=getattr(dv, 'device_kind', str(dv)), platform=dv.platform, jax_surumu=jax.__version__,
-                jaxlib_surumu=jl, numpy_surumu=np.__version__, python_surumu=_platform.python_version(),
-                xla_flags=os.environ.get('XLA_FLAGS', ''),
-                matmul_hassasiyeti=str(jax.config.jax_default_matmul_precision))
+    """Çalıştırma ortamının künyesi: sürüm 3'ün alan adları (aygit = device_kind; acma_T2.py bunları okur) ve ortak adlarla
+    `ortam` (kunye_ortak.py). İkisi aynı kaynaktan (ko.ortam())."""
+    o = ko.ortam()
+    return dict(aygit=o['kart'], platform=o['platform'], jax_surumu=o['jax'], jaxlib_surumu=o['jaxlib'],
+                cuda_eklentisi=o['cuda_eklentisi'], numpy_surumu=o['numpy'], python_surumu=o['python'],
+                xla_flags=o['xla_flags'], matmul_hassasiyeti=o['matmul_hassasiyeti'], ortam=o)
 
 
 def ortam_denetimi(o, kucuk):
@@ -359,7 +366,7 @@ SURDURME_ALANLARI = ('kod', 'girdi', 'lam', 'yerlesik', 'tohumlar', 'R', 'm', 'W
                      'nakil', 'tani', 'motor_surumu', 'bayraklar')
 
 
-def hucre(lam, yerlesik, gen, ks, a, kollar, kucuk, cikti, ad, butce=None, ilerleme='', nakil='kopya'):
+def hucre(lam, yerlesik, gen, ks, a, kollar, kucuk, cikti, ad, butce=None, ilerleme='', nakil='kopya', parcalar=None):
     """Bir hücre, denge düzeyinde kayıt noktasıyla. ks: bu çağrının künyesi. butce: bu çağrıda en çok kaç yeni denge
     (None = sınırsız). Döner: (künye, dengeler, bitti mi, koşulan denge sayısı)."""
     q = params(lam, kucuk, nakil); Gy = gen[yerlesik]; Gi = {'kontrol': Gy, 'sinanan': gen[OBUR[yerlesik]]}
@@ -368,7 +375,8 @@ def hucre(lam, yerlesik, gen, ks, a, kollar, kucuk, cikti, ad, butce=None, ilerl
         p = oku(cikti, parca); eski = p['kosul']; yeni = _json(ks)
         fark = [k for k in SURDURME_ALANLARI if eski.get(k) != yeni.get(k)] + ([] if p['kollar'] == list(kollar) else ['kollar'])
         if fark:
-            raise SystemExit(f'{ilerleme} kayıt noktası bu koşuyla uyuşmuyor ({fark}); {parca}.json elle incelenmeli')
+            raise SystemExit(f'{ilerleme} DUR (bütünlük, §24.81 E): kayıt noktası bu koşuyla uyuşmuyor ({fark}); {parca}.json '
+                             f'değiştirilmez; neden kaydı, düzeltme yeni kod sürümü ve yeni bölümle')
         of = [k for k in ORTAM_ALANLARI if eski.get(k) != yeni.get(k)]
         if of and not kucuk:
             raise SystemExit(f'{ilerleme} sürdürme ortamı ilk başlatmadan farklı ({of}); tür (1): aynı kart, jax ve '
@@ -380,6 +388,8 @@ def hucre(lam, yerlesik, gen, ks, a, kollar, kucuk, cikti, ad, butce=None, ilerl
     for e in range(len(dengeler), E):
         if butce is not None and kosulan >= butce:
             return ks, dengeler, False, kosulan
+        if parcalar is not None:
+            parcalar.baslat()
         tohum = a['ilk_tohum'] + e
         s, kay = denge(q, Gy, tohum, a)
         if kay['N_son'] < a['m']:
@@ -392,6 +402,8 @@ def hucre(lam, yerlesik, gen, ks, a, kollar, kucuk, cikti, ad, butce=None, ilerl
                                                           for W in (a['W'],) + tuple(a['W_betimsel'])})
         dengeler.append(_json(kay)); kosulan += 1
         yaz(cikti, parca, dict(kosul=ks, kollar=list(kollar), dengeler=dengeler))
+        if parcalar is not None:
+            parcalar.isle()
         satir(f'{ilerleme} denge {e + 1}/{E} bitti ({(time.time() - t0) / 60:.1f} dk)')
     return ks, dengeler, True, kosulan
 
@@ -427,13 +439,72 @@ def ozet_denetimi(kucuk, izin):
 
 
 # ------------------------------------------------------------------ hız ve süre kestirimi
+def birim(saniye):
+    return saniye / 3600.0 * BIRIM_SAAT
+
+
 def lambda_kumesi(T7, T4):
-    """§24.49 D1 (E = 48 ile kestirim) ve D2: 7 λ → 4 λ → {1/256, 4} (gerekirse parça parça)."""
-    if T7 <= SAAT_BUTCESI:
+    """§24.81 A4 (12 saat kuralının yerine): 7 λ birim sınırı içindeyse 7 λ; değilse 4 λ; o da aşarsa {1/256, 4}.
+    İkinci öğe: {1/256, 4} de sınırı aşıyor mu (o zaman koşu bütçe sınırında kesilir; §24.81 A5)."""
+    if birim(T7) <= BIRIM_SINIRI:
         return list(LAMBDALAR), False
-    if T4 <= SAAT_BUTCESI:
+    if birim(T4) <= BIRIM_SINIRI:
         return list(GERI_CEKILME), False
     return list(KILITLI_LAMBDALAR), True
+
+
+class Parcalar:
+    """§24.81 A3–A5: parça kaydı (sonuç klasöründe parcalar.json). baslat(): bu çağrının parçasını ilk yeni dengede açar;
+    sınır doluysa durur. isle(): her dengeden sonra son zamanı ve süreyi yazar (oturum kesilse de süre kaybolmaz)."""
+
+    def __init__(self, cikti, argv, ort):
+        self.yol = os.path.join(cikti, PARCA_DOSYASI); self.argv = list(argv); self.ort = ort
+        self.kayit = None; self.t0 = None
+
+    def oku(self):
+        if not os.path.exists(self.yol):
+            return []
+        with open(self.yol) as f:
+            d = json.load(f)
+        if not isinstance(d, list) or any('sure_s' not in x for x in d):
+            raise SystemExit(f'DUR (bütünlük, §24.81 E): {PARCA_DOSYASI} okunamıyor ya da süre alanı eksik')
+        return d
+
+    def sinir(self, liste):
+        """Döner: (dolu mu, gerekçe)."""
+        b = birim(sum(float(x['sure_s']) for x in liste))
+        if len(liste) >= EN_COK_PARCA:
+            return True, f'parça sayısı {len(liste)} = {EN_COK_PARCA} (§24.81 A3)'
+        if b >= BIRIM_SINIRI:
+            return True, f'kullanılan ~{b:.2f} birim ≥ {BIRIM_SINIRI:g} (§24.81 A3)'
+        return False, f'{len(liste)} parça, ~{b:.2f} birim'
+
+    def baslat(self):
+        if self.kayit is not None:
+            return
+        liste = self.oku()
+        dolu, neden = self.sinir(liste)
+        if dolu:
+            raise SystemExit(f'DUR (bütçe sınırı, §24.81 A5): {neden}; yeni parça başlamaz. Tamamlanan hücreler raporlanır, '
+                             f'eksikler "bütçe sınırı"; kilitli hücre eksikse okuma yok, karar kullanıcının')
+        self.t0 = time.time()
+        self.kayit = dict(no=len(liste) + 1, baslama_utc=simdi(), son_utc=simdi(), sure_s=0.0, argv=self.argv,
+                          **{k: self.ort.get(k) for k in ORTAM_ALANLARI})
+        self._yaz(liste + [self.kayit])
+
+    def isle(self):
+        if self.kayit is None:
+            return
+        liste = self.oku()
+        self.kayit.update(son_utc=simdi(), sure_s=float(time.time() - self.t0))
+        liste[self.kayit['no'] - 1] = self.kayit
+        self._yaz(liste)
+
+    def _yaz(self, liste):
+        os.makedirs(os.path.dirname(self.yol) or '.', exist_ok=True); tmp = self.yol + '.tmp'
+        with open(tmp, 'w') as f:
+            json.dump(liste, f, ensure_ascii=False, indent=1)
+        os.replace(tmp, self.yol)
 
 
 def hiz(a, girdi, kucuk, nakil='kopya', lam=4.0, tekrar=3):
@@ -465,8 +536,9 @@ def hiz(a, girdi, kucuk, nakil='kopya', lam=4.0, tekrar=3):
           f"XLA_FLAGS '{o['xla_flags']}', nakil {nakil}, kod {kod_ozeti()}")
     satir(f'denge: {a["goz"]} adım {td:.3f} s -> denge başına {dn / 60:.1f} dk; istila (R = {a["R"]}, vmap): '
           f'{a["goz"]} adım {tf:.3f} s -> kol başına {kol / 60:.1f} dk')
-    satir(f'E = {E}: 7 λ {T7 / 3600:.2f} saat; 4 λ {T4 / 3600:.2f} saat; 2 λ {T2 / 3600:.2f} saat')
-    satir(f'§24.49 D1–D2 önerisi: λ = {[f"{x:g}" for x in kume]}' + (' (12 saati aşıyor: --en_cok_denge ile parça parça)'
+    satir(f'E = {E}: 7 λ {T7 / 3600:.2f} saat (~{birim(T7):.1f} birim); 4 λ {T4 / 3600:.2f} saat (~{birim(T4):.1f} birim); '
+          f'2 λ {T2 / 3600:.2f} saat (~{birim(T2):.1f} birim); sınır {BIRIM_SINIRI:g} birim, en çok {EN_COK_PARCA} parça')
+    satir(f'§24.81 A4 önerisi: λ = {[f"{x:g}" for x in kume]}' + (' (2 λ da sınırı aşıyor: koşu bütçe sınırında kesilir)'
           if parca else '') + '. Karar koşudan önce yeni bölüme yazılır.')
     return dict(denge_s=dn, kol_s=kol, T7_s=T7, T4_s=T4, T2_s=T2, kume=kume, parca=parca)
 
@@ -520,6 +592,7 @@ def main(argv=None):
     yerl = g.yerlesikler.split(',')
     E, R, kollar = a['E'], a['R'], ('kontrol', 'sinanan')
     butce = g.en_cok_denge
+    parcalar = Parcalar(g.cikti, argv_kayit, ort)
     satir(f"jax {ort['jax_surumu']}, jaxlib {ort['jaxlib_surumu']}, kart {ort['aygit']} ({ort['platform']}), "
           f"XLA_FLAGS '{ort['xla_flags']}', nakil {g.nakil}, kod {oz}")
     for lam, dizge in lams:
@@ -534,7 +607,7 @@ def main(argv=None):
             ks = kosul(g.asama, lam, dizge, y, [a['ilk_tohum'] + e for e in range(E)], R, a['m'], a['W'], E, gir, a,
                        g.kucuk, g.nakil, q, ort, argv_kayit)
             ks, dl, bitti, n = hucre(lam, y, gen, ks, a, kollar, g.kucuk, g.cikti, ad, butce,
-                                     ilerleme=f'[λ {lam:g} {y}]', nakil=g.nakil)
+                                     ilerleme=f'[λ {lam:g} {y}]', nakil=g.nakil, parcalar=parcalar)
             if butce is not None:
                 butce -= n
             if not bitti:

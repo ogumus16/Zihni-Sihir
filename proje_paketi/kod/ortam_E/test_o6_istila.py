@@ -1,4 +1,4 @@
-"""o6_istila.py sürüm 3 sınamaları (§24.46 C8: 1–5; §24.49 B6: 6–7; §24.56 E, §24.71 K2, §24.79: 2k–2m, 3k–3n, 4h–4k,
+"""o6_istila.py sürüm 4 sınamaları (sürüm 3 sınamaları + §24.84 C: 3i, 4b, 4c, 4l, 6f, 6g, 10a–10e; (§24.46 C8: 1–5; §24.49 B6: 6–7; §24.56 E, §24.71 K2, §24.79: 2k–2m, 3k–3n, 4h–4k,
 5k, 6e, 7c–7f, 8, 9). Küçük gölette ve CPU'da; sonuçlar veri değildir.
 Çalıştırma: python test_o6_istila.py   (o6_istila_v2.py ve o6_jax_e_v10.py aynı klasörde olmalı; sınama 8)"""
 import glob, json, math, os, shutil, sys, tempfile
@@ -117,9 +117,12 @@ chk('3f r_istila havuzlar (kopya başına log oran değil)', abs(I.r_istila(sent
 ga = I.bootstrap_ga([0.1, 0.2, 0.3, 0.4], 10000, 0)
 chk('3g bootstrap aralığı ortalamayı içerir, verinin içinde', ga[0] < 0.25 < ga[1] and 0.1 <= ga[0] and ga[1] <= 0.4, str(ga))
 chk('3h bootstrap aynı tohumla birebir', ga == I.bootstrap_ga([0.1, 0.2, 0.3, 0.4], 10000, 0))
-chk('3i λ kümesi kuralı (D1–D2): 7 λ → 4 λ → {1/256, 4} + parça',
-    I.lambda_kumesi(1, 1) == (list(I.LAMBDALAR), False) and I.lambda_kumesi(13 * 3600, 1) == (list(I.GERI_CEKILME), False)
-    and I.lambda_kumesi(13 * 3600, 13 * 3600) == (list(I.KILITLI_LAMBDALAR), True))
+H20 = 20 / 1.32 * 3600                                    # 20 birimin saniyesi (~15,15 saat)
+chk('3i λ kümesi kuralı (§24.81 A4, birim): 7 λ → 4 λ → {1/256, 4}; sınır 20 birim, kenar dahil',
+    I.lambda_kumesi(1, 1) == (list(I.LAMBDALAR), False) and I.lambda_kumesi(H20, 1) == (list(I.LAMBDALAR), False)
+    and I.lambda_kumesi(H20 * 1.01, 1) == (list(I.GERI_CEKILME), False)
+    and I.lambda_kumesi(H20 * 2, H20 * 1.01) == (list(I.KILITLI_LAMBDALAR), True)
+    and I.BIRIM_SINIRI == 20 and I.EN_COK_PARCA == 6 and I.BIRIM_SAAT == 1.32)
 
 
 def sahte_seri(n0):
@@ -196,9 +199,10 @@ chk('5k günlük: başlama zamanlı ad (kos_<UTC>Z.log), ikinci çağrı önceki
 # 4. künye
 ks = d['kosul']
 chk('4a kosul alanı eksiksiz', all(k in ks for k in I.KOSUL_ANAHTARLARI), str([k for k in I.KOSUL_ANAHTARLARI if k not in ks]))
-chk('4b halka A0B0, tanı T2_kopya, nakil kopya, sürüm 3, motor 11', ks['halka'] == 'A0B0' and ks['tani'] == 'T2_kopya'
-    and ks['nakil'] == 'kopya' and ks['surum'] == 3 and ks['motor_surumu'] == 11)
-chk('4c kod özetleri dört dosya, girdi özeti', set(ks['kod']) == {'o6_istila.py', 'o6_jax_e.py', 'o6_degerC.py', 'o6_kademe1.py'}
+chk('4b halka A0B0, tanı T2_kopya, nakil kopya, sürüm 4, motor 11', ks['halka'] == 'A0B0' and ks['tani'] == 'T2_kopya'
+    and ks['nakil'] == 'kopya' and ks['surum'] == 4 and ks['motor_surumu'] == 11)
+chk('4c kod özetleri beş dosya (kunye_ortak dahil), girdi özeti', set(ks['kod']) == {'o6_istila.py', 'o6_jax_e.py', 'o6_degerC.py',
+                                                                                    'o6_kademe1.py', 'kunye_ortak.py'}
     and list(ks['girdi']) == ['df_lam4.json'])
 chk('4d tohumlar 801’den, R, m, W, E', ks['tohumlar'] == [801, 802] and ks['R'] == a['R'] and ks['m'] == a['m']
     and ks['W'] == a['W'] and ks['E'] == 2 and len(d['dengeler']) == 2 and ks['surdurme'] == [])
@@ -213,6 +217,11 @@ chk('4h bayraklar künyede: yavru_durum kopya, öbürleri kapalı', ks['bayrakla
 chk('4i ortam künyesi: kart (device_kind), platform, jax, jaxlib, XLA_FLAGS, matmul, python',
     ks['aygit'] == jax.devices()[0].device_kind and ks['platform'] == 'cpu' and ks['jax_surumu'] == jax.__version__
     and ks['jaxlib_surumu'] and 'xla_flags' in ks and 'matmul_hassasiyeti' in ks and ks['python_surumu'])
+import kunye_ortak as ko
+chk('4l ortak künye: ortam alt sözlüğü ORTAK_ADLAR; sürüm 3 adlarıyla aynı değerler; sürdürme alanlarında NumPy, matmul, CUDA',
+    set(ks['ortam']) == set(ko.ORTAK_ADLAR) and ko.normal(ks, 'istila') == {k: v for k, v in ks['ortam'].items()
+                                                                           if k in ko.AILELER['istila']}
+    and {'numpy_surumu', 'matmul_hassasiyeti', 'cuda_eklentisi'} <= set(I.ORTAM_ALANLARI))
 chk('4j argv ve ham λ dizgesi künyede; λ kanonik', ks['argv'][1:] == kos0 and ks['lam_dizge'] == '4' and ks['lam'] == 4.0)
 chk('4k λ₁ dizgesi kanonik değere eşlenir (0.000976562 -> 1/1024)', I.eslem(0.000976562) == 1 / 1024 and I.eslem(1 / 1024) == 1 / 1024)
 
@@ -258,6 +267,34 @@ try:
 except SystemExit as e:
     ok = 'ortamı ilk başlatmadan farklı' in str(e.code)
 chk('6e ana koşuda sürdürme ortamı (kart) farklıysa durur (tür (1))', ok)
+for ad_, alan, deger in (('6f', 'numpy_surumu', '0.0.0'), ('6g', 'matmul_hassasiyeti', 'highest')):
+    I.yaz(cik4, 'h.parca', dict(kosul=dict(ks_y, **{alan: deger}), kollar=['kontrol', 'sinanan'], dengeler=[]))
+    try:
+        I.hucre(4.0, 'belleksiz', gen, ks_y, dict(I.AYAR, E=1), ('kontrol', 'sinanan'), False, cik4, 'h'); ok = False
+    except SystemExit as e:
+        ok = 'ortamı ilk başlatmadan farklı' in str(e.code) and alan in str(e.code)
+    chk(f'{ad_} sürdürmede {alan} farkı durdurur (D-015 m. 2 (b))', ok)
+
+# ---- 10. parça kaydı ve bütçe sınırı (§24.81 A3–A5)
+pl = json.load(open(os.path.join(cik2, I.PARCA_DOSYASI)))
+chk('10a parcalar.json: hesap yapan dört çağrı dört parça (6b üç, 6d bir; reddedilenler açmaz); süre > 0, ortam, argv',
+    len(pl) == 4 and [x['no'] for x in pl] == [1, 2, 3, 4]
+    and all(x['sure_s'] > 0 and all(k in x for k in I.ORTAM_ALANLARI + ('argv', 'baslama_utc', 'son_utc')) for x in pl), str(len(pl)))
+n3 = len(json.load(open(os.path.join(cik3, I.PARCA_DOSYASI))))
+I.main(kos[:7] + [cik3] + kos[8:])
+chk('10b işi olmayan çağrı parça açmaz', len(json.load(open(os.path.join(cik3, I.PARCA_DOSYASI)))) == n3 == 1)
+cik7 = os.path.join(tmp, 'T2_butce'); os.makedirs(cik7)
+taslak = dict(baslama_utc='x', son_utc='x', argv=[], **{k: None for k in I.ORTAM_ALANLARI})
+I.Parcalar(cik7, [], {})._yaz([dict(taslak, no=i + 1, sure_s=1.0) for i in range(6)])
+chk('10c altı parça varken yeni parça başlamaz (DUR, hesaplamadan önce)', reddedilir(kos[:7] + [cik7] + kos[8:], 'bütçe sınırı')
+    and not any(f.startswith('istila_') for f in os.listdir(cik7)))
+I.Parcalar(cik7, [], {})._yaz([dict(taslak, no=1, sure_s=20 / 1.32 * 3600)])
+chk('10d 20 birim kullanılmışken yeni parça başlamaz', reddedilir(kos[:7] + [cik7] + kos[8:], 'birim'))
+I.Parcalar(cik7, [], {})._yaz([dict(taslak, no=1, sure_s=19 / 1.32 * 3600)])
+I.main(kos[:7] + [cik7] + kos[8:] + ['--en_cok_denge', '1'])
+chk('10e sınırın altında (19 birim, 1 parça) çalışır ve ikinci parçayı yazar', len(json.load(open(os.path.join(cik7, I.PARCA_DOSYASI)))) == 2)
+I.Parcalar(cik7, [], {})._yaz([dict(taslak, no=1)])
+chk('10f süre alanı eksik parca kaydı -> DUR (A2)', reddedilir(kos[:7] + [cik7] + kos[8:], 'süre alanı eksik'))
 
 # ---- 7. kilitler ve ortam denetimi
 chk('7a --E ≠ 48 reddedilir', reddedilir(['--asama', 'kos', '--nakil', 'kopya', '--girdi', gir, '--cikti', cik, '--E', '24']))
@@ -308,7 +345,7 @@ for y in I.YERLESIKLER:
     ok &= v3['dengeler'] == v2['dengeler']
     ok &= all(v3['ozet'][w][k] == v2['ozet'][w][k] for w in v2['ozet'] if w.startswith('W') for k in v2['ozet'][w])
     ok &= v3['kosul']['tani'] == 'T2' and v3['kosul']['nakil'] == 'sifir'
-chk("8 sürüm 3 'sifir' (motor 11) = sürüm 2 (motor 10): dengeler ve sürüm 2 özet alanları bayt düzeyinde aynı", ok)
+chk("8 sürüm 4 'sifir' (motor 11) = sürüm 2 (motor 10): dengeler ve sürüm 2 özet alanları bayt düzeyinde aynı", ok)
 
 shutil.rmtree(tmp)
 print(f'K2 kapsamı (betimsel kayıt): {KAPSAM}', flush=True)
