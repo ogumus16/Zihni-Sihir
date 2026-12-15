@@ -3,7 +3,7 @@
 15 Aralık 2026 (taşıma 11:04–11:05; saatler araçtan). Kayıt: N-058. Aynı metin diskte `YZ_Deney\BENI_OKU.md`.
 
 ## Kurallar
-1. Yedekte yol, depo yoluyla aynıdır: `YZ_Deney\yedek\<depo yolu>` (ör. `yedek\proje_paketi\kod\ortam_E\o6_istila.py`).
+1. Yedekte yol, depo yoluyla aynıdır: `YZ_Deney\yedek\<depo yolu>` (ör. `yedek\proje_paketi\kod\ortam_E\o6_istila.py`). Kapsam bütün depo: kod ve belgeler (kullanıcı kararı, 15 Aralık 11:17). Her oturum depoya yazdığı dosyaları yedeğe de yazar; ilk tam yedek 15 Aralık'ta depo sürümünden (`git archive`) alındı, kanıtı `duzen\yedek_tam_<commit>.tar.gz`.
 2. Klasör adları korunur; taşımada yalnızca üst klasör değişti. Eski belgelerdeki (D-, N-, günlük, Gemini paketleri, dayanak_agi.md, KOD_LISTESI'nin eski satırları) bir yol, aşağıdaki tablonun önekiyle çözülür. Bu belgeler değiştirilmez.
 3. Talimatın ve Gemini'nin yolları yerinde: `dayanak_agi\` (salt okunur yansı) ve `özet\<tarih>\` (tarihli yansılar).
 4. Yeni klasör türleri: `gemini\` (Gemini'ye giden paketler), `kosu\` (Colab ve WSL'e giden kod demetleri), `analiz\` (açılış ve inceleme birimleri; kod ve çıktı birlikte, bütün olarak), `sonuclar\` (ham sonuçlar), `arsiv\` (eski taslaklar), `duzen\` (bu taşımanın kanıtı).
@@ -14,7 +14,7 @@ YZ_Deney\
   BENI_OKU.md     bu belge
   duzen\          once_sha256.txt, sonra_sha256.txt, karsilastirma.txt, esleme.py
   dayanak_agi\    değişmedi (yalnızca GEMINI_INCELEME_6.md çıktı)
-  yedek\proje_paketi\kod\{ortam_E, defterler, kademe1}\
+  yedek\           depo yansısı (README.md, o6_deney_tasarimi.md, proje_paketi\…)
   özet\           1aralik, 1aralik_calisma2, 1aralik_denetmen, 3aralik, 11aralik, 15aralik,
                   26kasim, asamaC, surum6 … surum10
   gemini\         gemini_paketi, gemini_paketi_2 … _8, gemini_paketi_kuram_1
@@ -56,5 +56,5 @@ Tablo 28 eşleme satırıdır (3. satır 9 dosya); makinece okunur hâli `duzen\
 
 ## Açık kalanlar
 - `yedek\kod\` boş klasör olarak kaldı (silme izni yok); sonraki oturumda izinle silinir ya da kullanıcı siler.
-- Talimat sürüm 9: "Oturum sonu"ndaki kod yedeği satırı yeni yola (kapsam kararı bekliyor: yalnızca kod ya da bütün depo). Sürüm 8 ayarlara yapıştırılmadan 9 yazılacak.
+- Talimat sürüm 9: kod yedeği satırı "Claude depoya yazdığı bütün dosyaları YZ_Deney\yedek\<depo yolu> altına da yazar (bilgisayar bağlıysa), özetler denetlenir" olur. Sürüm 8 ayarlara yapıştırılmadan 9 yazılacak.
 - 02 ve KOD_LISTESI yeni yolları anar; eski kayıtlar bu tabloyla okunur.

@@ -1,7 +1,7 @@
-# Güncel durum (15 Aralık 2026, 11:05; saat araçtan)
+# Güncel durum (15 Aralık 2026, 11:18; saat araçtan)
 
 En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-015. Bekleyen not 4 (N-055…N-058) → denetmen oturumu önerilir.
-Kod deposu: GitHub ogumus16/Zihni-Sihir (gizli); kod yedeği YZ_Deney\yedek\proje_paketi\kod; disk düzeni belgeler/disk_duzeni.md (N-058). Talimat: sürüm 8 yazıldı, yapıştırılmadı (ayarlarda 7); sürüm 9 planlı (kod yedeği yolu ve kapsamı). 15 Şubat 2027 GTX hatırlatması.
+Kod deposu: GitHub ogumus16/Zihni-Sihir (gizli); yedek YZ_Deney\yedek\<depo yolu> (bütün depo, 11:18); disk düzeni belgeler/disk_duzeni.md (N-058). Talimat: sürüm 8 yazıldı, yapıştırılmadı (ayarlarda 7); sürüm 9 planlı (yedek satırı). 15 Şubat 2027 GTX hatırlatması.
 
 ## Neredeyiz
 1b-bellek, aşama C'den sonra. Kilitli: A1 (b) κ_h = 100 birincil; c = 8,59; zincir A0B0 → A0B0' → A0B1 → A1B1 (+ A1aB1, taban); sürüm 11 birincilde 'paylas'.
@@ -13,7 +13,7 @@ Kod hazır (koşu yok): tani_T1.py s2, o6_istila.py s4, acma_T2.py s3, tani_T3.p
 Varsayılan T4. (1) eşleşme isteyen → aynı kart, jax, paralellik, deterministik; başka kart yalnızca kart sınamasıyla. (2) ayrı koşular → "çalıştırma ortamı farkı".
 
 ## Sıradaki adım
-1. Talimat sürüm 9 (8 + kod yedeği satırı; kapsam kararından sonra), sonra kullanıcı yapıştırır. Drive `kod/tani/`'ye §24.85'in yeni dosyaları (okuma_A1.py, okuma_T3.py, karsilastir_kart.py, o6_onkosul.py, seri_A0B0.py, colab_tani.py s2).
+1. Talimat sürüm 9 = 8 + "depoya yazılan bütün dosyalar YZ_Deney\yedek\<depo yolu> altına da"; kullanıcı yapıştırır. Drive `kod/tani/`'ye §24.85'in yeni dosyaları (okuma_A1.py, okuma_T3.py, karsilastir_kart.py, o6_onkosul.py, seri_A0B0.py, colab_tani.py s2).
 2. Colab: J0 → J1–J2 her oturum → J3 (aynı gün, ≥ 24 s, ≥ 72 s; kesik sınama) → A1 + A1o (jax X) → T1 (referans, gerekirse ayrım, okuma) → T3 `--hiz` (kestirim yeni bölüme, sonra koşu, T3o) → T2 × 'kopya' (`--hiz`, λ ve parça kararı yeni bölüme).
 3. Zincir tasarım kaydı: KAR-07'nin üç koşulu ve yineleme dalı (D-015 m. 4, m. 10.5); P3 koşusu a'yı kaydeder (§24.82 C).
 4. §24.71 K3 sürüm 7 taslağına; sürüm 7 bölüm 1, sürüklenme sınaması, T-ön, bölüm 2; A1B1 hız ölçümü.
@@ -29,4 +29,4 @@ Varsayılan T4. (1) eşleşme isteyen → aynı kart, jax, paralellik, determini
 AS-20 sınırlılık (§24.77 + §24.82). AS-45 (Önemli), AS-44, AS-42, AS-43, AS-35, AS-18, AS-22, AS-27. Toplam 32.
 
 ## Kod
-Depo ve KOD_LISTESI.md. Disk (Belgeler\YZ_Deney): yedek\proje_paketi\kod\ortam_E (§24.79, §24.84, §24.85 kodları), kosu\e11_colab, gemini\gemini_paketi_8.
+Depo ve KOD_LISTESI.md. Disk (Belgeler\YZ_Deney): yedek\ (depo), kosu\e11_colab, gemini\gemini_paketi_8.
