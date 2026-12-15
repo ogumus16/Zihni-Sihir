@@ -1,6 +1,6 @@
-# Güncel durum (15 Aralık 2026, 11:18; saat araçtan)
+# Güncel durum (15 Aralık 2026, 11:31; saat araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-015. Bekleyen not 4 (N-055…N-058) → denetmen oturumu önerilir.
+En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-015. Bekleyen not 5 (N-055…N-059) → denetmen oturumu önerilir.
 Kod deposu: GitHub ogumus16/Zihni-Sihir (gizli); yedek YZ_Deney\yedek\<depo yolu> (bütün depo, 11:18); disk düzeni belgeler/disk_duzeni.md (N-058). Talimat: sürüm 8 yazıldı, yapıştırılmadı (ayarlarda 7); sürüm 9 planlı (yedek satırı). 15 Şubat 2027 GTX hatırlatması.
 
 ## Neredeyiz
@@ -17,7 +17,7 @@ Varsayılan T4. (1) eşleşme isteyen → aynı kart, jax, paralellik, determini
 2. Colab: J0 → J1–J2 her oturum → J3 (aynı gün, ≥ 24 s, ≥ 72 s; kesik sınama) → A1 + A1o (jax X) → T1 (referans, gerekirse ayrım, okuma) → T3 `--hiz` (kestirim yeni bölüme, sonra koşu, T3o) → T2 × 'kopya' (`--hiz`, λ ve parça kararı yeni bölüme).
 3. Zincir tasarım kaydı: KAR-07'nin üç koşulu ve yineleme dalı (D-015 m. 4, m. 10.5); P3 koşusu a'yı kaydeder (§24.82 C).
 4. §24.71 K3 sürüm 7 taslağına; sürüm 7 bölüm 1, sürüklenme sınaması, T-ön, bölüm 2; A1B1 hız ölçümü.
-5. Tanıların açılması; Gemini 8 değerlendirmesi (§24.64 E1 m. 3). Kuram incelemesi 1 (N-057; gemini/GEMINI_INCELEME_kuram_1.md, iki mesaj sırayla; 1b'ye etkisi yok): yanıt çalışma oturumunda.
+5. Tanıların açılması; Gemini 8 değerlendirmesi (§24.64 E1 m. 3). Kuram incelemesi 1 değerlendirildi (§24.86, N-059; 1b'ye etkisi yok): σ/k sınıfı, motor eyleyici gecikmeleri denetmene.
 6. Ölçüt tartışması (AS-25 + AS-32, AS-45, K4, R22-2, R24-2); Gemini 9 (+ §24.78 D, §24.82; önce yansılar).
 7. KAR-07 (c) damgası; birebirlik ön kapısı; tablo_A0B0.py depoya; AS-43.
 
