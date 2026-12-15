@@ -2,6 +2,8 @@
 
 Özet: SHA-256, ilk 16 karakter. Kilitli dosyalar ön kayıtta beyan edilen özetlerle aynıdır ve değiştirilmez.
 
+Disk yolları (15 Aralık 2026, N-058): YZ_Deney 11:05'te yeniden düzenlendi; aşağıdaki satırlardaki disk yolları (özet\T2_istila_v2, özet\e11_colab, özet\acilis_*, özet\inceleme_A0B0, sonuclar3b, yedek\kod …) belgeler/disk_duzeni.md'deki eşlemeyle okunur. Kod yedeği artık YZ_Deney\yedek\<depo yolu>. wsl_sinama.sh'deki sabit yol eski kaldı.
+
 Satır sonu notu (10 Aralık, D-011 m. 3, §24.61 D): proje bilgisine yükleme dosya sonuna satır sonu ekleyebilir. Bir proje ya da depo kopyasının özeti koşulan kopyanınkinden yalnızca bu yüzden ayrılabilir (örnek: o6_colab_C.ipynb). Koşulan kodun kanıtı künyedeki özetin bu listeyle eşleşmesidir (talimat sürümü 4); iki özet varsa ikisi de yazılır.
 
 | Dosya | Klasör | Grup | Görevi | Durum | SHA-256 (ilk 16) |
