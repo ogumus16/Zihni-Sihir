@@ -1,19 +1,19 @@
-# Güncel durum (16 Aralık 2026, 10:54; saat araçtan)
+# Güncel durum (16 Aralık 2026, 14:12; saat araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-018. Bekleyen not 1 (N-063).
+En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-019. Bekleyen not 1 (N-064).
 Depo GitHub ogumus16/Zihni-Sihir (herkese açık; kullanıcı kararı); yedek YZ_Deney\yedek\<depo yolu>. 15 Şubat 2027 GTX hatırlatması.
 
 ## Neredeyiz
 1b-bellek, aşama C'den sonra. Kilitli: A1 (b) κ_h = 100 birincil; c = 8,59; zincir A0B0 → A0B0' → A0B1 → A1B1 (+ A1aB1, taban); sürüm 11 birincilde 'paylas'.
 A0B0 sağlamlık, L3 GEÇMEDİ; r–K (§24.45). T2 kilitli öngörüyle uyumlu (§24.54). Okuma kuralları veriden önce: T1 §24.83, T3 §24.85 A, A1 §24.78 A2, T2 × 'kopya' §24.71 K1.
-J0'dan önceki kararlar §24.91; D-018 m. 12.1 kodla kapandı (§24.92: oturum, a1_bagla J2 ↔ A1, ayrim --j0 --jkok, λ kapsamı, ret sınırı; λ₁ 9 ulp). σ_ek / k_ek: (b) yolu, 1b zincirinden sonra (§24.88).
-Kod hazır (koşu yok): ortam_J.py s4 (51/51), tani_T1.py s6 (83/83), colab_tani.py s6 (defter, defter_uret.py), o6_istila.py s4, acma_T2.py s3, tani_T3.py, okuma_T3.py, okuma_A1.py, kunye_ortak.py.
+J0'dan önceki kararlar §24.91; D-018 m. 12.1 (§24.92) ve D-019 m. 10 (§24.93: J4 kaydı; a1_bagla ve ayrım J4 GEÇTİ ister) kodda. σ_ek / k_ek: (b) yolu, 1b zincirinden sonra (§24.88).
+Kod hazır (koşu yok): ortam_J.py s5 (54/54), tani_T1.py s7 (85/85), colab_tani.py s7 (defter, defter_uret.py), o6_istila.py s4, acma_T2.py s3, tani_T3.py, okuma_T3.py, okuma_A1.py, kunye_ortak.py.
 
 ## Kart (§24.74–§24.76)
 Varsayılan T4. (1) eşleşme isteyen → aynı kart, J0, paralellik, deterministik. (2) ayrı koşular → "çalıştırma ortamı farkı".
 
 ## Sıradaki adım
-1. İsteğe bağlı: denetmen (N-063) J0'dan önce; karar kullanıcının.
+1. Kullanıcı kararı: §24.93 F bağ (1) (T1 `olc`, T3, T2 × 'kopya' J4 istemiyor; J0'ı beklemez). İsteğe bağlı: denetmen (N-064).
 2. Drive `kod/tani/`: KOD_LISTESI özetleriyle (ortam_J.py, tani_T1.py, colab_tani.py yeni). Hücrelere X, J0AD, TUR yazılır.
 3. Colab: J0 → J1–J2 her oturum → J3 (aynı gün, ≥ 24 s, ≥ 72 s; kesik) → A1 + a1_bagla + A1o → T1 (referans, gerekirse ayrım --j0 --jkok ve tekrar, okuma) → T3 `--hiz` (kestirim yeni bölüme, sonra koşu, T3o) → T2 × 'kopya' (`--hiz`, λ ve parça kararı yeni bölüme).
 4. Zincir kaydının sonraki bölümleri (halka kodu, aşama C sürüm 7, K2 sınaması, J5 düzeni, süre, λ değeri dizgeden); §24.71 K3 sürüm 7 taslağına; sürüklenme sınaması, T-ön; A1B1 hız. Senaryo A kodlanırsa kapısı X' t1_okuma.json.

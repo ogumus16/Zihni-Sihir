@@ -1,10 +1,19 @@
 """
 Ö6 – 1b-bellek, tanı T1: bölünme benzetiminde kalan hücrenin sıfırlanması (§24.35 T1; tasarım §24.46 D; denetim §24.69 B1;
 kayıt §24.79 B; A1–A4 ve B3 dalı §24.80 A, §24.81 B, §24.84; okuma kuralı §24.83; yeniden tabanlama dalı §24.87, §24.90;
-sürüm 5 §24.91; sürüm 6 §24.92). Sürüm 6, 16 Aralık 2026 (sürüm 5 `3d4af4e2cc8d5080`, sürüm 4 `b6e57c84b6cd03f4`, sürüm 3
-`1c1946e277513e64`, sürüm 2 `bfc6145c35625ae4`; hiçbiri koşulmadı).
+sürüm 5 §24.91; sürüm 6 §24.92; sürüm 7 §24.93). Sürüm 7, 16 Aralık 2026 (sürüm 6 `c7be6e0e63df39a7`, sürüm 5
+`3d4af4e2cc8d5080`, sürüm 4 `b6e57c84b6cd03f4`, sürüm 3 `1c1946e277513e64`, sürüm 2 `bfc6145c35625ae4`; hiçbiri koşulmadı).
 Birincil veri üretmez (tanı; betimsel). o6_jax_e.py sürüm 11'i, o6_jax_e_v10.py'yi ve o6_degerC.py sürüm 6'yı DEĞİŞTİRMEDEN
 kullanır.
+
+Sürüm 7'de değişenler (§24.93; D-019 m. 4, m. 5.1 ve m. 10.1, kullanıcı kararı 16 Aralık 13:22, J0'dan önce; ölçüm,
+referans kararı, ayrımın kararları, eşik ve okuma kuralı aynen):
+  * ayrım oturumu (ilk ayrım ve tekrar) bu oturumun J4 kaydını ister (j4_denetimi; ortam_J sürüm 5 ile aynı kural): bu
+    oturumun son j4_*.json kaydı `gecti`, J0 kimliği T1'in J0'ı, turu güncel tur, kucuk bu çağrınınki ve bu oturumun güncel
+    turdaki bütün J2 izlerini ad ve özetle kapsıyor olmalı. Sürüm 6 yalnızca J2 izinin varlığına bakıyordu (§24.92 B
+    sınırlılığı); J4 "İZ DEĞİŞTİ" verdikten sonra Hücre B'nin assert'i aşılırsa ilk ayrım hakkı §24.81 C (i)'nin yolundan
+    önce harcanabiliyordu (D-019 m. 4). Ayrıca J2 izinin J0 kimliği ve kucuk alanı denetlenir (D-019 m. 5.1). Tutmazsa
+    hesaptan önce DUR (ayrım hakkı harcanmaz). Ayrım kaydına `j4`. Zorunlu alanlar ZORUNLU_J4 (ortam_J ile aynı).
 
 Sürüm 6'da değişenler (§24.92; D-018 m. 12.1 ve Ek m. 1, kullanıcı onayı 16 Aralık 10:24, J0'dan önce; ölçüm, referans
 kararı, ayrımın kararları, eşik ve okuma kuralı aynen):
@@ -76,7 +85,7 @@ Ortam (§24.79 A): --kucuk olmadan yalnızca 'gpu', 'Tesla T4' ve XLA_FLAGS dete
 import argparse, datetime, glob, hashlib, json, os, platform as _platform, sys, time
 import numpy as np
 
-SURUM = 6
+SURUM = 7
 BEKLENEN = {'o6_jax_e.py': 'b9907bbd15b17ebc', 'o6_degerC.py': '3e72c2be3898b961', 'o6_kademe1.py': '1cbec5d3da7f0aa3',
             'kunye_ortak.py': '5772753bcb2cde50'}
 BEKLENEN_V10 = {'o6_jax_e_v10.py': 'feddeaec49eec69c', 'olcum_A0B0_T4.py': 'ce610a4905b0f14e'}   # yalnızca ayrim
@@ -97,6 +106,9 @@ ZORUNLU_YARIM = ('durum', 'neden', 'jax_eski', 'jax_yeni', 'j0_eski', 'j0_yeni',
 ZORUNLU_LISTE = ('X', 'python', 'utc', 'dosyalar', 'yeniden', 'onceki_j0', 'surum')       # J0 liste.json (ortam_J ile aynı)
 ZORUNLU_A1J0 = ('j0_klasor', 'j0_kimligi', 'j1_dosya', 'j1_ozet', 'a1_baslama_utc', 'kosular', 'j2_a1_yolu', 'oturum', 'utc',
                 'surum')                                                # ortam_J sürüm 4 ile aynı
+ZORUNLU_J4 = ('j0_klasor', 'j0_kimligi', 'tur', 'oturum', 'kucuk', 'izler', 'kesik_ayni', 'j3_zaman', 'sonuc', 'utc',
+              'surum')                                                  # J4 kaydı, ortam_J sürüm 5 ile aynı (§24.93)
+BASTAN = 'j3_bastan.json'                                               # ortam_J ile aynı (§24.91)
 AYRIM, AYRIM_2 = 't1_ayrim.json', 't1_ayrim_2.json'                                       # §24.81 B (a); tekrar §24.91
 YARIM = 't1_yarim.json'
 RET_ON = 't1_ayrim_ret_'                                                 # tekrarın oturum reddi (§24.92)
@@ -253,6 +265,56 @@ def j0_oku(yol):
     to = hashlib.sha256(json.dumps(L['dosyalar'], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
     return dict(klasor=os.path.basename(os.path.dirname(os.path.abspath(yol))), kimlik=ozet(yol), X=L['X'],
                 tekerlek_ozeti=to, yeniden=L['yeniden'], onceki_j0=L['onceki_j0'])
+
+
+def _zaman(x):
+    return datetime.datetime.fromisoformat(x)
+
+
+def j4_denetimi(jk, kim, oturum, kucuk, sinir=None):
+    """§24.93 (D-019 m. 4): ortam_J.j4_denetimi ile aynı kural. Bu oturumun (sinir verilirse ondan önceki) son J4 kaydı
+    `gecti`; J0 kimliği kim, turu güncel tur (j3_bastan.json varsa 2), kucuk aynı; o oturumun o turdaki (sinir'den önce
+    yazılmış) bütün J2 izlerini ad ve özetle kapsıyor; kayıttaki izler değişmemiş. Bütünlük DUR'u. Döner: kayda girecek
+    sözlük."""
+    if not oturum:
+        raise Dur('oturum kimliği yok: J4 kaydı oturuma bağlanamaz (§24.93)')
+    tur = 2 if os.path.exists(os.path.join(jk, BASTAN)) else 1
+    kay = []
+    for f in sorted(glob.glob(os.path.join(jk, 'tur*', 'j4_*.json'))):
+        d = yukle(f)
+        zorunlu(d, ZORUNLU_J4, os.path.basename(f))
+        if d['j0_kimligi'] != kim:
+            raise Dur(f"{os.path.basename(f)}: J0 {d['j0_kimligi']} ≠ {kim} (karışık kayıt; §24.91)")
+        if d['oturum'] == oturum and (sinir is None or _zaman(d['utc']) <= _zaman(sinir)):
+            kay.append((f, d))
+    ek = '' if sinir is None else f' ({sinir} öncesinde)'
+    if not kay:
+        raise Dur(f"bu oturumda ({oturum}) J4 kaydı yok{ek}: Hücre B'nin J4'ü koşulmamış (§24.93)")
+    f, d = max(kay, key=lambda x: (_zaman(x[1]['utc']), x[0]))
+    ad = os.path.relpath(f, jk)
+    if d['sonuc'] != 'gecti':
+        raise Dur(f"bu oturumun son J4 kaydı{ek} {ad}: {d['sonuc']} (J4 GEÇTİ değil; §24.78 J4, §24.93)")
+    if d['tur'] != tur:
+        raise Dur(f"bu oturumun son J4 kaydı {ad}: tur {d['tur']}, güncel tur {tur} (§24.91, §24.93)")
+    if bool(d['kucuk']) != bool(kucuk):
+        raise Dur(f"bu oturumun son J4 kaydı {ad}: kucuk={d['kucuk']} (bu çağrı {kucuk})")
+    t = os.path.join(jk, f'tur{tur}')
+    kapsanan = {x['dosya']: x['ozet'] for x in d['izler']}
+    for x, oz in kapsanan.items():
+        y = os.path.join(t, x)
+        if not os.path.exists(y) or ozet(y) != oz:
+            raise Dur(f'{ad}: kapsadığı iz {x} yok ya da değişmiş (§24.93)')
+    benim = []
+    for y in sorted(glob.glob(os.path.join(t, 'iz_2*.json'))):
+        z = yukle(y)
+        if z.get('oturum') == oturum and (sinir is None or _zaman(z['utc']) <= _zaman(sinir)):
+            benim.append(os.path.basename(y))
+    if not benim:
+        raise Dur(f"bu oturumda ({oturum}) tur {tur}'de J2 izi yok{ek} (§24.93)")
+    disarida = [x for x in benim if x not in kapsanan]
+    if disarida:
+        raise Dur(f"bu oturumun J2 izleri {disarida} son J4 kaydının ({ad}) kapsamında değil: J4'ten sonra yazılmış (§24.93)")
+    return dict(dosya=ad, ozet=ozet(f), utc=d['utc'], izler=benim)
 
 
 def yarim_denetimi(klasor):
@@ -523,7 +585,8 @@ def a1_uret(d, girdi, dizgeler, kucuk):
 
 
 def ayrim_oturumu(a, t1s, o, oturum):
-    """§24.92 (D-018 m. 3.2): ayrım oturumu T1'in J0'ıyla kurulmuş ve bu oturumda J1 geçmiş, J2 yazılmış olmalı. Hesaptan önce;
+    """§24.92 (D-018 m. 3.2): ayrım oturumu T1'in J0'ıyla kurulmuş ve bu oturumda J1 geçmiş, J2 yazılmış olmalı; sürüm 7
+    (§24.93): bu oturumun son J4 kaydı GEÇTİ ve bu oturumun J2 izlerini kapsıyor. Hesaptan önce;
     bütünlük DUR'u (ayrım hakkı harcanmaz). Döner: kayda girecek sözlük."""
     j0 = j0_oku(a.j0)
     t1j0 = {(t1['kunye']['j0'] or {}).get('kimlik') for t1 in t1s.values()}
@@ -546,8 +609,14 @@ def ayrim_oturumu(a, t1s, o, oturum):
     j2 = [f for f in sorted(glob.glob(os.path.join(jk, 'tur*', 'iz_2*.json'))) if yukle(f).get('oturum') == oturum]
     if not j2:
         raise Dur(f'{jk}: bu oturumda ({oturum}) J2 izi yok (Hücre B; §24.91 A, §24.92)')
+    for f in j2:                                                        # D-019 m. 5.1 (§24.93)
+        z = yukle(f)
+        if z.get('j0_kimligi') != j0['kimlik'] or bool(z.get('kucuk')) != bool(a.kucuk):
+            raise Dur(f"{os.path.relpath(f, jk)}: J2 izinin J0'ı {z.get('j0_kimligi')} / kucuk {z.get('kucuk')} (beklenen "
+                      f"{j0['kimlik']} / {bool(a.kucuk)}; §24.93)")
+    j4 = j4_denetimi(jk, j0['kimlik'], oturum, a.kucuk)                 # §24.93: bu oturumda J4 GEÇTİ
     return dict(j0=j0, j1=dict(dosya=os.path.basename(j1[-1]), ozet=ozet(j1[-1])),
-                j2_izleri=[os.path.relpath(f, jk) for f in j2])
+                j2_izleri=[os.path.relpath(f, jk) for f in j2], j4=j4)
 
 
 def ayrim(a):

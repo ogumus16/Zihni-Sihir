@@ -1,7 +1,18 @@
 """
 Ortam sınaması J (§24.78 A4; ekler D-015 m. 4, m. 10.4; sınırlar §24.81 C; kod §24.84 F; sürüm 2 §24.90; sürüm 3 §24.91;
-sürüm 4 §24.92). Sürüm 4, 16 Aralık 2026 (sürüm 3 `8b088316b64b4b0b`, sürüm 2 `e5cd098824d5de87`, sürüm 1 `07dbd09d73aa98b2`;
-hiçbiri koşulmadı).
+sürüm 4 §24.92; sürüm 5 §24.93). Sürüm 5, 16 Aralık 2026 (sürüm 4 `68cd3b29ea4f65ac`, sürüm 3 `8b088316b64b4b0b`, sürüm 2
+`e5cd098824d5de87`, sürüm 1 `07dbd09d73aa98b2`; hiçbiri koşulmadı).
+
+Sürüm 5'te değişenler (§24.93; D-019 m. 4 ve m. 10.1, kullanıcı kararı 16 Aralık 13:22, J0'dan önce; ölçüt, okuma kuralı ve
+eşik değişmedi):
+  * karsilastir (J4) sonucunu <cikti>/<J0AD>/tur<N>/j4_<UTC>.json'a yazar: oturum, J0 klasörü ve kimliği, tur, kucuk, okunan
+    iz dosyaları (ad, özet, oturum), kesik ↔ kesintisiz, J3 zamanı, sonuç (gecti / tamamlanmadi / iz_degisti). Bütünlük
+    DUR'unda (karışık J0, eksik alan) kayıt yazılmaz. Zorunlu alanlar ZORUNLU_J4 (tani_T1 sürüm 7 ile aynı liste).
+  * a1_bagla, J2 a1_yolu ↔ A1 karşılaştırmasından sonra, her ölçüm parçası için j4_denetimi ister: parçanın J1 oturumunda, parçanın başlamasından önce yazılmış son J4
+    kaydı `gecti`, J0 kimliği bu J0'ınki, turu güncel tur (j3_bastan.json varsa 2), kucuk aynı ve o oturumun o turdaki,
+    parçadan önce yazılmış bütün J2 izlerini (ad ve özetle) kapsıyor olmalı. Böylece "A1, J4 GEÇTİ'den sonra" kodda kapı
+    (D-019 m. 4; önceden yalnızca hücre notu). Tutmazsa bütünlük DUR'u: a1_j0.json yazılmaz, yeniden deneme yok (operatör
+    Hücre B'yi geçen bir oturumda A1'i sürdürür ya da karar kullanıcının).
 
 Sürüm 4'te değişenler (§24.92; D-018 m. 12.1 ve Ek m. 1, kullanıcı onayı 16 Aralık 10:24, J0'dan önce):
   * Oturum kimliği (Linux boot_id; okunamazsa None): J1 künyesine ve J2 izine `oturum` (ZORUNLU_IZ'e eklendi). J1'de
@@ -38,7 +49,7 @@ Yardımcı; birincil veri üretmez.
   --asama denetle   J1: jax, jaxlib, CUDA eklentisi X; tekerlek (ad, sürüm) = kurulu; kart T4; XLA_FLAGS deterministik.
   --asama iz        J2: referans izi (YOLLAR); iz_<UTC>.json.
   --asama kesik_basla / kesik_bitir   J3'ün sürdürme sınaması.
-  --asama karsilastir  J3/J4: bu J0'ın bu turundaki izler ve kesik izi; oturum zamanları; J1 sürücüleri.
+  --asama karsilastir  J3/J4: bu J0'ın bu turundaki izler ve kesik izi; oturum zamanları; J1 sürücüleri; j4_<UTC>.json.
   --asama j3_bastan    J3 bu J0'da bir kez baştan.
   --asama a1_bagla     A1 ölçümünü J0'a ve J1 kaydına bağlar.
 Ekrana yalnızca sürümler, özetler ve geçti/kaldı yazılır.
@@ -47,7 +58,7 @@ import argparse, datetime, glob, hashlib, io, json, os, platform as _platform, s
 import contextlib
 import numpy as np
 
-SURUM = 4
+SURUM = 5
 KOD = ('o6_jax_e.py', 'o6_jax_e_v10.py', 'o6_degerC.py', 'o6_kademe1.py', 'kunye_ortak.py', 'o6_istila.py', 'tani_T1.py',
        'tani_T3.py', 'ortam_J.py', 'olcum_A0B0_T4.py')
 KART = 'Tesla T4'
@@ -58,6 +69,9 @@ ZORUNLU_IZ = ('iz', 'ortam', 'kod', 'kucuk', 'j0_klasor', 'j0_kimligi', 'tur', '
 ZORUNLU_KESIK = ('istila_kopya', 'j0_klasor', 'j0_kimligi', 'tur', 'utc', 'surum')               # iz_kesik_*.json, sürüm 3
 ZORUNLU_A1J0 = ('j0_klasor', 'j0_kimligi', 'j1_dosya', 'j1_ozet', 'a1_baslama_utc', 'kosular', 'j2_a1_yolu', 'oturum', 'utc',
                 'surum')                                                # a1_j0.json, sürüm 4
+ZORUNLU_J4 = ('j0_klasor', 'j0_kimligi', 'tur', 'oturum', 'kucuk', 'izler', 'kesik_ayni', 'j3_zaman', 'sonuc', 'utc',
+              'surum')                                                  # j4_*.json, sürüm 5 (tani_T1 sürüm 7 ile aynı)
+J4_SONUC = ('gecti', 'tamamlanmadi', 'iz_degisti')
 A1_LAMBDALAR = (1 / 1024, 4.0)                                          # §24.91 (kullanıcı kararı 07:42)
 LAM_TOLERANS = 1e-5
 ZAMAN_ESIKLERI_SAAT = (24, 72)                                          # §24.78 J3
@@ -609,12 +623,81 @@ def karsilastir(a):
     print(f'J3 kesik ↔ kesintisiz: {"sınanmadı" if kesik_ayni is None else kesik_ayni}')
     print(f'J1 kayıtları: {len(j1)}, KALDI {kaldi} (betimsel; §24.81 C (i) sayacı operatörün); sürücüler: {suruculer}'
           + (' (değişti: kayda geçer, iz aynıysa sorun değil; §24.78 J4)' if len(suruculer) > 1 else ''))
-    if farkli or kesik_ayni is False:
+    sonuc = ('iz_degisti' if farkli or kesik_ayni is False else 'gecti' if j3_zaman and kesik_ayni else 'tamamlanmadi')
+    y = j4_yaz(t, dict(j0_klasor=j0k, j0_kimligi=kim, tur=a.tur, oturum=oturum_kimligi(), kucuk=bool(izs[0]['kucuk']),
+                       izler=[dict(dosya=os.path.basename(f), ozet=sha(f)[:16], oturum=d.get('oturum'), utc=d.get('utc'))
+                              for f, d in zip(dosyalar, izs)],
+                       kesik=[os.path.basename(f) for f in kesik], kesik_ayni=kesik_ayni, j3_zaman=bool(j3_zaman),
+                       farkli_yollar=farkli, sonuc=sonuc, utc=simdi(), surum=SURUM))
+    print(f'J4 kaydı: {os.path.basename(y)} ({sonuc})')
+    if sonuc == 'iz_degisti':
         print(f'J4: İZ DEĞİŞTİ -> §24.81 C (en çok {EN_COK_ARDISIK_DENEME} yeni çalışma zamanı; sonra yeniden tabanlama, '
               f'en çok bir kez; ikincisinde karar kullanıcının)')
         return 2
-    print('J4: ' + ('GEÇTİ (sabitleme yeterli)' if j3_zaman and kesik_ayni else 'şimdiye kadar aynı; J3 tamamlanmadı'))
+    print('J4: ' + ('GEÇTİ (sabitleme yeterli)' if sonuc == 'gecti' else 'şimdiye kadar aynı; J3 tamamlanmadı'))
     return 0
+
+
+def j4_yaz(t, d):
+    """J4 kaydı (§24.93): <tur klasörü>/j4_<UTC>.json; aynı saniyede ikinci kayıt _<n> ekiyle (üzerine yazılmaz)."""
+    zorunlu(d, ZORUNLU_J4, 'J4 kaydı')
+    os.makedirs(t, exist_ok=True)
+    kok = os.path.join(t, f'j4_{utc_ad()}')
+    for n in range(100):
+        y = kok + ('' if n == 0 else f'_{n}') + '.json'
+        try:
+            with open(y, 'x') as f:
+                json.dump(d, f, ensure_ascii=False, indent=1)
+            return y
+        except FileExistsError:
+            continue
+    raise Dur(f'{kok}: aynı saniyede 100 J4 kaydı')
+
+
+def j4_denetimi(jk, kim, oturum, kucuk, sinir=None):
+    """§24.93 (D-019 m. 4): bu oturumun (sinir verilirse ondan önceki) son J4 kaydı `gecti` olmalı; J0 kimliği kim, turu güncel
+    tur (j3_bastan.json varsa 2), kucuk aynı; o oturumun o turdaki (sinir'den önce yazılmış) bütün J2 izlerini ad ve özetle
+    kapsamalı; kayıttaki izler değişmemiş olmalı. tani_T1.j4_denetimi ile aynı kural. Döner: kayda girecek sözlük. Bütünlük
+    DUR'u (§24.81 E), karar dalı değil."""
+    if not oturum:
+        raise Dur('oturum kimliği yok: J4 kaydı oturuma bağlanamaz (§24.93)')
+    tur = 2 if os.path.exists(os.path.join(jk, BASTAN)) else 1
+    kay = []
+    for f in sorted(glob.glob(os.path.join(jk, 'tur*', 'j4_*.json'))):
+        d = json.load(open(f))
+        zorunlu(d, ZORUNLU_J4, os.path.basename(f))
+        if d['j0_kimligi'] != kim:
+            raise Dur(f"{os.path.basename(f)}: J0 {d['j0_kimligi']} ≠ {kim} (karışık kayıt; §24.91)")
+        if d['oturum'] == oturum and (sinir is None or _zaman(d['utc']) <= _zaman(sinir)):
+            kay.append((f, d))
+    ek = '' if sinir is None else f' ({sinir} öncesinde)'
+    if not kay:
+        raise Dur(f'bu oturumda ({oturum}) J4 kaydı yok{ek}: Hücre B\'nin J4\'ü koşulmamış (§24.93)')
+    f, d = max(kay, key=lambda x: (_zaman(x[1]['utc']), x[0]))
+    ad = os.path.relpath(f, jk)
+    if d['sonuc'] != 'gecti':
+        raise Dur(f"bu oturumun son J4 kaydı{ek} {ad}: {d['sonuc']} (J4 GEÇTİ değil; §24.78 J4, §24.93)")
+    if d['tur'] != tur:
+        raise Dur(f"bu oturumun son J4 kaydı {ad}: tur {d['tur']}, güncel tur {tur} (§24.91, §24.93)")
+    if bool(d['kucuk']) != bool(kucuk):
+        raise Dur(f"bu oturumun son J4 kaydı {ad}: kucuk={d['kucuk']} (bu çağrı {kucuk})")
+    t = os.path.join(jk, f'tur{tur}')
+    kapsanan = {x['dosya']: x['ozet'] for x in d['izler']}
+    for x, oz in kapsanan.items():
+        y = os.path.join(t, x)
+        if not os.path.exists(y) or sha(y)[:16] != oz:
+            raise Dur(f'{ad}: kapsadığı iz {x} yok ya da değişmiş (§24.93)')
+    benim = []
+    for y in sorted(glob.glob(os.path.join(t, 'iz_2*.json'))):
+        z = json.load(open(y))
+        if z.get('oturum') == oturum and (sinir is None or _zaman(z['utc']) <= _zaman(sinir)):
+            benim.append(os.path.basename(y))
+    if not benim:
+        raise Dur(f'bu oturumda ({oturum}) tur {tur}\'de J2 izi yok{ek} (§24.93)')
+    disarida = [x for x in benim if x not in kapsanan]
+    if disarida:
+        raise Dur(f'bu oturumun J2 izleri {disarida} son J4 kaydının ({ad}) kapsamında değil: J4\'ten sonra yazılmış (§24.93)')
+    return dict(dosya=ad, ozet=sha(f)[:16], utc=d['utc'], izler=benim)
 
 
 # ------------------------------------------------------------------ A1 ↔ J0 bağı (§24.91; D-017 m. 4.2; sürüm 4 §24.92)
@@ -672,7 +755,8 @@ def j2_a1_karsilastir(a, kim, od, kosular):
 def a1_bagla(a):
     """A1 klasörünü J0'a bağlar. A1 ölçümü kesilip başka oturumda sürdürüldüyse (olcum_A0B0_T4.py var olan λ'yı atlar;
     §24.81 C (ii)) her ölçüm parçası (ayrı baslama_utc) kendinden önceki son J1'e bağlanır; hepsi geçmiş ve bu J0'ın olmalı.
-    Sürüm 4 (§24.92): son parçanın J1'i bu oturumdan; J2 a1_yolu ↔ A1 (j2_a1_karsilastir)."""
+    Sürüm 4 (§24.92): son parçanın J1'i bu oturumdan; J2 a1_yolu ↔ A1 (j2_a1_karsilastir). Sürüm 5 (§24.93): her parçanın
+    oturumunda, parçadan önce J4 GEÇTİ kaydı (j4_denetimi)."""
     j0k, kim, _ = j0_bilgi(a)
     y = os.path.join(a.a1, 'a1_j0.json')
     if os.path.exists(y):
@@ -706,12 +790,18 @@ def a1_bagla(a):
         raise Dur(f"son A1 parçasının ({kosular[-1]['a1_baslama_utc']}) J1'i ({kosular[-1]['j1_dosya']}) başka bir oturumdan "
                   f"({kosular[-1]['oturum']}; bu oturum {ot}): bu oturumda J1 geçmemiş (Hücre B atlanmış olabilir; §24.92)")
     j2 = j2_a1_karsilastir(a, kim, od, kosular)
+    for x in kosular:                                                   # §24.93: her parça J4 GEÇTİ'den sonra
+        kucuk = {bool(k.get('kucuk')) for k in ku if k['baslama_utc'] == x['a1_baslama_utc']}
+        if len(kucuk) != 1:
+            raise Dur(f"A1 parçasının ({x['a1_baslama_utc']}) kucuk alanı karışık")
+        x['j4'] = j4_denetimi(j0_kayit_klasoru(a), kim, x['oturum'], kucuk.pop(), sinir=x['a1_baslama_utc'])
     with open(y, 'w') as fo:
         json.dump(dict(j0_klasor=j0k, j0_kimligi=kim, j1_dosya=kosular[0]['j1_dosya'], j1_ozet=kosular[0]['j1_ozet'],
                        a1_baslama_utc=kosular[0]['a1_baslama_utc'], kosular=kosular, j2_a1_yolu=j2, oturum=ot, utc=simdi(),
                        surum=SURUM), fo, ensure_ascii=False, indent=1)
     print(f"A1 bağlandı: {j0k} ({kim}); {len(kosular)} ölçüm parçası; J1 {[x['j1_dosya'] for x in kosular]}; "
-          f"J2 a1_yolu ↔ A1 aynı ({[x['lam_dizge'] for x in j2]}; izler {sum(len(x['izler']) for x in j2)})")
+          f"J4 {[x['j4']['dosya'] for x in kosular]}; J2 a1_yolu ↔ A1 aynı ({[x['lam_dizge'] for x in j2]}; izler "
+          f"{sum(len(x['izler']) for x in j2)})")
     return 0
 
 
