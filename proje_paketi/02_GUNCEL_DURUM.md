@@ -1,6 +1,6 @@
-# Güncel durum (16 Aralık 2026, 15:41; saat araçtan)
+# Güncel durum (16 Aralık 2026, 16:27; saat araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-019. Bekleyen not 1 (N-064).
+En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-019. Bekleyen not 2 (N-064, N-065).
 Depo GitHub ogumus16/Zihni-Sihir (herkese açık; kullanıcı kararı); yedek YZ_Deney\yedek\<depo yolu>. 15 Şubat 2027 GTX hatırlatması.
 
 ## Neredeyiz
@@ -13,7 +13,7 @@ Kod hazır (koşu yok): ortam_J.py s5 (54/54), tani_T1.py s7 (85/85), colab_tani
 Varsayılan T4. (1) eşleşme isteyen → aynı kart, J0, paralellik, deterministik. (2) ayrı koşular → "çalıştırma ortamı farkı".
 
 ## Sıradaki adım
-1. §24.93 F bağ (1): J4 kapısı tani_T1 `olc`, tani_T3, o6_istila'ya (kullanıcı kararı 16 Aralık 15:41; T1'den önce, J0'ı beklemez).
+1. §24.93 F bağ (1): J4 kapısı tani_T1 `olc`, tani_T3, o6_istila'ya (karar 15:41; T1'den önce; --kucuk yolları, yani J2 izi, değişmez).
 2. Drive `kod/tani/`: KOD_LISTESI özetleriyle (ortam_J.py, tani_T1.py, colab_tani.py yeni). Hücrelere X, J0AD, TUR yazılır.
 3. Colab: J0 → J1–J2 her oturum → J3 (aynı gün, ≥ 24 s, ≥ 72 s; kesik) → A1 + a1_bagla + A1o → T1 (referans, gerekirse ayrım --j0 --jkok ve tekrar, okuma) → T3 `--hiz` (kestirim yeni bölüme, sonra koşu, T3o) → T2 × 'kopya' (`--hiz`, λ ve parça kararı yeni bölüme).
 4. Zincir kaydının sonraki bölümleri (halka kodu, aşama C sürüm 7, K2 sınaması, J5 düzeni, süre, λ değeri dizgeden); §24.71 K3 sürüm 7 taslağına; sürüklenme sınaması, T-ön; A1B1 hız. Senaryo A kodlanırsa kapısı X' t1_okuma.json.
