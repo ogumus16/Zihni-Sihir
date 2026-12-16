@@ -1,9 +1,26 @@
 """
 Ö6 – 1b-bellek, tanı T1: bölünme benzetiminde kalan hücrenin sıfırlanması (§24.35 T1; tasarım §24.46 D; denetim §24.69 B1;
-kayıt §24.79 B; A1–A4 ve B3 dalı §24.80 A, §24.81 B, §24.84; okuma kuralı §24.83; yeniden tabanlama dalı §24.87, §24.90).
-Sürüm 4, 16 Aralık 2026 (sürüm 3 `1c1946e277513e64`, sürüm 2 `bfc6145c35625ae4`; ikisi de hiç koşulmadı).
+kayıt §24.79 B; A1–A4 ve B3 dalı §24.80 A, §24.81 B, §24.84; okuma kuralı §24.83; yeniden tabanlama dalı §24.87, §24.90;
+sürüm 5 §24.91). Sürüm 5, 16 Aralık 2026 (sürüm 4 `b6e57c84b6cd03f4`, sürüm 3 `1c1946e277513e64`, sürüm 2 `bfc6145c35625ae4`;
+hiçbiri koşulmadı).
 Birincil veri üretmez (tanı; betimsel). o6_jax_e.py sürüm 11'i, o6_jax_e_v10.py'yi ve o6_degerC.py sürüm 6'yı DEĞİŞTİRMEDEN
 kullanır.
+
+Sürüm 5'te değişenler (§24.91; D-017 m. 3, m. 4, m. 14.1; kullanıcı kararları 16 Aralık 07:42–08:00, veriden önce;
+okuma kuralı aynen):
+  * λ değeri A1 ile aynı (kullanıcı kararı 08:00): her λ df dosyasının adındaki dizgeden ölçülür (lam_deger =
+    float(lam_dizge)); olcum_A0B0_T4.py de böyle ölçer. Kanonik değer (lam) yalnızca eşleme ve okuma için. Sürüm 4 λ₁'i
+    1/1024 ile ölçecekti; A1 0.000976562 ile ölçtü (float32'de farklı). referans: t1 ve referansın λ değeri aynı değilse DUR.
+  * ayrım (a1) A1'in kendi üreticisiyle: olcum_A0B0_T4.py --asama olc, DUR_B3 λ'ları, alt süreçte, geçici klasöre (D-017
+    m. 3 (a)). Sürüm 4 sürüm 10 yolunu bu süreçte koşuyordu; program ya da süreç farkı 'ortam_farki' sayılabilirdi.
+  * ayrım tekrarı (kullanıcı kararı 07:42; D-017 Ek m. 1): ilk ayrım 'ortam_farki' ise --asama ayrim --tekrar yeni bir
+    oturumda bir kez (t1_ayrim_2.json; birincisi silinmez; oturum kimliği farklı olmalı). İkisinde de 'ortam_farki' →
+    yarim ve yeniden tabanlama; tekrarda başka karar → o kararın dalı (okuma §24.81 B (b)/(c)). Üçüncü ayrım yok.
+  * referans: A1 klasöründe a1_j0.json zorunlu (ortam_J --asama a1_bagla); J0 kimliği t1 künyesindeki j0 ile aynı olmalı
+    (D-017 m. 4.2).
+  * yarim: j0_yeni yeniden=True ve onceki_j0.kimlik = T1'in J0 kimliği olmalı; J0 zorunlu alanları ortam_J ile aynı (yedi)
+    (D-017 m. 4.3).
+  * ayrim --iz <J2 iz dosyası> (isteğe bağlı): o oturumun a1_yolu kaydı betimsel olarak t1_ayrim*.json'a.
 
 Sürüm 4'te değişenler (§24.90; kullanıcı kararları 16 Aralık 01:26–01:27; ölçüm, referans, ayrım, okuma aynen):
   * Ortam J0 kimliğiyle tanınır (ortam_J.j0_kimligi: liste.json'ın SHA-256'sı, ilk 16). olc --j0 <liste.json> (--kucuk
@@ -47,10 +64,10 @@ Ortam (§24.79 A): --kucuk olmadan yalnızca 'gpu', 'Tesla T4' ve XLA_FLAGS dete
 import argparse, datetime, hashlib, json, os, platform as _platform, sys, time
 import numpy as np
 
-SURUM = 4
+SURUM = 5
 BEKLENEN = {'o6_jax_e.py': 'b9907bbd15b17ebc', 'o6_degerC.py': '3e72c2be3898b961', 'o6_kademe1.py': '1cbec5d3da7f0aa3',
             'kunye_ortak.py': '5772753bcb2cde50'}
-BEKLENEN_V10 = {'o6_jax_e_v10.py': 'feddeaec49eec69c'}                   # yalnızca --asama ayrim
+BEKLENEN_V10 = {'o6_jax_e_v10.py': 'feddeaec49eec69c', 'olcum_A0B0_T4.py': 'ce610a4905b0f14e'}   # yalnızca ayrim
 REF_KOD = {'olcum_A0B0_T4.py': 'ce610a4905b0f14e', 'o6_jax_e_v10.py': 'feddeaec49eec69c'}   # referansın künyesinde olmalı
 GENOMLAR = ('G_bellekli_genom', 'G_belleksiz_genom', 'G_ozgun_bellekli_genom')
 OLCU = {'G_bellekli_genom': 'G_bellekli', 'G_belleksiz_genom': 'G_belleksiz', 'G_ozgun_bellekli_genom': 'G_ozgun'}
@@ -61,11 +78,13 @@ LAM_TOLERANS = 1e-5
 KART = 'Tesla T4'
 DET_BAYRAK = '--xla_gpu_deterministic_ops=true'
 KUNYE_KARSILASTIR = ('jax', 'kart', 'xla_flags')                        # ortak adlar (kunye_ortak); §24.79 B3
-ZORUNLU_T1 = ('yok', 'hep', 'yari', 'kunye', 'lam', 'girdi_ozet', 'denetim')          # t1_lam*.json, sürüm 4
+ZORUNLU_T1 = ('yok', 'hep', 'yari', 'kunye', 'lam', 'lam_deger', 'lam_dizge', 'girdi_ozet', 'denetim')   # t1, sürüm 5
 ZORUNLU_KUNYE_T1 = ('surum', 'kod', 'ortam', 'kucuk', 'tohumlar', 'TAM', 'N_KLON', 'TOPLU', 'onceki', 'j0')
 ZORUNLU_YARIM = ('durum', 'neden', 'jax_eski', 'jax_yeni', 'j0_eski', 'j0_yeni', 'ayrim_karari', 'kucuk', 'utc',
-                 'surum')                                                                      # t1_yarim.json, sürüm 4
-ZORUNLU_LISTE = ('X', 'utc', 'dosyalar')                                                   # J0 liste.json (ortam_J)
+                 'surum')                                                                      # t1_yarim.json, sürüm 5
+ZORUNLU_LISTE = ('X', 'python', 'utc', 'dosyalar', 'yeniden', 'onceki_j0', 'surum')       # J0 liste.json (ortam_J ile aynı)
+ZORUNLU_A1J0 = ('j0_klasor', 'j0_kimligi', 'j1_dosya', 'j1_ozet', 'a1_baslama_utc', 'kosular', 'utc', 'surum')   # ortam_J
+AYRIM, AYRIM_2 = 't1_ayrim.json', 't1_ayrim_2.json'                                       # §24.81 B (a); tekrar §24.91
 YARIM = 't1_yarim.json'
 YARIM_NEDENI = ("§24.81 B (a1) ayrım kararı ortam_farki → iz kalıcı değişti (§24.90 (i)) → §24.81 C (iii) yeniden "
                 "tabanlama; T1 X ile yarım, X' ile baştan (§24.87; D-016 Ek m. 4)")
@@ -186,6 +205,20 @@ def df_dosyalari(girdi):
     return out
 
 
+def lam_dizgesi(yol):
+    """df_lam<dizge>.json -> dizge (A1, olcum_A0B0_T4.py, λ'yı buradan alır; §24.91)."""
+    return os.path.basename(yol)[len('df_lam'):-len('.json')]
+
+
+def oturum_kimligi():
+    """Oturum (çalışma zamanı makinesi) kimliği: Linux boot_id; okunamazsa None (§24.91, ayrım tekrarı)."""
+    try:
+        with open('/proc/sys/kernel/random/boot_id') as f:
+            return f.read().strip() or None
+    except OSError:
+        return None
+
+
 def kod_denetimi(d, beklenen):
     for f, h in beklenen.items():
         yol = os.path.join(d, f)
@@ -204,7 +237,7 @@ def j0_oku(yol):
     zorunlu(L, ZORUNLU_LISTE, os.path.basename(yol))
     to = hashlib.sha256(json.dumps(L['dosyalar'], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
     return dict(klasor=os.path.basename(os.path.dirname(os.path.abspath(yol))), kimlik=ozet(yol), X=L['X'],
-                tekerlek_ozeti=to)
+                tekerlek_ozeti=to, yeniden=L['yeniden'], onceki_j0=L['onceki_j0'])
 
 
 def yarim_denetimi(klasor):
@@ -308,16 +341,17 @@ def olc(a, argv):
     os.makedirs(a.cikti, exist_ok=True)
     dosyalar = df_dosyalari(a.girdi)
     if a.lambdalar:
-        lams = [(eslem(float(x)), x) for x in a.lambdalar.split(',')]
+        lams = [eslem(float(x)) for x in a.lambdalar.split(',')]
     else:
         if not a.kucuk and sorted(dosyalar) != sorted(LAMBDALAR):
             raise Dur(f'girdide yedi λ yok: {[et(x) for x in sorted(dosyalar)]}')
-        lams = [(L, None) for L in sorted(dosyalar)]
-    eksik = [et(L) for L, _ in lams if L not in dosyalar]
+        lams = sorted(dosyalar)
+    eksik = [et(L) for L in lams if L not in dosyalar]
     if eksik:
         raise Dur(f'df_lam dosyası yok: {eksik}')
     t0 = time.time()
-    for lam, dizge in lams:
+    for lam in lams:
+        dizge = lam_dizgesi(dosyalar[lam]); deger = float(dizge)   # A1 ile aynı λ değeri (§24.91)
         hedef = os.path.join(a.cikti, f't1_{et(lam)}.json')
         if os.path.exists(hedef):
             satir(f'[{et(lam)}] var, atlandı'); continue
@@ -325,14 +359,14 @@ def olc(a, argv):
         zorunlu(dd, GENOMLAR, os.path.basename(dosyalar[lam]))
         genom = {k: np.asarray(dd[k], np.float32) for k in GENOMLAR}   # yalnızca genomlar okunur
         del dd
-        hatalar = [x for kip in KIPLER for x in ayar_denetimi(ayar(dc, lam, a.kucuk, kip)) if kip != 'yok']
-        hatalar += etkinlik_denetimi(dc, oe, lam, a.kucuk, genom['G_bellekli_genom'], dc.BAG_TOHUM[0])
+        hatalar = [x for kip in KIPLER for x in ayar_denetimi(ayar(dc, deger, a.kucuk, kip)) if kip != 'yok']
+        hatalar += etkinlik_denetimi(dc, oe, deger, a.kucuk, genom['G_bellekli_genom'], dc.BAG_TOHUM[0])
         if hatalar:
             raise Dur(f'[{et(lam)}] T1 denetimi (§24.69 B1): ' + '; '.join(hatalar))
         satir(f'[{et(lam)}] denetim geçti (bölünme benzetimi çalışıyor, üreme yok, benzetim_sifirla etkili)')
-        sonuc = {kip: {OLCU[k]: dc.tam_kazanc(ayar(dc, lam, a.kucuk, kip), genom[k], dc.BAG_TOHUM).tolist()
+        sonuc = {kip: {OLCU[k]: dc.tam_kazanc(ayar(dc, deger, a.kucuk, kip), genom[k], dc.BAG_TOHUM).tolist()
                        for k in GENOMLAR} for kip in KIPLER}
-        sonuc.update(kunye=kunye, lam=lam, lam_dizge=dizge, girdi=os.path.basename(dosyalar[lam]),
+        sonuc.update(kunye=kunye, lam=lam, lam_deger=deger, lam_dizge=dizge, girdi=os.path.basename(dosyalar[lam]),
                      girdi_ozet=ozet(dosyalar[lam]), denetim='gecti', bitis_utc=simdi())
         tmp = hedef + '.tmp'
         with open(tmp, 'w') as f:
@@ -362,6 +396,8 @@ def t1_dosyalari(cikti, kucuk):
                 raise Dur(f'{f}: kucuk={t1["kunye"]["kucuk"]} (bu çağrı {kucuk})')
             for kip in KIPLER:
                 zorunlu(t1[kip], tuple(OLCU.values()), f'{f} {kip}')
+            if float(t1['lam_dizge']) != t1['lam_deger'] or eslem(t1['lam_deger']) != eslem(float(t1['lam'])):
+                raise Dur(f'{f}: lam, lam_deger ve lam_dizge tutarsız')
             out[eslem(float(t1['lam']))] = t1
     if not out:
         raise Dur(f't1 klasöründe t1_lam*.json yok: {cikti}')
@@ -371,12 +407,28 @@ def t1_dosyalari(cikti, kucuk):
 
 
 # ------------------------------------------------------------------ referansla birebirlik (§24.79 B3; §24.81 B)
+def a1_j0_denetimi(ref, t1s):
+    """§24.91 (D-017 m. 4.2): A1 klasörü J0'a a1_j0.json ile bağlı ve J0 kimliği t1'inkiyle aynı olmalı."""
+    y = os.path.join(ref, 'a1_j0.json')
+    if not os.path.exists(y):
+        raise Dur(f'referans klasöründe a1_j0.json yok (ortam_J --asama a1_bagla; §24.91): {ref}')
+    b = yukle(y)
+    zorunlu(b, ZORUNLU_A1J0, 'a1_j0.json')
+    for lam, t1 in t1s.items():
+        j = t1['kunye']['j0']
+        if not j or j.get('kimlik') != b['j0_kimligi']:
+            raise Dur(f"{et(lam)}: A1'in J0'ı {b['j0_klasor']} ({b['j0_kimligi']}), t1'in {(j or {}).get('klasor')} "
+                      f"({(j or {}).get('kimlik')}); referans bu J0'ın A1 ölçümü olmalı (§24.91)")
+    return dict(b, ozet=ozet(y))
+
+
 def referans(a):
     import kunye_ortak as ko
     yarim_denetimi(a.cikti)
     t1s = t1_dosyalari(a.cikti, a.kucuk)
     if not a.referans or not os.path.isdir(a.referans):
         raise Dur(f'referans klasörü yok: {a.referans!r}')
+    a1j = a1_j0_denetimi(a.referans, t1s)
     sonuc, kararlar = {}, []
     for lam, t1 in sorted(t1s.items()):
         yr = os.path.join(a.referans, f'olcum_{et(lam)}.json')
@@ -392,6 +444,8 @@ def referans(a):
             raise Dur(f'{et(lam)}: referans ve t1 kucuk alanı farklı')
         if r['girdi_ozet'] != t1['girdi_ozet']:
             raise Dur(f'{et(lam)}: girdi özeti referanstan farklı')
+        if float(r['lam']) != t1['lam_deger']:
+            raise Dur(f"{et(lam)}: referansın λ değeri {r['lam']!r}, t1'in {t1['lam_deger']!r} (aynı değerle ölçülmeli; §24.91)")
         try:
             fark_k = ko.karsilastir(t1['kunye'], 'ortak', r['kunye'], 'olcum', KUNYE_KARSILASTIR)
         except ko.EksikKunye as e:
@@ -408,7 +462,7 @@ def referans(a):
               f"{not fark_k}")
     karar = 'DUR_B3' if 'DUR_B3' in kararlar else 'kunye_farkli' if 'kunye_farkli' in kararlar else 'birebir'
     with open(os.path.join(a.cikti, 't1_referans.json'), 'w') as f:
-        json.dump(dict(karar=karar, tablo=sonuc, utc=simdi(), surum=SURUM), f, ensure_ascii=False, indent=1)
+        json.dump(dict(karar=karar, tablo=sonuc, a1_j0=a1j, utc=simdi(), surum=SURUM), f, ensure_ascii=False, indent=1)
     if karar == 'DUR_B3':
         satir(f'DUR (§24.79 B3): künyesi aynı olduğu hâlde birebir olmayan λ: '
               f'{[k for k, v in sonuc.items() if v["karar"] == "DUR_B3"]}; sonraki adım --asama ayrim (§24.81 B), bir kez')
@@ -427,8 +481,31 @@ def _df(a, b):
     return float('-inf') if b > 0 else float('nan')
 
 
+def a1_uret(d, girdi, dizgeler, kucuk):
+    """(a1) A1'in kendi üreticisiyle (§24.91; D-017 m. 3 (a)): olcum_A0B0_T4.py --asama olc, alt süreçte (ortam değişkenleri,
+    XLA_FLAGS dahil, aktarılır), geçici klasöre. Döner: ({dizge: üç G dizisi}, üreticinin künyesi)."""
+    import subprocess, tempfile, shutil
+    tmp = tempfile.mkdtemp()
+    try:
+        r = subprocess.run([sys.executable, 'olcum_A0B0_T4.py', '--asama', 'olc', '--girdi', os.path.abspath(girdi),
+                            '--cikti', tmp, '--lambdalar', ','.join(dizgeler)] + (['--kucuk'] if kucuk else []),
+                           cwd=d, capture_output=True, text=True)
+        if r.returncode != 0:
+            raise Dur(f'(a1) olcum_A0B0_T4.py başarısız: {(r.stdout + r.stderr)[-400:]}')
+        out, ku = {}, None
+        for dz in dizgeler:
+            o = yukle(os.path.join(tmp, f'olcum_lam{float(dz):g}.json'))
+            zorunlu(o, ZORUNLU_REF, f'(a1) olcum_lam{float(dz):g}.json')
+            out[dz] = {k: o[k] for k in OLCU.values()}
+            ku = o['kunye']
+        return out, ku
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def ayrim(a):
-    """§24.81 B (a): aynı oturumda sürüm 10 ↔ referans (a1), sürüm 11 'yok' ↔ t1 (a2), ΔF farkı (a3). Bir kez."""
+    """§24.81 B (a): aynı oturumda sürüm 10 ↔ referans (a1, A1'in üreticisiyle), sürüm 11 'yok' ↔ t1 (a2), ΔF farkı (a3).
+    Bir kez; ilk karar 'ortam_farki' ise --tekrar ile yeni oturumda bir kez daha (§24.91)."""
     yarim_denetimi(a.cikti)
     rp = os.path.join(a.cikti, 't1_referans.json')
     if not os.path.exists(rp):
@@ -436,9 +513,26 @@ def ayrim(a):
     rr = yukle(rp)
     if rr.get('karar') != 'DUR_B3':
         raise Dur(f"ayrım yalnızca DUR_B3 dalında koşulur (t1_referans karar {rr.get('karar')!r})")
-    hedef = os.path.join(a.cikti, 't1_ayrim.json')
-    if os.path.exists(hedef):
-        raise Dur('t1_ayrim.json var: ayrım koşusu bir kez yapılır (§24.81 B); yeniden koşulmaz')
+    ilk_yol = os.path.join(a.cikti, AYRIM)
+    oturum = oturum_kimligi()
+    ilk = None
+    if a.tekrar:
+        if not os.path.exists(ilk_yol):
+            raise Dur(f'--tekrar: {AYRIM} yok (önce ilk ayrım)')
+        ilk = yukle(ilk_yol)
+        if ilk.get('karar') != 'ortam_farki':
+            raise Dur(f"--tekrar yalnızca ilk ayrım 'ortam_farki' iken (ilk karar {ilk.get('karar')!r}; §24.91)")
+        hedef = os.path.join(a.cikti, AYRIM_2)
+        if os.path.exists(hedef):
+            raise Dur(f'{AYRIM_2} var: ayrım tekrarı bir kez; üçüncü ayrım yok (§24.91)')
+        if oturum is None or ilk.get('oturum') is None or oturum == ilk.get('oturum'):
+            raise Dur(f"--tekrar yeni bir oturumda (J1 + J2 geçen) koşulur: oturum kimliği {oturum!r}, ilk ayrımınki "
+                      f"{ilk.get('oturum')!r} (§24.91)")
+    else:
+        hedef = ilk_yol
+        if os.path.exists(hedef):
+            ek = '; ilk karar ortam_farki: yeni oturumda --tekrar (bir kez)' if yukle(hedef).get('karar') == 'ortam_farki' else ''
+            raise Dur(f'{AYRIM} var: ayrım koşusu bir kez yapılır (§24.81 B); yeniden koşulmaz{ek}')
     d, oe, dc = _yukle_motor(a)
     kod_denetimi(d, BEKLENEN_V10)
     import kunye_ortak as ko
@@ -446,24 +540,22 @@ def ayrim(a):
     h = ortam_denetimi(o, a.kucuk)
     if h:
         raise Dur('ortam denetimi geçmedi (§24.79 A): ' + '; '.join(h))
-    import o6_jax_e_v10 as o10
     t1s = t1_dosyalari(a.cikti, a.kucuk)
     lams = [lam for lam in sorted(t1s) if rr['tablo'][et(lam)]['karar'] == 'DUR_B3']
+    for lam in lams:
+        dosya = os.path.join(a.girdi, f"df_lam{t1s[lam]['lam_dizge']}.json")
+        if not os.path.exists(dosya) or ozet(dosya) != t1s[lam]['girdi_ozet']:
+            raise Dur(f'{et(lam)}: girdi özeti t1 ile aynı değil')
+    v10s, a1_kunye = a1_uret(d, a.girdi, [t1s[lam]['lam_dizge'] for lam in lams], a.kucuk)
     tablo = {}
     for lam in lams:
         t1 = t1s[lam]
         r = yukle(os.path.join(a.referans, f'olcum_{et(lam)}.json'))
-        dosya = os.path.join(a.girdi, f'df_{et(lam)}.json')
-        if ozet(dosya) != t1['girdi_ozet']:
-            raise Dur(f'{et(lam)}: girdi özeti t1 ile aynı değil')
+        dosya = os.path.join(a.girdi, f"df_lam{t1['lam_dizge']}.json")
         dd = yukle(dosya); genom = {k: np.asarray(dd[k], np.float32) for k in GENOMLAR}; del dd
-        eski = dc.oe
-        try:
-            dc.oe = o10; dc._FN.clear()
-            v10 = {OLCU[k]: dc.tam_kazanc(dc.params(lam, a.kucuk), genom[k], dc.BAG_TOHUM).tolist() for k in GENOMLAR}
-        finally:
-            dc.oe = eski; dc._FN.clear()
-        v11 = {OLCU[k]: dc.tam_kazanc(ayar(dc, lam, a.kucuk, 'yok'), genom[k], dc.BAG_TOHUM).tolist() for k in GENOMLAR}
+        v10 = v10s[t1['lam_dizge']]
+        v11 = {OLCU[k]: dc.tam_kazanc(ayar(dc, t1['lam_deger'], a.kucuk, 'yok'), genom[k], dc.BAG_TOHUM).tolist()
+               for k in GENOMLAR}
         a1 = all(v10[k] == r[k] for k in OLCU.values())
         a2 = all(v11[k] == t1['yok'][k] for k in OLCU.values())
         m = {k: float(np.mean(v)) for k, v in v10.items()}; n = {k: float(np.mean(v)) for k, v in v11.items()}
@@ -471,7 +563,7 @@ def ayrim(a):
         dFo = abs(_df(n['G_ozgun'], n['G_belleksiz']) - _df(m['G_ozgun'], m['G_belleksiz']))
         tablo[et(lam)] = dict(a1_v10_referansla_birebir=a1, a2_v11_t1_ile_birebir=a2, dF_fark=dF, dF_ozgun_fark=dFo)
     if not all(v['a1_v10_referansla_birebir'] for v in tablo.values()):
-        karar = 'ortam_farki'              # J4'ün "iz değişti" dalı (§24.81 C)
+        karar = 'ortam_farki'              # A1'in programı bu oturumda A1'i vermiyor (§24.90 (i), §24.91)
     elif not all(v['a2_v11_t1_ile_birebir'] for v in tablo.values()):
         karar = 'yeniden_uretilemedi'      # bütünlük DUR (§24.81 E)
     elif all(np.isfinite(v['dF_fark']) and np.isfinite(v['dF_ozgun_fark']) and v['dF_fark'] <= ESIK_B3
@@ -479,14 +571,41 @@ def ayrim(a):
         karar = 'program_farki_esik_alti'
     else:
         karar = 'program_farki_esik_ustu'
+    iz = None
+    if a.iz:
+        z = yukle(a.iz)
+        iz = dict(dosya=os.path.basename(a.iz), ozet=ozet(a.iz), a1_yolu=(z.get('iz') or {}).get('a1_yolu'),
+                  ayrinti=(z.get('ayrinti') or {}).get('a1_yolu'), j0_kimligi=z.get('j0_kimligi'))
+    a1u = {k: a1_kunye.get(k) for k in ('jax', 'device_kind', 'xla_flags', 'kod', 'kucuk')}
     with open(hedef, 'w') as f:
-        json.dump(dict(karar=karar, esik=ESIK_B3, tablo=tablo, ortam=o, utc=simdi(), surum=SURUM), f,
+        json.dump(dict(karar=karar, esik=ESIK_B3, tablo=tablo, ortam=o, a1_ureticisi=a1u, oturum=oturum,
+                       tekrar=bool(a.tekrar), ilk_karar=(ilk or {}).get('karar'), iz=iz, utc=simdi(), surum=SURUM), f,
                   ensure_ascii=False, indent=1)
-    satir(f'ayrım (§24.81 B): {karar}')
-    if karar == 'ortam_farki':
-        satir("ortam_farki: iz kalıcı değişti sayılır (§24.90 (i)) → §24.81 C (iii) yeniden tabanlama (yeni J0, J3, A1); "
-              "T1 bu klasörde --asama yarim ile yarım sayılır")
+    satir(f"ayrım{' tekrarı' if a.tekrar else ''} (§24.81 B, §24.91): {karar}")
+    if karar == 'ortam_farki' and not a.tekrar:
+        satir("ortam_farki: yeni bir oturumda (J1 + J2 geçen) bir kez --asama ayrim --tekrar (§24.91); ikisinde de "
+              "ortam_farki → §24.81 C (iii) yeniden tabanlama (§24.90 (i))")
+    elif karar == 'ortam_farki':
+        satir("ortam_farki iki kez: iz kalıcı değişti sayılır (§24.90 (i)) → §24.81 C (iii) yeniden tabanlama (yeni J0, J3, "
+              "A1); T1 bu klasörde --asama yarim ile yarım sayılır")
+    elif a.tekrar:
+        satir(f"tekrarda (a1) tuttu: ilk fark oturuma özgü sayılır (kayıtta); karar {karar} dalına göre (§24.81 B (b)/(c))")
     return 0 if karar == 'program_farki_esik_alti' else 2
+
+
+def son_ayrim(cikti):
+    """Okuma ve yarım için geçerli ayrım kararı (§24.91). Döner: (karar, not)."""
+    ap_ = os.path.join(cikti, AYRIM)
+    if not os.path.exists(ap_):
+        raise Dur('DUR_B3: önce --asama ayrim (§24.81 B)')
+    k1 = yukle(ap_).get('karar')
+    if k1 != 'ortam_farki':
+        return k1, None
+    a2 = os.path.join(cikti, AYRIM_2)
+    if not os.path.exists(a2):
+        raise Dur("ilk ayrım ortam_farki: yeni oturumda --asama ayrim --tekrar (bir kez; §24.91)")
+    k2 = yukle(a2).get('karar')
+    return k2, ('ilk ayrım ortam_farki, tekrarda (a1) tuttu: ilk fark oturuma özgü' if k2 != 'ortam_farki' else None)
 
 
 # ------------------------------------------------------------------ yeniden tabanlama dalı (§24.87)
@@ -499,12 +618,18 @@ def yarim(a):
     if any(t1['kunye']['onceki'] for t1 in t1s.values()):
         raise Dur('bu T1 zaten yeniden tabanlamadan sonra ölçüldü: ikinci yeniden tabanlama yok; bütün T koşuları ve '
                   'zincir durur, karar kullanıcının (§24.81 C (iii), §24.87)')
-    ap_ = os.path.join(a.cikti, 't1_ayrim.json')
+    ap_ = os.path.join(a.cikti, AYRIM)
     if not os.path.exists(ap_):
         raise Dur('t1_ayrim.json yok: yarım yalnızca ayrım kararı ortam_farki iken (§24.81 B (a1), §24.87)')
     ka = yukle(ap_).get('karar')
     if ka != 'ortam_farki':
         raise Dur(f'ayrım kararı {ka!r}: yarım yalnızca ortam_farki dalında (§24.87)')
+    a2 = os.path.join(a.cikti, AYRIM_2)
+    if not os.path.exists(a2):
+        raise Dur(f"{AYRIM_2} yok: yarım ancak ayrım tekrarı da ortam_farki iken (§24.91; --asama ayrim --tekrar)")
+    ka2 = yukle(a2).get('karar')
+    if ka2 != 'ortam_farki':
+        raise Dur(f'ayrım tekrarının kararı {ka2!r}: yarım yalnızca iki ayrım da ortam_farki iken (§24.91)')
     jaxlar = {t1['kunye']['ortam'].get('jax') for t1 in t1s.values()}
     if len(jaxlar) != 1 or None in jaxlar:
         raise Dur(f'T1 dosyalarının jax sürümü tek değil: {sorted(map(str, jaxlar))}')
@@ -516,6 +641,9 @@ def yarim(a):
     j0_yeni = j0_oku(a.j0_yeni)
     if j0_yeni['kimlik'] == j0_eski['kimlik']:
         raise Dur(f"--j0_yeni: J0 kimliği {j0_yeni['kimlik']} T1'inkiyle aynı; X' yeni bir J0 kaydı olmalı (§24.90)")
+    if j0_yeni['yeniden'] is not True or (j0_yeni['onceki_j0'] or {}).get('kimlik') != j0_eski['kimlik']:
+        raise Dur(f"--j0_yeni: yeniden={j0_yeni['yeniden']!r}, onceki_j0 {(j0_yeni['onceki_j0'] or {}).get('kimlik')!r}; "
+                  f"yeniden tabanlama J0'ı (--yeniden) ve önceki J0'ı T1'inki ({j0_eski['kimlik']}) olmalı (§24.91)")
     kayit = dict(durum='yarim', neden=YARIM_NEDENI, jax_eski=X, jax_yeni=j0_yeni['X'], j0_eski=j0_eski, j0_yeni=j0_yeni,
                  tekerlekler_ayni=j0_yeni['tekerlek_ozeti'] == j0_eski['tekerlek_ozeti'], ayrim_karari=ka,
                  kucuk=bool(a.kucuk), lambdalar=[et(L) for L in sorted(t1s)], utc=simdi(), surum=SURUM)
@@ -596,13 +724,10 @@ def oku(a):
         raise Dur('t1_referans.json yok: önce --asama referans (§24.83 A1)')
     rr = yukle(rp)
     if rr.get('karar') == 'DUR_B3':
-        ap_ = os.path.join(a.cikti, 't1_ayrim.json')
-        if not os.path.exists(ap_):
-            raise Dur('DUR_B3: önce --asama ayrim (§24.81 B)')
-        ka = yukle(ap_).get('karar')
+        ka, ek = son_ayrim(a.cikti)
         if ka != 'program_farki_esik_alti':
-            raise Dur(f'ayrım kararı {ka!r}: T1 okunmaz (§24.81 B (c), §24.83 D)')
-        not_ = 'program farkı (sürüm 10 ↔ sürüm 11 bayraklar kapalı), eşik altında; çalıştırma ortamı farkı'
+            raise Dur(f'ayrım kararı {ka!r}: T1 okunmaz (§24.81 B (c), §24.83 D, §24.91)')
+        not_ = 'program farkı (sürüm 10 ↔ sürüm 11 bayraklar kapalı), eşik altında; çalıştırma ortamı farkı' + (f' ({ek})' if ek else '')
     elif rr.get('karar') == 'birebir':
         not_ = "'yok' kipi referansla bayt düzeyinde birebir"
     else:
@@ -613,7 +738,7 @@ def oku(a):
                 if len(t1[kip][k]) != len(t1['kunye']['tohumlar']):
                     raise Dur(f'{et(lam)} {kip} {k}: tohum sayısı {len(t1[kip][k])}')
         if a.girdi:
-            yol = os.path.join(a.girdi, f'df_{et(lam)}.json')
+            yol = os.path.join(a.girdi, f"df_lam{t1['lam_dizge']}.json")
             if not os.path.exists(yol) or ozet(yol) != t1['girdi_ozet']:
                 raise Dur(f'{et(lam)}: girdi özeti diskteki df dosyasıyla aynı değil')
     kunyeler = {json.dumps({k: t1['kunye']['ortam'].get(k) for k in ('jax', 'kart', 'xla_flags')} |
@@ -665,6 +790,8 @@ def main(argv=None):
     ap.add_argument('--onceki', default=None, help="yalnızca olc, §24.87: yarım sayılmış X klasörü (X' ile baştan)")
     ap.add_argument('--j0', default=None, help='yalnızca olc, §24.90: J0 kaydı (tekerlekler/<J0 klasörü>/liste.json)')
     ap.add_argument('--j0_yeni', default=None, help="yalnızca yarim, §24.90: X' J0'ının liste.json'u")
+    ap.add_argument('--tekrar', action='store_true', help='yalnızca ayrim, §24.91: ilk ayrım ortam_farki iken, yeni oturumda')
+    ap.add_argument('--iz', default=None, help='yalnızca ayrim, §24.91: o oturumun J2 iz dosyası (betimsel)')
     a = ap.parse_args(argv)
     if a.gunluk:
         os.makedirs(a.gunluk, exist_ok=True)
@@ -679,6 +806,8 @@ def main(argv=None):
         ap.error('--j0_yeni yalnızca --asama yarim ile')
     if a.j0 and a.asama != 'olc':
         ap.error('--j0 yalnızca --asama olc ile')
+    if (a.tekrar or a.iz) and a.asama != 'ayrim':
+        ap.error('--tekrar ve --iz yalnızca --asama ayrim ile')
     try:
         return dict(olc=lambda: olc(a, argv_kayit), referans=lambda: referans(a), ayrim=lambda: ayrim(a),
                     oku=lambda: oku(a), yarim=lambda: yarim(a))[a.asama]()

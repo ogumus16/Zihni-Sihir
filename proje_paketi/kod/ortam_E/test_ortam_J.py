@@ -1,6 +1,7 @@
-"""ortam_J.py sürüm 2 sınamaları (CPU; ağ yok: pip download/install çağrılmaz; iz --kucuk). python3 test_ortam_J.py
-A1: her denetim durdurduğu ve geçtiği durumla sınanır."""
-import contextlib, glob, io, json, os, shutil, sys, tempfile, time
+"""ortam_J.py sürüm 3 sınamaları (CPU; ağ yok: pip download/install çağrılmaz, sahte indirici ve sahte subprocess; iz --kucuk).
+python3 test_ortam_J.py. A1: her denetim durdurduğu ve geçtiği durumla sınanır; kayıtlar gerçek üreticiyle (liste_yaz, iz,
+denetle, olcum_A0B0_T4.py alt süreçte)."""
+import argparse, contextlib, datetime, glob, io, json, os, shutil, subprocess, sys, tempfile, time
 import ortam_J as J
 
 SONUC = []
@@ -10,75 +11,93 @@ def chk(ad, kosul, bilgi=''):
     SONUC.append(bool(kosul)); print(f'[{"GEÇTİ" if kosul else "KALDI"}] {ad} {bilgi}', flush=True)
 
 
-def kos(argv):
+def kos(argv, indir=None):
     t = io.StringIO()
     try:
         with contextlib.redirect_stdout(t), contextlib.redirect_stderr(io.StringIO()):
-            k = J.main(argv)
+            k = J.main(argv, indir)
     except SystemExit as e:
         k = e.code
     return k, t.getvalue()
 
 
+def j0_yap(klasor, X, yeniden=False, tek='jax-0.0.1-py3-none-any.whl'):
+    ad, onc = J.j0_hedefi(klasor, X, yeniden); h = os.path.join(klasor, ad); os.makedirs(h)
+    open(os.path.join(h, tek), 'wb').write(b'w'); k = J.liste_yaz(h, X, yeniden, onc)
+    return ad, k
+
+
+def jw(y, d):
+    json.dump(d, open(y, 'w'))
+
+
 tmp = tempfile.mkdtemp()
 try:
-    jk = os.path.join(tmp, 'J')
-    # J2 iki kez: aynı süreçte iz aynı olmalı
-    k1, o1 = kos(['--asama', 'iz', '--cikti', jk, '--kucuk'])
-    izler = sorted(glob.glob(os.path.join(jk, 'iz_2*.json')))
+    TK = os.path.join(tmp, 'tekerlekler'); JK = os.path.join(tmp, 'J')
+    AD, KIM = j0_yap(TK, '1.2.3')
+    A = ['--cikti', JK, '--klasor', TK, '--j0ad', AD]
+    T1K = os.path.join(JK, AD, 'tur1')
+    # 1. J2
+    k1, o1 = kos(['--asama', 'iz'] + A + ['--kucuk'])
+    izler = sorted(glob.glob(os.path.join(T1K, 'iz_2*.json')))
     d1 = json.load(open(izler[0]))
-    chk('1a iz: sekiz yol (a1_yolu dahil), özetler, künye, kucuk', k1 == 0 and sorted(d1['iz']) == sorted(J.YOLLAR) and len(J.YOLLAR) == 8
-        and 'ortam' in d1 and 'kod' in d1 and d1['kucuk'] is True and 'olcum_A0B0_T4.py' in d1['kod'], o1[-300:])
-    import time; time.sleep(1.1)
-    k2, _ = kos(['--asama', 'iz', '--cikti', jk, '--kucuk'])
-    izler = sorted(glob.glob(os.path.join(jk, 'iz_2*.json')))
+    chk('1a iz: sekiz yol, künye, kucuk, J0 (klasör, kimlik), tur 1; a1_yolu iki λ (1/1024 dizgesi, 4); kayıt J0/tur klasöründe',
+        k1 == 0 and sorted(d1['iz']) == sorted(J.YOLLAR) and all(x in d1 for x in J.ZORUNLU_IZ) and d1['kucuk'] is True
+        and d1['j0_klasor'] == AD and d1['j0_kimligi'] == KIM and d1['tur'] == 1
+        and sorted(d1['ayrinti']['a1_yolu']) == ['0.000976562', '4'], o1[-300:])
+    time.sleep(1.1)
+    k2, _ = kos(['--asama', 'iz'] + A + ['--kucuk'])
+    izler = sorted(glob.glob(os.path.join(T1K, 'iz_2*.json')))
     d2 = json.load(open(izler[1]))
     chk('1b ikinci iz bayt düzeyinde aynı (sekiz yol)', k2 == 0 and len(izler) == 2 and d1['iz'] == d2['iz'])
-    k, o = kos(['--asama', 'karsilastir', '--cikti', jk])
+    k, o = kos(['--asama', 'karsilastir'] + A)
     chk('1c karsilastir: fark yok, J3 zamanı tamamlanmadı (0)', k == 0 and 'fark: yok' in o and 'J3 tamamlanmadı' in o, o)
-    # J3 zamanları (sahte utc) ve geçme
     for i, s in enumerate((0, 3, 25, 73)):
-        z = dict(d1, utc=f'2026-12-20T{0:02d}:00:00+00:00')
-        import datetime
-        z['utc'] = (datetime.datetime(2026, 12, 20, tzinfo=datetime.timezone.utc) + datetime.timedelta(hours=s)).isoformat()
-        json.dump(z, open(os.path.join(jk, f'iz_2099{i}.json'), 'w'))
+        z = dict(d1); z['utc'] = (datetime.datetime(2026, 12, 20, tzinfo=datetime.timezone.utc) + datetime.timedelta(hours=s)).isoformat()
+        jw(os.path.join(T1K, f'iz_2099{i}.json'), z)
     for f in izler:
         os.remove(f)
-    k, o = kos(['--asama', 'karsilastir', '--cikti', jk])
-    chk('1d zaman tamam ama kesik sınanmadı -> geçmedi sayılmaz, tamamlanmadı', k == 0 and 'tamam: True' in o and 'tamamlanmadı' in o, o)
-    # kesik
-    k, o = kos(['--asama', 'kesik_basla', '--cikti', jk])
-    chk('2a kesik başladı, kayıt noktası var', k == 0 and glob.glob(os.path.join(jk, 'kesik', 'istila', '*.parca.json')), o)
-    k, o = kos(['--asama', 'kesik_basla', '--cikti', jk])
-    chk('2b kesik bir kez başlatılır', k == 2 and 'bir kez' in o)
-    k, o = kos(['--asama', 'kesik_bitir', '--cikti', jk])
-    kz = json.load(open(glob.glob(os.path.join(jk, 'iz_kesik_*.json'))[0]))
-    chk('2c sürdürülen = kesintisiz (istila_kopya)', k == 0 and kz['istila_kopya'] == d1['iz']['istila_kopya'])
-    k, o = kos(['--asama', 'karsilastir', '--cikti', jk])
+    k, o = kos(['--asama', 'karsilastir'] + A)
+    chk('1d zaman tamam ama kesik sınanmadı -> tamamlanmadı', k == 0 and 'tamam: True' in o and 'tamamlanmadı' in o, o)
+    # 2. kesik
+    k, o = kos(['--asama', 'kesik_basla'] + A)
+    chk('2a kesik başladı, kayıt noktası tur klasöründe', k == 0 and glob.glob(os.path.join(T1K, 'kesik', 'istila', '*.parca.json')), o)
+    k, o = kos(['--asama', 'kesik_basla'] + A)
+    chk('2b kesik tur başına bir kez', k == 2 and 'bir kez' in o)
+    k, o = kos(['--asama', 'kesik_bitir'] + A)
+    kf = glob.glob(os.path.join(T1K, 'iz_kesik_*.json'))[0]; kz = json.load(open(kf))
+    chk('2c sürdürülen = kesintisiz; kesik izi J0 ve tur taşır', k == 0 and kz['istila_kopya'] == d1['iz']['istila_kopya']
+        and all(x in kz for x in J.ZORUNLU_KESIK) and kz['j0_kimligi'] == KIM and kz['tur'] == 1)
+    k, o = kos(['--asama', 'karsilastir'] + A)
     chk('2d karsilastir: J4 GEÇTİ', k == 0 and 'GEÇTİ' in o, o)
-    k, o = kos(['--asama', 'kesik_bitir', '--cikti', os.path.join(tmp, 'yok')])
-    chk('2e kayıt noktası yoksa kesik_bitir DUR', k == 2)
-    # iz değişirse
-    f0 = sorted(glob.glob(os.path.join(jk, 'iz_2*.json')))[0]; z = json.load(open(f0)); z['iz']['t1_yolu'] = '0' * 64
-    json.dump(z, open(f0, 'w'))
-    k, o = kos(['--asama', 'karsilastir', '--cikti', jk])
-    chk('3a bir yol farklı -> İZ DEĞİŞTİ (2), §24.81 C atfı', k == 2 and 'İZ DEĞİŞTİ' in o and 't1_yolu' in o)
-    del z['iz']['t1_yolu']; json.dump(z, open(f0, 'w'))
-    k, o = kos(['--asama', 'karsilastir', '--cikti', jk])
+    T2X = os.path.join(tmp, 'J_bos')
+    k, o = kos(['--asama', 'kesik_bitir', '--cikti', T2X, '--klasor', TK, '--j0ad', AD])
+    chk('2e kayıt noktası yoksa kesik_bitir DUR', k == 2 and 'kayıt noktası yok' in o)
+    # 3. iz değişirse
+    f0 = sorted(glob.glob(os.path.join(T1K, 'iz_2*.json')))[0]; z0 = json.load(open(f0)); z = json.loads(json.dumps(z0))
+    z['iz']['t1_yolu'] = '0' * 64; jw(f0, z)
+    k, o = kos(['--asama', 'karsilastir'] + A)
+    chk('3a bir yol farklı -> İZ DEĞİŞTİ (2)', k == 2 and 'İZ DEĞİŞTİ' in o and 't1_yolu' in o)
+    del z['iz']['t1_yolu']; jw(f0, z)
+    k, o = kos(['--asama', 'karsilastir'] + A)
     chk('3b yol eksik -> DUR', k == 2 and 'yol eksik' in o)
-    k, o = kos(['--asama', 'karsilastir', '--cikti', os.path.join(tmp, 'bos')])
-    chk('3c iz dosyası yok -> DUR', k == 2)
-    # J1
-    k, o = kos(['--asama', 'denetle', '--cikti', jk, '--kucuk'])
-    chk('4a J1 --kucuk: künye yazılır (pip freeze, ortam), geçer', k == 0 and len(glob.glob(os.path.join(jk, 'j1_*.json'))) == 1
-        and 'pip_freeze' in json.load(open(glob.glob(os.path.join(jk, 'j1_*.json'))[0])))
+    jw(f0, z0)
+    k, o = kos(['--asama', 'karsilastir', '--cikti', T2X, '--klasor', TK, '--j0ad', AD])
+    chk('3c iz dosyası yok -> DUR', k == 2 and 'iz dosyası yok' in o)
+    # 4. J1
+    k, o = kos(['--asama', 'denetle', '--cikti', JK, '--klasor', TK, '--j0ad', AD, '--kucuk'])
+    j1s = glob.glob(os.path.join(JK, AD, 'j1_*.json')); j1 = json.load(open(j1s[0]))
+    chk('4a J1 --kucuk: J0 klasöründe, künyede pip freeze ve J0 kimliği, geçer', k == 0 and len(j1s) == 1 and 'pip_freeze' in j1
+        and j1['j0_kimligi'] == KIM and j1['gecti'] is True, o[-200:])
     tk = os.path.join(tmp, 'tek'); os.makedirs(os.path.join(tk, 'jax_9.9.9'))
-    open(os.path.join(tk, 'jax_9.9.9', 'a.whl'), 'wb').write(b'x')
+    open(os.path.join(tk, 'jax_9.9.9', 'jax-9.9.9-py3-none-any.whl'), 'wb').write(b'x')
     J.liste_yaz(os.path.join(tk, 'jax_9.9.9'), '9.9.9')
-    k, o = kos(['--asama', 'denetle', '--cikti', jk, '--klasor', tk, '--jax', '9.9.9'])
-    chk("4b J1 CPU'da ve yanlış sürümde KALDI (2): jax, kart, XLA", k == 2 and 'KALDI' in o and 'jax ' in o and 'kart' in o, o[-300:])
+    k, o = kos(['--asama', 'denetle', '--cikti', os.path.join(tmp, 'J4'), '--klasor', tk, '--jax', '9.9.9'])
+    chk("4b J1 CPU'da ve yanlış sürümde KALDI (2): jax, kart; tekerlek (ad, sürüm) uyuşmazlığı", k == 2 and 'KALDI' in o
+        and 'jax ' in o and 'kart' in o and 'tekerlek: jax kurulu' in o, o[-300:])
+    # 5. liste ve kur
     chk('5a liste_denetimi: doğru klasör geçer', J.liste_denetimi(os.path.join(tk, 'jax_9.9.9'))['X'] == '9.9.9')
-    open(os.path.join(tk, 'jax_9.9.9', 'a.whl'), 'wb').write(b'y')
+    open(os.path.join(tk, 'jax_9.9.9', 'jax-9.9.9-py3-none-any.whl'), 'wb').write(b'y')
     try:
         J.liste_denetimi(os.path.join(tk, 'jax_9.9.9')); ok = False
     except J.Dur as e:
@@ -91,59 +110,219 @@ try:
         ok = 'fazla' in str(e)
     chk('5c listede olmayan tekerlek varsa DUR', ok)
     k, o = kos(['--asama', 'tekerlek', '--klasor', tk, '--jax', '9.9.9'])
-    chk('5d J0 klasörü varsa üzerine yazmaz (DUR)', k == 2 and 'bir kez' in o)
+    chk('5d klasörde J0 varken --yeniden olmadan DUR', k == 2 and 'J0 kaydı var' in o)
     k, o = kos(['--asama', 'kur', '--klasor', tk, '--jax', '1.0.0'])
     chk('5e kur: liste yoksa DUR', k == 2 and 'liste.json yok' in o)
 
-    # 6. §24.90: J0 kimliği, yeniden tabanlama, --j0ad, a1_yolu, kucuk alanı
+    # 6. §24.90: J0 kimliği, yeniden tabanlama, --j0ad, kucuk alanı, a1_yolu
     tk2 = os.path.join(tmp, 'tek2')
     k, o = kos(['--asama', 'tekerlek', '--klasor', tk2, '--jax', '1.2.3', '--yeniden'])
-    chk('6a --yeniden: önceki J0 yoksa DUR (pip çağrılmadan)', k == 2 and 'önceki J0 yok' in o and not os.path.exists(tk2) or
-        (k == 2 and 'önceki J0 yok' in o and not os.listdir(tk2)), o[-150:])
-    ad, onc = J.j0_hedefi(tk2, '1.2.3', False); h = os.path.join(tk2, ad); os.makedirs(h)
-    open(os.path.join(h, 'jax-1.2.3-py3-none-any.whl'), 'wb').write(b'w'); kA = J.liste_yaz(h, '1.2.3')
-    LA = json.load(open(os.path.join(h, 'liste.json')))
+    chk('6a --yeniden: önceki J0 yoksa DUR (indirmeden)', k == 2 and 'önceki J0 yok' in o and
+        (not os.path.exists(tk2) or not os.listdir(tk2)), o[-150:])
+    adA, kA = j0_yap(tk2, '1.2.3'); LA = json.load(open(os.path.join(tk2, adA, 'liste.json')))
     chk('6b liste_yaz: zorunlu alanlar, kimlik = liste.json özeti (16), yeniden False, liste_denetimi geçer',
-        ad == 'jax_1.2.3' and onc is None and all(x in LA for x in J.ZORUNLU_LISTE) and kA == J.sha(os.path.join(h, 'liste.json'))[:16]
-        and LA['yeniden'] is False and J.liste_denetimi(h)['X'] == '1.2.3')
+        adA == 'jax_1.2.3' and all(x in LA for x in J.ZORUNLU_LISTE) and kA == J.sha(os.path.join(tk2, adA, 'liste.json'))[:16]
+        and LA['yeniden'] is False and J.liste_denetimi(os.path.join(tk2, adA))['X'] == '1.2.3')
     k, o = kos(['--asama', 'tekerlek', '--klasor', tk2, '--jax', '1.2.3'])
-    chk('6c --yeniden olmadan var olan J0 üzerine yazılmaz (DUR)', k == 2 and 'bir kez' in o)
-    ad2, onc2 = J.j0_hedefi(tk2, '1.2.3', True)
-    ad3, _ = J.j0_hedefi(tk2, '1.3.0', True)
-    chk("6d --yeniden: X' = X ise jax_X_t2, X' ≠ X ise jax_X'; önceki J0 (klasör, kimlik, X) kayda", ad2 == 'jax_1.2.3_t2'
-        and ad3 == 'jax_1.3.0' and onc2 == dict(klasor='jax_1.2.3', kimlik=kA, X='1.2.3'))
-    time.sleep(1.1); h2 = os.path.join(tk2, ad2); os.makedirs(h2)
-    open(os.path.join(h2, 'jax-1.2.3-py3-none-any.whl'), 'wb').write(b'w'); kB = J.liste_yaz(h2, '1.2.3', True, onc2)
-    LB = json.load(open(os.path.join(h2, 'liste.json')))
-    chk('6e yeni J0 ayrı kimlik; tekerlek özeti aynı (yazılım aynı, betimsel); yeniden True', kB != kA
+    k2_, o2_ = kos(['--asama', 'tekerlek', '--klasor', tk2, '--jax', '7.7.7'])
+    chk('6c --yeniden olmadan ikinci J0 yok: aynı X ve başka X (D-017 m. 4.3) -> DUR', k == 2 and k2_ == 2
+        and 'J0 kaydı var' in o and 'J0 kaydı var' in o2_ and not os.path.exists(os.path.join(tk2, 'jax_7.7.7')))
+    ad2, onc2 = J.j0_hedefi(tk2, '1.2.3', True); ad3, _ = J.j0_hedefi(tk2, '1.3.0', True)
+    chk("6d --yeniden: X' = X ise jax_X_t2, X' ≠ X ise jax_X'; önceki J0 kayda", ad2 == 'jax_1.2.3_t2' and ad3 == 'jax_1.3.0'
+        and onc2 == dict(klasor='jax_1.2.3', kimlik=kA, X='1.2.3'))
+    time.sleep(1.1); adB, kB = j0_yap(tk2, '1.2.3', True); LB = json.load(open(os.path.join(tk2, adB, 'liste.json')))
+    chk('6e yeni J0 ayrı kimlik; tekerlek özeti aynı (betimsel); yeniden True', kB != kA and adB == ad2
         and LB['tekerlek_ozeti'] == LA['tekerlek_ozeti'] and LB['yeniden'] is True and LB['onceki_j0']['kimlik'] == kA)
     k, o = kos(['--asama', 'tekerlek', '--klasor', tk2, '--jax', '1.3.0', '--yeniden'])
-    chk('6f ikinci yeniden tabanlama yok (DUR, pip çağrılmadan)', k == 2 and 'ikinci yeniden tabanlama yok' in o
-        and not os.path.exists(os.path.join(tk2, 'jax_1.3.0')))
-    k, o = kos(['--asama', 'denetle', '--cikti', os.path.join(tmp, 'J6'), '--klasor', tk2, '--jax', '1.2.3', '--j0ad', ad2])
-    j6 = json.load(open(glob.glob(os.path.join(tmp, 'J6', 'j1_*.json'))[0]))
-    chk("6g denetle --j0ad: J1 künyesinde j0_klasor ve j0_kimligi; CPU'da KALDI (kart)", k == 2 and j6['j0_klasor'] == ad2
+    chk('6f ikinci yeniden tabanlama yok (DUR, indirmeden)', k == 2 and 'ikinci yeniden tabanlama yok' in o
+        and not os.path.exists(os.path.join(tk2, 'jax_1.3.0')) and not glob.glob(os.path.join(tk2, '.gecici*')))
+    k, o = kos(['--asama', 'denetle', '--cikti', os.path.join(tmp, 'J6'), '--klasor', tk2, '--jax', '1.2.3', '--j0ad', adB])
+    j6 = json.load(open(glob.glob(os.path.join(tmp, 'J6', adB, 'j1_*.json'))[0]))
+    chk("6g denetle --j0ad: J1 künyesinde j0_klasor ve j0_kimligi; CPU'da KALDI (kart)", k == 2 and j6['j0_klasor'] == adB
         and j6['j0_kimligi'] == kB and 'kart' in o, o[-200:])
     k, o = kos(['--asama', 'denetle', '--cikti', os.path.join(tmp, 'J7'), '--klasor', tk2, '--jax', '1.2.3', '--j0ad', 'jax_yok'])
     chk('6h denetle: J0 klasörü yoksa KALDI (liste.json yok)', k == 2 and 'liste.json yok' in o)
-    k, o = kos(['--asama', 'kur', '--klasor', tk2, '--jax', '9.9.9', '--j0ad', ad2])
+    k, o = kos(['--asama', 'kur', '--klasor', tk2, '--jax', '9.9.9', '--j0ad', adB])
     chk("6i kur: liste.json'ın X'i --jax değilse DUR", k == 2 and '≠ --jax' in o)
-    ka, _ = kos(['--asama', 'iz', '--cikti', jk, '--yeniden']); kb, _ = kos(['--asama', 'iz', '--cikti', jk, '--j0ad', 'x'])
-    chk('6j --yeniden yalnızca tekerlek, --j0ad yalnızca kur/denetle (argparse, 2)', (ka, kb) == (2, 2))
-    j8 = os.path.join(tmp, 'J8'); os.makedirs(j8)
-    za = dict(d1, utc='2026-12-20T00:00:00+00:00'); zb = dict(d1, utc='2026-12-20T03:00:00+00:00', kucuk=False)
-    json.dump(za, open(os.path.join(j8, 'iz_20991.json'), 'w')); json.dump(zb, open(os.path.join(j8, 'iz_20992.json'), 'w'))
-    k, o = kos(['--asama', 'karsilastir', '--cikti', j8])
-    zc = dict(d1); del zc['kucuk']; json.dump(zc, open(os.path.join(j8, 'iz_20992.json'), 'w'))
-    k2, o2 = kos(['--asama', 'karsilastir', '--cikti', j8])
+    ka, _ = kos(['--asama', 'iz'] + A + ['--yeniden']); kb, _ = kos(['--asama', 'kur', '--klasor', TK, '--jax', '1', '--girdi', 'x'])
+    kc, _ = kos(['--asama', 'iz'] + A + ['--tur', '3']); kd, _ = kos(['--asama', 'iz', '--cikti', JK, '--klasor', TK])
+    chk('6j argparse (2): --yeniden yalnızca tekerlek, --girdi yalnızca iz, --tur ∈ {1, 2}, iz --j0ad zorunlu', (ka, kb, kc, kd) == (2, 2, 2, 2))
+    J8 = os.path.join(tmp, 'J8'); t8 = os.path.join(J8, AD, 'tur1'); os.makedirs(t8)
+    jw(os.path.join(t8, 'iz_20991.json'), dict(d1, utc='2026-12-20T00:00:00+00:00'))
+    jw(os.path.join(t8, 'iz_20992.json'), dict(d1, utc='2026-12-20T03:00:00+00:00', kucuk=False))
+    k, o = kos(['--asama', 'karsilastir', '--cikti', J8, '--klasor', TK, '--j0ad', AD])
+    zc = dict(d1); del zc['kucuk']; jw(os.path.join(t8, 'iz_20992.json'), zc)
+    k2, o2 = kos(['--asama', 'karsilastir', '--cikti', J8, '--klasor', TK, '--j0ad', AD])
     chk('6k karsilastir: kucuk alanı karışık ya da eksik iz -> DUR', k == 2 and 'karışık' in o and k2 == 2 and 'kucuk alanı yok' in o2)
-    import subprocess
-    g6 = os.path.join(tmp, 'g6'); _, _, Gb, Gn = J._genomlar(__import__('o6_degerC')); J._gir(g6, Gb, Gn)
+    g6 = os.path.join(tmp, 'g6'); _, _, Gb, Gn = J._genomlar(__import__('o6_degerC'))
+    J._gir(g6, Gb, Gn, J.A1_SENTETIK, 'es')
     r = subprocess.run([sys.executable, 'olcum_A0B0_T4.py', '--asama', 'olc', '--girdi', os.path.join(g6, 'es'), '--cikti',
-                        os.path.join(g6, 'o'), '--lambdalar', '4', '--kucuk'], capture_output=True, text=True)
-    dd = json.load(open(os.path.join(g6, 'o', 'olcum_lam4.json')))
-    chk('6l a1_yolu = olcum_A0B0_T4.py çıktısının (G üç dizi) özeti (gerçek üretici, ayrı süreç)', r.returncode == 0
-        and d1['iz']['a1_yolu'] == J.json_ozeti({k: dd[k] for k in ('G_bellekli', 'G_belleksiz', 'G_ozgun')}))
+                        os.path.join(g6, 'o'), '--lambdalar', '0.000976562,4', '--kucuk'], capture_output=True, text=True)
+    ay = {}
+    for d_ in ('0.000976562', '4'):
+        dd = json.load(open(os.path.join(g6, 'o', f'olcum_lam{float(d_):g}.json')))
+        ay[d_] = J.json_ozeti({k: dd[k] for k in ('G_bellekli', 'G_belleksiz', 'G_ozgun')})
+    chk('6l a1_yolu = olcum_A0B0_T4.py çıktılarının özeti (iki λ, dizge dosya adından; gerçek üretici, ayrı süreç)',
+        r.returncode == 0 and d1['iz']['a1_yolu'] == J.json_ozeti(ay)
+        and all(d1['ayrinti']['a1_yolu'][x]['G'] == ay[x] for x in ay))
+
+    # 8. §24.91: J0 başına kayıt, tur (J3 baştan), indirme, tekerlek karşılaştırması, kur komutu, a1_bagla
+    J9 = os.path.join(tmp, 'J9'); t9 = os.path.join(J9, AD, 'tur1'); os.makedirs(t9)
+    jw(os.path.join(t9, 'iz_20991.json'), d1)
+    zx = dict(d1, j0_kimligi='f' * 16); jw(os.path.join(t9, 'iz_20992.json'), zx)
+    k, o = kos(['--asama', 'karsilastir', '--cikti', J9, '--klasor', TK, '--j0ad', AD])
+    zy = dict(d1); del zy['j0_kimligi']; jw(os.path.join(t9, 'iz_20992.json'), zy)
+    k2, o2 = kos(['--asama', 'karsilastir', '--cikti', J9, '--klasor', TK, '--j0ad', AD])
+    jw(os.path.join(t9, 'iz_20992.json'), dict(d1, tur=2))
+    k3, o3 = kos(['--asama', 'karsilastir', '--cikti', J9, '--klasor', TK, '--j0ad', AD])
+    os.remove(os.path.join(t9, 'iz_20992.json'))
+    k4, o4 = kos(['--asama', 'karsilastir', '--cikti', J9, '--klasor', TK, '--j0ad', AD])
+    chk('8a karsilastir: başka J0 kimlikli, J0 alanı eksik, başka turlu iz -> DUR; yalnızca bu J0/tur izi -> 0',
+        k == 2 and 'karışık' in o and k2 == 2 and 'zorunlu alan eksik' in o2 and k3 == 2 and 'karışık' in o3 and k4 == 0,
+        ' | '.join(x[-90:] for x in (o, o2, o3, o4)))
+    jw(os.path.join(t9, 'iz_kesik_20991.json'), dict(kz, j0_kimligi='e' * 16))
+    k, o = kos(['--asama', 'karsilastir', '--cikti', J9, '--klasor', TK, '--j0ad', AD])
+    jw(os.path.join(t9, 'iz_kesik_20991.json'), kz)
+    k2, o2 = kos(['--asama', 'karsilastir', '--cikti', J9, '--klasor', TK, '--j0ad', AD])
+    chk('8b kesik izi başka J0 -> DUR; aynı J0 -> 0', k == 2 and 'karışık' in o and k2 == 0, o[-120:])
+    jw(os.path.join(J9, AD, 'j1_20991.json'), dict(j1, j0_kimligi='d' * 16))
+    k, o = kos(['--asama', 'karsilastir', '--cikti', J9, '--klasor', TK, '--j0ad', AD])
+    jw(os.path.join(J9, AD, 'j1_20991.json'), dict(j1, gecti=False))
+    k2, o2 = kos(['--asama', 'karsilastir', '--cikti', J9, '--klasor', TK, '--j0ad', AD])
+    chk("8c J1 kaydı başka J0 -> DUR; aynı J0 -> 0 ve KALDI sayısı betimsel", k == 2 and "J1 kaydının J0'ı" in o
+        and k2 == 0 and 'KALDI 1' in o2, o2[-200:])
+    # D-017 m. 2.1 (A): X' J0'ının izleri ayrı klasörde; X'in izleriyle karşılaştırılmaz
+    adX2, kX2 = j0_yap(TK, '1.2.3', True)
+    tX2 = os.path.join(JK, adX2, 'tur1'); os.makedirs(tX2)
+    zz = json.loads(json.dumps(d1)); zz.update(j0_klasor=adX2, j0_kimligi=kX2); zz['iz']['e11_kopya'] = '1' * 64
+    jw(os.path.join(tX2, 'iz_20991.json'), zz)
+    k, o = kos(['--asama', 'karsilastir', '--cikti', JK, '--klasor', TK, '--j0ad', adX2])
+    k2, o2 = kos(['--asama', 'karsilastir'] + A)
+    chk("8d (D-017 2.1 A) X' J0'ının farklı izi X'in J3'ünü bozmaz ve X'inkiyle karışmaz: iki karşılaştırma da 0",
+        k == 0 and 'fark: yok' in o and 'tamamlanmadı' in o and k2 == 0 and 'GEÇTİ' in o2, o[-150:] + ' | ' + o2[-150:])
+    # tur: J3 bir kez baştan, J0 başına
+    k, o = kos(['--asama', 'karsilastir'] + A + ['--tur', '2'])
+    shutil.rmtree(tX2)
+    k2, o2 = kos(['--asama', 'j3_bastan', '--cikti', JK, '--klasor', TK, '--j0ad', adX2, '--neden', 'x'])
+    chk("8e tur 2 j3_bastan olmadan DUR; j3_bastan tur1 olmadan DUR", k == 2 and 'j3_bastan' in o and k2 == 2 and 'tur1 yok' in o2)
+    k, o = kos(['--asama', 'j3_bastan'] + A + ['--neden', 'sınama'])
+    bj = json.load(open(os.path.join(JK, AD, J.BASTAN)))
+    k2, o2 = kos(['--asama', 'j3_bastan'] + A + ['--neden', 'sınama'])
+    k3, o3 = kos(['--asama', 'kesik_basla'] + A)
+    k4, o4 = kos(['--asama', 'karsilastir'] + A)
+    chk('8f j3_bastan yazılır (J0, kimlik, neden); ikinci kez DUR (J0 başına bir kez); sonra tur 1\'e yazma DUR, okuma 0',
+        k == 0 and bj['j0_kimligi'] == KIM and bj['neden'] == 'sınama' and k2 == 2 and 'bir kez baştan' in o2
+        and k3 == 2 and 'tur 2' in o3 and k4 == 0, o3[-150:])
+    t2 = os.path.join(JK, AD, 'tur2'); os.makedirs(t2)
+    jw(os.path.join(t2, 'iz_20991.json'), dict(d1, tur=2, utc='2026-12-25T00:00:00+00:00'))
+    shutil.copy(kf, os.path.join(t2, 'iz_kesik_x.json')); jw(os.path.join(t2, 'iz_kesik_x.json'), dict(kz, tur=2))
+    k, o = kos(['--asama', 'karsilastir'] + A + ['--tur', '2'])
+    chk("8g (D-017 2.1 B) tur 2 eski oturumların zamanını kullanmaz: tek iz, J3 tamamlanmadı", k == 0 and 'tamam: False' in o
+        and 'tamamlanmadı' in o and "1 iz" in o, o[-250:])
+    # indirme (geçici klasör, sınır, sdist)
+    tk3 = os.path.join(tmp, 'tek3')
+    kotu = lambda h, x: (1, 'ağ yok')
+    k, o = kos(['--asama', 'tekerlek', '--klasor', tk3, '--jax', '1.0.0'], kotu)
+    chk('8h indirme başarısız -> DUR, hedef açılmaz, geçici klasör kalır', k == 2 and 'indirme başarısız' in o
+        and not os.path.exists(os.path.join(tk3, 'jax_1.0.0')) and len(glob.glob(os.path.join(tk3, '.gecici_jax_1.0.0_*'))) == 1, o[-150:])
+    time.sleep(1.1); kos(['--asama', 'tekerlek', '--klasor', tk3, '--jax', '1.0.0'], kotu)
+    time.sleep(1.1); kos(['--asama', 'tekerlek', '--klasor', tk3, '--jax', '1.0.0'], kotu)
+    cagri = []
+    def iyi(h, x):
+        cagri.append(x); open(os.path.join(h, f'jax-{x}-py3-none-any.whl'), 'wb').write(b'j'); return 0, ''
+    k, o = kos(['--asama', 'tekerlek', '--klasor', tk3, '--jax', '1.0.0'], iyi)
+    chk('8i üç başarısız indirmeden sonra DUR (indirici çağrılmadan; karar kullanıcının)', k == 2 and 'başarısız indirme' in o
+        and not cagri and not os.path.exists(os.path.join(tk3, 'jax_1.0.0')), o[-150:])
+    tk4 = os.path.join(tmp, 'tek4')
+    k, o = kos(['--asama', 'tekerlek', '--klasor', tk4, '--jax', '1.0.0'], iyi)
+    L4 = J.liste_denetimi(os.path.join(tk4, 'jax_1.0.0'))
+    chk('8j başarılı indirme: geçici klasör hedefe taşınır; liste.json geçerli; geçici klasör kalmaz', k == 0 and L4['X'] == '1.0.0'
+        and list(L4['dosyalar']) == ['jax-1.0.0-py3-none-any.whl'] and not glob.glob(os.path.join(tk4, '.gecici*')), o[-150:])
+    def sdist(h, x):
+        open(os.path.join(h, 'paket-1.0.tar.gz'), 'wb').write(b's'); return 0, ''
+    k, o = kos(['--asama', 'tekerlek', '--klasor', os.path.join(tmp, 'tek5'), '--jax', '1.0.0'], sdist)
+    chk('8k tekerlek olmayan dosya (sdist) -> DUR, hedef açılmaz', k == 2 and 'tekerlek olmayan' in o
+        and not os.path.exists(os.path.join(tmp, 'tek5', 'jax_1.0.0')))
+    # tekerlek (ad, sürüm) karşılaştırması
+    import importlib.metadata as md
+    nv = md.version('numpy')
+    L = dict(dosyalar={f'numpy-{nv}-cp313-cp313-manylinux_2_28_x86_64.whl': 'x'})
+    Lk = dict(dosyalar={'numpy-0.0.1-cp313-cp313-manylinux_2_28_x86_64.whl': 'x', 'yok_paket-1.0-py3-none-any.whl': 'y'})
+    try:
+        J.tekerlek_karsilastir(dict(dosyalar={'bozuk.whl': 'x'})); bz = False
+    except J.Dur:
+        bz = True
+    uy = J.tekerlek_karsilastir(Lk)
+    chk('8l tekerlek karşılaştırması: kurulu sürüm tutarsa boş; farklı sürüm ve kurulu olmayan dağıtım uyuşmazlık; çözülemeyen ad DUR',
+        J.tekerlek_karsilastir(L) == [] and len(uy) == 2 and any('numpy kurulu' in x for x in uy)
+        and any('kurulu değil' in x for x in uy) and bz, str(uy))
+    # kur komutu (sahte subprocess): tekerlek yolları, --force-reinstall --no-deps, paket belirtimi yok
+    cag = []
+    class R:
+        def __init__(s, rc): s.returncode, s.stdout, s.stderr = rc, '', 'hata'
+    eski_run = J.subprocess.run
+    J.subprocess.run = lambda arg, **kw: (cag.append(arg), R(0))[1]
+    try:
+        k, o = kos(['--asama', 'kur', '--klasor', tk4, '--jax', '1.0.0'])
+        J.subprocess.run = lambda arg, **kw: R(1)
+        k2, o2 = kos(['--asama', 'kur', '--klasor', tk4, '--jax', '1.0.0'])
+    finally:
+        J.subprocess.run = eski_run
+    arg = cag[0] if cag else []
+    chk('8m kur: J0 tekerlekleri dosya yoluyla, --no-index --force-reinstall --no-deps; pip hatası DUR', k == 0
+        and all(x in arg for x in ('--no-index', '--force-reinstall', '--no-deps'))
+        and os.path.join(tk4, 'jax_1.0.0', 'jax-1.0.0-py3-none-any.whl') in arg and not any('[cuda12]' in x for x in arg)
+        and k2 == 2 and 'kurulum başarısız' in o2, str(arg)[-200:])
+    # a1_bagla
+    JA1 = os.path.join(tmp, 'JA1'); A1k = os.path.join(tmp, 'A1')
+    BA = ['--cikti', JA1, '--klasor', TK, '--j0ad', AD]
+    def a1_olc(k_):
+        return subprocess.run([sys.executable, 'olcum_A0B0_T4.py', '--asama', 'olc', '--girdi', os.path.join(g6, 'es'),
+                               '--cikti', k_, '--lambdalar', '4', '--kucuk'], capture_output=True, text=True).returncode
+    a1_olc(os.path.join(tmp, 'A1_once'))
+    k, o = kos(['--asama', 'a1_bagla'] + BA + ['--a1', os.path.join(tmp, 'A1_once')])
+    chk("8n a1_bagla: A1'den önce J1 yok -> DUR", k == 2 and 'J1 kaydı yok' in o, o[-120:])
+    time.sleep(1.1); kos(['--asama', 'denetle'] + BA + ['--kucuk']); time.sleep(1.1)
+    a1_olc(A1k)
+    k, o = kos(['--asama', 'a1_bagla'] + BA + ['--a1', A1k])
+    b = json.load(open(os.path.join(A1k, 'a1_j0.json')))
+    j1y = glob.glob(os.path.join(JA1, AD, 'j1_*.json'))[0]
+    k2, o2 = kos(['--asama', 'a1_bagla'] + BA + ['--a1', A1k])
+    chk('8o a1_bagla: a1_j0.json (J0, kimlik, son geçen J1 adı ve özeti); ikinci kez DUR', k == 0
+        and all(x in b for x in J.ZORUNLU_A1J0) and b['j0_kimligi'] == KIM and b['j1_dosya'] == os.path.basename(j1y)
+        and b['j1_ozet'] == J.sha(j1y)[:16] and k2 == 2 and 'bir kez' in o2, o[-150:])
+    jj = json.load(open(j1y)); jw(j1y, dict(jj, gecti=False))
+    os.remove(os.path.join(A1k, 'a1_j0.json'))
+    k, o = kos(['--asama', 'a1_bagla'] + BA + ['--a1', A1k])
+    jw(j1y, dict(jj, j0_kimligi='c' * 16))
+    k2, o2 = kos(['--asama', 'a1_bagla'] + BA + ['--a1', A1k])
+    chk("8p a1_bagla: A1'den önceki son J1 KALDI ya da başka J0 -> DUR", k == 2 and 'KALDI' in o and k2 == 2, o[-120:] + ' | ' + o2[-120:])
+    jw(j1y, jj); os.remove(os.path.join(A1k, 'a1_j0.json')) if os.path.exists(os.path.join(A1k, 'a1_j0.json')) else None
+    f4 = os.path.join(A1k, 'olcum_lam4.json'); d4 = json.load(open(f4))
+    time.sleep(1.1); kos(['--asama', 'denetle'] + BA + ['--kucuk']); time.sleep(1.1)
+    d4b = json.loads(json.dumps(d4)); d4b['kunye']['baslama_utc'] = J.simdi(); jw(os.path.join(A1k, 'olcum_lam0.000976562.json'), d4b)
+    k, o = kos(['--asama', 'a1_bagla'] + BA + ['--a1', A1k])
+    b2 = json.load(open(os.path.join(A1k, 'a1_j0.json')))
+    j1ler = sorted(glob.glob(os.path.join(JA1, AD, 'j1_*.json')))
+    os.remove(os.path.join(A1k, 'a1_j0.json')); jw(j1ler[-1], dict(json.load(open(j1ler[-1])), gecti=False))
+    k2, o2 = kos(['--asama', 'a1_bagla'] + BA + ['--a1', A1k])
+    chk("8p2 sürdürülmüş A1 (iki ölçüm parçası): her parça kendinden önceki son J1'e bağlanır; ikinci parçanın J1'i KALDI -> DUR",
+        k == 0 and len(b2['kosular']) == 2 and b2['kosular'][0]['j1_dosya'] != b2['kosular'][1]['j1_dosya']
+        and b2['kosular'][1]['lambdalar'] == ['olcum_lam0.000976562.json'] and k2 == 2 and 'KALDI' in o2, o[-150:] + ' | ' + o2[-150:])
+    # a1_dizgeleri ve iz --girdi
+    gq = os.path.join(tmp, 'gq'); J._gir(tmp, Gb, Gn, ('df_lam4.json',), 'gq')
+    try:
+        J.a1_dizgeleri(gq); e1 = False
+    except J.Dur:
+        e1 = True
+    J._gir(tmp, Gb, Gn, ('df_lam0.000976562.json', 'df_lam0.0009765625.json'), 'gq')
+    try:
+        J.a1_dizgeleri(gq); e2 = False
+    except J.Dur:
+        e2 = True
+    k, o = kos(['--asama', 'iz'] + A + ['--tur', '2'])
+    chk("8q a1_dizgeleri: λ dosyası eksik ya da çift -> DUR; A0B0 adlarıyla geçer; ana iz --girdi'siz DUR (ölçmeden)",
+        e1 and e2 and J.a1_dizgeleri(os.path.join(g6, 'es')) == ['0.000976562', '4'] and k == 2 and '--girdi gerekli' in o, o[-120:])
 finally:
     shutil.rmtree(tmp)
 print(f'\n{sum(SONUC)}/{len(SONUC)} geçti', flush=True)
