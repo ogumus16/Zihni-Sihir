@@ -1,4 +1,5 @@
-"""tani_T1.py sürüm 7 sınamaları (sürüm 6'nın 83'ü, §24.93 için güncellenmiş: J2 izi koyan yardımcı aynı oturumda J4'ü
+"""tani_T1.py sürüm 8 sınamaları (sürüm 7'nin 85'i, §24.94 için güncellenmiş: 1c sürüm 8 ve künyede j4, 7o --jkok olc ile de;
+yeni 7t olc oturum kapısı, 7u kapısız t1 dosyası) (sürüm 7: sürüm 6'nın 83'ü, §24.93 için güncellenmiş: J2 izi koyan yardımcı aynı oturumda J4'ü
 gerçek üreticiyle (ortam_J karsilastir) yazar, A1 ölçümü J4'ten sonra; yeni 0c, 7s) (sürüm 6: 79'u, §24.92 için güncellenmiş: ayrım --j0 --jkok, referanslar a1_bagla sürüm 4
 ile (J2 a1_yolu ↔ A1; A1 girdisi gir2 = gir + λ₁), yeni 0b, 5a3, 7c9, 7r; sürüm 5: ayrım tekrarı 7c2–7c8, J0 eki 7d2, λ değeri
 ve a1_j0 8a–8e) (küçük gölet, CPU; sonuçlar veri değildir). python3 test_tani_T1.py
@@ -119,7 +120,7 @@ try:
         and set(ku['ortam']) == set(ko.ORTAK_ADLAR)
         and all(x in ku for x in ('device_kind', 'jax', 'jaxlib', 'xla_flags', 'matmul_hassasiyeti', 'numpy', 'python',
                                    'argv', 'kipler', 'baslama_utc') + T.ZORUNLU_KUNYE_T1)
-        and all(x in d for x in T.ZORUNLU_T1) and ku['surum'] == 7 and ku['onceki'] is None and ku['j0']['kimlik'] == OJ.j0_kimligi(LA)
+        and all(x in d for x in T.ZORUNLU_T1) and ku['surum'] == 8 and ku['onceki'] is None and ku['j4'] is None and ku['j0']['kimlik'] == OJ.j0_kimligi(LA)
         and d['denetim'] == 'gecti' and d['lam'] == 4.0 and d['lam_deger'] == 4.0 and d['lam_dizge'] == '4')
     satirlar = [s for s in o.splitlines() if s.strip()]
     kalip = [r'^jax \S+, jaxlib \S+, kart .*', r'^\[lam\S+\] denetim geçti .*', r'^\[lam\S+\] bitti \(\d+\.\d dk\)$', r'^bitti$']
@@ -565,8 +566,8 @@ try:
     kc, _ = kos(['--asama', 'yarim', '--cikti', cy, '--kucuk'])
     kd, _ = kos(['--asama', 'oku', '--cikti', cy, '--kucuk', '--tekrar'])
     ke, _ = kos(['--asama', 'ayrim', '--cikti', cy, '--referans', rkB, '--girdi', gir, '--kucuk', '--jkok', JR])
-    kf_, _ = kos(['--asama', 'olc', '--girdi', gir, '--cikti', cy, '--kucuk', '--j0', LB, '--jkok', JR])
-    chk('7o --onceki yalnızca olc, --j0 olc ve ayrim, --jkok ve --tekrar yalnızca ayrim ile; --j0_yeni yarim, --j0 ayrim için '
+    kf_, _ = kos(['--asama', 'oku', '--cikti', cy, '--kucuk', '--jkok', JR])
+    chk('7o --onceki yalnızca olc, --j0 olc ve ayrim, --jkok olc ve ayrim ile (§24.94), --tekrar yalnızca ayrim ile; --j0_yeni yarim, --j0 ayrim için '
         'zorunlu (argparse, 2)', (ka, kb, kc, kd, ke, kf_) == (2, 2, 2, 2, 2, 2))
     eski_od = T.ortam_denetimi; T.ortam_denetimi = lambda o_, k_: []
     try:
@@ -583,6 +584,67 @@ try:
     k, o = kos(['--asama', 'olc', '--girdi', gir, '--cikti', os.path.join(tmp, 'x12'), '--kucuk', '--lambdalar', '4', '--j0', LE])
     dc.KISA, dc.TAM, dc.N_KLON = KISA0, TAM0, NK0
     chk('7q J0 kaydında zorunlu alan eksik -> DUR (A2)', k == 2 and 'zorunlu alan eksik' in o)
+    # 7t. §24.94: olc oturum kapısı (kapi_J4.oturum_kapisi). Oturumlar gerçek üreticilerle (J1 denetle, J2 izi, J4 karsilastir).
+    def olc_k(ot_, cik_, ek=()):
+        eski = T.oturum_kimligi; T.oturum_kimligi = lambda: ot_
+        try:
+            v = kos(['--asama', 'olc', '--girdi', gir, '--cikti', cik_, '--kucuk', '--lambdalar', '4', '--j0', LA, '--jkok', JR]
+                    + list(ek))
+        finally:
+            T.oturum_kimligi = eski; dc.KISA, dc.TAM, dc.N_KLON = KISA0, TAM0, NK0
+        return v
+    t7 = {}
+    def t7_dur(ad_, ot_, beklenen):
+        c_ = os.path.join(tmp, 't7_' + str(len(t7)))
+        k_, o_ = olc_k(ot_, c_)
+        t7[ad_] = (k_, o_, beklenen, not os.path.exists(os.path.join(c_, 't1_lam4.json')))
+    t7_dur('bu oturumda J1 yok', 'olc-hic', 'J1 kaydı yok')
+    oturum_kur('olc-j4siz', False); t7_dur('bu oturumda J4 yok', 'olc-j4siz', 'J4 kaydı yok')
+    oturum_kur('olc-kotu'); y_ = j4_son(LA, 'olc-kotu'); d_ = json.load(open(y_)); jw(y_, dict(d_, sonuc='iz_degisti'))
+    t7_dur('son J4 iz_degisti', 'olc-kotu', 'J4 GEÇTİ değil'); jw(y_, dict(d_, sonuc='tamamlanmadi'))
+    t7_dur('son J4 tamamlanmadi', 'olc-kotu', 'J4 GEÇTİ değil'); jw(y_, dict(d_, kucuk=False))
+    t7_dur('son J4 kucuk farklı', 'olc-kotu', 'kucuk=False'); jw(y_, d_)
+    f_ = iz_of('olc-kotu'); y2 = os.path.join(t1A, 'iz_29998.json'); shutil.copy(f_, y2)
+    t7_dur("J4'ten sonra yazılmış iz", 'olc-kotu', 'kapsamında değil'); os.remove(y2)
+    z_ = json.load(open(f_)); jw(f_, dict(z_, j0_kimligi='9' * 16))
+    t7_dur("J2 izinin J0'ı farklı", 'olc-kotu', "J2 izinin J0'ı"); jw(f_, z_)
+    jw(y_, dict(d_, izler=[dict(x, ozet='0' * 16) for x in d_['izler']]))
+    t7_dur('kapsanan izin özeti değişmiş', 'olc-kotu', 'yok ya da değişmiş'); jw(y_, d_)
+    k_, o_ = olc_k(None, os.path.join(tmp, 't7_ot'))
+    t7['oturum okunamadı'] = (k_, o_, 'okunamadı', not os.path.exists(os.path.join(tmp, 't7_ot', 't1_lam4.json')))
+    k_, o_ = kos(['--asama', 'olc', '--girdi', gir, '--cikti', os.path.join(tmp, 't7_j0'), '--kucuk', '--lambdalar', '4',
+                  '--jkok', JR]); dc.KISA, dc.TAM, dc.N_KLON = KISA0, TAM0, NK0
+    t7['--jkok var, --j0 yok'] = (k_, o_, '--j0 de gerekli', not os.path.exists(os.path.join(tmp, 't7_j0', 't1_lam4.json')))
+    eski_od = T.ortam_denetimi; T.ortam_denetimi = lambda o__, k__: []
+    try:
+        k_, o_ = kos(['--asama', 'olc', '--girdi', gir, '--cikti', os.path.join(tmp, 't7_ana'), '--lambdalar', '4', '--j0', LA])
+    finally:
+        T.ortam_denetimi = eski_od; dc.KISA, dc.TAM, dc.N_KLON = KISA0, TAM0, NK0
+    t7['ana ölçüm --jkok yok'] = (k_, o_, '--jkok gerekli', not os.path.exists(os.path.join(tmp, 't7_ana', 't1_lam4.json')))
+    kotu7t = {x: v[1][-120:] for x, v in t7.items() if not (v[0] == 2 and v[2] in v[1] and v[3])}
+    c_ok = os.path.join(tmp, 't7_ok'); k_, o_ = olc_k('olc-kotu', c_ok)
+    d7 = json.load(open(os.path.join(c_ok, 't1_lam4.json'))); d1 = json.load(open(os.path.join(cik, 't1_lam4.json')))
+    chk("7t olc oturum kapısı (§24.94) DUR, ölçmeden (t1 yazılmaz): J1 yok, J4 yok, son J4 iz_degisti / tamamlanmadi / kucuk "
+        "farklı, J4'ten sonra iz, J2 izinin J0'ı, kapsanan iz değişmiş, oturum okunamadı, --jkok'suz --j0 yok, ana ölçümde "
+        "--jkok yok; geri konunca ölçer, künyede j4 (bu oturumun J4'ü) ve sonuç kapısız ölçümle (1a) aynı",
+        not kotu7t and len(t7) == 11 and k_ == 0 and d7['kunye']['j4']['oturum'] == 'olc-kotu'
+        and d7['kunye']['j4']['j4']['dosya'] == os.path.relpath(y_, os.path.join(JR, adA))
+        and all(d7[kip] == d1[kip] for kip in T.KIPLER) and 'J4 kapısı geçti' in o_, str(kotu7t) + ' | ' + o_[-150:])
+    # 7u. §24.94: --kucuk dışında okuyan aşamalar her t1 dosyasında künye j4 ister (kapısız ölçüm DUR)
+    c_u = os.path.join(tmp, 't7_u'); os.makedirs(c_u)
+    for i, L in enumerate(T.LAMBDALAR):
+        jw(os.path.join(c_u, f't1_lam{L:g}.json'), dict(d7, lam=L, lam_deger=float(f'{L:g}'), lam_dizge=f'{L:g}',
+                                                         kunye=dict(d7['kunye'], kucuk=False, j4=None if i == 3 else d7['kunye']['j4'])))
+    try:
+        T.t1_dosyalari(c_u, False); u1 = None
+    except T.Dur as e:
+        u1 = str(e)
+    jw(os.path.join(c_u, f't1_lam{T.LAMBDALAR[3]:g}.json'), dict(json.load(open(os.path.join(c_u, f't1_lam{T.LAMBDALAR[2]:g}.json'))),
+                                                                lam=T.LAMBDALAR[3], lam_deger=float(f'{T.LAMBDALAR[3]:g}'),
+                                                                lam_dizge=f'{T.LAMBDALAR[3]:g}'))
+    u2 = len(T.t1_dosyalari(c_u, False))
+    chk('7u --kucuk dışında künyesinde J4 kapı kaydı olmayan t1 dosyası -> DUR; kayıt varken yedi λ okunur',
+        u1 is not None and 'J4 kapı kaydı yok' in u1 and u2 == 7, str(u1))
 
     # 8. §24.91: λ değeri A1 ile aynı (dosya adındaki dizge); a1_j0; ayrım (a1) A1'in üreticisiyle ve --iz
     gl = os.path.join(tmp, 'es_l1'); os.makedirs(gl)

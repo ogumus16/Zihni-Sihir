@@ -1,10 +1,23 @@
 """
 Ö6 – 1b-bellek, tanı T1: bölünme benzetiminde kalan hücrenin sıfırlanması (§24.35 T1; tasarım §24.46 D; denetim §24.69 B1;
 kayıt §24.79 B; A1–A4 ve B3 dalı §24.80 A, §24.81 B, §24.84; okuma kuralı §24.83; yeniden tabanlama dalı §24.87, §24.90;
-sürüm 5 §24.91; sürüm 6 §24.92; sürüm 7 §24.93). Sürüm 7, 16 Aralık 2026 (sürüm 6 `c7be6e0e63df39a7`, sürüm 5
-`3d4af4e2cc8d5080`, sürüm 4 `b6e57c84b6cd03f4`, sürüm 3 `1c1946e277513e64`, sürüm 2 `bfc6145c35625ae4`; hiçbiri koşulmadı).
+sürüm 5 §24.91; sürüm 6 §24.92; sürüm 7 §24.93; sürüm 8 §24.94). Sürüm 8, 16 Aralık 2026 (sürüm 7 `6ca31625cf6a6467`,
+sürüm 6 `c7be6e0e63df39a7`, sürüm 5 `3d4af4e2cc8d5080`, sürüm 4 `b6e57c84b6cd03f4`, sürüm 3 `1c1946e277513e64`, sürüm 2 `bfc6145c35625ae4`; hiçbiri koşulmadı).
 Birincil veri üretmez (tanı; betimsel). o6_jax_e.py sürüm 11'i, o6_jax_e_v10.py'yi ve o6_degerC.py sürüm 6'yı DEĞİŞTİRMEDEN
 kullanır.
+
+Sürüm 8'de değişenler (§24.94; §24.93 F bağ (1), kullanıcı kararı 16 Aralık 15:41, T1'den önce; ölçüm, referans kararı,
+ayrımın kararları, eşik ve okuma kuralı aynen):
+  * olc da oturum kapısından geçer: --kucuk dışında --j0 ve --jkok zorunlu; ölçümden önce kapi_J4.oturum_kapisi (J0'ın
+    X'i bu oturumun jax'ı, bu oturumda geçmiş J1, bu oturumun J2 izleri J0'ı ve kucuk alanıyla, bu oturumun son J4 kaydı
+    GEÇTİ ve bu oturumun izlerini kapsıyor). Tutmazsa DUR, hiçbir λ ölçülmez. Kapı kaydı künyeye `j4` (zorunlu alan;
+    --kucuk'ta --jkok verilmezse None). Kesilip başka oturumda sürdürülen ölçümde her çağrı kendi oturumunun kapısından
+    geçer; her t1 dosyası ölçüldüğü çağrının kaydını taşır.
+  * t1 dosyalarını okuyan her aşama (referans, ayrım, oku, yarim) --kucuk dışında her dosyanın künyesinde `j4` kaydı ister
+    (kapısız ölçüm DUR; ikinci savunma).
+  * Kapı kuralı (oturum_kapisi, j4_denetimi, j0_oku, Dur) kapi_J4.py'ye taşındı; ayrım oturumu da onu kullanır (sürüm 7
+    ile aynı denetimler ve iletiler). kapi_J4.py BEKLENEN'de.
+  * --kucuk ve --jkok'suz olc (ortam_J J2'nin t1_yolu) aynen: kapı koşmaz, sonuç sayıları sürüm 7 ile aynı.
 
 Sürüm 7'de değişenler (§24.93; D-019 m. 4, m. 5.1 ve m. 10.1, kullanıcı kararı 16 Aralık 13:22, J0'dan önce; ölçüm,
 referans kararı, ayrımın kararları, eşik ve okuma kuralı aynen):
@@ -84,10 +97,12 @@ Ortam (§24.79 A): --kucuk olmadan yalnızca 'gpu', 'Tesla T4' ve XLA_FLAGS dete
 """
 import argparse, datetime, glob, hashlib, json, os, platform as _platform, sys, time
 import numpy as np
+import kapi_J4 as KJ
+from kapi_J4 import Dur, j0_oku, j4_denetimi   # §24.94: kapı kuralı tek yerde (sürüm 7'deki tanımlar)
 
-SURUM = 7
+SURUM = 8
 BEKLENEN = {'o6_jax_e.py': 'b9907bbd15b17ebc', 'o6_degerC.py': '3e72c2be3898b961', 'o6_kademe1.py': '1cbec5d3da7f0aa3',
-            'kunye_ortak.py': '5772753bcb2cde50'}
+            'kunye_ortak.py': '5772753bcb2cde50', 'kapi_J4.py': '674425f66380fa5c'}
 BEKLENEN_V10 = {'o6_jax_e_v10.py': 'feddeaec49eec69c', 'olcum_A0B0_T4.py': 'ce610a4905b0f14e'}   # yalnızca ayrim
 REF_KOD = {'olcum_A0B0_T4.py': 'ce610a4905b0f14e', 'o6_jax_e_v10.py': 'feddeaec49eec69c'}   # referansın künyesinde olmalı
 GENOMLAR = ('G_bellekli_genom', 'G_belleksiz_genom', 'G_ozgun_bellekli_genom')
@@ -100,15 +115,14 @@ KART = 'Tesla T4'
 DET_BAYRAK = '--xla_gpu_deterministic_ops=true'
 KUNYE_KARSILASTIR = ('jax', 'kart', 'xla_flags')                        # ortak adlar (kunye_ortak); §24.79 B3
 ZORUNLU_T1 = ('yok', 'hep', 'yari', 'kunye', 'lam', 'lam_deger', 'lam_dizge', 'girdi_ozet', 'denetim')   # t1, sürüm 5–6
-ZORUNLU_KUNYE_T1 = ('surum', 'kod', 'ortam', 'kucuk', 'tohumlar', 'TAM', 'N_KLON', 'TOPLU', 'onceki', 'j0')
+ZORUNLU_KUNYE_T1 = ('surum', 'kod', 'ortam', 'kucuk', 'tohumlar', 'TAM', 'N_KLON', 'TOPLU', 'onceki', 'j0', 'j4')   # s8
 ZORUNLU_YARIM = ('durum', 'neden', 'jax_eski', 'jax_yeni', 'j0_eski', 'j0_yeni', 'ayrim_karari', 'kucuk', 'utc',
                  'surum')                                                                      # t1_yarim.json, sürüm 5
-ZORUNLU_LISTE = ('X', 'python', 'utc', 'dosyalar', 'yeniden', 'onceki_j0', 'surum')       # J0 liste.json (ortam_J ile aynı)
+ZORUNLU_LISTE = KJ.ZORUNLU_LISTE                                         # J0 liste.json (ortam_J ile aynı)
 ZORUNLU_A1J0 = ('j0_klasor', 'j0_kimligi', 'j1_dosya', 'j1_ozet', 'a1_baslama_utc', 'kosular', 'j2_a1_yolu', 'oturum', 'utc',
                 'surum')                                                # ortam_J sürüm 4 ile aynı
-ZORUNLU_J4 = ('j0_klasor', 'j0_kimligi', 'tur', 'oturum', 'kucuk', 'izler', 'kesik_ayni', 'j3_zaman', 'sonuc', 'utc',
-              'surum')                                                  # J4 kaydı, ortam_J sürüm 5 ile aynı (§24.93)
-BASTAN = 'j3_bastan.json'                                               # ortam_J ile aynı (§24.91)
+ZORUNLU_J4 = KJ.ZORUNLU_J4                                               # J4 kaydı, ortam_J sürüm 5 ile aynı (§24.93)
+BASTAN = KJ.BASTAN                                                      # ortam_J ile aynı (§24.91)
 AYRIM, AYRIM_2 = 't1_ayrim.json', 't1_ayrim_2.json'                                       # §24.81 B (a); tekrar §24.91
 YARIM = 't1_yarim.json'
 RET_ON = 't1_ayrim_ret_'                                                 # tekrarın oturum reddi (§24.92)
@@ -120,10 +134,6 @@ ESIK_B3 = 1e-4                                                          # §24.8
 EPS = 0.05                                                              # §24.64 F, §24.83 C2
 T90 = 1.7958848187040433                                                # t(0,95; 11)
 _GUNLUK = None
-
-
-class Dur(Exception):
-    pass
 
 
 def ozet(yol):
@@ -255,68 +265,6 @@ def kod_denetimi(d, beklenen):
             raise Dur(f'{f} özeti {ozet(yol)}, beklenen {h}')
 
 
-def j0_oku(yol):
-    """§24.90: J0 kaydı (ortam_J liste.json). Döner: klasör, kimlik (dosyanın SHA-256'sı, ilk 16; ortam_J.j0_kimligi), X,
-    tekerlek özeti."""
-    if not yol or not os.path.isfile(yol):
-        raise Dur(f'J0 kaydı yok: {yol!r}')
-    L = yukle(yol)
-    zorunlu(L, ZORUNLU_LISTE, os.path.basename(yol))
-    to = hashlib.sha256(json.dumps(L['dosyalar'], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
-    return dict(klasor=os.path.basename(os.path.dirname(os.path.abspath(yol))), kimlik=ozet(yol), X=L['X'],
-                tekerlek_ozeti=to, yeniden=L['yeniden'], onceki_j0=L['onceki_j0'])
-
-
-def _zaman(x):
-    return datetime.datetime.fromisoformat(x)
-
-
-def j4_denetimi(jk, kim, oturum, kucuk, sinir=None):
-    """§24.93 (D-019 m. 4): ortam_J.j4_denetimi ile aynı kural. Bu oturumun (sinir verilirse ondan önceki) son J4 kaydı
-    `gecti`; J0 kimliği kim, turu güncel tur (j3_bastan.json varsa 2), kucuk aynı; o oturumun o turdaki (sinir'den önce
-    yazılmış) bütün J2 izlerini ad ve özetle kapsıyor; kayıttaki izler değişmemiş. Bütünlük DUR'u. Döner: kayda girecek
-    sözlük."""
-    if not oturum:
-        raise Dur('oturum kimliği yok: J4 kaydı oturuma bağlanamaz (§24.93)')
-    tur = 2 if os.path.exists(os.path.join(jk, BASTAN)) else 1
-    kay = []
-    for f in sorted(glob.glob(os.path.join(jk, 'tur*', 'j4_*.json'))):
-        d = yukle(f)
-        zorunlu(d, ZORUNLU_J4, os.path.basename(f))
-        if d['j0_kimligi'] != kim:
-            raise Dur(f"{os.path.basename(f)}: J0 {d['j0_kimligi']} ≠ {kim} (karışık kayıt; §24.91)")
-        if d['oturum'] == oturum and (sinir is None or _zaman(d['utc']) <= _zaman(sinir)):
-            kay.append((f, d))
-    ek = '' if sinir is None else f' ({sinir} öncesinde)'
-    if not kay:
-        raise Dur(f"bu oturumda ({oturum}) J4 kaydı yok{ek}: Hücre B'nin J4'ü koşulmamış (§24.93)")
-    f, d = max(kay, key=lambda x: (_zaman(x[1]['utc']), x[0]))
-    ad = os.path.relpath(f, jk)
-    if d['sonuc'] != 'gecti':
-        raise Dur(f"bu oturumun son J4 kaydı{ek} {ad}: {d['sonuc']} (J4 GEÇTİ değil; §24.78 J4, §24.93)")
-    if d['tur'] != tur:
-        raise Dur(f"bu oturumun son J4 kaydı {ad}: tur {d['tur']}, güncel tur {tur} (§24.91, §24.93)")
-    if bool(d['kucuk']) != bool(kucuk):
-        raise Dur(f"bu oturumun son J4 kaydı {ad}: kucuk={d['kucuk']} (bu çağrı {kucuk})")
-    t = os.path.join(jk, f'tur{tur}')
-    kapsanan = {x['dosya']: x['ozet'] for x in d['izler']}
-    for x, oz in kapsanan.items():
-        y = os.path.join(t, x)
-        if not os.path.exists(y) or ozet(y) != oz:
-            raise Dur(f'{ad}: kapsadığı iz {x} yok ya da değişmiş (§24.93)')
-    benim = []
-    for y in sorted(glob.glob(os.path.join(t, 'iz_2*.json'))):
-        z = yukle(y)
-        if z.get('oturum') == oturum and (sinir is None or _zaman(z['utc']) <= _zaman(sinir)):
-            benim.append(os.path.basename(y))
-    if not benim:
-        raise Dur(f"bu oturumda ({oturum}) tur {tur}'de J2 izi yok{ek} (§24.93)")
-    disarida = [x for x in benim if x not in kapsanan]
-    if disarida:
-        raise Dur(f"bu oturumun J2 izleri {disarida} son J4 kaydının ({ad}) kapsamında değil: J4'ten sonra yazılmış (§24.93)")
-    return dict(dosya=ad, ozet=ozet(f), utc=d['utc'], izler=benim)
-
-
 def yarim_denetimi(klasor):
     """§24.87: yarım sayılmış (X) klasör ölçülmez, referansa, ayrıma ve okumaya girmez."""
     if os.path.exists(os.path.join(klasor, YARIM)):
@@ -377,7 +325,7 @@ def kunye_kur(dc, a, argv):
                 matmul_hassasiyeti=str(jax.config.jax_default_matmul_precision), ortam=ko.ortam(),
                 kod={f: ozet(os.path.join(d, f)) for f in BEKLENEN} | {'tani_T1.py': ozet(os.path.abspath(__file__))},
                 argv=list(argv), TAM=dc.TAM, N_KLON=dc.N_KLON, TOPLU=dc.TOPLU, tohumlar=list(dc.BAG_TOHUM),
-                kipler=dict(KIPLER), kucuk=bool(a.kucuk), onceki=None, j0=None, baslama_utc=simdi())
+                kipler=dict(KIPLER), kucuk=bool(a.kucuk), onceki=None, j0=None, j4=None, baslama_utc=simdi())
 
 
 def _yukle_motor(a):
@@ -408,6 +356,13 @@ def olc(a, argv):
             raise Dur(f"J0 kaydının X'i {kunye['j0']['X']!r}, bu oturumun jax'ı {o['jax']!r} (§24.90)")
     elif not a.kucuk:
         raise Dur('--j0 gerekli: ölçüm J0 kaydına bağlanır (ortam_J liste.json; §24.90)')
+    if a.jkok or not a.kucuk:                                           # §24.94: ölçüm oturumu J4 GEÇTİ'den sonra
+        if not a.j0:
+            raise Dur('--jkok ile --j0 de gerekli (§24.94)')
+        ot = oturum_kimligi()
+        k = KJ.oturum_kapisi(a.j0, a.jkok, a.kucuk, o['jax'], ot)
+        kunye['j4'] = dict(oturum=ot, j1=k['j1'], j2_izleri=k['j2_izleri'], j4=k['j4'])
+        satir(f"J4 kapısı geçti ({k['j0']['klasor']}, {k['j0']['kimlik']}; J4 {k['j4']['dosya']})")
     kunye['onceki'] = onceki_kur(a, o['jax'], kunye['j0'])
     karisik_denetimi(a.cikti, o['jax'], kunye['onceki'], kunye['j0'])
     if kunye['onceki']:
@@ -471,6 +426,8 @@ def t1_dosyalari(cikti, kucuk):
                 raise Dur(f'{f}: denetim {t1["denetim"]!r}')
             if bool(t1['kunye']['kucuk']) != bool(kucuk):
                 raise Dur(f'{f}: kucuk={t1["kunye"]["kucuk"]} (bu çağrı {kucuk})')
+            if not kucuk and not (isinstance(t1['kunye']['j4'], dict) and (t1['kunye']['j4'].get('j4') or {}).get('dosya')):
+                raise Dur(f'{f}: künyede J4 kapı kaydı yok (J4 GEÇTİ\'siz oturumda ölçülmüş; §24.94)')
             for kip in KIPLER:
                 zorunlu(t1[kip], tuple(OLCU.values()), f'{f} {kip}')
             if float(t1['lam_dizge']) != t1['lam_deger'] or eslem(t1['lam_deger']) != eslem(float(t1['lam'])):
@@ -592,31 +549,7 @@ def ayrim_oturumu(a, t1s, o, oturum):
     t1j0 = {(t1['kunye']['j0'] or {}).get('kimlik') for t1 in t1s.values()}
     if t1j0 != {j0['kimlik']}:
         raise Dur(f"--j0 kimliği {j0['kimlik']}, T1'in J0'ı {sorted(map(str, t1j0))}: ayrım T1'in J0'ıyla kurulmuş oturumda (§24.92)")
-    if j0['X'] != o.get('jax'):
-        raise Dur(f"J0'ın X'i {j0['X']!r}, bu oturumun jax'ı {o.get('jax')!r}: kurulum tutmamış (Hücre K; §24.92)")
-    if not oturum:
-        raise Dur('oturum kimliği (boot_id) okunamadı: ayrım oturumu J1\'e bağlanamaz (§24.92)')
-    jk = os.path.join(a.jkok, j0['klasor'])
-    j1 = []
-    for f in sorted(glob.glob(os.path.join(jk, 'j1_*.json'))):
-        d = yukle(f)
-        if (d.get('oturum') == oturum and d.get('gecti') is True and d.get('j0_kimligi') == j0['kimlik']
-                and (d.get('ortam') or {}).get('jax') == o.get('jax')):
-            j1.append(f)
-    if not j1:
-        raise Dur(f"{jk}: bu oturumda ({oturum}) geçmiş, bu J0'ın ve jax {o.get('jax')} ile bir J1 kaydı yok (Hücre K ve B; "
-                  f"§24.91 A, §24.92)")
-    j2 = [f for f in sorted(glob.glob(os.path.join(jk, 'tur*', 'iz_2*.json'))) if yukle(f).get('oturum') == oturum]
-    if not j2:
-        raise Dur(f'{jk}: bu oturumda ({oturum}) J2 izi yok (Hücre B; §24.91 A, §24.92)')
-    for f in j2:                                                        # D-019 m. 5.1 (§24.93)
-        z = yukle(f)
-        if z.get('j0_kimligi') != j0['kimlik'] or bool(z.get('kucuk')) != bool(a.kucuk):
-            raise Dur(f"{os.path.relpath(f, jk)}: J2 izinin J0'ı {z.get('j0_kimligi')} / kucuk {z.get('kucuk')} (beklenen "
-                      f"{j0['kimlik']} / {bool(a.kucuk)}; §24.93)")
-    j4 = j4_denetimi(jk, j0['kimlik'], oturum, a.kucuk)                 # §24.93: bu oturumda J4 GEÇTİ
-    return dict(j0=j0, j1=dict(dosya=os.path.basename(j1[-1]), ozet=ozet(j1[-1])),
-                j2_izleri=[os.path.relpath(f, jk) for f in j2], j4=j4)
+    return KJ.oturum_kapisi(a.j0, a.jkok, a.kucuk, o.get('jax'), oturum)   # §24.94: kural kapi_J4'te (sürüm 7 ile aynı)
 
 
 def ayrim(a):
@@ -913,7 +846,7 @@ def main(argv=None):
     ap.add_argument('--kucuk', action='store_true')
     ap.add_argument('--onceki', default=None, help="yalnızca olc, §24.87: yarım sayılmış X klasörü (X' ile baştan)")
     ap.add_argument('--j0', default=None, help='olc ve ayrim, §24.90, §24.92: J0 kaydı (tekerlekler/<J0 klasörü>/liste.json)')
-    ap.add_argument('--jkok', default=None, help='yalnızca ayrim, §24.92: J kök klasörü (ortam_J --cikti)')
+    ap.add_argument('--jkok', default=None, help='olc ve ayrim, §24.92, §24.94: J kök klasörü (ortam_J --cikti)')
     ap.add_argument('--j0_yeni', default=None, help="yalnızca yarim, §24.90: X' J0'ının liste.json'u")
     ap.add_argument('--tekrar', action='store_true', help='yalnızca ayrim, §24.91: ilk ayrım ortam_farki iken, yeni oturumda')
     ap.add_argument('--iz', default=None, help='yalnızca ayrim, §24.91: o oturumun J2 iz dosyası (betimsel)')
@@ -931,8 +864,8 @@ def main(argv=None):
         ap.error('--j0_yeni yalnızca --asama yarim ile')
     if a.j0 and a.asama not in ('olc', 'ayrim'):
         ap.error('--j0 yalnızca --asama olc ve ayrim ile')
-    if a.jkok and a.asama != 'ayrim':
-        ap.error('--jkok yalnızca --asama ayrim ile')
+    if a.jkok and a.asama not in ('olc', 'ayrim'):
+        ap.error('--jkok yalnızca --asama olc ve ayrim ile')
     if (a.tekrar or a.iz) and a.asama != 'ayrim':
         ap.error('--tekrar ve --iz yalnızca --asama ayrim ile')
     try:

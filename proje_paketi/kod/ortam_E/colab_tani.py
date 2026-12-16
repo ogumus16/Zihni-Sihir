@@ -1,5 +1,7 @@
 # Ortam sınaması J ve tanı koşuları (A1 tabanı, T1, T3, T2 × 'kopya'): Colab hücreleri (§24.78 A4, §24.79 A5 b, §24.80 B,
-# §24.81, §24.84 G, §24.85, §24.87, §24.90, §24.91, §24.92, §24.93). Yardımcı; veri üretmez. Sürüm 7, 16 Aralık 2026 (§24.93:
+# §24.81, §24.84 G, §24.85, §24.87, §24.90, §24.91, §24.92, §24.93, §24.94). Yardımcı; veri üretmez. Sürüm 8, 16 Aralık 2026
+# (§24.94: tani_T1 sürüm 8 ve kapi_J4.py özetleri; J4 kapısı T1 ölçümüne (--jkok), T3 ve T2 × 'kopya'ya (kapi_J4.py önden
+# kapı; tani_T3.py ve o6_istila.py değişmedi); Hücre B'de PYTHONUNBUFFERED=1; sürüm 7 `1ce86654643d35ef` (§24.93):
 # ortam_J sürüm 5 ve tani_T1 sürüm 7 özetleri; J4 kaydı (j4_<UTC>.json) Hücre A1'in ve T1b/T1b2'nin kapısı; Hücre A1 notuna
 # kalıcı DUR cümlesi (D-019 m. 5.3); sürüm 6 `53d445e219c11af1`: ortam_J sürüm 4 ve tani_T1 sürüm 6 özetleri; Hücre T1b ve
 # T1b2'de --j0 {J0L} --jkok {JK}; Hücre J0 notu: geçici klasörler silinmez; sürüm 5 `a0a285791d05e621`: J kayıtları J0 başına ve J3 turu TUR, iz --girdi, Hücre J3x, a1_bagla, T1_{J0AD},
@@ -44,6 +46,7 @@ from google.colab import drive; drive.mount('/content/drive')
 import os, hashlib, datetime, subprocess
 os.environ['XLA_FLAGS'] = '--xla_gpu_deterministic_ops=true'   # §24.79 A2 (alt süreçlere geçer); dizge sabit (R22-6)
 os.environ['XLA_PYTHON_CLIENT_PREALLOCATE'] = 'false'
+os.environ['PYTHONUNBUFFERED'] = '1'   # §24.94: alt süreçlerin çıktısı tee'ye beklemeden geçer
 KOK = '/content/drive/MyDrive/YZDeney'; X = 'X_BURAYA'; J0AD = 'J0AD_BURAYA'; TUR = 1; os.chdir(f'{KOK}/kod/tani')
 GIRDI = f'{KOK}/sonuclar/es_v3'; JK = f'{KOK}/J'; GUN = f'{KOK}/gunluk'; J0L = f'{KOK}/tekerlekler/{J0AD}/liste.json'
 TEK = f'{KOK}/tekerlekler'; JA = f'--cikti {JK} --klasor {TEK} --j0ad {J0AD}'   # kayıtlar JK/J0AD/ ve JK/J0AD/turTUR/ (§24.91)
@@ -54,7 +57,8 @@ BEKLENEN = {
     'o6_kademe1.py': '1cbec5d3da7f0aa3',
     'kunye_ortak.py': '5772753bcb2cde50',
     'o6_istila.py': 'e6c9e420e9b48b05',
-    'tani_T1.py': '6ca31625cf6a6467',
+    'tani_T1.py': '00f332e477aedb11',
+    'kapi_J4.py': '674425f66380fa5c',
     'tani_T3.py': '540743421e7a15a1',
     'ortam_J.py': '88cc73ec1f63ffb5',
     'olcum_A0B0_T4.py': 'ce610a4905b0f14e',
@@ -63,7 +67,7 @@ BEKLENEN = {
     'o6_onkosul.py': '15c9961d3ddf5dd1',
     'okuma_T3.py': 'ee71a047dab213fd',
     'seri_A0B0.py': '2e4ec385bd776204',
-    'test_o6_e11.py': 'b985401c9323cab8'}   # KOD_LISTESI.md (§24.84, §24.85, §24.87, §24.90, §24.91, §24.92, §24.93)
+    'test_o6_e11.py': 'b985401c9323cab8'}   # KOD_LISTESI.md (§24.84, §24.85, §24.87, §24.90, §24.91, §24.92, §24.93, §24.94)
 tutmayan = [f for f, h in BEKLENEN.items() if hashlib.sha256(open(f, 'rb').read()).hexdigest()[:16] != h]
 assert BEKLENEN and not tutmayan, f'özet tutmuyor: {tutmayan}'
 def utc(): return datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H%M%SZ')
@@ -79,6 +83,8 @@ assert kos('J', 'J2', f'python ortam_J.py --asama iz {JA} --tur {TUR} --girdi {G
 assert kos('J', 'J4', f'python ortam_J.py --asama karsilastir {JA} --tur {TUR}') == 0, 'İZ DEĞİŞTİ: §24.81 C'
 # J4 sonucu turTUR/j4_<UTC>.json'a yazılır (§24.93). Hücre A1'in a1_bagla'sı ve Hücre T1b/T1b2'nin ayrımı bu oturumun son J4
 # kaydının GEÇTİ olmasını ve bu oturumun J2 izini kapsamasını ister; yukarıdaki assert aşılsa da kod durdurur.
+# §24.94: T1 ölçümü (tani_T1 olc --jkok), T3 ve T2 × 'kopya' (kapi_J4.py önden kapı) da aynı kapıdan geçer; kapı DUR'unda
+# ölçüm başlamaz (bütünlük; Hücre K ve B'yi geçen bir oturumda yeniden çağrılır).
 
 # ---- Hücre J3a (J3'ün ilk oturumunda, Hücre B'den sonra): kesik koşu (tur başına bir kez)
 assert kos('J', 'J3_kesik', f'python ortam_J.py --asama kesik_basla {JA} --tur {TUR}') == 0
@@ -112,7 +118,8 @@ s = json.load(open(f'{A1}/okuma_A1.json')); print('karar:', s['karar']); print(s
 # ---- Hücre T1 (A1'den sonra): ölçüm ve referans denetimi (§24.79 B, §24.81 B). Ekrana sayı yazmaz.
 T1 = f'{KOK}/sonuclar/T1_{J0AD}'   # J0 klasör adıyla (§24.90 B, §24.91)
 A1 = f'{KOK}/sonuclar/A0B0_T4_{J0AD}'   # referans: bu J0'ın A1 ölçümü (a1_j0.json zorunlu; §24.91)
-assert kos('T1', 'olc', f'python tani_T1.py --asama olc --girdi {GIRDI} --cikti {T1} --j0 {J0L} --gunluk {GUN}/T1') == 0
+assert kos('T1', 'olc', f'python tani_T1.py --asama olc --girdi {GIRDI} --cikti {T1} --j0 {J0L} --jkok {JK} --gunluk {GUN}/T1') == 0
+# §24.94: ölçümden önce bu oturumun J4 GEÇTİ kaydı (kapı); kesilirse sürdürme de yeni oturumda Hücre K ve B'den sonra.
 k = kos('T1', 'referans', f'python tani_T1.py --asama referans --cikti {T1} --referans {A1}')
 print('referans çıkış kodu', k, '(2 ise t1_referans.json: DUR_B3 -> Hücre T1b, bir kez; kunye_farkli -> T1 okunmaz)')
 # ---- Hücre T1b (yalnızca DUR_B3'te, bir kez; §24.81 B). (a1) A1'in üreticisiyle alt süreçte (§24.91). IZ: bu oturumun
@@ -136,7 +143,7 @@ print('referans çıkış kodu', k, '(2 ise t1_referans.json: DUR_B3 -> Hücre T
 # J0AD_ESKI = 'J0AD_ESKI_BURAYA'
 # kos('T1', 'yarim', f'python tani_T1.py --asama yarim --cikti {KOK}/sonuclar/T1_{J0AD_ESKI} --j0_yeni {J0L}')
 # T1 = f'{KOK}/sonuclar/T1_{J0AD}'
-# kos('T1', 'olc', f'python tani_T1.py --asama olc --girdi {GIRDI} --cikti {T1} --j0 {J0L} --onceki {KOK}/sonuclar/T1_{J0AD_ESKI} --gunluk {GUN}/T1')
+# kos('T1', 'olc', f'python tani_T1.py --asama olc --girdi {GIRDI} --cikti {T1} --j0 {J0L} --jkok {JK} --onceki {KOK}/sonuclar/T1_{J0AD_ESKI} --gunluk {GUN}/T1')
 # kos('T1', 'referans', f'python tani_T1.py --asama referans --cikti {T1} --referans {A1}')
 # Sonra DUR_B3'te Hücre T1b, okuma Hücre T1c; ikisi de T1 = T1_{J0AD} ile.
 # ---- Hücre T1c (okuma, §24.83; kullanıcı onayıyla)
@@ -149,7 +156,8 @@ T3 = f'{KOK}/sonuclar/T3'
 kos('T3', 'hiz', f'python tani_T3.py --hiz --girdi {GIRDI}')
 ONAY_T3 = False     # kestirim yeni bölüme yazıldıktan sonra (okuma kuralı §24.85 A'da)
 assert ONAY_T3
-assert kos('T3', 'olc', f'python tani_T3.py --asama olc --girdi {GIRDI} --cikti {T3} --gunluk {GUN}/T3') == 0
+assert kos('T3', 'olc', f'python kapi_J4.py --j0 {J0L} --jkok {JK} -- tani_T3.py --asama olc --girdi {GIRDI} --cikti {T3} '
+                      f'--gunluk {GUN}/T3') == 0   # §24.94: önden kapı; kayıt {T3}/j4_kapi.json
 
 # ---- Hücre T3o (T3 ölçümü bittikten sonra; okuma §24.85 A; kullanıcı onayıyla). Önce karar (okuma_T3.py), sonra betimsel
 # seri özetleri (iki kol ve A0B0; tür (2) karşılaştırması 'çalıştırma ortamı farkı'). DUR bütünlüktür (§24.81 E).
@@ -168,5 +176,6 @@ T2K = f'{KOK}/sonuclar/T2_kopya'
 kos('T2kopya', 'hiz', f'python o6_istila.py --hiz --nakil kopya --girdi {GIRDI}')
 ONAY_T2K = False; LAMBDALAR = ''; BUTCE = 0   # λ kararı ve parça bütçesi yazıldıktan sonra
 assert ONAY_T2K and LAMBDALAR and BUTCE > 0
-kos('T2kopya', 'kos', f'python o6_istila.py --asama kos --nakil kopya --girdi {GIRDI} --cikti {T2K} --lambdalar {LAMBDALAR} '
-                      f'--en_cok_denge {BUTCE} --gunluk {GUN}/T2kopya')
+kos('T2kopya', 'kos', f'python kapi_J4.py --j0 {J0L} --jkok {JK} -- o6_istila.py --asama kos --nakil kopya --girdi {GIRDI} '
+                      f'--cikti {T2K} --lambdalar {LAMBDALAR} --en_cok_denge {BUTCE} --gunluk {GUN}/T2kopya')
+# §24.94: önden kapı (her parça kendi oturumunun J4 GEÇTİ kaydıyla); kayıt {T2K}/j4_kapi.json. --hiz kapısız.
