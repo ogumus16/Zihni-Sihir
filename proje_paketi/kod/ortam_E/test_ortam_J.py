@@ -1,4 +1,4 @@
-"""ortam_J.py sürüm 3 sınamaları (CPU; ağ yok: pip download/install çağrılmaz, sahte indirici ve sahte subprocess; iz --kucuk).
+"""ortam_J.py sürüm 4 sınamaları (sürüm 3'ün 49'u, §24.92 için güncellenmiş; yeni 4c, 8r; 8n–8p2 yeniden yazıldı) (CPU; ağ yok: pip download/install çağrılmaz, sahte indirici ve sahte subprocess; iz --kucuk).
 python3 test_ortam_J.py. A1: her denetim durdurduğu ve geçtiği durumla sınanır; kayıtlar gerçek üreticiyle (liste_yaz, iz,
 denetle, olcum_A0B0_T4.py alt süreçte)."""
 import argparse, contextlib, datetime, glob, io, json, os, shutil, subprocess, sys, tempfile, time
@@ -41,9 +41,9 @@ try:
     k1, o1 = kos(['--asama', 'iz'] + A + ['--kucuk'])
     izler = sorted(glob.glob(os.path.join(T1K, 'iz_2*.json')))
     d1 = json.load(open(izler[0]))
-    chk('1a iz: sekiz yol, künye, kucuk, J0 (klasör, kimlik), tur 1; a1_yolu iki λ (1/1024 dizgesi, 4); kayıt J0/tur klasöründe',
+    chk('1a iz: sekiz yol, künye, kucuk, J0 (klasör, kimlik), tur 1, oturum (boot_id); a1_yolu iki λ (1/1024 dizgesi, 4); kayıt J0/tur klasöründe',
         k1 == 0 and sorted(d1['iz']) == sorted(J.YOLLAR) and all(x in d1 for x in J.ZORUNLU_IZ) and d1['kucuk'] is True
-        and d1['j0_klasor'] == AD and d1['j0_kimligi'] == KIM and d1['tur'] == 1
+        and d1['j0_klasor'] == AD and d1['j0_kimligi'] == KIM and d1['tur'] == 1 and d1['oturum'] == J.oturum_kimligi() is not None
         and sorted(d1['ayrinti']['a1_yolu']) == ['0.000976562', '4'], o1[-300:])
     time.sleep(1.1)
     k2, _ = kos(['--asama', 'iz'] + A + ['--kucuk'])
@@ -87,8 +87,16 @@ try:
     # 4. J1
     k, o = kos(['--asama', 'denetle', '--cikti', JK, '--klasor', TK, '--j0ad', AD, '--kucuk'])
     j1s = glob.glob(os.path.join(JK, AD, 'j1_*.json')); j1 = json.load(open(j1s[0]))
-    chk('4a J1 --kucuk: J0 klasöründe, künyede pip freeze ve J0 kimliği, geçer', k == 0 and len(j1s) == 1 and 'pip_freeze' in j1
-        and j1['j0_kimligi'] == KIM and j1['gecti'] is True, o[-200:])
+    chk('4a J1 --kucuk: J0 klasöründe, künyede pip freeze, J0 kimliği ve oturum, geçer', k == 0 and len(j1s) == 1 and 'pip_freeze' in j1
+        and j1['j0_kimligi'] == KIM and j1['gecti'] is True and j1['oturum'] == J.oturum_kimligi(), o[-200:])
+    eski_ot = J.oturum_kimligi; J.oturum_kimligi = lambda: None
+    try:
+        k, o = kos(['--asama', 'denetle', '--cikti', os.path.join(tmp, 'J4c'), '--klasor', TK, '--j0ad', AD, '--kucuk'])
+    finally:
+        J.oturum_kimligi = eski_ot
+    j4c = json.load(open(glob.glob(os.path.join(tmp, 'J4c', AD, 'j1_*.json'))[0]))
+    chk('4c J1: oturum kimliği okunamazsa KALDI (§24.92)', k == 2 and 'oturum kimliği' in o and j4c['gecti'] is False
+        and j4c['oturum'] is None, o[-150:])
     tk = os.path.join(tmp, 'tek'); os.makedirs(os.path.join(tk, 'jax_9.9.9'))
     open(os.path.join(tk, 'jax_9.9.9', 'jax-9.9.9-py3-none-any.whl'), 'wb').write(b'x')
     J.liste_yaz(os.path.join(tk, 'jax_9.9.9'), '9.9.9')
@@ -273,42 +281,103 @@ try:
         and all(x in arg for x in ('--no-index', '--force-reinstall', '--no-deps'))
         and os.path.join(tk4, 'jax_1.0.0', 'jax-1.0.0-py3-none-any.whl') in arg and not any('[cuda12]' in x for x in arg)
         and k2 == 2 and 'kurulum başarısız' in o2, str(arg)[-200:])
-    # a1_bagla
+    # a1_bagla (sürüm 4: son parçanın J1'i bu oturumdan; J2 a1_yolu ↔ A1, parça başına kendi oturumunun J2 izi)
     JA1 = os.path.join(tmp, 'JA1'); A1k = os.path.join(tmp, 'A1')
     BA = ['--cikti', JA1, '--klasor', TK, '--j0ad', AD]
-    def a1_olc(k_):
+    OT = J.oturum_kimligi()
+    def a1_olc(k_, lam='0.000976562,4'):
         return subprocess.run([sys.executable, 'olcum_A0B0_T4.py', '--asama', 'olc', '--girdi', os.path.join(g6, 'es'),
-                               '--cikti', k_, '--lambdalar', '4', '--kucuk'], capture_output=True, text=True).returncode
+                               '--cikti', k_, '--lambdalar', lam, '--kucuk'], capture_output=True, text=True).returncode
+    def iz_koy(jk, oturum, ad='iz_20991.json'):
+        """Gerçek üreticinin izi (1a) bu J kayıt klasörüne, oturum alanı verilerek."""
+        t = os.path.join(jk, AD, 'tur1'); os.makedirs(t, exist_ok=True)
+        z = json.loads(json.dumps(d1)); z['oturum'] = oturum; jw(os.path.join(t, ad), z); return os.path.join(t, ad)
+    YJ = os.path.join(A1k, 'a1_j0.json')
     a1_olc(os.path.join(tmp, 'A1_once'))
     k, o = kos(['--asama', 'a1_bagla'] + BA + ['--a1', os.path.join(tmp, 'A1_once')])
     chk("8n a1_bagla: A1'den önce J1 yok -> DUR", k == 2 and 'J1 kaydı yok' in o, o[-120:])
     time.sleep(1.1); kos(['--asama', 'denetle'] + BA + ['--kucuk']); time.sleep(1.1)
     a1_olc(A1k)
+    k0, o0 = kos(['--asama', 'a1_bagla'] + BA + ['--a1', A1k])
+    yok0 = not os.path.exists(YJ)
+    izy = iz_koy(JA1, OT)
     k, o = kos(['--asama', 'a1_bagla'] + BA + ['--a1', A1k])
-    b = json.load(open(os.path.join(A1k, 'a1_j0.json')))
+    b = json.load(open(YJ))
     j1y = glob.glob(os.path.join(JA1, AD, 'j1_*.json'))[0]
     k2, o2 = kos(['--asama', 'a1_bagla'] + BA + ['--a1', A1k])
-    chk('8o a1_bagla: a1_j0.json (J0, kimlik, son geçen J1 adı ve özeti); ikinci kez DUR', k == 0
+    gA = {x: J.a1_g_ozeti(json.load(open(os.path.join(A1k, f'olcum_lam{float(x):g}.json')))) for x in ('0.000976562', '4')}
+    chk('8o a1_bagla: bu oturumun J2 izi yoksa DUR (a1_j0 yazılmaz); izle a1_j0.json (J0, kimlik, son geçen J1 adı, özeti ve '
+        'oturumu; J2 a1_yolu iki λ, A1 G özeti = iz ayrıntısı); ikinci kez DUR', k0 == 2 and 'J2 izi yok' in o0 and yok0 and k == 0
         and all(x in b for x in J.ZORUNLU_A1J0) and b['j0_kimligi'] == KIM and b['j1_dosya'] == os.path.basename(j1y)
-        and b['j1_ozet'] == J.sha(j1y)[:16] and k2 == 2 and 'bir kez' in o2, o[-150:])
+        and b['j1_ozet'] == J.sha(j1y)[:16] and b['oturum'] == OT and b['kosular'][0]['oturum'] == OT
+        and sorted(x['lam_dizge'] for x in b['j2_a1_yolu']) == ['0.000976562', '4']
+        and all(x['G'] == gA[x['lam_dizge']] == d1['ayrinti']['a1_yolu'][x['lam_dizge']]['G'] and x['oturum'] == OT
+                and x['izler'] == ['iz_20991.json'] for x in b['j2_a1_yolu']) and k2 == 2 and 'bir kez' in o2, o0[-120:] + ' | ' + o[-200:])
     jj = json.load(open(j1y)); jw(j1y, dict(jj, gecti=False))
-    os.remove(os.path.join(A1k, 'a1_j0.json'))
+    os.remove(YJ)
     k, o = kos(['--asama', 'a1_bagla'] + BA + ['--a1', A1k])
     jw(j1y, dict(jj, j0_kimligi='c' * 16))
     k2, o2 = kos(['--asama', 'a1_bagla'] + BA + ['--a1', A1k])
     chk("8p a1_bagla: A1'den önceki son J1 KALDI ya da başka J0 -> DUR", k == 2 and 'KALDI' in o and k2 == 2, o[-120:] + ' | ' + o2[-120:])
-    jw(j1y, jj); os.remove(os.path.join(A1k, 'a1_j0.json')) if os.path.exists(os.path.join(A1k, 'a1_j0.json')) else None
-    f4 = os.path.join(A1k, 'olcum_lam4.json'); d4 = json.load(open(f4))
-    time.sleep(1.1); kos(['--asama', 'denetle'] + BA + ['--kucuk']); time.sleep(1.1)
-    d4b = json.loads(json.dumps(d4)); d4b['kunye']['baslama_utc'] = J.simdi(); jw(os.path.join(A1k, 'olcum_lam0.000976562.json'), d4b)
+    jw(j1y, jj)
+    # 8r: J2 a1_yolu ↔ A1 ve oturum bağının durdurduğu durumlar (hepsinde a1_j0.json yazılmaz)
+    r = {}
+    f4 = os.path.join(A1k, 'olcum_lam4.json'); a4 = json.load(open(f4))
+    b4 = json.loads(json.dumps(a4)); b4['G_bellekli'][0] += 1e-7; jw(f4, b4)
+    r['A1 G farklı'] = kos(['--asama', 'a1_bagla'] + BA + ['--a1', A1k]) + ('FARKLI',); jw(f4, a4)
+    zi = json.load(open(izy)); zg = json.loads(json.dumps(zi)); zg['ayrinti']['a1_yolu']['4']['girdi_ozet'] = '0' * 16; jw(izy, zg)
+    r['girdi özeti farklı'] = kos(['--asama', 'a1_bagla'] + BA + ['--a1', A1k]) + ('girdi özeti',); jw(izy, zi)
+    zf = json.loads(json.dumps(zi)); zf['ayrinti']['a1_yolu']['0.000976562']['G'] = '1' * 64
+    iz2 = os.path.join(os.path.dirname(izy), 'iz_20992.json'); jw(iz2, zf)
+    r['aynı oturumda farklı ikinci iz'] = kos(['--asama', 'a1_bagla'] + BA + ['--a1', A1k]) + ('FARKLI',); os.remove(iz2)
+    zl = json.loads(json.dumps(zi)); zl['ayrinti']['a1_yolu']['0.0009765625'] = zl['ayrinti']['a1_yolu'].pop('0.000976562'); jw(izy, zl)
+    r['λ dizgesi farklı'] = kos(['--asama', 'a1_bagla'] + BA + ['--a1', A1k]) + ('λ değeri',); jw(izy, zi)
+    jw(j1y, {x: v for x, v in jj.items() if x != 'oturum'})
+    r["J1'de oturum yok"] = kos(['--asama', 'a1_bagla'] + BA + ['--a1', A1k]) + ('oturum kimliği taşımıyor',); jw(j1y, jj)
+    os.rename(os.path.join(A1k, 'olcum_lam0.000976562.json'), os.path.join(tmp, 'l1_yedek.json'))
+    r["A1'de λ₁ yok"] = kos(['--asama', 'a1_bagla'] + BA + ['--a1', A1k]) + ("a1_yolu λ'sı",)
+    os.rename(os.path.join(tmp, 'l1_yedek.json'), os.path.join(A1k, 'olcum_lam0.000976562.json'))
+    eski_ot = J.oturum_kimligi
+    try:
+        J.oturum_kimligi = lambda: 'baska-oturum'
+        r["son parçanın J1'i başka oturumdan"] = kos(['--asama', 'a1_bagla'] + BA + ['--a1', A1k]) + ('başka bir oturumdan',)
+        J.oturum_kimligi = lambda: None
+        r['oturum okunamadı'] = kos(['--asama', 'a1_bagla'] + BA + ['--a1', A1k]) + ('okunamadı',)
+    finally:
+        J.oturum_kimligi = eski_ot
+    kotu = {ad: v[1][-120:] for ad, v in r.items() if not (v[0] == 2 and v[2] in v[1])}
     k, o = kos(['--asama', 'a1_bagla'] + BA + ['--a1', A1k])
-    b2 = json.load(open(os.path.join(A1k, 'a1_j0.json')))
-    j1ler = sorted(glob.glob(os.path.join(JA1, AD, 'j1_*.json')))
-    os.remove(os.path.join(A1k, 'a1_j0.json')); jw(j1ler[-1], dict(json.load(open(j1ler[-1])), gecti=False))
-    k2, o2 = kos(['--asama', 'a1_bagla'] + BA + ['--a1', A1k])
-    chk("8p2 sürdürülmüş A1 (iki ölçüm parçası): her parça kendinden önceki son J1'e bağlanır; ikinci parçanın J1'i KALDI -> DUR",
-        k == 0 and len(b2['kosular']) == 2 and b2['kosular'][0]['j1_dosya'] != b2['kosular'][1]['j1_dosya']
-        and b2['kosular'][1]['lambdalar'] == ['olcum_lam0.000976562.json'] and k2 == 2 and 'KALDI' in o2, o[-150:] + ' | ' + o2[-150:])
+    chk('8r a1_bagla DUR (bütünlük, a1_j0 yazılmaz): A1 G farklı, girdi özeti farklı, aynı oturumda farklı ikinci iz, λ dizgesi '
+        "farklı, J1'de oturum yok, A1'de λ₁ yok, son parçanın J1'i başka oturumdan, oturum okunamadı; geri konunca geçer",
+        not kotu and len(r) == 8 and k == 0, str(kotu) + ' | ' + o[-120:])
+    os.remove(YJ)
+    # 8p2: sürdürülmüş A1, iki parça iki oturumda; her λ kendi parçasının oturumundaki J2 iziyle
+    JA2 = os.path.join(tmp, 'JA2'); A2k = os.path.join(tmp, 'A2'); BA2 = ['--cikti', JA2, '--klasor', TK, '--j0ad', AD]
+    try:
+        J.oturum_kimligi = lambda: 'S1'
+        time.sleep(1.1); kos(['--asama', 'denetle'] + BA2 + ['--kucuk']); time.sleep(1.1)
+        a1_olc(A2k, '4'); iz_koy(JA2, 'S1')
+        J.oturum_kimligi = lambda: 'S2'
+        time.sleep(1.1); kos(['--asama', 'denetle'] + BA2 + ['--kucuk']); time.sleep(1.1)
+        a1_olc(A2k); iz_koy(JA2, 'S2', 'iz_20992.json')
+        k, o = kos(['--asama', 'a1_bagla'] + BA2 + ['--a1', A2k])
+        b2 = json.load(open(os.path.join(A2k, 'a1_j0.json'))); os.remove(os.path.join(A2k, 'a1_j0.json'))
+        J.oturum_kimligi = lambda: 'S1'
+        k2, o2 = kos(['--asama', 'a1_bagla'] + BA2 + ['--a1', A2k])
+        J.oturum_kimligi = lambda: 'S2'
+        j1ler = sorted(glob.glob(os.path.join(JA2, AD, 'j1_*.json')))
+        jw(j1ler[-1], dict(json.load(open(j1ler[-1])), gecti=False))
+        k3, o3 = kos(['--asama', 'a1_bagla'] + BA2 + ['--a1', A2k])
+    finally:
+        J.oturum_kimligi = eski_ot
+    jm = {x['lam_dizge']: x for x in b2['j2_a1_yolu']}
+    chk("8p2 sürdürülmüş A1 (iki parça, iki oturum): her parça kendinden önceki son J1'e, her a1_yolu λ'sı kendi parçasının "
+        "oturumundaki J2 izine bağlanır; bu oturum ilk parçanınki ise DUR; ikinci parçanın J1'i KALDI -> DUR",
+        k == 0 and len(b2['kosular']) == 2 and [x['oturum'] for x in b2['kosular']] == ['S1', 'S2']
+        and b2['kosular'][1]['lambdalar'] == ['olcum_lam0.000976562.json'] and jm['4']['oturum'] == 'S1'
+        and jm['4']['izler'] == ['iz_20991.json'] and jm['0.000976562']['oturum'] == 'S2'
+        and jm['0.000976562']['izler'] == ['iz_20992.json'] and k2 == 2 and 'başka bir oturumdan' in o2
+        and k3 == 2 and 'KALDI' in o3, o[-150:] + ' | ' + o2[-120:] + ' | ' + o3[-120:])
     # a1_dizgeleri ve iz --girdi
     gq = os.path.join(tmp, 'gq'); J._gir(tmp, Gb, Gn, ('df_lam4.json',), 'gq')
     try:

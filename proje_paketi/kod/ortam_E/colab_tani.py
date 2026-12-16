@@ -1,8 +1,9 @@
 # Ortam sınaması J ve tanı koşuları (A1 tabanı, T1, T3, T2 × 'kopya'): Colab hücreleri (§24.78 A4, §24.79 A5 b, §24.80 B,
-# §24.81, §24.84 G, §24.85, §24.87, §24.90, §24.91). Yardımcı; veri üretmez. Sürüm 5, 16 Aralık 2026 (J kayıtları J0 başına
-# ve J3 turu TUR; iz --girdi (a1_yolu A0B0 genomlarıyla); Hücre J3x (J3 bir kez baştan, J0 başına); Hücre A1'de a1_bagla;
-# ilk T1 klasörü T1_{J0AD}; Hücre T1b2 (ayrım tekrarı); sürüm 4 `ce361184322e1bd7`, sürüm 3 `a34d805ade83ccf5`,
-# sürüm 2 `11141d08fa60ac2a`, sürüm 1 `12b12a51549bffe7`). Çalışma zamanı: T4 GPU. Her bölüm ayrı hücre.
+# §24.81, §24.84 G, §24.85, §24.87, §24.90, §24.91, §24.92). Yardımcı; veri üretmez. Sürüm 6, 16 Aralık 2026 (§24.92:
+# ortam_J sürüm 4 ve tani_T1 sürüm 6 özetleri; Hücre T1b ve T1b2'de --j0 {J0L} --jkok {JK}; Hücre J0 notu: geçici klasörler
+# silinmez; sürüm 5 `a0a285791d05e621`: J kayıtları J0 başına ve J3 turu TUR, iz --girdi, Hücre J3x, a1_bagla, T1_{J0AD},
+# Hücre T1b2; sürüm 4 `ce361184322e1bd7`, sürüm 3 `a34d805ade83ccf5`, sürüm 2 `11141d08fa60ac2a`, sürüm 1
+# `12b12a51549bffe7`). Çalışma zamanı: T4 GPU. Her bölüm ayrı hücre.
 # Önkoşul: Drive'da MyDrive/YZDeney/kod/tani/ içinde KOD dosyaları (depodan; özetleri KOD_LISTESI.md); A0B0 df_lam*.json
 #   MyDrive/YZDeney/sonuclar/es_v3/ içinde.
 # Sıra (§24.80 B, §24.81): J0 (bir kez) → her oturum: K (kurulum) → çalışma zamanını yeniden başlat → B (J1 + J2) →
@@ -19,7 +20,8 @@ X = jax.__version__; print('X =', X, "ve J0AD = jax_" + X, '(bu iki değeri aşa
 !python ortam_J.py --asama tekerlek --klasor {KOK}/tekerlekler --jax {X}
 
 # İndirme başarısız olursa geçici klasör kalır, hedef açılmaz; aynı hücre en çok 3 kez (ortam_J durdurur; sonra karar
-# kullanıcının). Klasörde bir J0 varken bu hücre durur (yeniden tabanlamada Hücre J0y).
+# kullanıcının). Geçici klasörler (.gecici_*) SİLİNMEZ: deneme sayacı onlara dayanır (yer gerekirse karar kullanıcının;
+# §24.92). Klasörde bir J0 varken bu hücre durur (yeniden tabanlamada Hücre J0y).
 
 # ---- Hücre J0y (yalnızca §24.81 C (iii) yeniden tabanlamasında, bir kez; §24.90). Hücre J0'ın yerine. X' = X olabilir:
 # J0 klasörü o zaman jax_<X>_t2. Ekrana yazılan J0 klasörünü J0AD olarak aşağıdaki hücrelere yazın (önceki J0AD'yi
@@ -51,16 +53,16 @@ BEKLENEN = {
     'o6_kademe1.py': '1cbec5d3da7f0aa3',
     'kunye_ortak.py': '5772753bcb2cde50',
     'o6_istila.py': 'e6c9e420e9b48b05',
-    'tani_T1.py': '3d4af4e2cc8d5080',
+    'tani_T1.py': 'c7be6e0e63df39a7',
     'tani_T3.py': '540743421e7a15a1',
-    'ortam_J.py': '8b088316b64b4b0b',
+    'ortam_J.py': '68cd3b29ea4f65ac',
     'olcum_A0B0_T4.py': 'ce610a4905b0f14e',
     'karsilastir_kart.py': '1418c40ad8896e96',
     'okuma_A1.py': '417bf3e1484174d7',
     'o6_onkosul.py': '15c9961d3ddf5dd1',
     'okuma_T3.py': 'ee71a047dab213fd',
     'seri_A0B0.py': '2e4ec385bd776204',
-    'test_o6_e11.py': 'b985401c9323cab8'}   # KOD_LISTESI.md (§24.84, §24.85, §24.87, §24.90, §24.91)
+    'test_o6_e11.py': 'b985401c9323cab8'}   # KOD_LISTESI.md (§24.84, §24.85, §24.87, §24.90, §24.91, §24.92)
 tutmayan = [f for f, h in BEKLENEN.items() if hashlib.sha256(open(f, 'rb').read()).hexdigest()[:16] != h]
 assert BEKLENEN and not tutmayan, f'özet tutmuyor: {tutmayan}'
 def utc(): return datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H%M%SZ')
@@ -88,6 +90,8 @@ assert kos('J', 'J4', f'python ortam_J.py --asama karsilastir {JA} --tur {TUR}')
 A1 = f'{KOK}/sonuclar/A0B0_T4_{J0AD}'   # J0 klasör adıyla (§24.90): X' = X olsa da ayrı klasör
 assert kos('A1', 'olcum', f'python olcum_A0B0_T4.py --asama olc --girdi {GIRDI} --cikti {A1}') == 0
 assert kos('A1', 'bagla', f'python ortam_J.py --asama a1_bagla {JA} --a1 {A1}') == 0   # a1_j0.json (§24.91)
+# a1_bagla (§24.92) bu oturumun J1'ini ve J2 a1_yolu ↔ A1 eşitliğini ister. DUR bütünlüktür (§24.81 E): T1'e geçilmez;
+# J2 ↔ A1 farkı Senaryo B'nin erken belirtisi (§24.91 E), karar kullanıcının.
 # Okuma (§24.78 A2) Hücre A1o'da.
 
 # ---- Hücre A1o (A1'den hemen sonra, aynı oturum; §24.78 A2 kuralı, §24.85 B). Taban her durumda yeni ölçüm; karar
@@ -105,15 +109,17 @@ assert kos('T1', 'olc', f'python tani_T1.py --asama olc --girdi {GIRDI} --cikti 
 k = kos('T1', 'referans', f'python tani_T1.py --asama referans --cikti {T1} --referans {A1}')
 print('referans çıkış kodu', k, '(2 ise t1_referans.json: DUR_B3 -> Hücre T1b, bir kez; kunye_farkli -> T1 okunmaz)')
 # ---- Hücre T1b (yalnızca DUR_B3'te, bir kez; §24.81 B). (a1) A1'in üreticisiyle alt süreçte (§24.91). IZ: bu oturumun
-# Hücre B'sinin yazdığı iz dosyası (betimsel). Karar 'ortam_farki' ise yeni bir oturumda Hücre T1b2.
+# Hücre B'sinin yazdığı iz dosyası (betimsel). Karar 'ortam_farki' ise yeni bir oturumda Hücre T1b2. --j0 ve --jkok
+# (§24.92): T1'in J0'ı, bu oturumun jax'ı ve bu oturumda geçmiş J1 + J2 hesaptan önce denetlenir (DUR ayrım hakkını harcamaz).
 # IZ = sorted(__import__('glob').glob(f'{JK}/{J0AD}/tur{TUR}/iz_2*.json'))[-1]
-# kos('T1', 'ayrim', f'python tani_T1.py --asama ayrim --cikti {T1} --referans {A1} --girdi {GIRDI} --iz {IZ}')
+# kos('T1', 'ayrim', f'python tani_T1.py --asama ayrim --cikti {T1} --referans {A1} --girdi {GIRDI} --iz {IZ} --j0 {J0L} --jkok {JK}')
 # ---- Hücre T1b2 (yalnızca T1b 'ortam_farki' iken, YENİ bir oturumda Hücre K ve B'den sonra, bir kez; §24.91). İkisinde de
 # 'ortam_farki' → iz kalıcı değişti (§24.90 (i)): yeniden tabanlama (Hücre J0y, J3, A1, A1o), sonra Hücre T1y. Tekrarda
 # başka karar → o kararın dalı (eşik altı → Hücre T1c; öbürleri T1 okunmaz). Üçüncü ayrım yok.
 # T1 = f'{KOK}/sonuclar/T1_{J0AD}'; A1 = f'{KOK}/sonuclar/A0B0_T4_{J0AD}'
 # IZ = sorted(__import__('glob').glob(f'{JK}/{J0AD}/tur{TUR}/iz_2*.json'))[-1]
-# kos('T1', 'ayrim2', f'python tani_T1.py --asama ayrim --tekrar --cikti {T1} --referans {A1} --girdi {GIRDI} --iz {IZ}')
+# kos('T1', 'ayrim2', f'python tani_T1.py --asama ayrim --tekrar --cikti {T1} --referans {A1} --girdi {GIRDI} --iz {IZ} --j0 {J0L} --jkok {JK}')
+# Aynı oturumda (çalışma zamanı silinmeden) tekrar reddedilir ve ret kaydı yazılır; 3 retten sonra karar kullanıcının (§24.92).
 # ---- Hücre T1y (yalnızca iki ayrım da ortam_farki → §24.90 (i) iz kalıcı değişti → §24.81 C (iii) yeniden tabanlama
 # dalında; bir kez; §24.87, §24.90, §24.91). Önce Hücre J0y, sonra K, B, J3a/b, A1 (a1_bagla dahil), A1o yeni J0AD ile
 # (X değişkeni X', J0AD yeni J0 klasörü, J0AD_ESKI önceki; X' = X olabilir; TUR = 1). T1 X ile yarım sayılır (dosyaları silinmez); X' ile yeni klasörde baştan,
