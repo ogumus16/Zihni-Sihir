@@ -29,7 +29,7 @@ Varsayılan T4. (1) eşleşme isteyen → aynı kart, J0, paralellik, determinis
 - AS-32: (c) dalı olasılığı yorum ağacında yazılı değil.
 
 ## Kullanıcıdan bekleyen
-Talimat 10'u ayarlara yapıştırmak. RK-20 önlemi onaylı (başvuru sonucuna kadar; 18 Ocak 2027 hatırlatmasında depo görünürlüğü).
+Talimat 10 ayarlarda (diff boş). RK-20 önlemi onaylı (başvuru sonucuna kadar; 18 Ocak 2027 hatırlatmasında depo görünürlüğü).
 
 ## Öbür açıklar
 AS-20 sınırlılık. AS-45 (Önemli), AS-44, AS-42, AS-43, AS-35, AS-18, AS-22, AS-27. Toplam 32.
