@@ -1,6 +1,6 @@
-# Güncel durum (16 Aralık 2026, 16:27; saat araçtan)
+# Güncel durum (16 Aralık 2026, 16:54; saat araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-019. Bekleyen not 2 (N-064, N-065).
+En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-019. Bekleyen not 3 (N-064…N-066).
 Depo GitHub ogumus16/Zihni-Sihir (herkese açık; kullanıcı kararı); yedek YZ_Deney\yedek\<depo yolu>. 15 Şubat 2027 GTX hatırlatması.
 
 ## Neredeyiz
@@ -14,10 +14,10 @@ Varsayılan T4. (1) eşleşme isteyen → aynı kart, J0, paralellik, determinis
 
 ## Sıradaki adım
 1. §24.93 F bağ (1): J4 kapısı tani_T1 `olc`, tani_T3, o6_istila'ya (karar 15:41; T1'den önce; --kucuk yolları, yani J2 izi, değişmez).
-2. Drive `kod/tani/`: KOD_LISTESI özetleriyle (ortam_J.py, tani_T1.py, colab_tani.py yeni). Hücrelere X, J0AD, TUR yazılır.
-3. Colab: J0 → J1–J2 her oturum → J3 (aynı gün, ≥ 24 s, ≥ 72 s; kesik) → A1 + a1_bagla + A1o → T1 (referans, gerekirse ayrım --j0 --jkok ve tekrar, okuma) → T3 `--hiz` (kestirim yeni bölüme, sonra koşu, T3o) → T2 × 'kopya' (`--hiz`, λ ve parça kararı yeni bölüme).
+2. J0 yapıldı (16:50; N-066): X = 0.11.1, J0AD = jax_0.11.1, kimlik `2ec6eba3139a249d`; Drive `kod/tani/` hazır. A1o `anlamsiz_ayni_jax` verecek (taban da 0.11.1).
+3. Colab: J1–J2 her oturum → J3 (aynı gün, ≥ 24 s, ≥ 72 s; kesik) → A1 + a1_bagla + A1o → T1 (referans, gerekirse ayrım --j0 --jkok ve tekrar, okuma) → T3 `--hiz` (kestirim yeni bölüme, sonra koşu, T3o) → T2 × 'kopya' (`--hiz`, λ ve parça kararı yeni bölüme).
 4. Zincir kaydının sonraki bölümleri (halka kodu, aşama C sürüm 7, K2 sınaması, J5 düzeni, süre, λ değeri dizgeden); §24.71 K3 sürüm 7 taslağına; sürüklenme sınaması, T-ön; A1B1 hız. Senaryo A kodlanırsa kapısı X' t1_okuma.json.
-5. Tanıların açılması; Gemini 8 değerlendirmesi (§24.64 E1 m. 3).
+5. Tanıların açılması; Gemini 8 (§24.64 E1 m. 3).
 6. Ölçüt tartışması (AS-25 + AS-32, AS-45, K4, R22-2, R24-2); Gemini 9 (+ §24.78 D, §24.82, §24.89, §24.91; önce yansılar).
 7. KAR-07 (c) damgası; birebirlik ön kapısı; tablo_A0B0.py depoya; AS-43.
 
