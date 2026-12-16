@@ -1,7 +1,7 @@
 # Güncel durum (16 Aralık 2026, 08:42; saat araçtan)
 
 En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-017. Bekleyen not 1 (N-062).
-Depo GitHub ogumus16/Zihni-Sihir (herkese açık; kullanıcı kararı); yedek YZ_Deney\yedek\<depo yolu>. Talimat sürüm 10 ayarlara yapıştırılmayı bekliyor (diff denetmende). 15 Şubat 2027 GTX hatırlatması.
+Depo GitHub ogumus16/Zihni-Sihir (herkese açık; kullanıcı kararı); yedek YZ_Deney\yedek\<depo yolu>. 15 Şubat 2027 GTX hatırlatması.
 
 ## Neredeyiz
 1b-bellek, aşama C'den sonra. Kilitli: A1 (b) κ_h = 100 birincil; c = 8,59; zincir A0B0 → A0B0' → A0B1 → A1B1 (+ A1aB1, taban); sürüm 11 birincilde 'paylas'.
