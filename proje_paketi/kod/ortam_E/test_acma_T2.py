@@ -1,11 +1,17 @@
-"""acma_T2.py surum 3 sinamalari (surum 2 sinamalari + §24.84 D: K3f, K13a-K13c, K14a-K14d): sahte kucuk dosyalarla (sonuc verisi degildir). python3 test_acma_T2.py
-1-7: surum 1 sinamalari (--tani T2); R: surum 1 ile cikti birebirligi (acma_T2_v1.py); K: T2 x 'kopya' (§24.79 C)."""
+"""acma_T2.py surum 4 sinamalari (surum 3 sinamalari + §24.100: K15a-K15i, K3c degisti): sahte kucuk dosyalarla (sonuc verisi degildir). python3 test_acma_T2.py
+1-7: surum 1 sinamalari (--tani T2); R: surum 1 ile cikti birebirligi (acma_T2_v1.py); K: T2 x 'kopya' (§24.79 C).
+Surum 4: kapi kaydi (kapi_J4.kapi) ve eklenti kaydi (eklenti_denetimi.denetle) gercek ureticilerle, test_kapi_okuma.py'nin
+yardimcilariyla; kuralin butun dallari test_kapi_okuma.py'de, burada acma_T2'ye baglanisi (K15)."""
 import io, json, math, os, shutil, subprocess, sys, tempfile, contextlib
 import numpy as np
 
 BURA = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BURA)
 import acma_T2 as A
+import test_kapi_okuma as TK
+import kapi_J4 as KJ
+
+EKA = None; KAPI_A = None                 # eklenti klasoru ve kapi kaydi listesi (main'de kurulur; §24.100)
 
 
 # --- o6_istila.py surum 2'den olduğu gibi (r_hat, r_istila, bootstrap_ga, ozet)
@@ -213,6 +219,8 @@ def kur_kopya(kok, degistir=None, eksik=None, ekle=None, tuken=None):
     with open(os.path.join(sk, 'parcalar.json'), 'w') as f:     # o6_istila.py surum 4 Parcalar._yaz bicimi (K13c)
         json.dump([dict(no=1, baslama_utc='2026-12-20T02:10:00+00:00', son_utc='2026-12-20T09:00:00+00:00', sure_s=6.5 * 3600,
                         argv=['o6_istila.py'], **ORT)], f, ensure_ascii=False, indent=1)
+    with open(os.path.join(sk, 'j4_kapi.json'), 'w') as f:       # kapi_J4.kapi'nin yazdigi liste (§24.100)
+        json.dump(KAPI_A, f, ensure_ascii=False, indent=1)
     with open(os.path.join(gg, 'kos_2026-12-20T021000Z.log'), 'w', encoding='utf-8') as f:
         f.write("jax 0.12.9, jaxlib 0.12.9, kart Tesla T4 (gpu), XLA_FLAGS '--xla_gpu_deterministic_ops=true', nakil kopya, kod {}\n")
         for e in range(3):
@@ -229,6 +237,8 @@ def kosk(basamak, sk, gk, *ek):
     tampon = io.StringIO()
     with contextlib.redirect_stdout(tampon):
         jx = [] if '--jax' in ek or basamak not in ('C2', 'C4', 'C5') else ['--jax', '0.12.9']
+        if basamak in ('C2', 'C4', 'C5') and '--eklenti' not in ek:
+            jx += ['--eklenti', EKA]
         kod = A.main(['--tani', 'T2kopya', '--basamak', basamak, '--klasor', sk, '--girdi', gk] + list(ek) + jx)
     return kod, tampon.getvalue()
 
@@ -262,8 +272,14 @@ def sina(ad, kosul, bilgi=''):
 
 
 def main():
+    global EKA, KAPI_A
     t = tempfile.mkdtemp()
     try:
+        LJA = TK.liste_yaz(os.path.join(t, 'tekerlekler', 'jax_0.12.9'), '0.12.9')
+        EKA = os.path.join(t, 'GUN', 'J'); os.makedirs(EKA)
+        TK.eklenti_yaz(EKA, 'ot-a', '2026-12-20T02:00:00+00:00', LJA); TK.eklenti_yaz(EKA, 'ot-b', '2026-12-20T09:30:00+00:00', LJA)
+        KAPI_A = TK.kapi_listesi(LJA, [dict(utc='2026-12-20T02:09:00+00:00', oturum='ot-a', bitis='2026-12-20T09:01:00+00:00',
+                                            cikis=0, kucuk=False)], 'o6_istila.py')
         # 1. Normal yol: C0..C5
         sk, gk = kur(os.path.join(t, 'n'))
         k, o = kos('C0', sk, gk)
@@ -382,7 +398,8 @@ def main():
         k, o = kosk('C2', sk, gk, '--jax', '0.12.9')
         sina('K3b beklenen jax ayniysa gecerli', o.count(': GECERLI;') == 14)
         k, o = kosk('C2', sk, gk, '--jax', '0.13.0')
-        sina('K3c beklenen jax farkliysa gecersiz', o.count(': GECERSIZ;') == 14 and 'J)' in o)
+        sina('K3c beklenen jax farkliysa DUR (surum 4: kapi kaydinin J0 X\'i; surum 3\'te dosya basina gecersiz)', k == 2
+             and 'beklenen jax' in o and 'GECERLI' not in o)
         try:
             with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
                 A.main(['--tani', 'T2kopya', '--basamak', 'C2', '--klasor', sk, '--girdi', gk]); kj = 0
@@ -500,6 +517,47 @@ def main():
         sina('K13c sahte parca kaydi Parcalar.baslat alanlariyla ayni', set(pk) == {'no', 'baslama_utc', 'son_utc', 'sure_s', 'argv'}
              | set(sabit('ORTAM_ALANLARI')) and 'self.kayit = dict(no=len(liste) + 1, baslama_utc=simdi(), son_utc=simdi(), sure_s=0.0, '
              'argv=self.argv,' in open(oi, encoding='utf-8').read())
+        # K15 kapi kaydi sarti (surum 4; §24.95 B, D-020 Ek m. 2, D-021 Ek m. 1)
+        k, o = kosk('C2', sk, gk)
+        sina('K15a C2 once kapi kaydi: 1 kayit, 1 parca bire bir, eklenti kaydi gecti', k == 0
+             and 'kapi kaydi: 1 kayit, 1 parca bire bir' in o and "eklenti kayitlari ['eklenti_" in o, o[:400])
+        sina('K15b KAPI_DOSYASI kapi_J4 ile ayni; BEKLENEN_KAPI_OKUMA klasordeki kapi_okuma.py ozeti',
+             A.KAPI_DOSYASI == KJ.KAPI_DOSYASI and A.BEKLENEN_KAPI_OKUMA == A.sha16(os.path.join(BURA, 'kapi_okuma.py')))
+        kp = os.path.join(sk, 'j4_kapi.json'); asil_k = open(kp).read(); os.remove(kp)
+        k, o = kosk('C2', sk, gk); k4, o4 = kosk('C4', sk, gk, '--t2_klasor', t2k)
+        sina('K15c j4_kapi.json yok -> C2 ve C4 DUR', k == 2 and k4 == 2 and 'kapi kaydi: j4_kapi.json yok' in o
+             and 'kapi kaydi: j4_kapi.json yok' in o4)
+        open(kp, 'w').write(asil_k)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                A.main(['--tani', 'T2kopya', '--basamak', 'C4', '--klasor', sk, '--girdi', gk, '--jax', '0.12.9']); ke = 0
+        except SystemExit as e:
+            ke = e.code
+        sina('K15d --eklenti olmadan C4 reddedilir', ke == 2)
+        bos = os.path.join(t, 'bos_ek'); os.makedirs(bos)
+        k, o = kosk('C2', sk, gk, '--eklenti', bos)
+        sina('K15e kapi oturumunda eklenti kaydi yok -> DUR', k == 2 and 'eklenti kaydı yok' in o)
+        pj = os.path.join(sk, 'parcalar.json'); asil_p = open(pj).read()
+        p2 = json.loads(asil_p) + [dict(json.loads(asil_p)[0], no=2, baslama_utc='2026-12-20T10:00:00+00:00')]
+        json.dump(p2, open(pj, 'w'))
+        k, o = kosk('C2', sk, gk)
+        sina('K15f ikinci parca kapisiz (bitisli kayittan sonra) -> DUR', k == 2 and 'kapısız' in o, o[-200:])
+        KAPI_B = TK.kapi_listesi(LJA, [dict(utc='2026-12-20T02:09:00+00:00', oturum='ot-a', bitis='2026-12-20T09:01:00+00:00',
+                                            cikis=0, kucuk=False),
+                                       dict(utc='2026-12-20T09:59:00+00:00', oturum='ot-b', bitis='2026-12-20T11:00:00+00:00',
+                                            cikis=0, kucuk=False)], 'o6_istila.py')
+        json.dump(KAPI_B, open(kp, 'w'))
+        k, o = kosk('C2', sk, gk)
+        sina('K15g ikinci parca kendi kapi kaydiyla (ikinci oturum, eklenti gecti) -> gecer', k == 0
+             and 'kapi kaydi: 2 kayit, 2 parca bire bir' in o, o[:300])
+        json.dump(json.loads(asil_p)[:1] + [dict(json.loads(asil_p)[0], no=2, baslama_utc='2026-12-20T09:00:00+00:00')], open(pj, 'w'))
+        k, o = kosk('C2', sk, gk)
+        sina('K15h bir kapi penceresinde iki parca -> DUR (bire bir)', k == 2 and 'bire bir' in o, o[-200:])
+        json.dump([dict(json.loads(asil_p)[0], baslama_utc='2026-12-20T01:00:00+00:00')], open(pj, 'w'))
+        open(kp, 'w').write(asil_k)
+        k, o = kosk('C2', sk, gk)
+        sina('K15i parca kapi kaydindan once -> DUR (kapisiz)', k == 2 and 'kapısız' in o, o[-200:])
+        open(pj, 'w').write(asil_p)
     finally:
         shutil.rmtree(t)
     gecen = sum(s for _, s in SONUC)

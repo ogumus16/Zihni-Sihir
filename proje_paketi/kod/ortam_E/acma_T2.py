@@ -1,7 +1,15 @@
 """
 acma_T2.py - T2 ve T2 x 'kopya' (istila uygunlugu) sonuclarinin basamakli acilmasi (§24.53 C ve D; §24.56 B; §24.71 K1-K2;
-§24.79 C; §24.84 D). Surum 3, 14 Aralik 2026 (surum 2 ayni gun, hic kosulmadi, depoda; surum 1: 9 Aralik 2026,
-yalnizca T2).
+§24.79 C; §24.84 D; §24.100). Surum 4, 20 Aralik 2026 (surum 3 `dbc3e60ccc062152`, 14 Aralik, hic kosulmadi; surum 2 ayni
+gun, hic kosulmadi, depoda; surum 1: 9 Aralik 2026, yalnizca T2).
+
+Surum 4'te degisenler (§24.95 B, D-020 Ek m. 2, D-021 Ek m. 1; §24.100; okuma tablosu K1, aralik yontemi ve basamaklar
+degismedi, yalnizca butunluk on kosulu eklendi, veriden once): --tani T2kopya C2, C4, C5 once kapi kaydi sartini uygular
+(kapi_okuma.py surum 1, ozeti denetlenir): sonuc klasorunde j4_kapi.json (kapi_J4.py onden kapi); parcalar.json'daki her
+parcanin baslamasi bir kapi kaydinin penceresinde, bire bir; baslamasi olan son kayittan sonra bitisli kayit; cikis kodu 0
+(kopan kayitta sonraki bitisli kaydinki); kapi kaydinin kucuk'u istila dosyalarininkiyle, J0'in X'i parcanin jax_surumu ve
+--jax ile ayni; her kapi kaydinin oturumunda kayittan onceki son eklenti_<UTC>.json `gecti` (--eklenti zorunlu, gunluk/J).
+Tutmazsa DUR (§24.81 E). C0 j4_kapi.json'u beklenen yardimci dosya sayar.
 
 Surum 3'te degisenler (§24.84 D; A1-A4, §24.80 A): T2kopya dosyalari o6_istila.py surum 4'unkiler (kod ozeti, surum, kunyede
 cuda_eklentisi ve `ortam`; surdurmede ayni olmasi gereken alanlar o6_istila.ORTAM_ALANLARI ile ayni). T2kopya'da --jax
@@ -23,13 +31,13 @@ Standart kutuphane ve NumPy. Her basamak yalnizca kendi alanlarini yazdirir (AS-
     C5  betimsel (VERI SONRASI): gecerli butun dosyalar; Delta_kopya - Delta_T2 yalnizca iki hucrede de tukenen 0 iken.
 
 Kullanim: python3 acma_T2.py --tani T2kopya --basamak C4 --klasor <T2kopya_A0B0> --girdi <es_v3_A0B0>
-          --t2_klasor <T2_A0B0> [--gunluk <gunluk/T2kopya>] [--jax <X>] [--cikti <metin>]
+          --t2_klasor <T2_A0B0> --jax <X> --eklenti <gunluk/J> [--gunluk <gunluk/T2kopya>] [--cikti <metin>]
 Durma kosulunda cikis kodu 2.
 """
 import argparse, datetime, hashlib, json, math, os, re, sys
 import numpy as np
 
-SURUM = 3
+SURUM = 4
 LAMBDALAR = (1 / 1024, 1 / 256, 1 / 64, 1 / 16, 1 / 4, 1.0, 4.0)        # o6_degerC.LAMBDALAR
 KILITLI = (1 / 256, 4.0)                                                # §24.47 m. 3
 YERLESIKLER = ('belleksiz', 'bellekli')
@@ -71,6 +79,8 @@ KOSUL_KOPYA = ('halka', 'tani', 'nakil', 'surum', 'motor_surumu', 'bayraklar', '
 ORTAM = ('aygit', 'platform', 'jax_surumu', 'jaxlib_surumu', 'cuda_eklentisi', 'numpy_surumu', 'matmul_hassasiyeti',
          'xla_flags')                                                  # o6_istila.ORTAM_ALANLARI (sinamada denetlenir)
 PARCA_DOSYASI, EN_COK_PARCA, BIRIM_SAAT = 'parcalar.json', 6, 1.32     # §24.81 A3, A5 (o6_istila.py surum 4)
+KAPI_DOSYASI = 'j4_kapi.json'                                           # kapi_J4.KAPI_DOSYASI (sinamada denetlenir)
+BEKLENEN_KAPI_OKUMA = '024f9bc3c24a8b99'                                # kapi_okuma.py surum 1 (KOD_LISTESI.md)
 # t(0,95; sd), sd = 1..47 (scipy.stats.t.ppf; o6_istila.T95 ile ayni, sinamada denetlenir)
 T95 = (6.313751514675, 2.919985580354, 2.353363434802, 2.131846786327, 2.015048373333, 1.943180280515, 1.89457860509,
        1.859548037531, 1.833112932656, 1.812461122812, 1.795884818704, 1.782287555649, 1.770933395987, 1.761310135775,
@@ -131,7 +141,7 @@ def c0(klasor, girdi, tani):
             bulunan.append(goreli)
             yaz(f'  {goreli} | {os.path.getsize(yol)} | {sha16(yol)}')
     ust = set(bulunan)
-    gunluk = GUNLUK_ADLARI if tani == 'T2' else (PARCA_DOSYASI,)
+    gunluk = GUNLUK_ADLARI if tani == 'T2' else (PARCA_DOSYASI, KAPI_DOSYASI)
     eksik_s = [a for a in SONUC_ADLARI if a not in ust]
     eksik_g = [a for a in gunluk if a not in ust and f'gunluk/{a}' not in ust]
     yarim = [a for a in bulunan if a.endswith('.parca.json') or a.endswith('.tmp')]
@@ -140,7 +150,7 @@ def c0(klasor, girdi, tani):
     yaz(f'toplam {len(bulunan)} dosya; beklenen sonuc {len(SONUC_ADLARI) - len(eksik_s)}/14'
         + (f', gunluk {len(gunluk) - len(eksik_g)}/3' if tani == 'T2' else ' (gunlukler sonuc klasorunde beklenmez)'))
     yaz(f'eksik sonuc: {eksik_s or "yok"}' + (f'; eksik gunluk: {eksik_g or "yok"}' if tani == 'T2' else
-                                              f'; {PARCA_DOSYASI}: {"YOK" if eksik_g else "var"}'))
+                                              ''.join(f'; {a}: {"YOK" if a in eksik_g else "var"}' for a in gunluk)))
     yaz(f'yarim (*.parca.json, *.tmp): {yarim or "yok"}')
     yaz(f'beklenmeyen (acilmaz): {beklenmeyen or "yok"}')
     if girdi:
@@ -353,6 +363,46 @@ def c2(klasor, girdi, tani, jax_beklenen=None):
     kilitli_gecersiz = [a for a in gecersiz if a in kilitli_adlar()]
     if kilitli_gecersiz:
         yaz(f'KILITLI HUCRE GECERSIZ: {kilitli_gecersiz} -> o λ\'da ' + ('ongoru okunmaz' if tani == 'T2' else 'okuma yapilmaz'))
+
+
+# ------------------------------------------------------------------ kapi kaydi sarti (surum 4; §24.100)
+def kapi_okuma_yukle():
+    d = os.path.dirname(os.path.abspath(__file__)); yol = os.path.join(d, 'kapi_okuma.py')
+    if not os.path.exists(yol) or sha16(yol) != BEKLENEN_KAPI_OKUMA:
+        raise Dur(f'kapi_okuma.py ozeti {sha16(yol) if os.path.exists(yol) else "YOK"}, beklenen {BEKLENEN_KAPI_OKUMA}')
+    if d not in sys.path:
+        sys.path.insert(0, d)
+    import kapi_okuma
+    return kapi_okuma
+
+
+def kapi_kosulu(klasor, eklenti, jax_beklenen):
+    """§24.95 B, D-020 Ek m. 2, D-021 Ek m. 1: parcalar.json'daki her parca bir kapi kaydina. Okunan: parcalar.json,
+    istila dosyalarinin kosul.kucuk alani. Dondurur: kapi_okuma.denetim ozeti; tutmazsa Dur."""
+    KO = kapi_okuma_yukle()
+    yol = os.path.join(klasor, PARCA_DOSYASI)
+    if not os.path.exists(yol):
+        raise Dur(f'{PARCA_DOSYASI} yok (kapi sarti parcalara baglanamaz; butunluk, §24.81 E)')
+    P = yukle(klasor, PARCA_DOSYASI)
+    if not isinstance(P, list) or not P:
+        raise Dur(f'{PARCA_DOSYASI} okunamiyor')
+    kucuk = set()
+    for ad in SONUC_ADLARI:
+        if os.path.exists(os.path.join(klasor, ad)):
+            d = yukle(klasor, ad)
+            kucuk.add(bool((d.get('kosul') or {}).get('kucuk')))
+            del d
+    if len(kucuk) != 1:
+        raise Dur(f'istila dosyalarinda kucuk kumesi {sorted(kucuk)} (tek deger olmali)')
+    kv = next(iter(kucuk)); bas = []
+    for x in P:
+        if not x.get('baslama_utc') or not x.get('jax_surumu'):
+            raise Dur(f"{PARCA_DOSYASI} parca {x.get('no')}: baslama_utc ya da jax_surumu yok")
+        bas.append(dict(utc=x['baslama_utc'], kucuk=kv, jax=x['jax_surumu'], kaynak=f"parca {x.get('no')}"))
+    try:
+        return KO.denetim(klasor, bas, 'o6_istila.py', eklenti, jax_beklenen)
+    except KO.Dur as e:
+        raise Dur(f'kapi kaydi: {e}')
 
 
 # ------------------------------------------------------------------ C3
@@ -703,15 +753,22 @@ def main(argv=None):
     ap.add_argument('--t2_klasor', default=None, help='T2kopya C4/C5: T2 sonuc klasoru (T2_A0B0)')
     ap.add_argument('--gunluk', default=None, help='T2kopya C1: gunluk klasoru (kos_*.log)')
     ap.add_argument('--jax', default=None, help='T2kopya: beklenen jax surumu (J0; verilirse farki gecersiz sayar)')
+    ap.add_argument('--eklenti', default=None, help='T2kopya C2/C4/C5: eklenti_<UTC>.json klasoru (gunluk/J; D-021 Ek m. 1)')
     ap.add_argument('--cikti', default=None, help='ciktinin eklenecegi metin dosyasi')
     g = ap.parse_args(argv)
     _CIKTI = g.cikti
     if g.tani == 'T2kopya' and g.basamak in ('C2', 'C4', 'C5') and not g.jax:
         ap.error('--tani T2kopya ' + g.basamak + ': --jax X zorunlu (J0\'da sabitlenen surum; A2, §24.84 D)')
+    if g.tani == 'T2kopya' and g.basamak in ('C2', 'C4', 'C5') and not g.eklenti:
+        ap.error('--tani T2kopya ' + g.basamak + ': --eklenti <gunluk/J> zorunlu (D-021 Ek m. 1; §24.100)')
     yaz(f'== acma_T2.py surum {SURUM} ({sha16(os.path.abspath(__file__))}), tani {g.tani}, basamak {g.basamak}, '
         f'{datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")} ==')
     t = g.tani
     try:
+        if t == 'T2kopya' and g.basamak in ('C2', 'C4', 'C5'):
+            k = kapi_kosulu(g.klasor, g.eklenti, g.jax)
+            yaz(f"kapi kaydi: {k['kayit_sayisi']} kayit, {len(k['eslesme'])} parca bire bir, J0 {k['j0']['kimlik']} (X "
+                f"{k['j0']['X']}); eklenti kayitlari {[x['dosya'] for x in k['eklenti']]} gecti (§24.95 B, D-021 Ek m. 1)")
         dict(C0=lambda: c0(g.klasor, g.girdi, t), C1=lambda: c1(g.klasor, t, g.gunluk),
              C2=lambda: c2(g.klasor, g.girdi, t, g.jax), C3=lambda: c3(g.klasor, t),
              C4=lambda: c4(g.klasor, g.girdi, t, g.t2_klasor, g.jax),

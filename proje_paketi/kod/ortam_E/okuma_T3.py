@@ -1,6 +1,16 @@
 """
-Ö6 – 1b-bellek: T3'ün okuma kuralı (§24.85 A; veriden önce). Sürüm 1, 15 Aralık 2026. Yardımcı; birincil veri üretmez.
+Ö6 – 1b-bellek: T3'ün okuma kuralı (§24.85 A; veriden önce). Sürüm 2, 20 Aralık 2026 (sürüm 1 `ee71a047dab213fd`, 15 Aralık;
+hiç koşulmadı). Yardımcı; birincil veri üretmez.
 tani_T3.py sürüm 1'in yazdığı t3_lam<λ>.json dosyalarını okur; motoru çalıştırmaz, jax gerektirmez.
+
+Sürüm 2'de değişenler (§24.95 B, D-020 Ek m. 2, D-021 Ek m. 1; §24.100; okuma kuralı ve ölçü değişmedi, yalnızca bütünlük
+ön koşulu eklendi, veriden önce):
+  * Kapı kaydı şartı: <cikti>/j4_kapi.json (kapi_J4.py önden kapı) ve kapi_okuma.py sürüm 1'in kuralı: her çağrının
+    başlaması (künyedeki baslama_utc; aynı utc'li dosyalar bir çağrı) bir kapı kaydının penceresinde, bire bir; başlaması olan
+    son kayıttan sonra bitişli kayıt; çıkış kodu 0 (kopan kayıtta sonraki bitişli kaydınki); kapı kaydının kucuk'u ve J0'ın
+    X'i künyeninkiyle aynı; her kapı kaydının oturumunda kayıttan önceki son eklenti_<UTC>.json `gecti` (--eklenti, Hücre K
+    ve B'nin yazdığı GUN/J). Tutmazsa DUR (bütünlük; §24.81 E).
+  * Künyede baslama_utc zorunlu (tani_T3.py sürüm 1 yazıyor). okuma_T3.json'a `kapi` özeti.
 
 Ölçü: kilitli L3 ön koşulunun ölçüsü (KAR-06; o6_onkosul.py sürüm 2, kilitli, DEĞİŞTİRİLMEDEN; özet denetlenir).
   Her kol k ∈ {kopya, yok} ve gölet i için v_i^k = R16-3 değeri (r_tukenme_oncesi; tanımsızsa r_1000adim), e_i^k = aynı kolun
@@ -20,19 +30,20 @@ Betimsel (karar yok): öbür λ'lar; gölet başına eşleşmiş fark v_i^kopya 
   takvimi aynı; o6_onkosul.analiz'in kayıt–seri denetimleri.
 Künye birliği (λ'lar arası; kod, jax, kart, XLA): farklıysa kol karşılaştırması yine okunur (dosya içi, tür (1)); λ'lar
   arası tablo 'çalıştırma ortamı farkı' notuyla betimsel.
-Kullanım: python okuma_T3.py --cikti <sonuclar/T3> --girdi <es_v3> [--a0b0 <es_v3>]. Çıktı: <cikti>/okuma_T3.json ve ekranda tablo.
+Kullanım: python okuma_T3.py --cikti <sonuclar/T3> --girdi <es_v3> --eklenti <gunluk/J> [--a0b0 <es_v3>].
+Çıktı: <cikti>/okuma_T3.json ve ekranda tablo.
 Çıkış kodu: 0 okundu; 2 DUR.
 """
 import argparse, datetime, hashlib, json, os, sys
 
-SURUM = 1
-BEKLENEN = {'o6_onkosul.py': '15c9961d3ddf5dd1'}
+SURUM = 2
+BEKLENEN = {'o6_onkosul.py': '15c9961d3ddf5dd1', 'kapi_okuma.py': '024f9bc3c24a8b99'}
 KOD_T3 = {'o6_jax_e.py': 'b9907bbd15b17ebc', 'o6_degerC.py': '3e72c2be3898b961', 'o6_kademe1.py': '1cbec5d3da7f0aa3',
           'kunye_ortak.py': '5772753bcb2cde50', 'tani_T3.py': '540743421e7a15a1'}
 KOLLAR = ('kopya', 'yok')
 YARISLAR = ('bellekli_belleksiz', 'denetim_kendisiyle')
 ZORUNLU = ('kollar', 'kunye', 'lam', 'girdi_ozet', 'denetim')
-ZORUNLU_KUNYE = ('tani', 'surum', 'kod', 'ortam', 'kollar', 'adim', 'gozlem', 'N_KLON', 'tohumlar', 'kucuk')
+ZORUNLU_KUNYE = ('tani', 'surum', 'kod', 'ortam', 'kollar', 'adim', 'gozlem', 'N_KLON', 'tohumlar', 'kucuk', 'baslama_utc')
 LAMBDALAR = (1 / 1024, 1 / 256, 1 / 64, 1 / 16, 1 / 4, 1.0, 4.0)
 KILITLI = (1 / 256, 4.0)
 LAM_TOLERANS = 1e-5
@@ -68,6 +79,7 @@ def eslem(x):
 
 
 def onkosul_yukle():
+    """o6_onkosul.py ve kapi_okuma.py, özetleri denetlenerek. Döner: (OK, KO)."""
     d = os.path.dirname(os.path.abspath(__file__))
     for f, h in BEKLENEN.items():
         yol = os.path.join(d, f)
@@ -75,7 +87,8 @@ def onkosul_yukle():
             raise Dur(f'{f} özeti {ozet(yol) if os.path.exists(yol) else "YOK"}, beklenen {h}')
     sys.path.insert(0, d)
     import o6_onkosul as OK
-    return OK
+    import kapi_okuma as KO
+    return OK, KO
 
 
 def dosya_denetle(d, f, girdi, kucuk):
@@ -152,7 +165,7 @@ def lam_oku(OK, d):
 
 
 def oku(a):
-    OK = onkosul_yukle()
+    OK, KO = onkosul_yukle()
     if not a.cikti or not os.path.isdir(a.cikti):
         raise Dur(f't3 klasörü yok: {a.cikti!r}')
     if not a.girdi or not os.path.isdir(a.girdi):
@@ -160,7 +173,7 @@ def oku(a):
     dosyalar = sorted(f for f in os.listdir(a.cikti) if f.startswith('t3_lam') and f.endswith('.json'))
     if not dosyalar:
         raise Dur(f't3 klasöründe t3_lam*.json yok: {a.cikti}')
-    veri = {}
+    veri, adlar = {}, {}
     for f in dosyalar:
         with open(os.path.join(a.cikti, f)) as h:
             d = json.load(h)
@@ -169,6 +182,13 @@ def oku(a):
         if lam in veri:
             raise Dur(f'{et(lam)} iki kez')
         veri[lam] = d
+        adlar[lam] = f
+    try:                # §24.95 B, D-020 Ek m. 2, D-021 Ek m. 1: kapı kaydı ve eklenti kaydı (bütünlük)
+        kapi = KO.denetim(a.cikti, [dict(utc=veri[l]['kunye']['baslama_utc'], kucuk=bool(veri[l]['kunye']['kucuk']),
+                                         jax=veri[l]['kunye']['ortam'].get('jax'), kaynak=adlar[l]) for l in sorted(veri)],
+                          'tani_T3.py', a.eklenti)
+    except KO.Dur as e:
+        raise Dur(f'kapı kaydı: {e}')
     kunyeler = {json.dumps({k: veri[l]['kunye']['ortam'].get(k) for k in ('jax', 'kart', 'xla_flags')}
                            | {'kod': veri[l]['kunye']['kod']}, sort_keys=True) for l in veri}
     tablo = {lam: lam_oku(OK, veri[lam]) for lam in sorted(veri)}
@@ -193,7 +213,7 @@ def oku(a):
              kunye_birligi=len(kunyeler) == 1,
              kunye_notu=None if len(kunyeler) == 1 else "λ'lar farklı ortamlarda: λ'lar arası tablo çalıştırma ortamı farkıyla betimsel",
              a0b0_betimsel=a0b0 or None, tablo={et(l): v for l, v in tablo.items()}, eksik_lambdalar=[et(l) for l in LAMBDALAR if l not in veri],
-             kod={'okuma_T3.py': ozet(os.path.abspath(__file__)), **BEKLENEN},
+             kapi=kapi, kod={'okuma_T3.py': ozet(os.path.abspath(__file__)), **BEKLENEN},
              zaman_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'))
     with open(os.path.join(a.cikti, 'okuma_T3.json'), 'w') as h:
         json.dump(s, h, ensure_ascii=False, indent=1)
@@ -203,6 +223,8 @@ def oku(a):
         isaret = '*' if l in KILITLI else ' '
         print(f"{l:9.6g}{isaret}| {v.get('a0b0_betimsel', '-'):>14} | {v['yok']['sinif']:>14} | {v['kopya']['sinif']:>14} | "
               f"{fk:>30} | {v['okuma']}")
+    print(f"kapı: {kapi['kayit_sayisi']} kayıt, {len(kapi['eslesme'])} çağrı bire bir; eklenti kayıtları "
+          f"{[x['dosya'] for x in kapi['eklenti']]} geçti")
     print(f"* kilitli λ. Ortak okuma: {ortak} — {s['ortak_okuma_metni']}")
     if s['kunye_notu']:
         print(f"NOT: {s['kunye_notu']}")
@@ -213,6 +235,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--cikti', required=True, help="tani_T3.py'nin sonuç klasörü (t3_lam*.json)")
     ap.add_argument('--girdi', required=True, help='A0B0 df_lam*.json klasörü (girdi özeti denetimi)')
+    ap.add_argument('--eklenti', required=True, help='eklenti_<UTC>.json kayıtlarının klasörü (gunluk/J; D-021 Ek m. 1)')
     ap.add_argument('--a0b0', default=None, help='A0B0 rekabet_lam*.json klasörü (betimsel, tür (2); isteğe bağlı)')
     ap.add_argument('--kucuk', action='store_true', help='yalnızca sınama: --kucuk ölçümler')
     a = ap.parse_args(argv)
