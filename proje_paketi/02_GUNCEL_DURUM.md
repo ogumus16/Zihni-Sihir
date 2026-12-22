@@ -1,12 +1,12 @@
-# Güncel durum (22 Aralık 2026, 16:23'ten; saat araçtan)
+# Güncel durum (22 Aralık 2026, 18:48'ten; saat araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-022. Bekleyen not 3 (N-077…N-079): denetmen oturumu önerilir.
+En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-022. Bekleyen not 4 (N-077…N-080): denetmen oturumu önerilir.
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX hatırlatması.
 
 ## Neredeyiz
 1b-bellek, aşama C'den sonra. Kilitli: A1 (b) κ_h = 100 birincil; c = 8,59; zincir A0B0 → A0B0' → A0B1 → A1B1 (+ A1aB1, taban); sürüm 11 birincilde 'paylas'.
 A0B0 sağlamlık, L3 GEÇMEDİ; r–K (§24.45). T2 kilitli öngörüyle uyumlu (§24.54). Okuma kuralları veriden önce: T1 §24.83, T3 §24.85 A, A1 §24.78 A2, T2 × 'kopya' §24.71 K1. Çöken süreç: §24.102 A (T3, T2 × 'kopya').
-J tamam (§24.97): J0 `jax_0.11.1` (`2ec6eba3139a249d`), J4 GEÇTİ. Eski A1 (cuda13) betimsel. Tek CUDA eklentisi; taban A1c12, T1 ölçüldü ve referansla birebir, **okunmadı** (§24.103).
+J tamam (§24.97): J0 `jax_0.11.1` (`2ec6eba3139a249d`), J4 GEÇTİ. Eski A1 (cuda13) betimsel. Tek CUDA eklentisi; taban A1c12, T1 ölçüldü ve referansla birebir, **okunmadı** (§24.103). T3 ölçüldü, **okunmadı** (§24.106).
 σ_ek / k_ek: (b) yolu, 1b zincirinden sonra.
 Kod yalnızca depoda ve yedekte (§24.102 Ek), sürümleri KOD_LISTESI.md'de; Drive'daki altı dosya yüklü (D-022 Ek 2).
 
@@ -14,8 +14,8 @@ Kod yalnızca depoda ve yedekte (§24.102 Ek), sürümleri KOD_LISTESI.md'de; Dr
 T4; (1) eşleşme → aynı kart, J0, paralellik, deterministik; (2) ayrı koşular → "çalıştırma ortamı farkı".
 
 ## Sıradaki adım
-1. T3 ölçümü sürüyor (15:19'da başlatıldı; yedi λ, §24.104). Kopma ya da çökme: §24.102 A. Bitince bütünlük kayıtları ve not.
-2. ▶ SEN: T2 × 'kopya' `--hiz`; λ kararı yeni bölüme, sonra koşu.
+1. ▶ SEN: T2 × 'kopya' `--hiz` (Hücre T2k, ONAY_T2K = False).
+2. Kestirim, λ kararı ve parça bütçesi yeni bölüme; ⛔ ondan önce T2 × 'kopya' başlamaz. Sonra koşu. Çökme: §24.102 A.
 3. T1 ve T3 okunmaz (T1c, T3o) zincir kaydı yazılana kadar (§24.104 Ek).
 4. Zincir kaydı (halka kodu, aşama C s7, K1'e eklenti kaydı (§24.100 F 4), K2, J5, süre, λ dizgeden); §24.71 K3; sürüklenme sınaması, T-ön; A1B1 hız. Senaryo A: kapısı X' t1_okuma.json.
 5. Tanıların açılması (T1c, T3o, T2 × 'kopya'; kullanıcı onayıyla); Gemini 8 (§24.64 E1 m. 3).
