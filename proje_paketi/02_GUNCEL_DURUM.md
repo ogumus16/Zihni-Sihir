@@ -1,6 +1,6 @@
-# Güncel durum (22 Aralık 2026, 15:19'ten; saat araçtan)
+# Güncel durum (22 Aralık 2026, 16:23'ten; saat araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-022. Bekleyen not 2 (N-077, N-078).
+En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-022. Bekleyen not 3 (N-077…N-079): denetmen oturumu önerilir.
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX hatırlatması.
 
 ## Neredeyiz
@@ -23,7 +23,7 @@ T4; (1) eşleşme → aynı kart, J0, paralellik, deterministik; (2) ayrı koşu
 7. KAR-07 (c) damgası; birebirlik ön kapısı; tablo_A0B0.py depoya; AS-43.
 
 ## Usul planı (§24.101)
-Faz 1 Faz 0'dan sonra. Duman sınaması yeni Opus'la (E).
+Faz 1 Faz 0'dan sonra. Duman sınaması yeni Opus'la (E). Denetmene: biten deneylerin bağımsız Gemini yorumu ve web (depo) körlük sınaması planı (§24.105).
 
 ## Gündem (ana deneylerden sonra)
 "Sıfırdan yapay zekâya" ikinci doğrulama zinciri (D-017 Ek m. 2, Ek 2 m. 3).
