@@ -1,6 +1,6 @@
-# Güncel durum (22 Aralık 2026, 08:43'ten; saat araçtan)
+# Güncel durum (22 Aralık 2026, 10:51'den; saat araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-021. Bekleyen not 3 (N-073…N-075).
+En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-021. Bekleyen not 4 (N-073…N-076).
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. 15 Şubat 2027 GTX hatırlatması.
 
 ## Neredeyiz
@@ -15,7 +15,7 @@ Kod: ortam_J s5, tani_T1 s8, kapi_J4 s1, j3_denetimi s1, eklenti_denetimi s1, ka
 T4; (1) eşleşme → aynı kart, J0, paralellik, deterministik; (2) ayrı koşular → "çalıştırma ortamı farkı".
 
 ## Sıradaki adım
-1. Denetmen (N-073…N-075; §24.98 E).
+1. Denetmen (N-073…N-076; §24.98 E).
 2. ▶ SEN: Drive `kod/tani/`'ye altı dosya (§24.100 H; liste sohbette): eklenti_denetimi.py, kapi_okuma.py, okuma_T3.py, acma_T2.py, colab_tani.py, defter.
 3. ▶ SEN: Colab: K, B, A1c12, A1c12o → T1 (taban A1c12) → T3 `--hiz` → T3o → T2 × 'kopya' (`--hiz`; kestirim ve λ kararı yeni bölüme).
 4. Zincir kaydı (halka kodu, aşama C s7, K1'e eklenti kaydı (§24.100 F 4), K2, J5, süre, λ dizgeden); §24.71 K3; sürüklenme sınaması, T-ön; A1B1 hız. Senaryo A: kapısı X' t1_okuma.json.
@@ -24,7 +24,7 @@ T4; (1) eşleşme → aynı kart, J0, paralellik, deterministik; (2) ayrı koşu
 7. KAR-07 (c) damgası; birebirlik ön kapısı; tablo_A0B0.py depoya; AS-43.
 
 ## Usul planı (§24.101, taslak)
-Kararlar Ek'te; Faz 1 Faz 0'dan sonra. ▶ SEN: talimat s12 (iki satır, Ek); körlük sınaması (D). Duman sınaması yeni Opus'la (E).
+Kararlar Ek'te; Faz 1 Faz 0'dan sonra. ▶ SEN: talimat s12 (iki satır, Ek). Kör Gemini denetimi Geçici Sohbet'te (Ek 2). Duman sınaması yeni Opus'la (E).
 
 ## Gündem (ana deneylerden sonra)
 "Sıfırdan yapay zekâya" ikinci doğrulama zinciri (D-017 Ek m. 2, Ek 2 m. 3).
