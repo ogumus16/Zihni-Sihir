@@ -1,4 +1,4 @@
-"""j3_denetimi.py sürüm 1 sınamaları ve Hücre A1o bayt karşılaştırmasının komut sınaması (§24.96; küçük gölet, CPU; sonuçlar
+"""j3_denetimi.py sürüm 1 sınamaları ve Hücre A1c12o bayt karşılaştırmasının komut sınaması (§24.96, §24.102 C; küçük gölet, CPU; sonuçlar
 veri değildir). python3 test_j3_denetimi.py
 J kayıtları gerçek üreticilerle kurulur (test_kapi_J4.py ile aynı düzen): J0 (ortam_J liste_yaz), J1 (ortam_J denetle --kucuk),
 J2 (ortam_J iz --kucuk bir kez; öbür oturumların izleri onun kopyası, yalnızca oturum ve utc alanları değiştirilerek), J4
@@ -192,19 +192,19 @@ try:
     k_, o_ = ana(JG1, os.path.join(tmp, 'kayit', 'j3_ot.json'), ot=None)
     chk('3e oturum okunamazsa DUR (2)', k_ == 2 and 'okunamadı' in o_, o_[-150:])
 
-    # 4. colab_tani.py: Hücre B özeti, Hücre A1 sırası, Hücre A1o bayt karşılaştırması
+    # 4. colab_tani.py (sürüm 10): Hücre B özeti, Hücre A1c12 sırası, Hücre A1c12o bayt karşılaştırması (D-022 m. 4)
     ct = open(os.path.join(BURA, 'colab_tani.py'), encoding='utf-8').read()
     m = re.search(r"'j3_denetimi\.py': '([0-9a-f]{16})'", ct)
-    a1 = ct[ct.index('# ---- Hücre A1 '):ct.index('# ---- Hücre A1o')]
-    a1o = ct[ct.index('# ---- Hücre A1o'):ct.index('# ---- Hücre T1 ')]
-    chk("4a colab_tani: Hücre B BEKLENEN'de j3_denetimi.py özeti dosyayla aynı; Hücre A1'de j3_denetimi ölçümden önce ve "
-        "assert'li; Hücre A1o'da karsilastir_kart okuma_A1'den sonra",
+    a1 = ct[ct.index('# ---- Hücre A1c12 '):ct.index('# ---- Hücre A1c12o')]
+    a1o = ct[ct.index('# ---- Hücre A1c12o'):ct.index('# ---- Hücre T1 ')]
+    chk("4a colab_tani: Hücre B BEKLENEN'de j3_denetimi.py özeti dosyayla aynı; Hücre A1c12'de j3_denetimi ölçümden önce ve "
+        "assert'li; Hücre A1c12o'da karsilastir_kart okuma_A1'den sonra",
         m is not None and m.group(1) == KJ.ozet(os.path.join(BURA, 'j3_denetimi.py'))
         and 0 <= a1.find('j3_denetimi.py') < a1.find('olcum_A0B0_T4.py --asama olc')
-        and 'assert kos(\'A1\', \'j3\'' in a1
+        and 'assert kos(\'A1c12\', \'j3\'' in a1
         and 0 <= a1o.find('okuma_A1.py') < a1o.find('karsilastir_kart.py'))
 
-    # 5. Hücre A1o'nun bayt karşılaştırması (§24.96 B): iki bağımsız gerçek ölçüm (olcum_A0B0_T4.py --kucuk, alt süreç; aynı
+    # 5. Hücre A1c12o'nun bayt karşılaştırması (§24.96 B): iki bağımsız gerçek ölçüm (olcum_A0B0_T4.py --kucuk, alt süreç; aynı
     # kod, aynı jax, CPU) hücredeki komutla. karsilastir_kart --kucuk ölçümü reddeder: kopyada yalnızca künyenin kucuk alanı
     # False yapılır (okuma_A1 kk() ile aynı yol).
     gir5 = os.path.join(tmp, 'es5'); os.makedirs(gir5)

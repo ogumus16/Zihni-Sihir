@@ -218,8 +218,9 @@ try:
         'jax' not in sg['j0_disi_betimsel'] and 'jax_cuda12_pjrt' not in sg['j0_disi_betimsel'])
     chk('8h boş platform_version → kayıt DUR', kg2 == 2 and sg2['sonuc'] == 'dur')
 
-    # 9. bağımsızlık: hiçbir dosya eklenti_denetimi'ni içe aktarmaz; eklenti_denetimi proje dosyası içe aktarmaz
-    ice = [f for f in os.listdir(BURA) if f.endswith('.py') and f not in ('eklenti_denetimi.py', 'test_eklenti_denetimi.py')
+    # 9. bağımsızlık: hiçbir üretim dosyası eklenti_denetimi'ni içe aktarmaz (test_*.py dışarıda: test_kapi_okuma.py gerçek
+    # üreticiyi çağırır; D-022 m. 4, §24.102 C); eklenti_denetimi proje dosyası içe aktarmaz
+    ice = [f for f in os.listdir(BURA) if f.endswith('.py') and f != 'eklenti_denetimi.py' and not f.startswith('test_')
            and ('import eklenti_denetimi' in open(os.path.join(BURA, f), encoding='utf-8').read()
                 or 'from eklenti_denetimi' in open(os.path.join(BURA, f), encoding='utf-8').read())]
     proje = {f[:-3] for f in os.listdir(BURA) if f.endswith('.py')}
@@ -227,7 +228,7 @@ try:
     agac = ast.parse(open(os.path.join(BURA, 'eklenti_denetimi.py'), encoding='utf-8').read())
     alinan = {n.name.split('.')[0] for x in ast.walk(agac) if isinstance(x, ast.Import) for n in x.names} | \
              {x.module.split('.')[0] for x in ast.walk(agac) if isinstance(x, ast.ImportFrom) and x.module}
-    chk('9 hiçbir dosya onu içe aktarmaz; o da proje dosyası içe aktarmaz', not ice and not (alinan & proje), f'{ice} {alinan & proje}')
+    chk('9 hiçbir üretim dosyası onu içe aktarmaz; o da proje dosyası içe aktarmaz', not ice and not (alinan & proje), f'{ice} {alinan & proje}')
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 

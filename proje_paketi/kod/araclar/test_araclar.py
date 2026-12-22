@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""oturum_basi.py s1 ve ozet_dogrula.py s1 sınamaları (unittest; jax gerektirmez).
+"""oturum_basi.py s1 ve ozet_dogrula.py s2 sınamaları (unittest; jax gerektirmez).
 
 Fikstürler gerçek dosyaların biçimiyle kurulur: not başlığı ve Durum satırı N-072/N-073
 biçiminde (kalın ve kalınsız Durum, çok satırlı not), KOD_LISTESI satırı 6 sütunlu ve
-son sütunda `16 hex` (açıklamalı ve açıklamasız), belge tablosu 2 sütunlu.
+son sütunda `16 hex` (açıklamalı ve açıklamasız), belge tablosu 2 sütunlu. Sürüm 1'in sessizce
+atladığı üç satır (D-022 m. 6) KOD_LISTESI'nin 22 Aralık 13:01 hâlinden aynen alındı.
 Her şart için durduran ve geçen durum vardır.
 """
 import contextlib
@@ -17,6 +18,19 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import oturum_basi as ob  # noqa: E402
 import ozet_dogrula as od  # noqa: E402
+
+
+# KOD_LISTESI.md'nin gerçek satırları, değiştirilmeden (depo f3d6adc)
+GERCEK_UC = {
+    'olcum_A0B0_T4.py':
+        "| olcum_A0B0_T4.py | kod/ortam_E | 1b, AS-42 | A0B0 genomlarının ΔF'sinin sürüm 10 ile T4'te yeniden ölçümü (`--asama olc`: yalnızca standart sınama, BAG_TOHUM, ekrana sayı yazmaz, kayıt noktası, künyede device_kind) ve §24.64 F'nin okuma kuralı (`--asama oku`: eşleşmiş jackknife-t, ε = 0,05, Bonferroni, sınıflama ve karar; yüzdelik bootstrap betimsel). o6_jax_e_v10.py, o6_degerC.py sürüm 6, o6_kademe1.py özetlerini denetler; o6_degerC'yi değiştirmeden sürüm 10'a bağlar | Künyede XLA_FLAGS (§24.66; okuma λ'ların aynı ayarla ölçüldüğünü denetler). Önceki hâl `9e12e612c6dadccd` (T4'te yalnızca sınandı) | Yardımcı | `ce610a4905b0f14e` |",
+    'colab_A100.py':
+        "| colab_A100.py | kod/ortam_E | (hiç koşulmadı; yerine colab_kart.py) | 1b, AS-42 | A100 betimsel kart sınaması (§24.73): Hücre 1 dokuz dosyanın özeti, kart A100 değilse durur, `HASSASIYET` ('' varsayılan, 'highest' ise JAX_DEFAULT_MATMUL_PRECISION jax'tan önce), XLA_FLAGS deterministik, künye, üç sınama; Hücre 2 sınama günlüklerini denetler, A0B0 ölçümü (sonuclar/A0B0_A100[_highest]); Hücre 3 okuma (§24.64 F kuralı) ve karsilastir_kart.py ile T4 karşılaştırması. Veri üretmez; zincire girmez | Yardımcı | `90f3d85469f83eaf` |",
+    'r17_10_notr.py':
+        "| r17_10_notr.py | kod/ortam_E | 1b tanı | R17-10 denetimi (§24.42 A): Kademe 1 sonuclar3b/0_<s>.json'dan 1 M adımda ortalama |nötr|, [0,85; 3,4] kararı; kod özeti ön denetimi, npz birebirlik, İ/S betimsel. Standart kütüphane ve NumPy. Diskte özet\\3aralik (özet aynı); çıktı r17_10_sonuc.json `ddb3ada0464cba5b` | Tanı | `7650f9575c313732` |",
+}
+GERCEK_IKI_OZET = (
+    "| o6_colab_C.ipynb | defterler | 1b aşama C | Aşama C'nin Colab defteri (L4; kayıt noktalı; çıktılar YZDeney/sonuclar/es). İki özet, içerik aynı; fark yalnızca dosya sonundaki satır sonu (D-011 m. 3; disk özeti 10 Aralık'ta yeniden hesaplandı). Diskteki eski sürümler: asamaC `6756dbf96da895c5`, surum7 `c5f471f36d4b9dc4`, surum8 `cd8f87b01c02c85c`, surum9 `925c5d292a3dd4c0` | Geliştirme | disk (özet\\surum10) `6f9745cc4242e29d`; proje ve depo `b8b235345837dfd0` |")
 
 
 def not_yaz(klasor, no, durum, tarih="20 Aralık 2026", kalin=True):
@@ -215,6 +229,69 @@ class OzetDogrula(unittest.TestCase):
         self.liste([f"| kapi_okuma.py | kod/ortam_E | 1b | x | Yardımcı | `{self.oz(self.a)}` |"])
         kod, c = self.calistir()
         self.assertIn("1 özetli satır", c)
+
+    def test_dur_alti_sutun_olmayan_gercek_satirlar(self):
+        iyi = f"| kapi_okuma.py | kod/ortam_E | 1b | x | Yardımcı | `{self.oz(self.a)}` |"
+        for ad, satir in GERCEK_UC.items():
+            with self.subTest(ad):
+                self.liste([iyi, satir])
+                kod, c = self.calistir()
+                self.assertEqual(kod, 2, c)
+                self.assertIn(f"({ad}): 7 sütun, beklenen 6" if ad != "r17_10_notr.py"
+                              else f"({ad}): 8 sütun, beklenen 6", c)
+        self.liste([iyi] + list(GERCEK_UC.values()))  # hepsi tek iletide
+        kod, c = self.calistir()
+        self.assertEqual(kod, 2)
+        self.assertTrue(all(ad in c for ad in GERCEK_UC), c)
+
+    def test_gecer_gercek_satirlar_duzeltilince(self):
+        duz = {"olcum_A0B0_T4.py": ("bağlar | Künyede", "bağlar. Künyede"),
+               "colab_A100.py": ("| (hiç koşulmadı; yerine colab_kart.py) | 1b, AS-42 | A100",
+                                 "| 1b, AS-42 | (hiç koşulmadı; yerine colab_kart.py) A100"),
+               "r17_10_notr.py": ("ortalama |nötr|", "ortalama mutlak nötr")}
+        satirlar = []
+        for ad, satir in GERCEK_UC.items():
+            p = self.kok / "kod" / "ortam_E" / ad
+            p.write_bytes(ad.encode())
+            eski, yeni = duz[ad]
+            self.assertEqual(satir.count(eski), 1)
+            satir = satir.replace(eski, yeni)
+            son = od.OZET_RE.findall(satir)[-1]
+            satirlar.append(satir.replace(son, self.oz(p)))
+        self.liste(satirlar)
+        kod, c = self.calistir()
+        self.assertEqual(kod, 0, c)
+        self.assertIn("aynı 3, farklı 0, diskte yok 0; özetsiz satır 0", c)
+
+    def test_dur_eksik_sutun_ve_adsiz(self):
+        iyi = f"| kapi_okuma.py | kod/ortam_E | 1b | x | Yardımcı | `{self.oz(self.a)}` |"
+        self.liste([iyi, f"| a.py | kod/ortam_E | 1b | Yardımcı | `{'a' * 16}` |"])
+        kod, c = self.calistir()
+        self.assertEqual(kod, 2)
+        self.assertIn("(a.py): 5 sütun", c)
+        self.liste([iyi, f"|  | kod/ortam_E | 1b | x | Yardımcı | `{'a' * 16}` |"])
+        self.assertEqual(self.calistir()[0], 2)
+
+    def test_dur_ozet_hucrenin_basinda_degil(self):
+        iyi = f"| kapi_okuma.py | kod/ortam_E | 1b | x | Yardımcı | `{self.oz(self.a)}` |"
+        self.liste([iyi, GERCEK_IKI_OZET])
+        kod, c = self.calistir()
+        self.assertEqual(kod, 2)
+        self.assertIn("(o6_colab_C.ipynb): özet son sütunun başında değil", c)
+
+    def test_dur_tablo_disinda_kod_satiri(self):
+        iyi = f"| kapi_okuma.py | kod/ortam_E | 1b | x | Yardımcı | `{self.oz(self.a)}` |"
+        self.liste([iyi, "", iyi.replace("kapi_okuma", "ayri")])  # boş satır tabloyu böler
+        kod, c = self.calistir()
+        self.assertEqual(kod, 2)
+        self.assertIn("(ayri.py): kod satırı kod tablosunun dışında", c)
+
+    def test_dur_baslik_yok(self):
+        (self.kok / "KOD_LISTESI.md").write_text("# Kod listesi\n\n| Dosya | İçerik |\n|---|---|\n| a.md | x |\n",
+                                                  encoding="utf-8")
+        kod, c = self.calistir()
+        self.assertEqual(kod, 2)
+        self.assertIn("başlığı yok", c)
 
     def test_salt_okur(self):
         self.liste([f"| kapi_okuma.py | kod/ortam_E | 1b | x | Yardımcı | `{self.oz(self.a)}` |"])
