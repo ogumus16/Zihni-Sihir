@@ -1,4 +1,4 @@
-# Güncel durum (22 Aralık 2026, 18:48'ten; saat araçtan)
+# Güncel durum (22 Aralık 2026, 18:52'ten; saat araçtan)
 
 En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-022. Bekleyen not 4 (N-077…N-080): denetmen oturumu önerilir.
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX hatırlatması.
@@ -14,10 +14,10 @@ Kod yalnızca depoda ve yedekte (§24.102 Ek), sürümleri KOD_LISTESI.md'de; Dr
 T4; (1) eşleşme → aynı kart, J0, paralellik, deterministik; (2) ayrı koşular → "çalıştırma ortamı farkı".
 
 ## Sıradaki adım
-1. ▶ SEN: T2 × 'kopya' `--hiz` (Hücre T2k, ONAY_T2K = False).
-2. Kestirim, λ kararı ve parça bütçesi yeni bölüme; ⛔ ondan önce T2 × 'kopya' başlamaz. Sonra koşu. Çökme: §24.102 A.
+1. ▶ SEN: T2 × 'kopya' koşusu: LAMBDALAR '0.00390625,4', BUTCE 192 (§24.107; ~14 birim, 10,6+ saat). Kopma ya da çökme: §24.102 A.
+2. Bitince bütünlük kaydı ve not; sonra denetmen oturumu.
 3. T1 ve T3 okunmaz (T1c, T3o) zincir kaydı yazılana kadar (§24.104 Ek).
-4. Zincir kaydı (halka kodu, aşama C s7, K1'e eklenti kaydı (§24.100 F 4), K2, J5, süre, λ dizgeden); §24.71 K3; sürüklenme sınaması, T-ön; A1B1 hız. Senaryo A: kapısı X' t1_okuma.json.
+4. Zincir kaydı (halka kodu, aşama C s7, K1'e eklenti kaydı (§24.100 F 4), K2 (toplu çalıştırma hızı ölçülerek, §24.107), J5, süre, λ dizgeden); §24.71 K3; sürüklenme sınaması, T-ön; A1B1 hız. Senaryo A: kapısı X' t1_okuma.json.
 5. Tanıların açılması (T1c, T3o, T2 × 'kopya'; kullanıcı onayıyla); Gemini 8 (§24.64 E1 m. 3).
 6. Ölçüt tartışması (AS-25 + AS-32, AS-45, K4, R22-2, R24-2); Gemini 9 (+ §24.78 D, §24.82, §24.89, §24.91; önce yansılar; Geçici Sohbet).
 7. KAR-07 (c) damgası; birebirlik ön kapısı; tablo_A0B0.py depoya; AS-43.
