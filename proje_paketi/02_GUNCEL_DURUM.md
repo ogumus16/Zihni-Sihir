@@ -1,4 +1,4 @@
-# Güncel durum (22 Aralık 2026, 15:15'ten; saat araçtan)
+# Güncel durum (22 Aralık 2026, 15:17'ten; saat araçtan)
 
 En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-022. Bekleyen not 2 (N-077, N-078).
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX hatırlatması.
@@ -14,9 +14,9 @@ Kod yalnızca depoda ve yedekte (§24.102 Ek), sürümleri KOD_LISTESI.md'de; Dr
 T4; (1) eşleşme → aynı kart, J0, paralellik, deterministik; (2) ayrı koşular → "çalıştırma ortamı farkı".
 
 ## Sıradaki adım
-1. ▶ SEN: Colab: T3 `--hiz` (Hücre T3, ONAY_T3 = False).
+1. ▶ SEN: Colab: T3 ölçümü (`ONAY_T3 = True`; kestirim ve yedi λ kararı §24.104). Kopma ya da çökme: §24.102 A.
 2. ⚑ T1 okumasının zamanı (Hücre T1c; §24.103 D).
-3. T3 `--hiz` → kestirim yeni bölüme → T3 → T3o → T2 × 'kopya' (`--hiz`, λ kararı yeni bölüme). ⛔ Kestirim yazılmadan T3 başlamaz.
+3. T3o → T2 × 'kopya' (`--hiz`, λ kararı yeni bölüme).
 4. Zincir kaydı (halka kodu, aşama C s7, K1'e eklenti kaydı (§24.100 F 4), K2, J5, süre, λ dizgeden); §24.71 K3; sürüklenme sınaması, T-ön; A1B1 hız. Senaryo A: kapısı X' t1_okuma.json.
 5. Tanıların açılması; Gemini 8 (§24.64 E1 m. 3).
 6. Ölçüt tartışması (AS-25 + AS-32, AS-45, K4, R22-2, R24-2); Gemini 9 (+ §24.78 D, §24.82, §24.89, §24.91; önce yansılar; Geçici Sohbet).
