@@ -8,7 +8,7 @@ Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s1
 A0B0 sağlamlık, L3 GEÇMEDİ; r–K (§24.45). T2 kilitli öngörüyle uyumlu (§24.54). Okuma kuralları veriden önce: T1 §24.83, T3 §24.85 A, A1 §24.78 A2, T2 × 'kopya' §24.71 K1. Çöken süreç: §24.102 A (T3, T2 × 'kopya').
 J tamam (§24.97): J0 `jax_0.11.1` (`2ec6eba3139a249d`), J4 GEÇTİ. Eski A1 (cuda13) betimsel. Tek CUDA eklentisi, A1c12 (§24.98–§24.100).
 σ_ek / k_ek: (b) yolu, 1b zincirinden sonra.
-Kod sürümleri KOD_LISTESI.md'de; Drive'daki altı dosya yüklü (D-022 Ek 2).
+Kod yalnızca depoda ve yedekte (§24.102 Ek), sürümleri KOD_LISTESI.md'de; Drive'daki altı dosya yüklü (D-022 Ek 2).
 
 ## Kart (§24.74–§24.76)
 T4; (1) eşleşme → aynı kart, J0, paralellik, deterministik; (2) ayrı koşular → "çalıştırma ortamı farkı".
@@ -33,7 +33,7 @@ Faz 1 Faz 0'dan sonra. Duman sınaması yeni Opus'la (E).
 - AS-32: (c) dalı olasılığı yorum ağacında yazılı değil.
 
 ## Kullanıcıdan bekleyen
-⚑ Kodun proje bilgisinden silinmesi (§24.102 E). RK-20: 18 Ocak 2027'de depo görünürlüğü.
+RK-20: 18 Ocak 2027'de depo görünürlüğü.
 
 ## Öbür açıklar
 AS-20 sınırlılık. AS-45 (Önemli), AS-44, AS-42, AS-43, AS-35, AS-18, AS-22, AS-27. Toplam 32.

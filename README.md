@@ -39,7 +39,7 @@ Ad bir ironi: zihin sihir gibi görünür, ama doğada sihir yoktur; yalnızca b
 
 ## Düzen
 
-Yollar Claude projesindeki proje bilgisiyle birebir aynıdır; kataloglardaki ve günlükteki göndermeler burada da geçerlidir.
+Belgelerin yolları Claude projesindeki proje bilgisiyle birebir aynıdır (kod yalnızca bu depodadır); kataloglardaki ve günlükteki göndermeler burada da geçerlidir.
 
 | Yol | İçerik |
 |---|---|
