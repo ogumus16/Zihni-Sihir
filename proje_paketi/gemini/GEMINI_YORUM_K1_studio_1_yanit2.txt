@@ -1,0 +1,73 @@
+Aşağıdaki değerlendirme yalnızca verdiğiniz metindeki verilere ve teknik sınırlara dayanmaktadır.
+
+---
+
+### 1. X1, X2 ve X3’ün kazançlarının karşılaştırılması
+
+Standart testteki birim-adım başına enerji kazancı ($K$, planlı ölçü) açısından en belirgin ayrım **seçilimin işlediği koşullar (X1, X2) ile seçilimin/kalıtımın bozulduğu X3** arasındadır:
+* **X1 ve X2, X3’ten açıkça daha yüksek kazanç elde eder:** Medyanlar X1’de **0,1083**, X2’de **0,1015**, X3’te **0,0660**’tır. Ortalama farkı X1 − X3 için **+0,0327** (%90 GA 0,0226 … 0,0426; $p < 0,0001$), X2 − X3 için **+0,0310** (%90 GA 0,0213 … 0,0405; $p < 0,0001$) olup etki büyüktür.
+* **X3’ün dağılımı çok geniştir:** X3’te en küçük değer 0,0195 iken en büyük değer **0,1116**’dır (X1’in en büyüğü olan 0,1104’ü bile geçer). Bu, rastlantısal/seçilimsiz süreçte tekil koşularda yüksek kazançlı popülasyonların oluşabildiğini, ancak tipik koşunun çok geride kaldığını gösterir.
+* **X1 ile X2 arasındaki fark küçük ve dağılım şekline duyarlıdır:** X1’in medyanı (0,1083) ve 3. çeyreği (0,1090), X2’nin medyanı (0,1015) ve 3. çeyreğinden (0,1053) daha yüksektir; Mann–Whitney testi de X1 lehine fark verir ($p = 0,0232$, düzeltilmemiş). Buna karşılık X1’in 1. çeyreği (0,0891) ve en küçük değeri (0,0369), X2’ninkilerden (0,0976 ve 0,0507) daha aşağıdadır. Yani X1 koşularının yarısından fazlası ~0,108–0,110 bandına sıkıca yığılırken daha derin bir alt kuyruk bırakır; X2 ise biraz daha düşük ama daha dar bir orta bantta toplanır. Bu sol çarpıklık nedeniyle **X1 − X2 ortalama farkı yalnızca +0,0017’dir ve %90 GA sıfırı kapsar (−0,0049 … 0,0079)**. Dolayısıyla X2’deki tahmin geri beslemesinin kazancı artırmadığı açıktır, ancak X1’in ortalamada kesin üstünlüğü de zayıftır.
+* **Test kazancı ile öbür performans göstergeleri bire bir örtüşmez:**
+  * Testte 3000. adımda hayatta kalan oranı (sonradan) koşullar arasında aynı sırayı izler (X1 0,933 > X2 0,847 > X3 0,700; X1−X2 $p = 0,0085$, X1−X3 $p = 0,0002$), fakat koşul *içinde* $K$ ile hayatta kalma arasında anlamlı korelasyon yoktur (Tablo 5: $\rho = 0,19;\; 0,27;\; 0,15$; tüm $p > 0,14$).
+  * Evrim koşusunda ise birey başına enerji sıralaması tersine döner: **X2 (4,83) > X1 (4,70) > X3 (4,56)** (tüm farklar $p \le 0,0022$) ve doğum hızı X1 ile X2’de neredeyse özdeştir (1,93 vs 1,95). Yani X2’nin standart testteki küçük $K$ ve hayatta kalma geriliği, evrim ortamındaki enerji veya üreme hızına yansımaz.
+* **Kazanç farkındaki olası karıştırıcılar:** Standart testte canlılar alındıkları bireyin konumuna yerleştirilir. X3’te alt iki katmanda bulunma oranı (%83,3 vs %91,6 ve %90,7) ve kimyasal payı (%98,71 vs %99,85) daha düşük, uyku oranı ise çok daha yüksektir (%57,3 vs %0,7). Nitekim X3 içinde $K$, uyuyan oranıyla negatif ($\rho = -0,46, p = 0,0099$), kimyasal payıyla pozitif ($\rho = +0,37, p = 0,0415$) ve alt iki katman oranıyla sınırda pozitif ($\rho = +0,35, p = 0,0570$) ilişkilidir. Bu yüzden X1/X2 ile X3 arasındaki $K$ farkının ne kadarının yön bulma/denetleyici adaptasyonundan, ne kadarının konum, uyku ve beslenme payından geldiği bu veriden ayrıştırılamaz.
+
+---
+
+### 2. İç durumun sıfırlanmasının etkisi
+
+Planlı ölçü $P_{\text{iç}} = (K - K_{\text{iç durum sıfır}}) / K$ için tablo şöyledir:
+* **X1 ve X3’te sıfırdan anlamlı fark yoktur:** X1 medyanı **+0,006** (%90 GA −0,001 … 0,029; $p = 0,1048$), X3 medyanı **+0,013** (%90 GA −0,011 … 0,041; $p = 0,2988$). X1 ile X3 arasında da fark yoktur (ort. fark −0,008; $p = 0,9941$). Yine de koşular arası yayılım geniştir (X1’de −0,107 … +0,274; X3’te −0,195 … +0,439).
+* **X2’de net etki negatiftir:** Medyan **−0,015** (%90 GA −0,072 … −0,001; $p = 0,0293$). X2’nin alt kuyruğu çok derindir (Ç1 −0,098, en küçük **−0,793**); bu nedenle X1 − X2 ortalama farkı medyan farkından çok daha büyüktür (**+0,088**, %90 GA 0,038 … 0,145; $p = 0,0112$; X2 − X3 = −0,096, $p = 0,0327$). Yani X2’de, özellikle bir grup koşuda, iç birimleri sıfırlamak kazancı belirgin biçimde *artırmaktadır*.
+* **Teknik sınır nedeniyle ölçünün yorumu kısıtlıdır:** Bölüm 3’e göre bu yinelemede (1) iç birimlerin çıkışlara *tüm* katkısı kalkar (yalnızca yinelemeli bellek değil, o anki gizli katman işlemesi de yok olur), (2) ağırlık değişimi iç birim etkinliğiyle çarpıldığından **ağırlık değişimi de tümüyle durur**, (3) enerji düzeyi ve uyku durumu sıfırlanmaz.
+* **$P_{\text{ağırlık}}$ ile birlikte okunduğunda ortaya çıkan kritik olasılık:** X1’de yalnızca ağırlık değişimini dondurmak $K$’yı medyan ~%13,6 artırırken ($P_{\text{ağırlık}} = -0,136$), hem ağırlık değişimini durdurup hem iç birimleri sıfırlamak $K$’yı neredeyse değiştirmemektedir ($P_{\text{iç}} = +0,006$). Bu, ağırlık değişiminin zararı dışlandığında X1’de iç birimlerin aslında pozitif bir katkısı olabileceğini, fakat normal testte bu katkının zararlı ağırlık kaymasıyla birbirini neredeyse sıfırladığını düşündürür. (Koşu bazında $K_{\text{ağırlık donuk}}$ ile $K_{\text{iç durum sıfır}}$ doğrudan kıyaslanmadığı için bu bir çıkarım değil, mevcut verinin açık bıraktığı güçlü bir olasılıktır.) X2’de ise $P_{\text{ağırlık}}$ X1 ile aynı olduğu hâlde ($-0,124$ vs $-0,136$, $p = 0,8418$) $P_{\text{iç}}$ daha negatiftir; bu, X2’deki farkın yalnızca ağırlık değişiminin durmasından gelmediğine, iç birimlerin X2’de daha olumsuz işlediğine ya da iç birimler sustuğunda X2’de tahmin hatası → yön değiştirme bağlantısının tek başına daha iyi sonuç verdiğine işaret edebilir.
+
+---
+
+### 3. Yaşam içi ağırlık değişiminin etkisi ve zaman içindeki seyri
+
+* **Standart testteki etki ($P_{\text{ağırlık}}$, planlı-keşif):**
+  * Evrimleşmiş koşullarda yaşam içi ağırlık değişimi belirgin biçimde **zararlıdır**: Ağırlıklar dondurulduğunda $K$, X1’de medyan **%13,6** ($P_{\text{ağırlık}} = -0,136$; %90 GA −0,171 … −0,095; $p = 0,0002$) ve X2’de medyan **%12,4** ($-0,124$; %90 GA −0,196 … −0,050; $p = 0,0026$) artar. Çeyreklerin tamamı sıfırın altındadır, ancak az sayıda koşuda pozitif değerler de görülür (en büyük +0,282 ve +0,239).
+  * X1 ile X2 arasında fark yoktur (ort. fark −0,006; $p = 0,8418$): X2’de tahmin hatası farkının `m`’ye eklenmesi, testte ağırlık değişimini ne yararlı hâle getirmiş ne de zararını X1’e göre anlamlı ölçüde büyütmüştür.
+  * X3’te etki sıfırdan farksızdır (+0,014; $p = 0,2988$) ve X1/X2 ile fark belirgindir ($p = 0,0005$ ve $0,0024$). Bu örüntü tutarlıdır: X1 ve X2’de seçilimle ayarlanmış başlangıç ağırlıkları yaşam içi değişimle bozulurken, X3’te zaten seçilmemiş ağırlıkların değişmesi ortalamada ek kayıp yaratmaz.
+  * **Süre ve test sınırı:** Kararlı nüfusta ölüm hızı doğum hızına (~1,94 / 1000 adım) eşit olduğundan, X1 ve X2’de evrim sırasındaki ortalama ömür ~515 adım düzeyindedir. Standart test ise üremesiz, yeni doğmuş durumla başlayan (birikmiş ağırlıksız) ve 3000 adım süren bir testtir. Dolayısıyla testteki −%12–14’lük zararın ne kadarının ilk ~500 adımda, ne kadarının evrimde seçilime pek maruz kalmayan uzun test süresindeki birikimli kaymadan doğduğu veriden anlaşılamaz.
+* **Zaman içindeki seyri ($|a|$ ve $|n|$, Tablo 4 ve Tablo 1–3):**
+  * `a` ve etkisiz kontrol `n`, 0’dan başlayıp aynı mutasyonla değişir.
+  * **1 000 ve 50 000. adımlarda** her üç koşulda da $|a| \approx |n|$’dir (50 000’de X1: 0,392/0,360; X2: 0,387/0,382; X3: 0,336/0,325). Erken evrede $|a|$ küçükken seçilim baskısı henüz belirgin ayrışma yaratmaz.
+  * **200 000. adımda ayrışma başlar:** X1 ve X2’de $|a|$ neredeyse yerinde sayarken (0,412 ve 0,390), $|n|$ büyümeye devam eder (0,625 ve 0,524). X3’te ise $|a|$ (0,626) geri kalmaz.
+  * **500 000 ve 1 000 000. adımlarda** X1 ve X2’de $|a|$, $|n|$’nin sürekli altında kalır (1M’de X1: 0,805 vs 1,170; X2: 0,654 vs 1,033); buna karşılık X3’te ikisi birlikte yükselip neredeyse eşitlenir (1,192 vs 1,239).
+  * 1 000 000. adımda $|a| - |n|$ X1’de (−0,226; $p = 0,0234$) ve X2’de (−0,315; $p = 0,0262$) sıfırın altındadır; X3’te sıfırdan farksızdır (−0,023; $p = 0,4400$). Ancak yayılım geniş olduğundan (X1’de −5,072 … +1,440), X1/X2 ile X3 arasındaki Mann–Whitney farkları bu aşamada istatistiksel anlamlılığa ulaşmaz ($p = 0,1669$ ve $0,2458$).
+  * **Önemli gözlem:** X1 ve X2’de seçilim `a`’yı nötr sürüklenmeye göre bastırır ama **sıfırda tutamaz**; $|a|$ 200 000’den 1 000 000’a kadar büyümeye devam eder. Bu durum mutasyon–seçilim dengesiyle, seçilimin yalnızca aşırı büyük $|a|$ değerlerini elemesiyle veya ağın `m` çıkışını küçülterek `a`’nın etkisini kısmen telafi etmesiyle uyumludur. (X1 içinde $|a|-|n|$ ile $K$ arasındaki negatif ilişki — $\rho = -0,41, p = 0,0253$ — bu bastırmayla uyumlu görünse de sonradan, düzeltilmemiş 39 sınamadan biridir ve X2’de yoktur: $\rho = -0,05$.)
+
+---
+
+### 4. Uyku
+
+* **Doğal seçilim uykuyu neredeyse tamamen eler:** Son kayıtta uyuyan oranı medyanı X1’de **%0,71**, X2’de **%0,66**’dır (X1−X2 farkı yok, $p = 0,4501$; en yüksek değerler %2,55 ve %5,37). X3’te ise medyan **%57,28**’dir (Ç1–Ç3: %48,02 … %74,22; aralık %28,18 … %82,09; X1/X2 ile fark $p < 0,0001$).
+* **Neden eleniyor?** Düzenekte uyuyan canlı beslenmez ve hareket etmez, bakım maliyeti beşte birine iner. Ancak kimyasal madde kayadan *kesintisiz* salındığı (ışık gibi gündüz–gece kapanmadığı) için, uykuya geçmek beslenmeyi ve bölünme eşiğine (enerji 10) ulaşmayı yavaşlatır; X1 ve X2’de sürekli uyanık kalıp hızlı bölünen soy hatları seçilir.
+* **X3’teki nüfus, doğum ve $K$ örüntüsünün merkezinde uyku vardır:** X3’te seçilim kalktığında ve genomlar 10 adımda bir karıştırıldığında uyku çıkışı elenmez, yarının biraz üstünde sürüklenir. Bakım maliyetinin beşte birine inmesi ve hareketin durması, aynı sabit kimyasal kaynaktan **çok daha büyük bir nüfusun** (1578 vs 945–946; $p < 0,0001$) ama **daha düşük doğum hızıyla** (1,17 vs 1,93–1,95 / 1000 adım) ve daha az kuşakla (1097 vs ~1870) sürdürülmesine yol açar. Üstelik evrim sırasında her 10 adımda bir genom değiştiği için uyuyan bir canlı uzun süre açlıktan ölecek kadar uyku genotipinde takılı kalmaz; buna karşılık **karıştırmanın olmadığı standart testte** uyku eğilimli X3 genotipleri beslenemeyip düşük $K$ ve düşük hayatta kalma üretir. Tablo 5’te yalnızca X3 içinde uyuyan oranının $K$ ile negatif ($\rho = -0,46, p = 0,0099$), nüfusun $K$ ile negatif ($\rho = -0,51, p = 0,0037$), doğum hızının ($\rho = +0,57, p = 0,0010$) ve kuşak sayısının ($\rho = +0,54, p = 0,0023$) $K$ ile pozitif korele olması, bu tekil uyku–metabolizma eksenini doğrular.
+
+---
+
+### 5. Yaşanan yer ve beslenme biçimi
+
+* **Beslenme biçiminde tam kimyasal uzmanlaşma:** Üç koşulun tümünde (30/30 × 3) nüfus ortalaması 0,5’i aşan tek yol kimyasal maddedir; ışık, organik madde ve avlanma 0/30’dur.
+  * X1 ve X2’de kimyasal payı neredeyse %100’dür (medyan **0,9984** ve **0,9986**); ışık (0,0001–0,0002), organik madde (0,0003–0,0005) ve avlanma (0,00004) sıfıra çok yakındır. Avlanmayla öldürme medyanı **0**’dır.
+  * X3’te de başlangıç koşulunun mirasıyla kimyasal baskın kalır (medyan **0,9871**), ancak seçilim olmadığı için diğer paylara doğru hafif bir sızma/sürüklenme vardır: ışık **0,0015**, organik madde **0,0023**, avlanma **0,00028** (X1/X2’nin yaklaşık 5–10 katı, ama hâlâ çok küçük). X3’te çok düşük de olsa avlanmayla öldürme görülür (medyan 0,00005 / 1000 adım).
+  * Düzenek özellikleri bu kilitlenmeyle tutarlıdır: canlılar yüksek kimyasal payıyla ve kimyasal hücrelerinde başlar; kazanç $\text{pay}^{1,2}$ olduğu için tek yolda uzmanlaşmak ara stratejilerden daha verimlidir; ışık yalnızca gündüz ve üstte güçlüdür (derinlikte $\exp(-0,1 \cdot \text{katman})$ ile azalır) ve ışığa ayrılan pay hareket maliyetini iki katına kadar çıkarır.
+* **Yaşanan yer (en alttaki iki katmanda bulunma oranı):**
+  * X1 (**0,916**; aralık 0,893–0,935) ve X2 (**0,907**; aralık 0,870–0,944) canlıları kimyasal kayanın bulunduğu en alt iki katmana çok sıkı ve düşük değişkenlikle yoğunlaşır. X1, X2’den çok az ama istatistiksel olarak tutarlı biçimde daha yüksek oranda alt iki katmandadır (fark +0,009; %90 GA 0,003 … 0,014; $p = 0,0215$).
+  * X3’te medyan **0,833**’tür ve koşular arası aralık çok geniştir (0,466–0,959; X1/X2 ile fark +0,120 ve +0,111, $p < 0,0001$).
+  * X3’te genom seçilimi bozulmuş olmasına karşın canlıların hâlâ %83’ünün en alt iki katmanda bulunması, kaynağın yalnızca dipte olmasının (dipten uzaklaşanların açlıktan ölüp bölünememesinin) ve yaygın hareketsiz uykunun tek başına güçlü bir mekânsal yoğunlaşma yarattığını; doğal seçilimin (X1, X2) ise buna ek olarak oranı ~%91–92’ye çekip sapmaları daralttığını gösterir.
+
+---
+
+### 6. Uzun koşunun sonuçları
+
+Uzun koşu **sonradan ve keşif amaçlıdır**; yalnızca **X1’in ilk 10 koşusunun** son nüfuslarının yeni kurulan bir ortamda 9 000 000 adım (~16 800 kuşak) daha sürdürülmesinden oluşur. Bu sonuçlardan şunlar çıkar ve şunlar çıkmaz:
+* **Işığa geçiş olmaması süre yetersizliğinden değildir (X1 için):** 10 koşunun 10’unda da koşu sonu ışık payı **0,000**, 9 milyon adım boyunca görülen en yüksek değer **0,000–0,001**’dir. Yaklaşık 18 700 toplam kuşak boyunca fotosenteze doğru hiçbir kayma yaşanmamıştır. (Ancak öbür beslenme paylarının özeti verilmediği için organik madde veya avlanmanın uzun koşudaki durumu hakkında yorum yapılamaz.)
+* **`a` üzerindeki negatif seçilim uzun vadede güçlenerek sürer:** $|a| - |n|$ medyanı 1 000 000 adımdaki −0,226 düzeyinden **−2,28**’e inmiş ve 10 koşunun 10’u da negatifte kalmıştır (aralık **−5,06 … −0,44**). Bu, 1 000 000 adımda X1 için gözlenen $|a| < |n|$ eğiliminin geçici veya şans eseri olmadığını güçlü biçimde destekler. Bununla birlikte $|a|$ ve $|n|$ ayrı ayrı verilmediğinden, farkın büyümesinin $|a|$’nın küçülmesinden mi yoksa $|n|$ sürüklenirken $|a|$’nın daha yavaş artmasından mı kaynaklandığı anlaşılamaz.
+* **Uykunun elenmesi kalıcıdır:** Uyuyan oranı medyanı **0,000–0,001** (en yüksek 0,023) düzeyindedir; yani 1 000 000 adımdaki %0,71’in de altına inmiş ve uzun sürede geri dönmemiştir.
+* **Son nüfustaki görünür artış (medyan 1081, aralık 1065–1123 vs 1M’de 945) kesin bir evrimsel değişim olarak yorumlanamaz:** İki aralık örtüşmese de, metindeki teknik sınırlar bu farkı karıştırır: (1) ortam kesintisiz devam ettirilmemiş, sıfırdan yeniden kurulmuştur; (2) kayıt aralığı gün uzunluğunun katı olmadığından nüfus kayıtları günün farklı saatlerine (sıcaklık ve gece karışımı evrelerine) denk gelmektedir; (3) 1 000 000 adımdaki değer son 100 000 adım ortalaması iken uzun koşuda “son nüfus” verilmiştir.
+* **Kapsam sınırı:** Uzun koşu X2 ve X3 için yapılmadığı ve sonunda standart test ($K, P_{\text{iç}}, P_{\text{ağırlık}}$) raporlanmadığı için, uzun vadeli evrimin test kazancına, iç durum katkısına veya ağırlık değişiminin zararına etkisi bu veriden söylenemez.

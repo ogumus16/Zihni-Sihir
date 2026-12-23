@@ -1,0 +1,86 @@
+Aşağıdaki değerlendirme yalnızca verilen düzenek, tablolar ve teknik sınırlara dayanmaktadır. İzlemeyi kolaylaştırmak için ana çıkarımlar **Ç1–Ç6** olarak numaralandırılmış; **(b)**, **(c)** ve **(d)** bölümleri aynı numaralara göre eşleştirilmiştir.
+
+---
+
+### (a) Bu sonuçlardan ne çıkar, ne çıkmaz?
+
+#### Ne çıkar?
+
+* **Ç1 — Kimyasal beslenmede tam ekolojik kilitlenme:** Üç koşulun hiçbirinde nüfus tükenmez veya kapasite sınırına (3000) ulaşmaz; buna karşılık tüm koşul ve yinelemelerde (30/30 × 3) popülasyonlar neredeyse tamamen kimyasal madde beslenmesinde kalır (medyan paylar: X1 %99,84; X2 %99,86; X3 %98,71). Işık, organik madde ve avlanmaya geçiş gerçekleşmez. X1’de ek 9 000 000 adım (~16 800 kuşak) boyunca da ışık payı 0,000 düzeyinde kalır.
+* **Ç2 — Doğal seçilimin (X1 ve X2 vs X3) test verimliliğini, uyanıklığı ve kaynağa bağlılığı artırması; buna karşılık toplam nüfusu düşürmesi:** Kalıtım ve seçilimin bozulduğu X3 ile karşılaştırıldığında, X1 ve X2’de standart test kazancı ($K$: medyan 0,1083 ve 0,1015 vs 0,0660; $p < 0,0001$), testte hayatta kalma (0,933 ve 0,847 vs 0,700), en alttaki iki katmanda kalma (%91,6 ve %90,7 vs %83,3; $p < 0,0001$) ve doğum hızı (1,93 ve 1,95 vs 1,17 / 1000 adım) belirgin biçimde daha yüksektir; uyuyan oranı ise neredeyse sıfıra iner (%0,71 ve %0,66 vs %57,28; $p < 0,0001$). Buna karşılık evrim sırasındaki nüfus X3’te yaklaşık %67 daha yüksektir (1578 vs 945–946; $p < 0,0001$). Yani yüksek toplam nüfus, yüksek bireysel kazanç verimliliği ($K$) ile ters yönde gitmektedir.
+* **Ç3 — Tahmin hatası geri beslemesinin (X2 vs X1) test performansını artırmaması, aksine bazı test ölçülerinde hafif/orta düzeyde düşüşle ilişkili olması:** Planlı ölçü $K$’da X2, X1’i geçmez; tersine medyan ve sıra düzeyinde X1 biraz öndedir (0,1083 vs 0,1015; Mann–Whitney $p = 0,0232$), ancak ortalama farkı çok küçük ve %90 GA’sı sıfırı kapsayacak kadar belirsizdir (0,0017; %90 GA −0,0049 … 0,0079). Sonradan eklenen standart test hayatta kalma oranı X2’de daha düşüktür (0,847 vs 0,933; $p = 0,0085$), planlı $P_{\text{iç}}$ ölçüsü de X2’de X1’e göre daha olumsuzdur (fark 0,088; $p = 0,0112$). Buna karşılık evrim koşusunda X1 ve X2’nin nüfus ve doğum hızları özdeşken, X2’de birey başına enerji hafifçe daha yüksektir (4,83 vs 4,70; $p = 0,0022$) ve alt iki katmanda bulunma oranı çok az daha düşüktür (0,907 vs 0,916; $p = 0,0215$).
+* **Ç4 — Yaşam içi ağırlık değişiminin (plastisite) evrimleşmiş canlılarda standart test performansına zarar vermesi:** Ağırlık değişimi dondurulduğunda, standart test kazancı $K$ hem X1’de ($P_{\text{ağırlık}} = -0,136$; $p = 0,0002$) hem X2’de ($-0,124$; $p = 0,0026$) yaklaşık %12–14 artar. Seçilimsiz X3’te bu etki sıfırdan farksızdır ($+0,014$; $p = 0,2988$) ve X1/X2 ile X3 arasındaki fark belirgindir ($p = 0,0005$ ve $0,0024$). X1 ile X2 arasında ise fark yoktur ($p = 0,8418$).
+* **Ç5 — Doğal seçilimin plastisite katsayısını ($a$) nötr sürüklenmeye ($n$) kıyasla baskılaması, ancak sıfırlamaması:** X1 ve X2’de 200 000. adımdan itibaren $|a|$, nötr kontrol $|n|$’nin altında kalır (1 000 000. adımda $|a|-|n|$ medyanı X1’de −0,226, $p = 0,0234$; X2’de −0,315, $p = 0,0262$); X3’te ise iki değer birbirine yakın seyreder (−0,023; $p = 0,4400$). Uzun X1 koşusunda bu ayrışma derinleşir (10/10 koşuda negatif, medyan −2,28). Ancak X1 ve X2’de dahi $|a|$ sıfıra sabitlenmez, zamanla büyümeye devam eder (Tablo 4: 0,079 → 0,805 ve 0,078 → 0,654).
+* **Ç6 — Mevcut $P_{\text{iç}}$ ölçüsünde iç birimlerin net pozitif katkısının görünmemesi; X2’de net etkinin negatif olması:** $P_{\text{iç}}$ X1’de (+0,006; $p = 0,1048$) ve X3’te (+0,013; $p = 0,2988$) sıfırdan anlamlı biçimde ayrılmaz; X2’de ise sıfırın altındadır (−0,015; $p = 0,0293$).
+
+#### Ne çıkmaz?
+
+1. **“İç birimler veya yinelemeli bellek işe yaramıyor” çıkmaz:** Teknik sınırlarda belirtildiği gibi, $P_{\text{iç}}$ yinelemesinde iç birimler sıfırlandığında *hem* gizli katmanın tüm çıkışı kalkar *hem de* zararlı olan ağırlık değişimi durur. Medyan değerlerden kabaca bakıldığında X1’de $K_{\text{ağırlık donuk}} \approx 1,136 K$ iken $K_{\text{iç durum sıfır}} \approx 0,994 K$ düzeyindedir; yani ağırlık bozulması dışlandığında iç birimlerin aslında pozitif katkı yapıyor olması olasıdır (bu pozitif etki, normal testteki zararlı ağırlık kaymasıyla birbirini götürüyor olabilir). Ayrıca mevcut ölçüm, *yinelemeli belleği* ($t-1 \to t$) gizli katmanın *anlık girdi işlemesinden* hiç ayırmaz.
+2. **“Yaşam içi plastisite evrim ortamında da kesinlikle zararlıdır” veya “hiçbir plastisite kuralı işe yaramaz” çıkmaz:** $P_{\text{ağırlık}}$ yalnızca yeni doğmuş durumla başlayan, üremesiz ve 3000 adımlık standart testte ölçülmüştür; üstelik yalnızca tek bir öğrenme kuralı ($a \cdot m \cdot \text{iç} \cdot \text{girdi}$) denenmiştir.
+3. **“X2’deki tahmin geri beslemesi evrimsel uyumu (fitness) kesinlikle düşürür” çıkmaz:** Evrim koşusunda X1 ve X2’nin nüfus ve doğum hızları aynıdır, birey başına enerji ise X2’de daha yüksektir. Olumsuz farklar esasen üremesiz yeni ortamdaki standart testte ortaya çıkmaktadır.
+4. **“X1 ve X2’nin X3’e üstünlüğü bütünüyle gelişmiş yön bulma/denetleyici evriminden kaynaklanır” çıkmaz:** Testte konum, uyku oranı ve kimyasal payı farkları genotipin yön bulma becerisiyle karışmıştır.
+5. **“Bu ortamda fotosentez, organik madde kullanımı veya avlanma biyolojik olarak sürdürülemez” çıkmaz:** Yalnızca bu başlangıç koşulu (kimyasal payı yüksek, kimyasal hücrelerinde başlama) ve mevcut parametreler altında geçiş olmadığı çıkar.
+6. **“Tablo 5’teki X1 korelasyonları ($|a|-|n|$ ve doğum hızı ile $K$) güvenilir nedensel ilişkilerdir” çıkmaz:** Tablo 5 sonradan eklenmiştir ve 39 düzeltilmemiş sınama içerir; şans eseri ~2 adet $p < 0,05$ beklenir (X1’de tam 2 tane vardır).
+7. **“Uzun koşuda nüfusun 945’ten 1081’e çıkması evrimsel bir uyum artışıdır” çıkmaz:** Uzun koşuda ortam sıfırdan kurulmuş ve kayıt aralığı gün uzunluğunun katı seçilmemiştir; fark günün saatinden veya yeniden kurulumdan kaynaklanabilir.
+
+---
+
+### (b) Her çıkarım için en güçlü alternatif açıklama nedir?
+
+* **Ç1 (Kimyasalda kilitlenme):** Diğer beslenme yollarının temelde elverişsiz olmasından ziyade, **başlangıç koşulu + yerel uyum tepesi (adaptive valley)** mekanizması. Kazancın $\text{pay}^{1,2}$ ile artması ara stratejileri cezalandırır; ışık yalnızca gündüz ve üst katmanlarda vardır (derinlikte $\exp(-0,1 \cdot \text{katman})$ ile zayıflar) ve ışığa ayrılan pay hareket maliyetini 2 katına kadar artırır. Kimyasal payı yüksek olarak dipte başlayan eşeysiz popülasyon, küçük mutasyonlarla (SS 0,05) bu verimlilik vadisini aşamıyor olabilir.
+* **Ç2 (X1/X2 vs X3 farkı):**
+  * *Test performansı ($K$ ve hayatta kalma) için:* X1/X2’nin üstünlüğü karmaşık bir denetleyici adaptasyonundan değil, üç basit karıştırıcıdan kaynaklanıyor olabilir: (i) **başlangıç konumu** (testte bireyler alındıkları konuma yerleştirilir; X1/X2 %91 oranında en alt 2 katmanda, X3 %83), (ii) **uyku eğilimi** (X3’te %57,3 uyuyor ve uyuyan beslenmez; X3 içinde $K$ ile uyku $\rho = -0,46$), (iii) **kimyasal payı** (%99,85 vs %98,71; X3 içinde $\rho = +0,37$).
+  * *X3’teki yüksek nüfus ve uyku için:* Uykuya yönelik bir seçilimden değil, 10 adımda bir genom karıştırması nedeniyle uyku çıkışı üzerindeki seçilimin kalkıp çıkışın nötr (~%50) düzeye sürüklenmesinden kaynaklanabilir. Her 10 adımda bir genom takası yapıldığı için hiçbir birey uzun süre uyku genotipinde kilitlenip açlıktan ölmez; ortalama metabolizma (bakım 1/5, hareket 0) düştüğü için sabit kimyasal kaynağı daha fazla bireyi taşır.
+* **Ç3 (X2 vs X1 farkı):** İki güçlü alternatif vardır:
+  1. **Test–evrim uyumsuzluğu (dağılım kayması):** X2’nin stratejisi kendi evrim ortamında en az X1 kadar iyidir (aynı doğum hızı ve nüfus, daha yüksek birey başına enerji), ancak yeni ortamdaki üremesiz standart testte sıfırdan başlayan tahmin birimi ve birikmemiş ağırlıklar X2’yi orantısız biçimde dezavantajlı kılıyor olabilir.
+  2. **Bileşen çatışması:** X2 aynı anda iki şey yapar (`m`’ye ekleme ve yön değiştirmeden çıkarma). Tahmin hatası azaldığında yön değiştirmemek canlıyı yeni test ortamında düşük verimli ama öngörülebilir (hata azalan) bir noktaya kilitliyor veya `m`’ye yapılan ekleme kontrolsüz ağırlık/davranış kaymasını tetikliyor olabilir. ($K$’da ortalama farkın %90 GA’sı sıfırı kapsadığından, $K$ farkının dağılım kuyruklarına bağlı kırılgan bir etki olması da olasıdır.)
+* **Ç4 ($P_{\text{ağırlık}} < 0$; ağırlık değişiminin zararlılığı):** **Test süresi – evrimsel ömür uyumsuzluğu (birikimli ağırlık taşması).** Evrim koşusunda kararlı nüfusta ölüm hızı doğum hızına eşittir (~1,94 / 1000 adım); bu da evrimdeki ortalama ömrün yaklaşık **515 adım** olduğu anlamına gelir. Oysa standart testte üreme kapalıdır ve canlıların %85–93’ü **3000 adım** (evrimsel ortalama ömrün ~6 katı) yaşar. Ağırlık değişimi sınırlanmadan birikiyorsa, ilk ~500 adımda zararsız (hatta hafif yararlı) olan değişim, seçilimin göremediği 500–3000 adım aralığında büyüyerek ağı bozuyor olabilir.
+* **Ç5 ($|a| < |n|$; `a` üzerinde negatif seçilim):**
+  1. *Mekanistik alternatif:* Seçilim “her türlü plastisiteyi” değil, yalnızca aşırı büyük $|a|$ değerlerinin yol açtığı dinamik/numerik ağırlık patlamalarını (üst kuyruğu) buduyor olabilir; ayrıca ağ `m` çıkışını sıfıra yaklaştırarak da ağırlık değişimini bastırabileceği için `a` üzerindeki seçilim zayıf kalır ve $|a|$ zamanla yükselmeyi sürdürür.
+  2. *İstatistiksel alternatif:* 1 000 000 adımda X1 ve X2’nin X3’ten farkı Mann–Whitney testinde anlamlı değildir ($p = 0,1669$ ve $0,2458$), koşul içi testler ise düzeltilmemiş $p \approx 0,025$ ve %90 GA düzeyindedir (ancak 10/10 negatif çıkan uzun X1 koşusu bu salt rastlantı açıklamasını büyük ölçüde zayıflatır).
+* **Ç6 ($P_{\text{iç}}$ bulguları):**
+  * *X1’de $P_{\text{iç}} \approx 0$ için:* Yukarıda belirtilen **karıştırma (confounding)** — iç birimleri sıfırlamak zararlı ağırlık değişimini de durdurduğu için, iç birimlerin pozitif katkısı ile ağırlık değişiminin negatif katkısı birbirini örtüyor olabilir.
+  * *X2’de $P_{\text{iç}} < 0$ için:* İç birimler sıfırlandığında X2’deki tahmin hatası → yön değiştirme doğrudan bağlantısı devrede kalmaya devam ediyorsa, $K_{\text{iç durum sıfır}}$ tabanı X1 ve X2 için aynı değildir; X2’de bu sinyalin iç birimlerle etkileşimi gürültülü/zararlı bir dinamik üretiyor ya da iç birimler olmadan çalışan salt tahmin-yön kuralı daha istikrarlı kalıyor olabilir.
+
+---
+
+### (c) Her çıkarımın kanıtı güçlü mü, orta mı, zayıf mı?
+
+Değerlendirme; ölçünün **planlı / keşif / sonradan** statüsü, etki büyüklüğü, %90 GA’ların sıfırdan uzaklığı (not: %90 GA, %95 GA’dan dardır), çoklu karşılaştırma düzeltmesinin yokluğu ve teknik karıştırıcılar dikkate alınarak yapılmıştır:
+
+* **Ç1 (Kimyasalda kilitlenme):** **Güçlü** (bu başlangıç koşulu ve ortam için). 30/30 × 3 tam tutarlılık, çok dar çeyrekler arası aralık ve X1’de +9M adımlık uzun koşuda dahi (10/10) ışık payının 0,000’da kalması. *(Bunun “diğer nişlerin imkânsızlığı” anlamına gelmediği şerhiyle.)*
+* **Ç2 (X1/X2 vs X3 farkı):**
+  * *Davranış, nüfus ve test kazancındaki ham farkın varlığı:* **Güçlü** ($K$ planlı ölçü, $p < 0,0001$, büyük etki; uyku, katman, nüfus ve doğumda çok büyük ve tutarlı farklar, $p < 0,0001$).
+  * *Bu farkın yön bulma/denetleyici üstünlüğünden kaynaklandığı yorumu:* **Zayıf** (konum, uyku ve beslenme payı testte ayrıştırılmamış).
+* **Ç3 (X2 vs X1 farkı):** **Zayıf–Orta** (ölçüye göre değişir).
+  * Planlı ölçü $K$’da X2’nin geride kalması **zayıf** (ortalama farkı 0,0017; %90 GA sıfırı kapsıyor: −0,0049 … 0,0079; MW $p = 0,0232$ düzeltilmemiş).
+  * Test hayatta kalma ($p = 0,0085$, sonradan), $P_{\text{iç}}$ ($p = 0,0112$, planlı ama teknik olarak karışık) ve evrimde birey başına enerji ($p = 0,0022$, sonradan) yönünden iki koşulun *farklı davrandığına* dair kanıt **orta**; ancak bunun X2’nin *evrimsel açıdan daha kötü* olduğuna dair kanıtı **zayıf**.
+* **Ç4 ($P_{\text{ağırlık}} < 0$; standart testte plastisitenin zararlılığı):** **Güçlü** (standart test koşulları içinde). Planlı (keşif) ölçü; etki büyük (~−%13), hem X1 ($p = 0,0002$) hem X2’de ($p = 0,0026$) tutarlı, X3 kontrolünde yok ($p = 0,2988$) ve X1/X2 vs X3 farkı anlamlı ($p = 0,0005$ ve $0,0024$). *(Evrim ortamındaki ilk ~500 adım için genellemesi ise **zayıf**.)*
+* **Ç5 ($|a| < |n|$; `a` üzerinde negatif seçilim):** **Orta** (X1 için uzun koşuyla birlikte **orta–güçlü**; X2 için **orta–zayıf**). Planlı (keşif) ölçü; X1 ve X2’de zaman serisi tutarlı (Tablo 4) ve sıfırdan fark $p \approx 0,023–0,026$ (düzeltilmemiş, %90 GA), X1 uzun koşuda 10/10 negatif (−2,28). Ancak 1M adımda X1/X2 ile X3 arasındaki doğrudan fark Mann–Whitney’de anlamlı değil ($p = 0,1669$ ve $0,2458$).
+* **Ç6 ($P_{\text{iç}}$ ile iç birimlerin katkısı):** **Zayıf** (mekanistik çıkarım açısından). X2’de $P_{\text{iç}} < 0$ bulgusu planlı olmakla birlikte düzeltilmemiş $p = 0,0293$ ve %90 GA ucu ucuna sıfırın altında (−0,072 … −0,001); daha önemlisi ağırlık değişimi ile gizli katman çıktısının birbirine karışması nedeniyle ölçünün kendisi iç durumun/belleğin gerçek katkısını ayrıştıramamaktadır.
+
+---
+
+### (d) Alternatifleri hangi ek ölçüm ayırır?
+
+* **Ç1 için (uyum vadisi vs niş elverişsizliği):**
+  * Canlıları farklı başlangıç nişlerinde (yüksek ışık payıyla üst katmanlarda; yüksek organik madde veya avlanma payıyla) başlatıp tükenmeden kararlı nüfus sürdürüp sürdüremediklerini ölçmek.
+  * Kazanç üssünü 1,2’den 1,0’a indirerek (uzmanlaşma konveksliğini kaldırarak) ve/veya ışık hareket cezasını kaldırarak diğer yolların evrimleşip evrimleşmediğini sınamak.
+* **Ç2 için (konum/uyku/pay karıştırıcıları vs denetleyici adaptasyonu; X3 nüfus mekanizması):**
+  * Standart testi **ortak ve sabit başlangıç konumlarında** (veya tüm koşulları aynı konum dağılımına yerleştirerek), uyku çıkışını devre dışı bırakarak ve beslenme paylarını tüm koşullarda %100 kimyasala eşitleyerek yinelemek. Böylece kalan $K$ farkı salt yön bulma/denetleyici katkısını verir.
+  * X3’ün iki müdahalesini ayırmak: (i) yalnızca rastgele ebeveynden kopyalama (10 adımlık karıştırma yok), (ii) yalnızca 10 adımlık karıştırma; ayrıca 0. adımdaki rastgele genomların uyku oranını ölçmek.
+* **Ç3 için (test–evrim uyumsuzluğu ve X2 bileşen çatışması):**
+  * **X2 ayrıştırma (ablation) koşulları:** X2a (tahmin hatası farkı yalnızca yön değiştirmeden çıkarılır, `m`’ye eklenmez) ve X2b (yalnızca `m`’ye eklenir, yön değiştirmeye dokunulmaz).
+  * **Çapraz test ve doğrudan rekabet:** X2 genotiplerini testte X1 kuralıyla (geri besleme kapalı), X1 genotiplerini X2 kuralıyla sınamak; ayrıca X1 ve X2 son nüfuslarını aynı ortamda üreme açıkken birlikte yarıştırıp hangisinin diğerini elediğini (gerçek evrimsel uyumu) ölçmek.
+  * Tahmin biriminin testteki hata seyrini ve X2’nin evrim/test sırasındaki hareket hızı ile yön değiştirme sıklığını kaydetmek.
+* **Ç4 için (515 adımlık evrimsel ömür vs 3000 adımlık testte ağırlık taşması):**
+  * Standart testte $K$, hayatta kalma ve $P_{\text{ağırlık}}$ değerlerini **zaman dilimlerine bölerek** (ör. 0–300, 300–600, 600–1500, 1500–3000 adım) raporlamak ve ağırlıkların norm/büyüklük seyrini ($||W(t) - W(0)||$) zamanla izlemek. Eğer 0–500 adımda $P_{\text{ağırlık}} \ge 0$ olup zarar yalnızca geç adımlarda doğuyorsa birikimli taşma alternatifi doğrulanır.
+  * Kısa bir süre için evrim ortamının kendisinde (üreme açık, mevcut ağırlıklarla) ağırlık değişimini dondurup birey başına doğum ve ölüm hızına etkisini ölçmek.
+* **Ç5 için (kuyruk budaması / `m` ile telafi vs genel plastisite bastırması):**
+  * Evrim boyunca yalnızca $|a|$ ortalamasını değil, **$a$’nın dağılımını** (medyan, çeyrekler, üst kuyruk), **`m` çıkışının mutlak değerini ($|m|$)** ve fiili adım başına ağırlık değişimini ($|a \cdot m \cdot \text{iç} \cdot \text{girdi}|$) kaydetmek.
+  * Son nüfus genomlarında `a`’yı sabit bir dizi değere ($0;\; 0,01;\; 0,05;\; 0,2;\; 1,0$) kilitleyip $K$ ve doğum hızının $|a|$ ile monoton mu azaldığını yoksa küçük pozitif bir tepe mi yaptığını ölçmek.
+  * Uzun koşuyu (aynı kesintisiz kurulum ve günün katı kayıt aralıklarıyla) X2 ve X3 için de yapmak.
+* **Ç6 için ($P_{\text{iç}}$’teki ağırlık değişimi ve anlık tepki karıştırması):**
+  * **2×2 faktöriyel test** kurmak ve ayrıca mevcut veriden koşu bazında eşleştirilmiş $(K_{\text{ağırlık donuk}} - K_{\text{iç durum sıfır}}) / K_{\text{ağırlık donuk}}$ değerini hesaplamak.
+  * İç birimlerin tamamını sıfırlamak yerine, **ağırlık değişimi donukken yalnızca yinelemeli bağlantıları ($h_{t-1} \to h_t$) kesmek** (ileri beslemeli girdi → iç → çıkış yolunu açık bırakmak). Bu, gerçek bellek katkısını hem ağırlık değişiminden hem de gizli katmanın anlık tepkisinden kesin olarak ayırır.
+  * X2’de iç birimler sıfırlandığında tahmin hatası → yön değiştirme bağlantısının açık ve kapalı olduğu iki alt testi karşılaştırmak.
