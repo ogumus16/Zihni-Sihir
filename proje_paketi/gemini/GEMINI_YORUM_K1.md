@@ -16,7 +16,7 @@ Aşağıda bilgisayarda yürütülmüş bir yapay yaşam deneyinin düzeni ve sa
 - **Etkisiz sayı n:** genomda hiçbir şeyi etkilemeyen bir sayı; a gibi 0'dan başlar ve aynı büyüklükte rastgele değişir.
 - **Tahmin birimi:** her canlı bir sonraki kazancını tahmin eden basit bir birim taşır ve bunun için küçük bir enerji öder (üç koşulda da).
 
-**Üç koşul** (her birinde 30 bağımsız koşu, 1 000 000 adım):
+**Üç koşul** (her birinde 30 bağımsız koşu, 1 000 000 adım). Üç koşulun ortamı ve başlangıç biçimi aynıdır.
 - **X1:** tahmin biriminin çıktısı hiçbir yere bağlı değildir.
 - **X2:** tahmin hatası azalıyorsa (yavaş ortalama hata − hızlı ortalama hata > 0) bu fark m'ye eklenir ve yön değiştirme isteğinden çıkarılır.
 - **X3:** X1 ile aynı; ayrıca yavru genomunu yaşayan rastgele bir canlıdan alır ve her 10 adımda bir yaşayan canlıların genomları (o anki ağırlıklarıyla) aralarında rastgele karıştırılır.
@@ -25,7 +25,7 @@ Aşağıda bilgisayarda yürütülmüş bir yapay yaşam deneyinin düzeni ve sa
 
 # 2. Sonuçlar
 
-Tükenen koşu: X1 0/30, X2 0/30, X3 0/30 (planlı). Kapasite sınırına ulaşan koşu: 0/30, 0/30, 0/30. Payı 0,5'i geçerek ışıkla beslenmeye geçen koşu: 0/30, 0/30, 0/30.
+Tükenen koşu: X1 0/30, X2 0/30, X3 0/30 (planlı). Kapasite sınırına ulaşan koşu: 0/30, 0/30, 0/30. Son kayıtta nüfus ortalaması payı 0,5'i aşan yol (X1, X2, X3): kimyasal madde 30/30, 30/30, 30/30; ışık, organik madde ve avlanma her koşulda 0/30.
 
 "Planlı" ölçüler veriden önce yazıldı, "planlı (keşif)" olanlar önceden yazıldı ama sınama sayılmadı, "sonradan" olanlar veriden sonra eklendi. Bütün p değerleri iki yönlüdür ve çoklu karşılaştırma için düzeltilmemiştir. GA'lar koşuların yeniden örneklenmesiyle (10 000 bootstrap) bulundu; n her koşulda 30.
 
@@ -75,6 +75,9 @@ Tükenen koşu: X1 0/30, X2 0/30, X3 0/30 (planlı). Kapasite sınırına ulaşa
 | Birey başına doğum / 1000 adım, son 100 000 adım | sonradan | X1 | 1,93 | 1,88 … 2,00 | 1,79 … 2,25 |
 |  |  | X2 | 1,95 | 1,87 … 2,01 | 1,73 … 2,14 |
 |  |  | X3 | 1,17 | 1,09 … 1,27 | 0,89 … 1,39 |
+| Birey başına avlanmayla öldürme / 1000 adım, son 100 000 adım | sonradan | X1 | 0 | 0 … 0 | 0 … 0,00001 |
+|  |  | X2 | 0 | 0 … 0 | 0 … 0,00014 |
+|  |  | X3 | 0,00005 | 0,00001 … 0,00028 | 0 … 0,00261 |
 | Kuşak sayısı (toplam doğum / ortalama nüfus) | sonradan | X1 | 1880 | 1835 … 1903 | 1756 … 2033 |
 |  |  | X2 | 1860 | 1829 … 1890 | 1729 … 1982 |
 |  |  | X3 | 1097 | 1024 … 1185 | 952 … 1280 |
@@ -135,24 +138,41 @@ Tükenen koşu: X1 0/30, X2 0/30, X3 0/30 (planlı). Kapasite sınırına ulaşa
 | 500 000 | 0,598 / 0,779 | 0,507 / 0,700 | 0,960 / 0,877 |
 | 1 000 000 | 0,805 / 1,170 | 0,654 / 1,033 | 1,192 / 1,239 |
 
-**Koşular arasında K ile uyuyan oranının sıra ilişkisi (Spearman; sonradan):** X1: ρ = −0,17, p = 0,3795; X2: ρ = 0,14, p = 0,4492; X3: ρ = −0,46, p = 0,0099.
+**Tablo 5. Koşular arasında K ile öbür ölçülerin sıra ilişkisi (Spearman ρ; ayraçta p; sonradan)**
+
+| Ölçü | X1 | X2 | X3 |
+|---|---|---|---|
+| Hayatta kalan oranı | 0,19 (0,3172) | 0,27 (0,1451) | 0,15 (0,4345) |
+| \|a\| − \|n\| | −0,41 (0,0253) | −0,05 (0,7730) | −0,12 (0,5172) |
+| Uyuyan oranı | −0,17 (0,3795) | 0,14 (0,4492) | −0,46 (0,0099) |
+| Işığa ayrılan pay | 0,10 (0,6093) | 0,11 (0,5752) | −0,30 (0,1110) |
+| Kimyasala ayrılan pay | −0,21 (0,2669) | −0,29 (0,1220) | 0,37 (0,0415) |
+| Organik maddeye ayrılan pay | 0,13 (0,4916) | 0,34 (0,0651) | −0,08 (0,6697) |
+| Avlanmaya ayrılan pay | 0,24 (0,1929) | 0,09 (0,6476) | 0,06 (0,7357) |
+| En alttaki iki katman | −0,32 (0,0823) | −0,05 (0,7928) | 0,35 (0,0570) |
+| Nüfus | −0,08 (0,6765) | 0,14 (0,4451) | −0,51 (0,0037) |
+| Birey başına enerji | 0,12 (0,5233) | 0,08 (0,6817) | −0,43 (0,0172) |
+| Birey başına doğum | −0,41 (0,0234) | −0,32 (0,0892) | 0,57 (0,0010) |
+| Birey başına öldürme | −0,10 (0,5867) | 0,22 (0,2414) | 0,25 (0,1804) |
+| Kuşak sayısı | −0,31 (0,0966) | −0,33 (0,0729) | 0,54 (0,0023) |
+
+P_iç ve P_ağırlık tabloda yok, çünkü paydalarında K var ve ilişki kısmen aritmetik olurdu. Hayatta kalan oranı K ile aynı testten gelir; öbür ölçüler evrim koşusunun kendisinden. p değerleri düzeltilmemiştir (39 sınama).
 
 **Uzun koşu (sonradan, keşif).** X1'in ilk 10 koşusunun son nüfusları (genom ve konum) yeni kurulan bir ortamda 9 000 000 adım daha sürdürüldü (koşu başına ~16 800 kuşak).
-- Işıkla beslenmeye geçen koşu: 0/10. Işık payının koşu sonu değeri 10 koşuda da 0,000; koşu boyunca en yüksek değeri 0,000–0,001.
-- |a| − |n|: medyan −2,28; en küçük −5,06, en büyük −0,44 (10 koşunun hepsinde eksi).
+- Işık payının koşu sonu değeri 10 koşuda da 0,000; koşu boyunca en yüksek değeri 0,000–0,001. Öbür payların özeti burada verilmiyor.
+- |a| − |n|: medyan −2,28; en küçük −5,06, en büyük −0,44.
 - Uyuyan oranı: medyan 0,000–0,001; en yüksek 0,023. Son nüfus: medyan 1081 (1065–1123).
 
 # 3. Bilinen teknik sınırlar
 
 - Standart test üremesizdir ve yeni doğmuş durumla başlar; yaşam içinde birikmiş ağırlık değişimi teste taşınmaz.
-- P_iç yalnızca yinelemeli iç birimleri ölçer; ağırlıklarda, enerji düzeyinde ya da uyku durumunda taşınan bilgiyi ölçmez.
+- P_iç için yapılan yinelemede iç birimlerin çıkışlara katkısı tümüyle kalkar; ağırlık değişimi iç birim etkinliğiyle çarpıldığından bu yinelemede ağırlıklar da değişmez. Enerji düzeyi ve uyku durumu sıfırlanmaz.
 - Ekran kartında aynı tohum bayt düzeyinde tekrarlanmaz; tekrarlanabilirlik dağılım düzeyindedir.
 - Uzun koşuda ortam yeniden kuruldu (kesintisiz devam değil) ve kayıt aralığı gün uzunluğunun katı değil; nüfus kayıtları günün farklı saatlerine düşüyor.
-- Tek ortam ve tek başlangıç biçimi denendi.
 
 # 4. Sorular
 
-Yalnızca yukarıdaki metne dayanarak yanıtla; webde ya da başka bir kaynakta bu deneyi arama.
+Yalnızca yukarıdaki metne dayanarak yanıtla; web araması yapma.
 (a) Bu sonuçlardan ne çıkar, ne çıkmaz?
 (b) Her çıkarım için en güçlü alternatif açıklama nedir?
 (c) Her çıkarımın kanıtı güçlü mü, orta mı, zayıf mı?
