@@ -1,6 +1,6 @@
-# Güncel durum (23 Aralık 2026, 13:02'den; saat araçtan)
+# Güncel durum (23 Aralık 2026, 13:29'dan; saat araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-023. Bekleyen not 3 (N-082…N-084): denetmen oturumu önerilir.
+En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-023. Bekleyen not 4 (N-082…N-085): denetmen oturumu önerilir.
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX hatırlatması.
 
 ## Neredeyiz
@@ -14,8 +14,8 @@ Kod yalnızca depoda ve yedekte (§24.102 Ek), sürümleri KOD_LISTESI.md'de; Dr
 T4; (1) eşleşme → aynı kart, J0, paralellik, deterministik; (2) ayrı koşular → "çalıştırma ortamı farkı".
 
 ## Sıradaki adım
-1. ▶ T4 döngü hız ölçümü (§24.113; o6_colab_hiz_dongu.ipynb). ⚑ Bölüm 2'nin (§24.111) kararları: ES'te TOPLU 32 (öneri), birim sınırı (öneri 400; ölçümden sonra).
-2. Denetmen: N-082…N-084 ve P1 paketinin "sezdiriyor mu?" okuması (§24.112 B).
+1. ⚑ Üç karar: motor sürüm 12 (§24.113 Ek; yalnızca hesap yolu, bayt aynı), ES'te TOPLU 32, birim sınırı (öneri 260; sürüm 12'de 200; §24.111 Ek).
+2. Denetmen: N-082…N-085 ve P1 paketinin "sezdiriyor mu?" okuması (§24.112 B).
 3. P1 → üç Geçici Sohbet (web sınaması bitti, §24.110 Ek; normal sohbet depoyu okuyor); P2 ölçüt kaydından sonra.
 4. T1, T3 ve T2 × 'kopya' okunmaz (T1c, T3o, acma_T2) bölüm 2 kararları verilip kullanıcı ayrıca onaylayana kadar.
 5. Tanıların açılması; Gemini 8 (§24.64 E1 m. 3).
