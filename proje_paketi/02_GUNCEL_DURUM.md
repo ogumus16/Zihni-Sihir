@@ -1,6 +1,6 @@
-# Güncel durum (23 Aralık 2026, 10:32'ten; saat araçtan)
+# Güncel durum (23 Aralık 2026, 11:25'ten; saat araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-022. Bekleyen not 5 (N-077…N-081): denetmen oturumu önerilir.
+En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-023. Bekleyen not 1 (N-082).
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX hatırlatması.
 
 ## Neredeyiz
@@ -14,16 +14,16 @@ Kod yalnızca depoda ve yedekte (§24.102 Ek), sürümleri KOD_LISTESI.md'de; Dr
 T4; (1) eşleşme → aynı kart, J0, paralellik, deterministik; (2) ayrı koşular → "çalıştırma ortamı farkı".
 
 ## Sıradaki adım
-1. Denetmen oturumu (N-077…N-081; §24.105'in planı).
-2. T1, T3 ve T2 × 'kopya' okunmaz (T1c, T3o, acma_T2) zincir kaydı yazılana kadar (§24.104 Ek).
-3. Zincir kaydından önce: istilanın yavaşlaması ve toplu çalıştırma hızı (§24.107).
-4. Zincir kaydı (halka kodu, aşama C s7, K1'e eklenti kaydı (§24.100 F 4), K2 (toplu çalıştırma hızı ölçülerek, §24.107), J5, süre, λ dizgeden); §24.71 K3; sürüklenme sınaması, T-ön; A1B1 hız. Senaryo A: kapısı X' t1_okuma.json.
-5. Tanıların açılması (T1c, T3o, T2 × 'kopya'; kullanıcı onayıyla); Gemini 8 (§24.64 E1 m. 3).
+1. ▶ T4 hız ölçümü (§24.109; o6_colab_hiz_zincir.ipynb) ve web sınaması W2 → W1 → W0 (§24.110); ikisi de kullanıcıda.
+2. Zincir kaydı bölüm 2 (içerik §24.104 Ek 2; ES'te TOPLU ve süre bütçesi).
+3. Web sınaması bitince P1 Gemini paketi (D-023 m. 6); P2 ölçüt kaydından sonra.
+4. T1, T3 ve T2 × 'kopya' okunmaz (T1c, T3o, acma_T2) bölüm 2 yazılıp kullanıcı onaylayana kadar.
+5. Tanıların açılması; Gemini 8 (§24.64 E1 m. 3).
 6. Ölçüt tartışması (AS-25 + AS-32, AS-45, K4, R22-2, R24-2); Gemini 9 (+ §24.78 D, §24.82, §24.89, §24.91; önce yansılar; Geçici Sohbet).
-7. KAR-07 (c) damgası; birebirlik ön kapısı; tablo_A0B0.py depoya; AS-43.
+7. Zincirin ölçütten sonraki maddeleri (sürüm 7, halka kodu, §24.71 K3; sürüklenme sınaması, T-ön; A1B1 hız; Senaryo A'nın kapısı X' t1_okuma.json). KAR-07 (c) damgası; birebirlik ön kapısı; tablo_A0B0.py depoya; AS-43.
 
 ## Usul planı (§24.101)
-Faz 1 Faz 0'dan sonra. Duman sınaması yeni Opus'la (E). Denetmene: biten deneylerin bağımsız Gemini yorumu ve web (depo) körlük sınaması planı (§24.105).
+Faz 1 Faz 0'dan sonra. Duman sınaması yeni Opus'la (E). Plan D-023'te. Talimat s13'e Usul cümlesi (D-023 m. 8).
 
 ## Gündem (ana deneylerden sonra)
 "Sıfırdan yapay zekâya" ikinci doğrulama zinciri (D-017 Ek m. 2, Ek 2 m. 3).
