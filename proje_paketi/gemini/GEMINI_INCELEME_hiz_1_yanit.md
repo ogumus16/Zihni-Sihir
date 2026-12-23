@@ -141,3 +141,28 @@ Kod incelemesinde öne çıkan somut sorunlar:
 
 
 İsterseniz bir sonraki adımda `hiz_dongu.py` içindeki `say`/`binom` yamasının gerçekten `make_engine` içine girip girmediğini doğrulayacak minimal bir birim/hash kontrolü taslağı çıkarabilirim.
+---
+
+# İkinci yanıt (kullanıcı kendi önerilerini yeniden değerlendirmesini istedi; 14:03'te getirdi)
+
+Önceki önerilerimi, kodun gerçek kısıtları ve ölçüm tablosu ışığında yeniden değerlendirdiğimde ilk yanıtımdaki bazı maddelerin ya abartılı ya da eksik olduğunu görüyorum. Aşağıda öz-eleştiri ve revize edilmiş yargılarım yer alıyor (yine çalıştırma/profil alınmadı; tamamen statik değerlendirme).
+
+1. Yanlış ya da Zayıf Kalan Önerilerim
+
+* 1. sıradaki "evrim araması akışı / aday eleme" önerisi (fazla iyimser ve riskli): `o6_degerC.py`'de `es_kos` ve `asama_el` bir deney protokolünün parçası; aday atlamak veya `tam_kazanc` sayısını azaltmak hız kazandırabilir ama "bayt eşitliği korunur" iddiası pratikte yanıltıcıdır çünkü deney çıktısı (hangi adayın seçildiği, `en_iyi_genom`, `df_*.json`) değişir. Bunu "hız optimizasyonu" diye sunmak yerine "deney bütçesi değişikliği" olarak ayırmak gerekir.
+* 2. sıradaki "kopya/aktarım azaltma" (etkisi abartılmış olabilir): `kazanclar` içindeki `np.asarray` veya `catal` içindeki kopyalar, 1000 adımlık `jit` çekirdeklerinin yanında muhtemelen çok küçük bir pay tutuyor. Bunu "düşük–orta" yerine çok düşük / belirsiz olarak işaretlemek daha dürüst.
+* 3. sıradaki "derleme önbelleği" (sınırlı fayda): `o6_degerC.py` (`_FN`) ve `o6_istila.py` (`_F`) zaten süreç içi önbellek kullanıyor. Asıl kazanç oturum kopmalarında `parcalar.json` ile yeniden başlamakta; `JAX_COMPILATION_CACHE_DIR` tek başına bayrak/sürüm sabitken ikincil kalır.
+* 4. sıradaki "toplu boyut (`TOPLU`)" (bayt eşitliği notu eksikti): `TOPLU` değiştiğinde `kazanclar` içinde `parca[-1]` ile dolgu yapılması ve `vmap` ekseninin `(toplu, N_KLON, ...)` olması, aynı adayın farklı bir `vmap` diliminde derlenmesine yol açabilir. "Koşullu korunur" demek yerine deneysel olarak bozulabilir demek daha doğru.
+* 5. sıradaki "kart seçimi" (kısıtla çelişiyor): Problem tanımında T4/L4/A100 adım hızının neredeyse aynı olduğu ve `o6_istila.py`'de `KART = 'Tesla T4'` kontrolünün bulunduğu belirtilmiş. Bu durumda kart değiştirmek "tasarruf"tan çok uyumluluk/bütünlük riski (ve Colab birim/kota kuralı) doğurur.
+
+2. Revize Edilmiş Öncelik Sırası (Yalnızca Hız & Maliyet Perspektifi)
+
+1. Önce ölçüm (sıfır risk): `hiz_dongu.py` ile gerçekten `acik_islevler` yolunun tetiklendiğini doğruladıktan sonra (bkz. 5. maddedeki önceki bulgu), tek bir `chunk` çağrısında host–device beklemesi ile GPU çekirdek süresini ayırmak.
+2. Oturum/parça yönetimi (`parcalar.json` ve kayıt noktaları): Kopmalarda işi sıfırdan değil, mevcut kayıt noktasından sürdürmek (maliyet/kota koruması, kod içi hesap hızını değiştirmez).
+3. `TOPLU` taraması (yalnızca `o6_degerC.py` için, hash kapılı): Üremesiz taramada `32` ve üzerinin VRAM sınırına kadar test edilmesi; bayt özeti birebir tutarsa kabul edilmesi.
+4. Deterministik `vmap` alternatifi (araştırma/deneme): `o6_istila.py`'deki `2,69 s` darboğazı için `vmap` + `scan` yerleşimini değiştirmeden kalıcı çözüm beklemezdim; ancak "aynı bayt" garantisi teorik olarak yoktur.
+
+3. Önceki "5. Madde"deki En Kritik Düzeltme
+`hiz_dongu.py` yorumunda `acik_islevler`'in `o6_jax_e.py`'deki `say` ve `binom`'u bellekte değiştirdiği yazıyor. `o6_degerC.py` / `o6_istila.py` tarafında `cached_engine` çağrılmadan önce yamanın uygulanıp uygulanmadığı ve `say_duzelt` dalının birebir korunduğu netleşmeden, tablodaki `0,25 s / 0,20 s` kazanımını kesin "açık döngü kazancı" saymamak gerekir.
+
+İsterseniz bu revizeye göre yalnızca ölçüm/doğrulama adımlarını (kod değiştirmeden) kısa bir kontrol listesi halinde çıkarabilirim.
