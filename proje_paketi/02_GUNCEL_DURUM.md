@@ -1,12 +1,12 @@
-# Güncel durum (23 Aralık 2026, 16:16'dan; saat araçtan)
+# Güncel durum (23 Aralık 2026, 21:19'dan; saat araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Son denetim: D-024. Bekleyen not 2 (N-088, N-089).
+En çok 3 KB; tarihçe yazılmaz. Son denetim: D-024. Bekleyen not 4 (N-088…N-091): denetmen oturumu önerilir.
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX hatırlatması.
 
 ## Neredeyiz
 1b-bellek, aşama C'den sonra. Kilitli: A1 (b) κ_h = 100 birincil; c = 8,59; zincir A0B0 → A0B0' → A0B1 → A1B1 (+ A1aB1, taban); sürüm 11 birincilde 'paylas'.
 A0B0 sağlamlık, L3 GEÇMEDİ; r–K (§24.45). T2 kilitli öngörüyle uyumlu (§24.54). Okuma kuralları veriden önce: T1 §24.83, T3 §24.85 A, A1 §24.78 A2, T2 × 'kopya' §24.71 K1. Çöken süreç: §24.102 A.
-J tamam (§24.97): J0 `jax_0.11.1` (`2ec6eba3139a249d`), J4 GEÇTİ. Eski A1 (cuda13) betimsel. Tek CUDA eklentisi; taban A1c12, T1 ölçüldü ve referansla birebir, **okunmadı** (§24.103). T3 (§24.106) ölçüldü, **okunmadı**. ⛔ T2 × 'kopya' (§24.108) **geçersiz, açılmaz**: T4'te deterministik + toplu + üremeli yol yanlış (§24.116).
+J tamam (§24.97): J0 `jax_0.11.1` (`2ec6eba3139a249d`), J4 GEÇTİ. Eski A1 (cuda13) betimsel. Tek CUDA eklentisi; taban A1c12, T1 ölçüldü ve referansla birebir, **okunmadı** (§24.103). T3 (§24.106) ölçüldü, **okunmadı**. ⛔ T2 × 'kopya' (§24.108) **geçersiz, açılmaz**: deterministik + toplu + üremeli yol yanlış (§24.116 E3).
 σ_ek / k_ek: (b) yolu, 1b zincirinden sonra.
 Kod yalnızca depoda ve yedekte (§24.102 Ek), sürümleri KOD_LISTESI.md'de.
 
@@ -14,8 +14,8 @@ Kod yalnızca depoda ve yedekte (§24.102 Ek), sürümleri KOD_LISTESI.md'de.
 T4; (1) eşleşme → aynı kart, J0, paralellik, deterministik; (2) ayrı koşular → "çalıştırma ortamı farkı".
 
 ## Sıradaki adım
-1. ⚑ §24.116 D: sürüm 12 = d + t mi; T2 × 'kopya' yeniden ölçülsün mü. Sonra sürüm 12 (kapsam §24.113 C, D-024 m. 5, "toplu = tek" sınaması; `kod/tani` sürüm 11 kalır). TOPLU 32 kesin, bölüm 2 (§24.111) tamam; birim sınırı 200. §24.116 ve N-089 kataloglara ve KOD_LISTESI'ne sürüm 12 ile işlenecek.
-2. ▶ P1 (düzeltildi, §24.112 Ek) → üç Geçici Sohbet; iki oturum kodlar. P2 ölçüt kaydından sonra.
+1. **Motor sürüm 12** (d + t, `4181744559f3414d`) T4 bekliyor (§24.117). ⚑ T4'ten önce: `dead_pred` genişlemesi; yuvarlama okuması (a)/(b). Sonra ▶ o6_colab_surum12.ipynb (Drive kod/s12; `kod/tani` sürüm 11 kalır). Sonra o6_istila.py sürüm 5 ve T2 × 'kopya' (kestirim > 20 birimse önce sor). TOPLU 32, birim sınırı 200.
+2. P1 (§24.112 Ek): Gemini yanıtlarını kullanıcı getirecek; iki oturum kodlar. P2 ölçüt kaydından sonra.
 3. P1 kodlanınca P_iç'in donuk ağırlıkla hesabı, bir kez (D-024 Ek m. 6); aşama D'den önce M_zaman kararı.
 4. T1 ve T3 kullanıcı ayrıca onaylayana kadar okunmaz (T1c, T3o).
 5. Tanıların açılması; Gemini 8 (§24.64 E1 m. 3).
