@@ -1,0 +1,51 @@
+Yalnızca paylaştığınız metne dayanarak, sorduğunuz altı başlık için doğrudan metinden çıkan bulgular, sınırlar ve alternatif açıklamalar şunlardır:
+
+---
+
+### 1. X1, X2 ve X3'ün kazançlarının (`K`) karşılaştırılması
+* **X3, X1 ve X2'den belirgin biçimde düşüktür:** Standart testte `K` medyanı X3'te `0,0660`, X1'de `0,1083` ve X2'de `0,1015`'tir (*p* < 0,0001). Etki büyüklüğü yüksek olmakla birlikte, standart testte X3 karıştırmasının kapatılması ve canlıların yeni doğmuş/birikmiş ağırlıksız başlatılması nedeniyle, X3'ün kendi ekolojisinde işleyen bir stratejinin testte cezalandırılıyor olma ihtimali (test-ortam kayması) dışlanamaz.
+* **X1 ile X2 arasında net bir fark yoktur:** X2'nin (tahmin birimi geri beslemesi) X1'e göre `K`'de anlamlı bir üstünlüğü görülmez (medyan `0,1015` vs. `0,1083`). Ortalama fark `0,0017`'dir ve **%90 GA sıfırı kapsar** (`−0,0049 … 0,0079`). Düzeltmesiz *p* = `0,0232` olsa da farklar küçük ve tutarsız olduğundan X2'nin `K`'yi artırdığı da, "öğrenmeyi bozduğu" da kesin olarak söylenemez. (Buna karşın hayatta kalma oranı X1'de daha yüksektir: `0,933` vs. `0,847`, *p* = `0,0085`.)
+* **X3 içi ilişki:** X3 içinde `K`; doğum hızı (ρ = `0,57`, *p* = `0,0010`) ve kuşak sayısı (ρ = `0,54`, *p* = `0,0023`) ile pozitif, nüfus (ρ = `−0,51`, *p* = `0,0037`) ve uyku oranı (ρ = `−0,46`, *p* = `0,0099`) ile negatif ilişkilidir. Ancak bunlar Tablo 5'teki 39 düzeltmesiz sınama içindedir ve X1/X2'de görülmez.
+* **Ortak ölçüm koşulu:** Tüm bu `K` değerleri standart testte üremesiz, yeni doğmuş ve birikmiş ağırlıksız koşulda ölçülmüştür.
+
+---
+
+### 2. İç durumun sıfırlanmasının etkisi (`P_iç`)
+* **X1 ve X3'te anlamlı etki yok, X2'de zayıf olumsuz işaret:** Planlı `P_iç` değerleri X1 (`0,006`, *p* = `0,1048`) ve X3'te (`0,013`, *p* = `0,2988`) sıfırdan anlamlı biçimde ayrışmamaktadır. X2'de `−0,015` ile (*p* = `0,0293`, düzeltmesiz) hafif olumsuz bir işaret vardır.
+* **Bellek ve plastisite birbirinden ayrılamıyor:** Testte iç birimler sıfırlandığında **ağırlık değişimi de durmaktadır**. Bu nedenle `P_iç`, saf olarak iç durumun (belleğin) etkisini değil, **"iç durum + plastisite durması"**nın bileşik etkisini ölçer. Dolayısıyla bu verilerden tekrarlı iç birimlerin (belleğin) tamamen işlevsiz olduğu **çıkmaz**.
+* **Ölçüm hassasiyeti:** `K`'nin paydada yer alması oran duyarlılığı yaratır; düzeltmesiz *p* değerleri ve bağlaşıklık nedeniyle kanıt gücü **zayıf–orta** düzeydedir.
+
+---
+
+### 3. Yaşam içi ağırlık değişiminin (`a`) etkisi ve zaman içindeki seyri
+* **Standart testteki etkisi (`P_ağırlık`):** X1 (`−0,136`, *p* = `0,0002`) ve X2'de (`−0,124`, *p* = `0,0026`) `P_ağırlık` negatiftir; yani ağırlık değişimini dondurmak `K` değerini artırmaktadır. Bu da yaşam içi plastisitenin standart testte net bir fayda sağlamadığını, hatta kazancı düşürdüğünü gösterir. (Metinde X3 için `P_ağırlık` değeri verilmemiştir.)
+* **Ölçüm sınırı:** Standart testte birikmiş ağırlıklar taşınmadığı için, ağlar evrim sürecinde plastisiteye dayanıklı veya onunla birlikte çalışacak şekilde evrilmişse donuk ağırlık testi yapay bir sapma üretebilir (kanıt gücü **orta**).
+* **Zaman içindeki seyri (`|a| − |n|`):**
+  * X1'de `−0,226`, X2'de `−0,315` olup her ikisinde de %90 GA sıfırın altındadır (Tablo 3'te koşullar arası fark belirsizdir; X3 değeri metinde yoktur).
+  * **Uzun koşuda (X1)** bu fark çok daha belirgin biçimde negatife derinleşerek **`−2,28`** düzeyine iner.
+  * Ancak `a` üzerindeki seçilimin zayıf/negatif olması durumunda bunun sürüklenmeden ya da başlangıç/güncelleme ölçeği farkından kaynaklanması da olasıdır.
+
+---
+
+### 4. Uyku
+* **X3'te çok yüksek, X1 ve X2'de çok düşük:** X3 uyku oranını `0,5728`'e sıçratırken, X1 ve X2'de bu oran `~0,007` düzeyindedir (*p* < 0,0001).
+* **Uzun koşu:** X1'in uzun koşusunda da uyku çok düşük kalmaya devam eder.
+* **X3 içi ilişki:** Tablo 5'te X3 içinde uyku oranı ile `K` negatif ilişkilidir (ρ = `−0,46`, *p* = `0,0099`, düzeltmesiz; X1 ve X2'de bu örüntü yoktur).
+* **Olası mekanizma ve sınır:** Rastgele karıştırmanın ko-adapte genomları bozduğu yüksek nüfus (`1578` vs. `~945`) / düşük kuşak sayısı (`1097` vs. `~1880`) dengesinde uyku "ucuz bakım" stratejisi olarak seçiliyor olabilir; ancak kimyasal beslenmeye kilitlenmiş tek bir düzenekten uykunun evrimsel/biyolojik genel işlevine dair yasalar çıkarılamaz.
+
+---
+
+### 5. Yaşanan yer ve beslenme biçimi
+* **Kimyasal beslenme kilidi:** Tüm koşullarda (`30/30` koşuda) kimyasal beslenme payı **`> 0,987`**'dir; diğer beslenme yolları `30/30` koşuda `0,5`'i geçememiştir. X1 uzun koşusunda da ışık payı `0` kalır.
+* **Yaşanan yer (katman dağılımı):** Bireylerin **`%83–92`'si en alttaki iki katmanda** yoğunlaşmaktadır.
+* **Kanıt gücü ve neden:** 30/30 tutarlılık ve 10 uzun koşuda korunma nedeniyle bulgu **güçlüdür**. Bunun en güçlü alternatif açıklaması **başlangıç koşulu ve getiri eğrisi kilididir**: canlıların kimyasal hücrelerde başlaması, `1,2.` kuvvet getiri eğrisi, kaya salımının sabitliği ve maliyet/katman parametreleri (`exp(−0,1·katman)`), diğer yolların düşük başlangıç paylarından çıkmasını engelleyen güçlü bir yerel optimum yaratıyor olabilir. Bu kilitlenme nedeniyle düzenekten genel biyolojik/evrimsel yasalar çıkarılamaz.
+
+---
+
+### 6. Uzun koşunun sonuçları
+* **Kapsam sınırı:** Yalnızca **X1'in ilk 10 koşusu**, kesintisiz devam olarak değil **yeniden kurulan ortamda** izlenmiştir. **X2 ve X3 için uzun koşu verisi yoktur.** Bu nedenle X1'in uzun vadede "sınırsız kararlı" olduğu sonucu **çıkmaz**.
+* **Gözlenen sonuçlar (X1):**
+  * `|a| − |n|` değeri **`−2,28`**'e iner (kısa koşuda X1'de `−0,226` idi).
+  * **Işık payı `0`** olarak kalır (kimyasal beslenmeye kilitlenme sürer).
+  * **Uyku** çok düşük kalmaya devam eder.
+  * *(Metinde uzun koşuya ait `K`, hayatta kalma, nüfus, `P_iç` veya `P_ağırlık` değerleri verilmemiştir.)*
