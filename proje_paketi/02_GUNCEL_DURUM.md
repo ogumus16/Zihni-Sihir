@@ -14,7 +14,7 @@ Kod yalnızca depoda ve yedekte (§24.102 Ek), sürümleri KOD_LISTESI.md'de.
 T4; (1) eşleşme → aynı kart, J0, paralellik, deterministik; (2) ayrı koşular → "çalıştırma ortamı farkı".
 
 ## Sıradaki adım
-1. **Motor sürüm 12** (d + t, `4181744559f3414d`) T4 bekliyor (§24.117). ⚑ T4'ten önce: `dead_pred` genişlemesi; yuvarlama okuması (a)/(b). Sonra ▶ o6_colab_surum12.ipynb (Drive kod/s12; `kod/tani` sürüm 11 kalır). Sonra o6_istila.py sürüm 5 ve T2 × 'kopya' (kestirim > 20 birimse önce sor). TOPLU 32, birim sınırı 200.
+1. **Motor sürüm 12** (d + t) T4 bekliyor (§24.117). ⚑ T4'ten önce: `dead_pred` genişlemesi; yuvarlama okuması (a)/(b). Sonra ▶ o6_colab_surum12.ipynb (Drive kod/s12; `kod/tani` sürüm 11 kalır). Sonra o6_istila.py sürüm 5 ve T2 × 'kopya' (kestirim > 20 birimse önce sor). TOPLU 32, birim sınırı 200.
 2. P1 (§24.112 Ek): Gemini yanıtlarını kullanıcı getirecek; iki oturum kodlar. P2 ölçüt kaydından sonra.
 3. P1 kodlanınca P_iç'in donuk ağırlıkla hesabı, bir kez (D-024 Ek m. 6); aşama D'den önce M_zaman kararı.
 4. T1 ve T3 kullanıcı ayrıca onaylayana kadar okunmaz (T1c, T3o).
