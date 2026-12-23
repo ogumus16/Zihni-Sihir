@@ -19,7 +19,7 @@ T4; (1) eşleşme → aynı kart, J0, paralellik, deterministik; (2) ayrı koşu
 3. P1 kodlanınca P_iç'in donuk ağırlıkla hesabı, bir kez (D-024 Ek m. 6); aşama D'den önce M_zaman kararı.
 4. T1 ve T3 kullanıcı ayrıca onaylayana kadar okunmaz (T1c, T3o).
 5. Tanıların açılması; Gemini 8 (§24.64 E1 m. 3).
-6. Ölçüt tartışması (AS-25 + AS-32, AS-45, K4, R22-2, R24-2); Gemini 9 (+ §24.78 D, §24.82, §24.89, §24.91; önce yansılar; Geçici Sohbet).
+6. Ölçüt tartışması (AS-25 + AS-32, AS-45, K4, R22-2, R24-2); Gemini 9 (+ §24.78 D, §24.82, §24.89, §24.91; önce yansılar).
 7. Zincirin ölçütten sonraki maddeleri (§24.111 H; sürüm 7, halka kodu, §24.71 K3; sürüklenme sınaması, T-ön; A1B1 hız; Senaryo A'nın kapısı X' t1_okuma.json). KAR-07 (c) damgası; birebirlik ön kapısı; tablo_A0B0.py depoya; AS-43.
 
 ## Usul planı (§24.101)
