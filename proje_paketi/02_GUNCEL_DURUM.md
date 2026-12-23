@@ -1,6 +1,6 @@
-# Güncel durum (24 Aralık 2026, 01:44'ten; saat araçtan)
+# Güncel durum (24 Aralık 2026, 02:16'dan; saat araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Son denetim: D-024. Bekleyen not 5 (N-088…N-092): denetmen oturumu önerilir.
+En çok 3 KB; tarihçe yazılmaz. Son denetim: D-024. Bekleyen not 6 (N-088…N-093): denetmen oturumu önerilir.
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX hatırlatması.
 
 ## Neredeyiz
@@ -15,7 +15,7 @@ T4; (1) eşleşme → aynı kart, J0, paralellik, deterministik; (2) ayrı koşu
 
 ## Sıradaki adım
 1. **Motor sürüm 12** (d + t) T4 bekliyor (§24.117). ⚑ T4'ten önce: `dead_pred` genişlemesi; yuvarlama okuması (a)/(b). Sonra ▶ o6_colab_surum12.ipynb (Drive kod/s12; `kod/tani` sürüm 11 kalır). Sonra o6_istila.py sürüm 5 ve T2 × 'kopya' (kestirim > 20 birimse önce sor). TOPLU 32, birim sınırı 200.
-2. ▶ P1 (§24.112 Ek 2): ilk sohbet sayılmadı; üç yeni sohbet; iki oturum kodlar. P2 ölçütten sonra.
+2. ⚑ P1: ikinci seri AI Studio'da mı (§24.112 Ek 3); önce §24.110 Ek 2. İki oturum kodlar. P2 ölçütten sonra.
 3. P1 kodlanınca P_iç'in donuk ağırlıkla hesabı, bir kez (D-024 Ek m. 6); aşama D'den önce M_zaman kararı.
 4. T1 ve T3 kullanıcı ayrıca onaylayana kadar okunmaz (T1c, T3o).
 5. Tanıların açılması; Gemini 8 (§24.64 E1 m. 3).
