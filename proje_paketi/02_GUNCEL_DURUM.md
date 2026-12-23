@@ -1,6 +1,6 @@
-# Güncel durum (23 Aralık 2026, 16:16'ten; saat araçtan)
+# Güncel durum (23 Aralık 2026, 16:16'dan; saat araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-024. Bekleyen not 2 (N-088, N-089).
+En çok 3 KB; tarihçe yazılmaz. Son denetim: D-024. Bekleyen not 2 (N-088, N-089).
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX hatırlatması.
 
 ## Neredeyiz
