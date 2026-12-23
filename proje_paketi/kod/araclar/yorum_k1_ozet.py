@@ -1,6 +1,8 @@
-"""Kademe 1 ana testinin betimsel özeti, bağımsız yorum paketi (P1) için (§24.112; D-023 m. 6.2). Sürüm 1, 23 Aralık 2026.
+"""Kademe 1 ana testinin betimsel özeti, bağımsız yorum paketi (P1) için (§24.112; D-023 m. 6.2). Sürüm 2, 23 Aralık 2026.
 Yardımcı; yeni karar ya da ölçüt üretmez. Bütün ölçüler üç koşul için aynı biçimde; bütün p değerleri iki yönlü; koşullar
 yalnızca X1–X3 adıyla yazılır (sıra --sira ile). Girdi: sonuclar3b (90 json, 90 npz). Tohum değerleri çıktıya yazılmaz.
+Sürüm 2 (D-024 m. 3 S2, S3 ve Ek m. 4): iliski, K'nin P_iç ve P_ağırlık dışındaki bütün ölçülerle Spearman ilişkisi (yalnızca uyku
+değil); pay05, son kayıtta nüfus ortalaması payı 0,5'i aşan koşu sayısı, dört beslenme yolu için. Öbür çıktılar sürüm 1 ile aynı.
 python3 yorum_k1_ozet.py --klasor <sonuclar3b> --sira S,0,I --cikti ozet.json"""
 import argparse, itertools, json, os
 import numpy as np
@@ -46,7 +48,8 @@ def main():
     olc = [k for k in D['X1'][0] if k not in ('seyir', 'tukenen', 'tavan')]
     v = {x: {k: np.array([r[k] for r in D[x]]) for k in olc} for x in D}
     R = dict(n={x: len(D[x]) for x in D}, tukenen={x: sum(r['tukenen'] for r in D[x]) for x in D},
-             tavan={x: sum(bool(r['tavan']) for r in D[x]) for x in D}, betim={}, sifir={}, fark={}, seyir={}, iliski={})
+             tavan={x: sum(bool(r['tavan']) for r in D[x]) for x in D}, betim={}, sifir={}, fark={}, seyir={}, iliski={},
+             pay05={x: {k: int((v[x][k] > 0.5).sum()) for k in ('kimyasal', 'isik', 'les', 'av')} for x in D})
     for k in olc:
         R['betim'][k] = {x: [float(q) for q in np.percentile(v[x][k], [50, 25, 75, 0, 100])] for x in D}
     for k in ('M_ic', 'M_agirlik', 'd_oran'):
@@ -57,13 +60,16 @@ def main():
                                          p=float(stats.mannwhitneyu(v[x][k], v[y][k]).pvalue)) for x, y in itertools.combinations(D, 2)}
     for x in D:
         R['seyir'][x] = {s: [float(np.median([r['seyir'][s][j] for r in D[x]])) for j in (0, 1)] for s in ADIMLAR}
-        rho, p = stats.spearmanr(v[x]['kazanc'], v[x]['uyku']); R['iliski'][x] = dict(rho=float(rho), p=float(p))
+        R['iliski'][x] = {}
+        for k in olc:                                                # paydasında K olan iki oran dışarıda (ilişki kısmen aritmetik)
+            if k not in ('kazanc', 'kazanc_ic', 'kazanc_agirlik', 'M_ic', 'M_agirlik'):
+                rho, p = stats.spearmanr(v[x]['kazanc'], v[x][k]); R['iliski'][x][k] = dict(rho=float(rho), p=float(p))
     with open(a.cikti, 'w', encoding='utf-8') as f:
         json.dump(R, f, ensure_ascii=False, indent=1)
     b = R['betim']
     for k in olc:
         print(f'{k:15s}', '  '.join(f"{x} " + ' '.join(f'{q:.4g}' for q in b[k][x]) for x in D))
-    for ad in ('sifir', 'fark', 'seyir', 'iliski', 'tukenen', 'tavan'):
+    for ad in ('sifir', 'fark', 'seyir', 'iliski', 'pay05', 'tukenen', 'tavan'):
         print(ad, json.dumps(R[ad], ensure_ascii=False, default=float))
 
 
