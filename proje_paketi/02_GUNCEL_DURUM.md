@@ -1,6 +1,6 @@
-# Güncel durum (23 Aralık 2026, 13:29'dan; saat araçtan)
+# Güncel durum (23 Aralık 2026, 13:36'dan; saat araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-023. Bekleyen not 4 (N-082…N-085): denetmen oturumu önerilir.
+En çok 3 KB; tarihçe yazılmaz. Belgeler: katalog_ortak.md, katalog_1b.md. Son denetim: D-023. Bekleyen not 5 (N-082…N-086): denetmen oturumu önerilir.
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX hatırlatması.
 
 ## Neredeyiz
@@ -14,10 +14,10 @@ Kod yalnızca depoda ve yedekte (§24.102 Ek), sürümleri KOD_LISTESI.md'de; Dr
 T4; (1) eşleşme → aynı kart, J0, paralellik, deterministik; (2) ayrı koşular → "çalıştırma ortamı farkı".
 
 ## Sıradaki adım
-1. ⚑ Üç karar: motor sürüm 12 (§24.113 Ek; yalnızca hesap yolu, bayt aynı), ES'te TOPLU 32, birim sınırı (öneri 260; sürüm 12'de 200; §24.111 Ek).
-2. Denetmen: N-082…N-085 ve P1 paketinin "sezdiriyor mu?" okuması (§24.112 B).
+1. ▶ Gemini hız incelemesi (§24.114) → süzme → tek T4 ölçümü (TOPLU 64 dahil) → motor sürüm 12 ve bölüm 2'nin tamamlanması. Birim sınırı 260 (sürüm 12'de 200) onaylı; TOPLU 32, 64 ≥ 1,25× değilse.
+2. Denetmen: N-082…N-086 ve P1 paketinin "sezdiriyor mu?" okuması (§24.112 B).
 3. P1 → üç Geçici Sohbet (web sınaması bitti, §24.110 Ek; normal sohbet depoyu okuyor); P2 ölçüt kaydından sonra.
-4. T1, T3 ve T2 × 'kopya' okunmaz (T1c, T3o, acma_T2) bölüm 2 kararları verilip kullanıcı ayrıca onaylayana kadar.
+4. T1, T3 ve T2 × 'kopya' okunmaz (T1c, T3o, acma_T2) bölüm 2 tamamlanıp kullanıcı ayrıca onaylayana kadar.
 5. Tanıların açılması; Gemini 8 (§24.64 E1 m. 3).
 6. Ölçüt tartışması (AS-25 + AS-32, AS-45, K4, R22-2, R24-2); Gemini 9 (+ §24.78 D, §24.82, §24.89, §24.91; önce yansılar; Geçici Sohbet).
 7. Zincirin ölçütten sonraki maddeleri (§24.111 H; sürüm 7, halka kodu, §24.71 K3; sürüklenme sınaması, T-ön; A1B1 hız; Senaryo A'nın kapısı X' t1_okuma.json). KAR-07 (c) damgası; birebirlik ön kapısı; tablo_A0B0.py depoya; AS-43.
