@@ -1,5 +1,5 @@
 """
-Ö6 – ortam modülü E (sürüm 11, 10 Aralık 2026; sürüm 10, 29 Kasım 2026; red team düzeltmeleri §24, mağara kipi §24.9, pilot hazırlığı §24.11). Kademe 1-R, Kademe 1b (bellek) ve Ö18 (rampa) için.
+Ö6 – ortam modülü E (sürüm 12, 23 Aralık 2026; sürüm 11, 10 Aralık 2026; sürüm 10, 29 Kasım 2026; red team düzeltmeleri §24, mağara kipi §24.9, pilot hazırlığı §24.11). Kademe 1-R, Kademe 1b (bellek) ve Ö18 (rampa) için.
 Kademe 1 motoru (o6_jax.py) değiştirilmez; bu dosya ondan bağımsızdır.
 
 Kademe 1'e göre değişiklikler (gerekçeler: o6_deney_tasarimi.md §22):
@@ -106,6 +106,14 @@ Kademe 1'e göre değişiklikler (gerekçeler: o6_deney_tasarimi.md §22):
     B'si rastgele yuvarlanır (E korunur, ek varyans ≤ ¼ molekül²; tam dalda etkisiz). say'ın algı ve alım dalı yuvarlanmaz
     (sürüm 10'da kilitli). 'kopya'da kalıtılan doğuştan taban yeni hedefine anında geçer (gevşeme yok; anne etkisi gecikmesi modellenmez,
     §24.63 B).
+  Sürüm 12 (§24.113, §24.115, §24.116 ve Ek'i; 23 Aralık 2026). Model, bayraklar ve rastgele sayı akışı değişmez; yalnızca hesap yolu:
+  * d: say ve binom'un SAY_KMAX adımlık döngüsü açık yazılır (ekran kartında adım başına çekirdek başlatması kalkar). Bölen
+    derleme sabiti değil veridir (`_bolenler`); derleyici bölmeyi çarpmaya çevirip yuvarlamayı değiştiremez.
+  * t: üremedeki yerine yazmalarda geçersiz dizinler M yerine M + k ve unique_indices=True; dead_pred'de M + dizin (kazanan
+    süzgecinden sonra her avın tek avcısı olduğu için dizinler benzersiz). Doğruluk içindir: jax 0.11.1'de deterministik ayarda
+    XLA, vmap altında (r, M) dizinini (r + 1, 0) ile aynı sayıyor ve 1. ve sonraki kopyalarda 0. yuvaya yanlış enerji yazıyordu.
+  * Tek kopyada ve deterministik ayarın dışında sonuçlar sürüm 11 ile birebir (test_o6_e12.py; T4: surum12_sinama.py).
+  * Kural: vmap altında tek boyutlu diziye yerine yazma eklenirse geçersiz dizinler birbirinden farklı olmalı.
 """
 import json as _json
 import numpy as np
@@ -148,6 +156,12 @@ DEFAULT_E.update(
 SAY_ESIK, SAY_KMAX = 30.0, 80
 
 
+def _bolenler(key):
+    """1…SAY_KMAX, float32; değeri anahtardan bağımsız, ama derleme sabiti değil (sürüm 12)."""
+    s = (jax.random.key_data(key) if jnp.issubdtype(key.dtype, jax.dtypes.prng_key) else key).ravel()[0]
+    return jnp.arange(1, SAY_KMAX + 1, dtype=jnp.float32) + jnp.minimum(s, 0).astype(jnp.float32)
+
+
 def say(key, m, duzelt=False):
     """Poisson sayımı (float). m ≤ SAY_ESIK: tam (ters dağılım, SAY_KMAX sabit adım); m > SAY_ESIK: Gauss (m + √m z,
     alttan 0'da kırpılır). Döngüsüz olduğu için ekran kartında jax.random.poisson'dan hızlı (§24.31 R12-2).
@@ -155,19 +169,13 @@ def say(key, m, duzelt=False):
     F_son < 1 olabildiği için u > F_son olunca düzeltmesiz sayım SAY_KMAX + 1 olur; düzeltme yalnızca bu olayı değiştirir."""
     m = jnp.maximum(m, 0.0); k1, k2 = jax.random.split(key)
     u = jax.random.uniform(k1, m.shape); ms = jnp.minimum(m, SAY_ESIK)
-    p0 = jnp.exp(-ms)
-
-    if duzelt:
-        def body(i, c):
-            k, pk, F, son = c; pk = pk * ms / i; Fn = F + pk
-            return k + (u > Fn), pk, Fn, jnp.where(Fn > F, jnp.float32(i), son)
-        k, _, _, son = jax.lax.fori_loop(1, SAY_KMAX + 1, body, ((u > p0).astype(jnp.float32), p0, p0, jnp.zeros_like(m)))
-        k = jnp.minimum(k, son)
-    else:
-        def body(i, c):
-            k, pk, F = c; pk = pk * ms / i; F = F + pk
-            return k + (u > F), pk, F
-        k, _, _ = jax.lax.fori_loop(1, SAY_KMAX + 1, body, ((u > p0).astype(jnp.float32), p0, p0))
+    I = _bolenler(key)
+    F = pk = jnp.exp(-ms); k = (u > F).astype(jnp.float32); son = jnp.zeros_like(m)
+    for j in range(SAY_KMAX):   # sürüm 12: açık döngü, işlem sırası sürüm 11 ile aynı
+        pk = pk * ms / I[j]; Fn = F + pk; k = k + (u > Fn)
+        if duzelt: son = jnp.where(Fn > F, jnp.float32(j + 1), son)
+        F = Fn
+    if duzelt: k = jnp.minimum(k, son)
     g = jnp.maximum(m + jnp.sqrt(m) * jax.random.normal(k2, m.shape), 0.0)
     return jnp.where(m <= SAY_ESIK, k, g)
 
@@ -179,12 +187,11 @@ def binom(key, n, q):
     k1, k2 = jax.random.split(key)
     flip = q > 0.5; qq = jnp.where(flip, 1.0 - q, q); mu = n * qq
     u = jax.random.uniform(k1, n.shape)
-    p0 = jnp.exp(n * jnp.log1p(-qq)); r = qq / (1.0 - qq)
-
-    def body(i, c):
-        k, pk, F, son = c; pk = jnp.maximum(pk * (n - (i - 1)) / i * r, 0.0); Fn = F + pk
-        return k + (u > Fn), pk, Fn, jnp.where(Fn > F, jnp.float32(i), son)
-    k, _, _, son = jax.lax.fori_loop(1, SAY_KMAX + 1, body, ((u > p0).astype(jnp.float32), p0, p0, jnp.zeros_like(n)))
+    F = pk = jnp.exp(n * jnp.log1p(-qq)); r = qq / (1.0 - qq); I = _bolenler(key)
+    k = (u > F).astype(jnp.float32); son = jnp.zeros_like(n)
+    for j in range(SAY_KMAX):   # sürüm 12: açık döngü
+        pk = jnp.maximum(pk * (n - (I[j] - 1)) / I[j] * r, 0.0); Fn = F + pk; k = k + (u > Fn)
+        son = jnp.where(Fn > F, jnp.float32(j + 1), son); F = Fn
     k = jnp.minimum(jnp.minimum(k, son), n)
     g = jnp.clip(mu + jnp.sqrt(mu * (1.0 - qq)) * jax.random.normal(k2, n.shape), 0.0, n)
     x = jnp.where(mu <= SAY_ESIK, k, g)
@@ -528,7 +535,7 @@ def make_engine(p, ablate=None, freeze=False, no_repro=False, sleep_off=False, t
         ok = ok & (winner[prey] == ar)
         val = jnp.maximum(E[prey], 0.0) + p['body']
         gain = gain + jnp.where(ok, p['pred_gain'] * val, 0.0)
-        dead_pred = jnp.zeros(M, bool).at[jnp.where(ok, prey, M)].set(True, mode='drop')
+        dead_pred = jnp.zeros(M, bool).at[jnp.where(ok, prey, M + ar)].set(True, mode='drop', unique_indices=True)   # sürüm 12
         F = F + scat(fi, (1 - p['pred_gain']) * val, ok)
         kills = s['kills'] + ok.sum()
         # B modülü (Kademe 1 ile aynı)
@@ -605,10 +612,10 @@ def make_engine(p, ablate=None, freeze=False, no_repro=False, sleep_off=False, t
             free_list = jnp.nonzero(~alive, size=M, fill_value=M)[0]
             n_rep = rep.sum(); n_free = (~alive).sum(); n_now = alive.sum()
             k = jnp.arange(M); valid = (k < n_rep) & (k < n_free)
-            par = jnp.where(valid, rep_list, M); slot = jnp.where(valid, free_list, M)
+            par = jnp.where(valid, rep_list, M + k); slot = jnp.where(valid, free_list, M + k)   # sürüm 12: benzersiz
             parc = jnp.clip(par, 0, M - 1)
             parE = (E[parc] - p['body']) / 2
-            E = E.at[par].set(parE, mode='drop')
+            E = E.at[par].set(parE, mode='drop', unique_indices=True)
             if cond == 'S':
                 alive_list = jnp.nonzero(alive, size=M, fill_value=0)[0]
                 ridx = jnp.floor(jax.random.uniform(ks[10], (M,)) * jnp.maximum(n_now, 1)).astype(jnp.int32)
@@ -617,7 +624,7 @@ def make_engine(p, ablate=None, freeze=False, no_repro=False, sleep_off=False, t
                 src_g = parc
             Gc = G[src_g] + jax.random.normal(ks[11], (M, GL)) * p['mut_sd']
             a, b_ = lay['W_in']
-            setd = lambda arr, v: arr.at[slot].set(v, mode='drop')
+            setd = lambda arr, v: arr.at[slot].set(v, mode='drop', unique_indices=True)
             if tani: tani_say = (valid & new['asleep'][parc]).sum().astype(jnp.float32)
             if YD is None:   # sürüm 10 yavru kuralı
                 cs = dict(Wl=Gc[:, a:b_].reshape(M, H, I_IN), h=0.0, a=0.0, b=0.0, wp=0.0, pred_prev=0.0, pe_f=0.0,
@@ -627,8 +634,8 @@ def make_engine(p, ablate=None, freeze=False, no_repro=False, sleep_off=False, t
                 if YD == 'paylas':
                     ya, yb, ea, eb = paylas_bol(jax.random.fold_in(ks[11], 101), new['a'][parc], new['b'][parc])
                     cs.update(a=ya, b=yb, h=(ya - yb) / kh)
-                    na = new['a'].at[par].set(ea, mode='drop'); nb = new['b'].at[par].set(eb, mode='drop')
-                    new.update(a=na, b=nb, h=new['h'].at[par].set((ea - eb) / kh, mode='drop'))
+                    na = new['a'].at[par].set(ea, mode='drop', unique_indices=True); nb = new['b'].at[par].set(eb, mode='drop', unique_indices=True)
+                    new.update(a=na, b=nb, h=new['h'].at[par].set((ea - eb) / kh, mode='drop', unique_indices=True))
             new.update(
                 E=setd(E, parE), G=setd(G, Gc), Wl=setd(new['Wl'], cs['Wl']),
                 pos=setd(new['pos'], new['pos'][parc]), age=setd(age, 0),
