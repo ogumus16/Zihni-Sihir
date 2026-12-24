@@ -1,6 +1,6 @@
-# Güncel durum (24 Aralık 2026, saat 13:09, araçtan)
+# Güncel durum (24 Aralık 2026, saat 13:15, araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Son denetim: D-025. Bekleyen not 5 (N-100…N-104): Hücre T okununca denetmen oturumu önerilir.
+En çok 3 KB; tarihçe yazılmaz. Son denetim: D-025. Bekleyen not 6 (N-100…N-105): Hücre T okununca denetmen oturumu (XLA kusuru sorusu N-105'te).
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX hatırlatması.
 
 ## Neredeyiz
@@ -11,8 +11,8 @@ Bilinen motor hatası AS-46 (ölüm koşulu; bütün sürümler): zincir bitene 
 Kod yalnızca depoda ve yedekte; sürümler KOD_LISTESI.md'de. Kart: T4 (§24.74–§24.76).
 
 ## Sıradaki adım
-1. **Sürüm 12, T4: S geçti** ((a) okuması; §24.123). **Hücre T bekleniyor;** §24.117 Ek 2'nin tablosuyla okunur. Geçerse sürüm 12 kabul.
-2. ⚑ Bir adımlık 1e-5 ölçüsü sürüm 5'in kapısında karar versin mi (§24.123 F). Sonra o6_istila.py sürüm 5 kodu (§24.122) ve kendi J izi (iki oturum, ≥ 24 saat; §24.122 Ek), T2 × 'kopya' (> 20 birimse önce sor).
+1. **Sürüm 12, T4: S geçti** ((a) okuması; §24.123). **Hücre T koşuyor;** §24.117 Ek 2'nin tablosuyla okunur. Geçerse sürüm 12 kabul.
+2. Denetmenden sonra o6_istila.py sürüm 5 kodu (§24.122; kapıda iki ölçü, Ek 4) ve kendi J izi (iki oturum, ≥ 24 saat; §24.122 Ek), T2 × 'kopya' (> 20 birimse önce sor).
 3. Ön kapı dört katlı (§24.111 Ek 5); betiği sürüm 7'nin koduyla. TOPLU 32; birim sınırı 200 (sürüm 12 bırakılırsa 260).
 4. T1 ve T3 kullanıcı ayrıca onaylayana kadar okunmaz (T1c, T3o). Tanıların açılması; Gemini 8 (§24.64 E1 m. 3).
 5. Ölçüt tartışması (AS-25 + AS-32, AS-45, AS-33, K4, R22-2, R24-2; §24.118 F; §24.120 D). Gemini 9: şartlar §24.121, önce yansılar. P2 ölçütten sonra.
