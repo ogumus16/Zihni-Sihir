@@ -1,6 +1,6 @@
-# Güncel durum (24 Aralık 2026, saat 03:23, araçtan)
+# Güncel durum (24 Aralık 2026, saat 03:29, araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Son denetim: D-024. Bekleyen not 11 (N-088…N-098): denetmen oturumu önerilir.
+En çok 3 KB; tarihçe yazılmaz. Son denetim: D-024. Bekleyen not 12 (N-088…N-099): sırada denetmen oturumu.
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX hatırlatması.
 
 ## Neredeyiz
@@ -14,9 +14,9 @@ Kod yalnızca depoda ve yedekte (§24.102 Ek), sürümleri KOD_LISTESI.md'de.
 T4; (1) eşleşme → aynı kart, J0, paralellik, deterministik; (2) ayrı koşular → "çalıştırma ortamı farkı".
 
 ## Sıradaki adım
-1. **Motor sürüm 12** (d + t) T4 bekliyor (§24.117). ⚑ T4'ten önce: `dead_pred` genişlemesi; yuvarlama okuması (a)/(b). Sonra ▶ o6_colab_surum12.ipynb (Drive kod/s12; `kod/tani` sürüm 11 kalır). Sonra o6_istila.py sürüm 5 ve T2 × 'kopya' (kestirim > 20 birimse önce sor). TOPLU 32, birim sınırı 200.
+1. **Motor sürüm 12** (d + t) T4 bekliyor (§24.117). Kararlar ve dallar: §24.117 Ek. Denetmenden sonra ▶ o6_colab_surum12.ipynb (Drive kod/s12; `kod/tani` sürüm 11 kalır). Sonra o6_istila.py sürüm 5 ve T2 × 'kopya' (kestirim > 20 birimse önce sor). TOPLU 32, birim sınırı 200.
 2. P1 bitti (§24.118). P2 ölçütten sonra.
-3. ⚑ Aşama D'den önce: M_zaman donuk ağırlıklı denetime karşı da raporlansın mı (§24.118 D).
+3. Aşama D ön kaydı: M_zaman donuk ağırlıklı denetime karşı da raporlanır (§24.118 G).
 4. T1 ve T3 kullanıcı ayrıca onaylayana kadar okunmaz (T1c, T3o).
 5. Tanıların açılması; Gemini 8 (§24.64 E1 m. 3).
 6. Ölçüt tartışması (AS-25 + AS-32, AS-45, K4, R22-2, R24-2); Gemini 9 (+ §24.78 D, §24.82, §24.89, §24.91; önce yansılar).
