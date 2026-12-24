@@ -1,0 +1,113 @@
+Aşağıdaki değerlendirme yalnızca verilen düzenek, sayısal sonuçlar ve teknik sınırlara dayanmaktadır. Çıkarımları izlemeyi kolaylaştırmak için **(a)** bölümünde numaralandırılan çıkarımlar **(b)**, **(c)** ve **(d)** bölümlerinde aynı numaralarla ele alınmıştır.
+
+---
+
+### (a) Bu sonuçlardan ne çıkar, ne çıkmaz?
+
+#### Ne çıkar?
+
+1. **Çıkarım 1 — Beslenme ve niş çeşitlenmesi gerçekleşmiyor; popülasyonlar kimyasal nişte kilitli kalıyor.**
+   - Üç koşulun tamamında (30/30) nüfus ortalaması payı 0,5’i aşan tek yol kimyasal maddedir (medyan paylar: X1 0,9984; X2 0,9986; X3 0,9871). Işık, organik madde ve avlanma payları sıfıra yakındır; canlıların büyük çoğunluğu en alttaki iki katmandadır (X1 %91,6; X2 %90,7; X3 %83,3).
+   - X1’in 9 milyon adımlık (~16 800 kuşak) ek uzun koşusunda da 10/10 koşuda ışık payı 0,000’da kalmıştır. Hiçbir koşuda tükenme ya da kapasite sınırına (3000) ulaşma olmamıştır.
+
+2. **Çıkarım 2 — Normal kalıtım/seçilim (X1 ve X2), standart testte karıştırılmış kalıtım kontrolüne (X3) kıyasla daha yüksek enerji kazancı ($K$) ve hayatta kalma sağlıyor.**
+   - Planlı ölçü $K$, X1 (0,1083) ve X2’de (0,1015) X3’ten (0,0660) açık biçimde yüksektir ($p < 0,0001$).
+   - Standart testte 3000. adımda hayatta kalma oranı da X1’de (0,933) X3’ten (0,700) belirgin biçimde yüksektir ($p = 0,0002$; X2–X3 farkı sınırda: 0,847’ye karşı 0,700, $p = 0,0546$).
+
+3. **Çıkarım 3 — X3, “seçilimsiz nötr taban” olmaktan çok bambaşka bir davranışsal ve demografik rejime (yüksek uyku, yüksek nüfus, düşük doğum hızı) kayıyor.**
+   - X3’te uyuyan oranı %57,3’tür (X1 %0,71; X2 %0,66; $p < 0,0001$), son 100 bin adım ortalama nüfusu 1578’dir (X1 945; X2 946; $p < 0,0001$), birey başına doğum hızı 1,17’ye (X1 1,93; X2 1,95) ve kuşak sayısı 1097’ye (~1870’e karşı) düşmektedir.
+   - Tablo 5’teki X3 içi sıra ilişkileri bu tablonun koşular arasında da tutarlı bir eksen oluşturduğunu gösterir: daha çok uyuyan ve daha kalabalık X3 koşuları daha düşük doğum hızına, daha az kuşak sayısına ve standart testte daha düşük $K$’ye sahiptir ($\rho$: uyku $-0,46$; nüfus $-0,51$; doğum $+0,57$; kuşak $+0,54$).
+
+4. **Çıkarım 4 — Yaşam içi ağırlık değişimi (plastisite) X1 ve X2’de yararlı evrimleşmiyor; tersine standart testte enerji kazancını düşürüyor ($P_{\text{ağırlık}} < 0$) ve evrim boyunca nötr sürüklenmeye göre bastırılıyor ($|a| < |n|$).**
+   - Ağırlık değişimi dondurulduğunda $K$ yükselmektedir: $P_{\text{ağırlık}}$ medyanı X1’de $-0,136$ ($p = 0,0002$), X2’de $-0,124$ ($p = 0,0026$) iken X3’te sıfırdan farksızdır ($+0,014$, $p = 0,2988$).
+   - 200 bin adımdan itibaren X1 ve X2’de $|a|$ nötr gen $|n|$’nin gerisinde kalır (Tablo 4); 1 milyon adımda $|a|-|n|$ medyanı X1’de $-0,226$ ($p = 0,0234$), X2’de $-0,315$ ($p = 0,0262$), X3’te ise sıfıra yakındır ($-0,023$, $p = 0,4400$). X1’in uzun koşusunda $|a|-|n|$ 10/10 koşuda negatiftir (medyan $-2,28$). Ayrıca X1’de $|a|-|n|$ büyüdükçe $K$ düşme eğilimindedir ($\rho = -0,41$, $p = 0,0253$).
+
+5. **Çıkarım 5 — X2’deki tahmin-hatası geri bildirimi herhangi bir performans veya öğrenme avantajı sağlamıyor; standart testte X1’den farksız ya da hafifçe daha kötü sonuç veriyor.**
+   - $P_{\text{ağırlık}}$ ($p = 0,8418$) ve $|a|-|n|$ ($p = 0,7062$) bakımından X2 ile X1 arasında fark yoktur.
+   - Standart testte X2’nin medyan $K$’si (0,1015 vs 0,1083; Mann–Whitney $p = 0,0232$), hayatta kalma oranı (0,847 vs 0,933; $p = 0,0085$), $P_{\text{iç}}$ değeri ($-0,015$ vs $+0,006$; $p = 0,0112$) ve en alttaki iki katmanda bulunma oranı (0,907 vs 0,916; $p = 0,0215$) X1’den hafifçe düşüktür. Öte yandan $K$ ortalama farkı çok küçüktür (+0,0017) ve %90 GA sıfırı kapsar ($-0,0049 \dots 0,0079$); evrim koşusunda ise X2’nin nüfusu (946 vs 945) ve doğum hızı (1,95 vs 1,93) X1 ile aynı, birey başına enerjisi biraz daha yüksektir (4,83 vs 4,70; $p = 0,0022$).
+
+6. **Çıkarım 6 (dolaylı ve ihtiyatlı) — $P_{\text{iç}}$ ölçümü teknik olarak karışık olsa da, $P_{\text{iç}}$ ile $P_{\text{ağırlık}}$ birlikte okunduğunda X1 ve X2’de gizli birimlerin olumlu bir işlev gördüğüne dair dolaylı bir işaret vardır.**
+   - Teknik sınır gereği iç birimler sıfırlandığında *ağırlık değişimi de durmaktadır*. Ağırlık değişimini tek başına durdurmak X1 ve X2’de $K$’yi ~%12–14 artırırken ($P_{\text{ağırlık}} \approx -0,13$), buna ek olarak gizli birimlerin çıkışa katkısını da sıfırlamak $K$’yi tekrar başlangıç düzeyine çekmektedir ($P_{\text{iç}} \approx 0$). Bu durum, gizli birimlerin kaldırılmasının yarattığı kaybın, zararlı ağırlık değişiminin durmasından doğan kazancı kabaca dengelediğini düşündürür.
+
+#### Ne çıkmaz?
+
+- **İç birimlerin veya yinelemeli belleğin yararsız (X1) ya da zararlı (X2) olduğu çıkmaz.** $P_{\text{iç}}$ yinelemesi hem gizli birimlerin çıkışlara *tüm* katkısını (yalnızca belleği değil, ileri beslemeli gizli katmanı da) ortadan kaldırır hem de ağırlık değişimini dondurur. İki zıt etki birbirini örttüğünden $P_{\text{iç}} \approx 0$ ya da $P_{\text{iç}} < 0$ sonucu “iç durum/bellek işe yaramıyor” biçiminde yorumlanamaz. Ayrıca enerji düzeyi ve uyku durumu sıfırlanmadığı için bu kanallardan taşınan durum da ayrıştırılmamıştır.
+- **Bu ortamda ışık, organik madde veya avlanma stratejilerinin evrimsel olarak imkânsız ya da daha düşük verimli olduğu çıkmaz.** Yalnızca mevcut başlangıç ve parametrelerle bu nişlere geçişin oluşmadığı çıkar.
+- **Yaşam içi öğrenmenin veya tahmin-hatası güdümlü plastisitenin genel olarak işe yaramayacağı çıkmaz.** Sonuç, yalnızca sabit kaynaklı bu ortam ve bu özgül kalıtılmayan Hebb-benzeri kural ($a \cdot m \cdot h \cdot x$) + X2 bağlantısı için geçerlidir.
+- **X2’nin evrim koşusundaki Darwinci uyum başarısının X1’den kesinlikle düşük olduğu çıkmaz.** Evrim koşusunda nüfus ve doğum hızı aynı, birey başına enerji X2’de daha yüksektir; $K$’deki ortalama farkın %90 GA’sı sıfırı içerir ve $p$ değerleri çoklu sınama için düzeltilmemiştir.
+- **Uzun koşuda nüfusun 945’ten 1081’e çıkmasının kesin bir evrimsel iyileşme olduğu çıkmaz.** Ortam yeniden kurulmuştur, ölçüm 100 bin adımlık ortalama değil son kayıttır ve kayıt aralığı gün uzunluğunun katı olmadığından gün içi döngü farkı karışmaktadır.
+- **Tablo 5’teki sınırda korelasyonların ($p \approx 0,02\text{–}0,05$) kesin ilişkiler olduğu çıkmaz.** 39 düzeltilmemiş sonradan sınamada yalnızca şansla ~2 anlamlı sonuç beklenir. Ayrıca tüm tablolarda %95 değil **%90** güven aralıkları raporlanmıştır.
+
+---
+
+### (b) Her çıkarım için en güçlü alternatif açıklama
+
+1. **Çıkarım 1 (Kimyasal nişte kilitlenme) için:**
+   - **Uyum vadisi ve başlangıç yanlılığı (yerel tepe tuzağı).** Kazancın payın 1,2. kuvvetiyle ölçeklenmesi uzmanlaşmayı ödüllendirip geçiş halindeki karma stratejileri cezalandırır. Canlılar en alt karanlık katmanda ($\exp(-0,1 \cdot \text{katman})$), kimyasal madde hücrelerinde ve yüksek kimyasal payla başlar; ışığa pay ayırmak hareket maliyetini iki katına kadar çıkarır ve mutasyon adımı küçüktür (SS 0,05). Dolayısıyla diğer nişler erişilebilir olsaydı bile popülasyon yerel tepeden inip uyum vadisini aşamamış olabilir.
+
+2. **Çıkarım 2 (X1 ve X2’nin standart testte X3’ü geçmesi) için:**
+   - **Test başlangıç konumu karışıklığı ve X3’ün uyku/rejim uyumsuzluğu.** Canlılar standart testte *örneklendikleri bireyin konumuna* yerleştirilir. X3’te en alttaki iki katmanda bulunanların oranı %83,3 iken X1/X2’de %91–92’dir; yani X3 örneklerinin yaklaşık iki katı kimyasal kaynaktan uzakta başlar. Üstelik X3’te canlıların %57,3’ü uyumaktadır (uyuyan canlı beslenmez) ve X3’ün 10 adımlık karıştırma rejimi testte kapatılmıştır. Dolayısıyla X1/X2’nin üstünlüğü, daha iyi algı-motor kontrolden çok X3’ün testte uyuyup kayadan uzakta başlamasından kaynaklanabilir.
+
+3. **Çıkarım 3 (X3’ün uyku-baskın ve kalabalık rejime kayması) için:**
+   - **İki rakip mekanizma ayrışmamaktadır:** (i) *Üreme seçiliminin kopmasıyla aktif hayatta kalma seçilimi* — yavru genomu rastgele bir canlıdan alındığı için beslenip hızla bölünmenin genetik ödülü kalkar; buna karşılık bakım maliyetini beşte birine indiren uyku, 10 adımlık aralıkta açlıktan ölme riskini azaltarak genomun yaşayan havuzda kalma şansını aktif biçimde artırır. (ii) *Uyku üzerindeki olumsuz seçilimin kalkmasıyla nötr sürüklenme* — uykuyu belirleyen ağ çıkışının seçilimsiz/nötr dağılımı zaten ~%50 civarına yerleşiyor olabilir; X1 ve X2’de üreme seçilimi bunu %0,7’ye bastırırken X3’te bu baskının kalkması uykuyu serbest bırakmış, az enerji tüketen nüfus da sabit kimyasal akı üzerinde 1578’e çıkmış olabilir.
+
+4. **Çıkarım 4 (Plastisitenin zararlılığı ve $|a| < |n|$) için:**
+   - **$P_{\text{ağırlık}} < 0$ için test yapaylığı (geç yaş ağırlık birikimi ve ortam farkı):** Standart test üremesizdir ve bireyler 3000 adım boyunca (X1’de %93 hayatta kalma) yaşamaktadır. Evrim koşusunda ise bölünmeyle yavruların ağırlıkları genoma sıfırlanır; erken üreme seçilimi baskın olduğundan, geç yaşta biriken ağırlık kayması evrimde zayıf etkiye sahipken 3000 adımlık üremesiz testte abartılmış olabilir. Ayrıca test ortamı 200 bireylik taze bir ortamdır (evrimdeki ~945 bireylik atıklı denge ortamı değildir).
+   - **$|a| < |n|$ için kuralın kararsızlığı ve ortam durağanlığı:** $|a|$’nın 1 milyon adımda hâlâ 0,805’e kadar tırmanması (sıfıra kilitlenmemesi), seçilimin “genel olarak öğrenmeye” değil, sabit kaya ortamında sınırlandırılmamış Hebb kuralının ($a \cdot m \cdot h \cdot x$) aşırı büyük $|a|$ değerlerinde ağırlıkları bozmasına karşı orta/zayıf bir arındırıcı baskı uyguladığına işaret edebilir.
+
+5. **Çıkarım 5 (X2’nin fayda vermemesi / hafifçe geride kalması) için:**
+   - **Tahmin-hatası öğrenmesinin değil, yön değiştirme müdahalesinin ve gürültünün bozucu etkisi + örneklem/test farkı:** X2 iki şeyi aynı anda yapar: farkı $m$’ye ekler *ve* yön değiştirme isteğinden çıkarır. Performans ve hayatta kalmadaki hafif düşüş (ve en alttaki iki katmandaki %0,9’luk azalma), öğrenme sinyalinden değil, yön değiştirmenin bastırılması sonucu canlıların dar kimyasal bölgeden daha sık taşmasından kaynaklanabilir. Ayrıca basit tahmin birimi gürültülü girdiler altında anlamlı bir öğrenme sinyali yerine ek gürültü üretmiş olabilir. Son olarak, $K$ ortalama farkının %90 GA’sı sıfırı içerdiği, evrim koşusunda enerji X2’de daha yüksek olduğu ve çoklu test düzeltmesi yapılmadığı için X1–X2 farkı kısmen dağılım çarpıklığı (X1’deki sol kuyruk) ve test–evrim ortamı uyumsuzluğundan da doğabilir.
+
+6. **Çıkarım 6 (Gizli birimlerin dolaylı olumlu katkısı) için:**
+   - **Yinelemeli bellek değil, salt ileri beslemeli gizli katman katkısı (ve doğrusal olmayan etkileşim):** $P_{\text{iç}}$ gizli birimlerin çıkışlara katkısını *tümüyle* kaldırdığı için, $P_{\text{ağırlık}}$ ile $P_{\text{iç}}$ arasındaki fark zamansal bellekten (yinelemeden) değil, anlık girdi–çıkış işlemesini yapan ileri beslemeli gizli birimlerden kaynaklanabilir. Ayrıca ağırlık dondurma ile gizli birimleri kapatmanın etkileri toplanabilir olmayabilir ve koşu içi eşleştirilmiş farklar verilmemiştir.
+
+---
+
+### (c) Her çıkarımın kanıt düzeyi
+
+- **Çıkarım 1 (Kimyasal nişte kilitlenme):** **Güçlü** (bu düzenek ve başlangıç koşulları için). 30/30 × 3 koşuda sıfır istisna vardır ve 9 milyon adımlık uzun koşuda (10/10) tam olarak doğrulanmaktadır. *(Ancak “diğer nişler imkânsızdır” iddiası için kanıt yoktur.)*
+- **Çıkarım 2 (X1 ve X2’nin standart testte X3’ü geçmesi):**
+  - Ham standart test farkı olarak **Güçlü** ($K$ planlı ölçü, $p < 0,0001$, büyük etki büyüklüğü).
+  - Bunun “saf kontrol/genotip üstünlüğü” olduğu yorumu için **Orta–Zayıf** (konum ve uyku farkıyla karışık).
+- **Çıkarım 3 (X3’ün uyku-baskın, yüksek nüfuslu, düşük doğum hızlı rejime kayması):**
+  - Olgusal fark olarak **Güçlü** (uyku ve nüfus farkları çok büyük, $p < 0,0001$, Tablo 5’teki koşu içi ilişkilerle tamamen tutarlı; yine de ölçüler planlı-keşif veya sonradandır).
+  - Bunun “aktif uyku seçilimi” mi yoksa “nötr sürüklenme” mi olduğu konusunda **Zayıf**.
+- **Çıkarım 4 (Plastisitenin testte zararlılığı ve $|a|$’nın bastırılması):** **Orta–Güçlü**. Birden fazla bağımsız hat aynı yöndedir: $P_{\text{ağırlık}}$ X1 ve X2’de belirgin negatif ($p = 0,0002$ ve $0,0026$) iken X3’te sıfırdır; $|a|-|n|$ zaman içinde ayrışır (Tablo 4), X3’te sıfırdır, uzun koşuda 10/10 negatiftir ve X1’de $K$ ile negatif ilişkilidir. Yine de her iki ölçü planlı (keşif) sınıfındadır, $p$ değerleri düzeltilmemiştir, uzun koşu sonradandır ve 3000 adımlık üremesiz test yapaylığı elenmemiştir.
+- **Çıkarım 5 (X2’nin X1 karşısındaki durumu):**
+  - “X2’nin belirgin bir yarar sağlamadığı” çıkarımı için **Orta–Güçlü** (hiçbir performans veya plastisite ölçüsünde X2 lehine sonuç yok).
+  - “X2’nin X1’den *daha kötü* olduğu” çıkarımı için **Zayıf–Orta** ($K$ ortalama farkının %90 GA’sı sıfırı kapsar, Mann–Whitney $p = 0,0232$ düzeltilmemiş, hayatta kalma sonradan ölçü, evrim koşusunda enerji X2’de daha yüksek, nüfus/doğum aynı).
+- **Çıkarım 6 (Gizli birimlerin olumlu katkısı / belleğin rolü):** **Zayıf**. Doğrudan ölçüm teknik sınır nedeniyle karışıktır; çıkarım yalnızca koşul medyanlarının dolaylı karşılaştırmasına dayanır ve ileri beslemeli gizli katman ile yinelemeli belleği ayıramaz.
+
+---
+
+### (d) Alternatifleri hangi ek ölçüm ayırır?
+
+1. **Çıkarım 1 için (uyum vadisi vs. niş verimsizliği):**
+   - Canlıları yüksek ışık payıyla üst katmanlarda (ya da organik/avlanma paylarıyla) başlatıp popülasyonun bu nişlerde tutunup tutunamadığını (ve kimyasala mı döndüğünü) ölçmek.
+   - Kazanç üssünü 1,2’den 1,0’a indirerek veya mutasyon SS’sini artırarak uyum vadisinin geçişi engelleyip engellemediğini sınamak; ayrıca üst katmandaki ışık akısının hareket ve bakım maliyetlerini karşılayıp karşılamadığını doğrudan enerji bütçesi olarak hesaplamak.
+
+2. **Çıkarım 2 için (algı-motor uyum vs. konum + uyku karışıklığı):**
+   - **Sabit konumlu standart test:** X1, X2 ve X3’ten örneklenen 200 genomu alındıkları bireyin konumuna değil, üç koşul için *aynı sabit başlangıç konumlarına* (örneğin tamamını kimyasal kaya üzerine) yerleştirerek $K$ ve hayatta kalmayı yeniden ölçmek.
+   - **Uyku ayrıştırması:** Standart testte uykuyu devre dışı bırakarak ve/veya $K$’yi *uyanık adım başına* ayrı hesaplayarak uyku süresinin etkisini çıkarmak.
+   - X3 için karıştırmanın testte açık ve kapalı olduğu iki sürümü karşılaştırmak.
+
+3. **Çıkarım 3 için (aktif uyku seçilimi vs. nötr sürüklenme):**
+   - X3’te 10 adımlık aralıklar boyunca uyuyan ve uyanık bireylerin **ölüm olasılıklarını** ve yaşayan havuzda kalma sürelerini doğrudan karşılaştırmak (uyuyan genomlar anlamlı biçimde daha az ölüyorsa aktif hayatta kalma seçilimi vardır).
+   - Uyku çıkışının seçilimsiz/rastgele mutasyon altındaki nötr taban oranını ölçmek (tıpkı $|n|$ gibi) ve yalnızca üreme kaynağını rastgeleleştiren ama 10 adımlık genom karıştırmasını yapmayan bir ara koşul eklemek.
+
+4. **Çıkarım 4 için (genel zararlılık vs. 3000 adımlık üremesiz test yapaylığı; kararsız Hebb kuralı):**
+   - **Yaş dilimlerine göre $P_{\text{ağırlık}}(t)$:** $K$ ile $K_{\text{ağırlık donuk}}$ arasındaki farkı yaşamın erken dönemlerinde (ör. 0–300, 300–600. adımlar — evrimdeki tipik üreme yaşı civarı) ve geç dönemlerinde (1500–3000) ayrı ölçmek; ayrıca testi *üreme açık* ve evrim yoğunluğunda yinelemek.
+   - Yaşam boyunca ağırlık büyüklüklerinin ($\|W(t)\|$) zaman serisini, $m$ çıkışının dağılımını ve uzun koşuda $|a|$ ile $|n|$ değerlerini *ayrı ayrı* raporlamak.
+   - Ağırlık değişimini sınırlı/normalleştirilmiş bir kuralla veya konum değiştiren bir kimyasal kayayla sınayarak sorunun kural kararsızlığından mı yoksa ortam durağanlığından mı kaynaklandığını ayırmak.
+
+5. **Çıkarım 5 için (X2’de öğrenme sinyali vs. yön değiştirme müdahalesi vs. tahmin gürültüsü):**
+   - **X2 bileşen ayrıştırması:** Tahmin hatası farkını *yalnızca $m$’ye* ekleyen (X2-$m$) ve *yalnızca yön değiştirmeden çıkaran* (X2-yön) iki ayrı koşul çalıştırmak.
+   - **Tahmin birimi doğruluğu:** Tahmin biriminin gerçek bir sonraki kazancı ne kadar öngörebildiğini ve (yavaş hata − hızlı hata > 0) sinyalinin gürültüye karşı gerçek bilgi taşıyıp taşımadığını ölçmek.
+   - **Doğrudan rekabet ve yaş/enerji profili:** X1 ve X2 genomlarını aynı evrim ortamında birlikte yarıştırmak ve X2’de birey başına enerjinin neden daha yüksek olduğunu (yaş dağılımı, bölünme eşiği gecikmesi veya düşük enerjide ölüm oranı farkı) incelemek.
+
+6. **Çıkarım 6 için (gizli katman, yinelemeli bellek ve plastisite karışıklığını çözmek):**
+   - **Eşleştirilmiş faktöriyel kesme testi:**
+     1. Ağırlık değişimi **dondurulmuş** durum ($K_{\text{ağırlık donuk}}$) temel alınarak, **yalnızca yinelemeli (iç→iç) bağlantıları sıfırlayıp** ileri beslemeli (girdi→iç→çıkış) yolu açık bırakmak: bu, *saf yinelemeli belleğin* etkisini ağırlık kayması ve gizli katman kaybı olmadan doğrudan ölçer.
+     2. Aynı ağırlık-donuk temel üzerinde gizli birimlerin çıkışlara katkısını tümden kapatıp koşu içi eşleştirilmiş $(K_{\text{ağırlık donuk}} - K_{\text{iç durum sıfır}}) / K_{\text{ağırlık donuk}}$ farkını hesaplamak: bu, gizli katmanın toplam katkısını plastisite karışıklığından arındırır.
+     3. İsteğe bağlı olarak enerji ve uyku girdilerini/durumunu sabitleyerek fizyolojik durum belleğinin payını da ayırmak.
+   - **Uzun koşu kontrolü:** Ortamı yeniden kurmadan kesintisiz devam ettirerek ve gün uzunluğunun tam katı aralıklarla (300 adımın katı) son 100 000 adım ortalamasını raporlayarak 945 → 1081 nüfus farkının gerçek evrimsel değişim mi yoksa ölçüm/sıfırlama etkisi mi olduğunu doğrulamak.
