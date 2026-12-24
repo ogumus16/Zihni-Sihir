@@ -28,7 +28,7 @@
 | kod/ortam_E/o6_jax_e_v10.py | Motor sürüm 10 (arşiv; `feddeaec49eec69c`; birebirlik sınamaları; A0B0 ve T2'nin motoru) | CAN-05, CAN-18; AS-39; N-033, D-012 | 1B |
 | kod/ortam_E/test_o6_e11.py | Sürüm 11 sınamaları (1)–(14) (71/71, CPU; `b985401c9323cab8`; (14) R20-1 yuvarlaması) | CAN-02, CAN-10, CAN-12, CAN-18, CAN-19, KAR-11, KAR-13; AS-15, AS-39, AS-42; N-033, N-034, D-012, N-035, N-037, N-039, D-013 | 1B |
 | belgeler/zeka_modeli.md | Model: kurallar, aşamalar, öngörüler Ö1–Ö19; §5.2 hafıza katmanları ve D notu (yavru durumu); §11 risk notları donduruldu (N-019; yeni maddeler risk_notlari.md'de) | Ö17, Ö18, Ö19; CAN-12, CAN-18, KAR-01, KAR-10; AS-24, AS-38 | tümü |
-| belgeler/dayanak_agi.md | Varsayım denetimi: düğüm dizini, açık sorunlar, kapanan sorunlar, özet | ORT, CAN, OLC, KAR; AS-01…AS-45; D-001…D-015; D-016; D-017; D-018; D-019; D-020; D-021; D-022; D-023; D-024; D-025 | 1B |
+| belgeler/dayanak_agi.md | Varsayım denetimi: düğüm dizini, açık sorunlar, kapanan sorunlar, özet | ORT, CAN, OLC, KAR; AS-01…AS-46; D-001…D-015; D-016; D-017; D-018; D-019; D-020; D-021; D-022; D-023; D-024; D-025 | 1B |
 | belgeler/notlar/ | Dayanak notları, tek dosya; N-007'den başlar | N-007…; D-002… | tümü |
 | belgeler/dayanak_agi_notlar.md | Eski not dosyası; eklenmez. N-001…N-006 ve D-001; hepsi işlendi (N-005, N-006: D-002). Sonraki notlar ve kayıtlar notlar/'da | N-001…N-006, D-001, D-002; AS-13, AS-15, AS-20, AS-22, AS-24, AS-27, AS-28, AS-37, AS-39, AS-40, AS-41 | 1B |
 | kod/ortam_E/test_o6_e9.py | Sürüm 9–10 sınamaları (26/26; R14-1 sızıntı) | CAN-05; R14-1 | 1B |
