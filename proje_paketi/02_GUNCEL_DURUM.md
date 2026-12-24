@@ -1,6 +1,6 @@
-# Güncel durum (24 Aralık 2026, saat 13:15, araçtan)
+# Güncel durum (24 Aralık 2026, saat 17:07, araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Son denetim: D-025. Bekleyen not 6 (N-100…N-105): Hücre T okununca denetmen oturumu (XLA kusuru sorusu N-105'te).
+En çok 3 KB; tarihçe yazılmaz. Son denetim: D-026 (Ek 2 dahil). Bekleyen not 1 (N-106).
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX hatırlatması.
 
 ## Neredeyiz
@@ -11,12 +11,12 @@ Bilinen motor hatası AS-46 (ölüm koşulu; bütün sürümler): zincir bitene 
 Kod yalnızca depoda ve yedekte; sürümler KOD_LISTESI.md'de. Kart: T4 (§24.74–§24.76).
 
 ## Sıradaki adım
-1. **Sürüm 12, T4: S geçti** ((a) okuması; §24.123). **Hücre T koşuyor;** §24.117 Ek 2'nin tablosuyla okunur. Geçerse sürüm 12 kabul.
-2. Denetmenden sonra o6_istila.py sürüm 5 kodu (§24.122; kapıda iki ölçü, Ek 4) ve kendi J izi (iki oturum, ≥ 24 saat; §24.122 Ek), T2 × 'kopya' (> 20 birimse önce sor).
-3. Ön kapı dört katlı (§24.111 Ek 5); betiği sürüm 7'nin koduyla. TOPLU 32; birim sınırı 200 (sürüm 12 bırakılırsa 260).
-4. T1 ve T3 kullanıcı ayrıca onaylayana kadar okunmaz (T1c, T3o). Tanıların açılması; Gemini 8 (§24.64 E1 m. 3).
+1. **Motor sürüm 12 kabul** (`4181744559f3414d`; S ve T geçti, §24.123 Ek 2). Sırada **o6_istila.py sürüm 5'in kodu:** §24.122, Ek 4 ve Ek 5 (toplu yol; kapıda iki ölçü, kopya oranı satırı; inceleme betiği aynı kodla). Birlikte: kapi_J4, kapi_okuma, acma_T2, Colab, red team.
+2. Sonra kendi J izi (kod/s12, iki oturum, ≥ 24 saat; §24.122 Ek), T2 × 'kopya' (> 20 birimse önce sor).
+3. Ön kapı dört katlı (§24.111 Ek 5, Ek 7); betiği sürüm 7'nin koduyla. TOPLU 32; birim sınırı 200.
+4. ⚑ T1 ve T3 okunsun mu (şart olan bölüm 2 ve denetim tamam; onaya kadar okunmaz; T1c, T3o). Tanıların açılması; Gemini 8 (§24.64 E1 m. 3).
 5. Ölçüt tartışması (AS-25 + AS-32, AS-45, AS-33, K4, R22-2, R24-2; §24.118 F; §24.120 D). Gemini 9: şartlar §24.121, önce yansılar. P2 ölçütten sonra.
-6. Zincirin ölçütten sonraki maddeleri (§24.111 H); KAR-07 (c) damgası; tablo_A0B0.py depoya; AS-43.
+6. Zincirin ölçütten sonraki maddeleri (§24.111 H); KAR-07 (c) damgası; AS-43.
 7. Aşama D ön kaydı: §24.120.
 
 ## Usul planı (§24.101)
