@@ -1,7 +1,9 @@
-"""o6_istila.py sürüm 4 sınamaları (sürüm 3 sınamaları + §24.84 C: 3i, 4b, 4c, 4l, 6f, 6g, 10a–10e; (§24.46 C8: 1–5; §24.49 B6: 6–7; §24.56 E, §24.71 K2, §24.79: 2k–2m, 3k–3n, 4h–4k,
+"""o6_istila.py sürüm 5 sınamaları (sürüm 4'ün 88'i yeni adlarla; 11: §24.122 kopya oranı, klasör, tek ↔ toplu yol; kapının kendisi test_kapi_kisa.py'de).
+FMA'sız koşar (sınama 8 ve 11f bayt/sayım eşitliği ister). Sürüm 4 sınamaları (sürüm 3 sınamaları + §24.84 C: 3i, 4b, 4c, 4l, 6f, 6g, 10a–10e; (§24.46 C8: 1–5; §24.49 B6: 6–7; §24.56 E, §24.71 K2, §24.79: 2k–2m, 3k–3n, 4h–4k,
 5k, 6e, 7c–7f, 8, 9). Küçük gölette ve CPU'da; sonuçlar veri değildir.
 Çalıştırma: python test_o6_istila.py   (o6_istila_v2.py ve o6_jax_e_v10.py aynı klasörde olmalı; sınama 8)"""
-import glob, json, math, os, shutil, sys, tempfile
+import contextlib, glob, io, json, math, os, shutil, sys, tempfile
+os.environ.setdefault('XLA_FLAGS', '--xla_cpu_max_isa=SSE4_2')
 import numpy as np
 import jax, jax.numpy as jnp
 import o6_jax_e as oe
@@ -119,9 +121,10 @@ chk('3g bootstrap aralığı ortalamayı içerir, verinin içinde', ga[0] < 0.25
 chk('3h bootstrap aynı tohumla birebir', ga == I.bootstrap_ga([0.1, 0.2, 0.3, 0.4], 10000, 0))
 H20 = 20 / 1.32 * 3600                                    # 20 birimin saniyesi (~15,15 saat)
 chk('3i λ kümesi kuralı (§24.81 A4, birim): 7 λ → 4 λ → {1/256, 4}; sınır 20 birim, kenar dahil',
-    I.lambda_kumesi(1, 1) == (list(I.LAMBDALAR), False) and I.lambda_kumesi(H20, 1) == (list(I.LAMBDALAR), False)
-    and I.lambda_kumesi(H20 * 1.01, 1) == (list(I.GERI_CEKILME), False)
-    and I.lambda_kumesi(H20 * 2, H20 * 1.01) == (list(I.KILITLI_LAMBDALAR), True)
+    I.lambda_kumesi(1, 1, 1) == (list(I.LAMBDALAR), False) and I.lambda_kumesi(H20, 1, 1) == (list(I.LAMBDALAR), False)
+    and I.lambda_kumesi(H20 * 1.01, 1, 1) == (list(I.GERI_CEKILME), False)
+    and I.lambda_kumesi(H20 * 2, H20 * 1.01, H20) == (list(I.KILITLI_LAMBDALAR), False)      # §24.107: 2 λ sınırın içinde
+    and I.lambda_kumesi(H20 * 2, H20 * 1.5, H20 * 1.01) == (list(I.KILITLI_LAMBDALAR), True)
     and I.BIRIM_SINIRI == 20 and I.EN_COK_PARCA == 6 and I.BIRIM_SAAT == 1.32)
 
 
@@ -174,10 +177,10 @@ I._F.clear()
 chk('5a pilot aşaması yok', reddedilir(['--asama', 'pilot', '--nakil', 'kopya', '--girdi', gir, '--cikti', cik, '--kucuk']))
 kos0 = ['--asama', 'kos', '--nakil', 'kopya', '--girdi', gir, '--cikti', cik, '--kucuk', '--lambdalar', '4', '--gunluk', gun]
 I.main(kos0)
-ana = sorted(f for f in os.listdir(cik) if f.startswith('istila_lam'))
+ana = sorted(f for f in os.listdir(cik) if f.startswith('istila_s5_lam'))
 chk('5d ana koşu: istila_<λ>_<yerlesik>.json, iki yerleşik, ara dosya kalmadı, günlük sonuç klasöründe değil',
-    ana == ['istila_lam4_bellekli.json', 'istila_lam4_belleksiz.json'] and not any(f.endswith('.log') for f in os.listdir(cik)))
-with open(os.path.join(cik, 'istila_lam4_belleksiz.json')) as f:
+    ana == ['istila_s5_lam4_bellekli.json', 'istila_s5_lam4_belleksiz.json'] and not any(f.endswith('.log') for f in os.listdir(cik)))
+with open(os.path.join(cik, 'istila_s5_lam4_belleksiz.json')) as f:
     d = json.load(f)
 e0 = d['dengeler'][0]
 c5 = ('N_seri', 'N_ort', 'dogum', 'devir_suresi', 'demografik_kusak', 'kimyasal_giris', 'C_toplam', 'C_disk')
@@ -188,25 +191,25 @@ chk('5f gözlem serileri (n, E, uzaklık, C) ve boyutlar', all(k in sr for k in 
 chk('5h özet W: bootstrap ve t aralıkları, genişlikler, tükenen sayıları',
     all(k in d['ozet'][f"W{a['W']}"] for k in ('Delta_GA90', 'GA90_genislik', 'Delta_GA90_t', 'GA90_t_genislik',
                                                 'tukenen_kontrol', 'tukenen_sinanan')))
-mt = os.path.getmtime(os.path.join(cik, 'istila_lam4_belleksiz.json'))
+mt = os.path.getmtime(os.path.join(cik, 'istila_s5_lam4_belleksiz.json'))
 gl1 = sorted(glob.glob(os.path.join(gun, 'kos_*.log'))); s1 = open(gl1[0], encoding='utf-8').read()
 I.main(kos0)
-chk('5i biten hücre yeniden koşulmaz', os.path.getmtime(os.path.join(cik, 'istila_lam4_belleksiz.json')) == mt)
+chk('5i biten hücre yeniden koşulmaz', os.path.getmtime(os.path.join(cik, 'istila_s5_lam4_belleksiz.json')) == mt)
 gl2 = sorted(glob.glob(os.path.join(gun, 'kos_*.log'))); tum = ''.join(open(x, encoding='utf-8').read() for x in gl2)
 chk('5k günlük: başlama zamanlı ad (kos_<UTC>Z.log), ikinci çağrı öncekini silmez',
     len(gl1) == 1 and os.path.basename(gl1[0]).endswith('Z.log') and ':' not in os.path.basename(gl1[0])
-    and s1 in tum and tum.count('kart ') == 2 and 'yazıldı: istila_lam4_belleksiz.json' in s1)
+    and s1 in tum and tum.count('kart ') == 2 and 'yazıldı: istila_s5_lam4_belleksiz.json' in s1)
 # 4. künye
 ks = d['kosul']
 chk('4a kosul alanı eksiksiz', all(k in ks for k in I.KOSUL_ANAHTARLARI), str([k for k in I.KOSUL_ANAHTARLARI if k not in ks]))
-chk('4b halka A0B0, tanı T2_kopya, nakil kopya, sürüm 4, motor 11', ks['halka'] == 'A0B0' and ks['tani'] == 'T2_kopya'
-    and ks['nakil'] == 'kopya' and ks['surum'] == 4 and ks['motor_surumu'] == 11)
-chk('4c kod özetleri beş dosya (kunye_ortak dahil), girdi özeti', set(ks['kod']) == {'o6_istila.py', 'o6_jax_e.py', 'o6_degerC.py',
-                                                                                    'o6_kademe1.py', 'kunye_ortak.py'}
+chk('4b halka A0B0, tanı T2_kopya, nakil kopya, sürüm 5, motor 12, yol toplu', ks['halka'] == 'A0B0' and ks['tani'] == 'T2_kopya'
+    and ks['nakil'] == 'kopya' and ks['surum'] == 5 and ks['motor_surumu'] == 12 and ks['yol'] == 'toplu')
+chk('4c kod özetleri altı dosya (kunye_ortak ve kapi_kisa dahil), girdi özeti', set(ks['kod']) == {'o6_istila.py', 'o6_jax_e.py', 'o6_degerC.py',
+                                                                                    'o6_kademe1.py', 'kunye_ortak.py', 'kapi_kisa.py'}
     and list(ks['girdi']) == ['df_lam4.json'])
 chk('4d tohumlar 801’den, R, m, W, E', ks['tohumlar'] == [801, 802] and ks['R'] == a['R'] and ks['m'] == a['m']
     and ks['W'] == a['W'] and ks['E'] == 2 and len(d['dengeler']) == 2 and ks['surdurme'] == [])
-chk('4e motor özeti KOD_LISTESI ile aynı (sürüm 11)', all(ks['kod'][f] == h for f, h in I.BEKLENEN_OZET.items()))
+chk('4e motor özeti KOD_LISTESI ile aynı (sürüm 12)', all(ks['kod'][f] == h for f, h in I.BEKLENEN_OZET.items()))
 src = open(I.__file__, encoding='utf-8').read()
 pr = [l for l in src.splitlines() if ('print(' in l or 'satir(' in l) and not l.lstrip().startswith('def ')]
 yasak = ('r_hat', 'Delta', 's_birlesik', 'ozet(', 'GA90', 'tukenen')
@@ -229,17 +232,17 @@ chk('4k λ₁ dizgesi kanonik değere eşlenir (0.000976562 -> 1/1024)', I.eslem
 cik2 = os.path.join(tmp, 'T2_parca'); kos = ['--asama', 'kos', '--nakil', 'kopya', '--girdi', gir, '--cikti', cik2, '--kucuk',
                                               '--lambdalar', '4', '--yerlesikler', 'belleksiz', '--E', '3']
 I.main(kos + ['--en_cok_denge', '1'])
-p1 = os.path.join(cik2, 'istila_lam4_belleksiz.parca.json')
+p1 = os.path.join(cik2, 'istila_s5_lam4_belleksiz.parca.json')
 with open(p1) as f:
     pp = json.load(f)
 chk('6a bütçe dolunca ara dosya kalır, son dosya yazılmaz', len(pp['dengeler']) == 1
-    and not os.path.exists(os.path.join(cik2, 'istila_lam4_belleksiz.json')))
+    and not os.path.exists(os.path.join(cik2, 'istila_s5_lam4_belleksiz.json')))
 I.main(kos + ['--en_cok_denge', '1'])
 I.main(kos)
-with open(os.path.join(cik2, 'istila_lam4_belleksiz.json')) as f:
+with open(os.path.join(cik2, 'istila_s5_lam4_belleksiz.json')) as f:
     dp = json.load(f)
 cik3 = os.path.join(tmp, 'T2_tam'); I.main(kos[:7] + [cik3] + kos[8:])
-with open(os.path.join(cik3, 'istila_lam4_belleksiz.json')) as f:
+with open(os.path.join(cik3, 'istila_s5_lam4_belleksiz.json')) as f:
     dt = json.load(f)
 
 
@@ -338,14 +341,70 @@ finally:
     dc.oe = dc_oe
 ok = True
 for y in I.YERLESIKLER:
-    with open(os.path.join(cik5, f'istila_lam4_{y}.json')) as f:
+    with open(os.path.join(cik5, f'istila_s5_lam4_{y}.json')) as f:
         v3 = json.load(f)
     with open(os.path.join(cik6, f'istila_lam4_{y}.json')) as f:
         v2 = json.load(f)
     ok &= v3['dengeler'] == v2['dengeler']
     ok &= all(v3['ozet'][w][k] == v2['ozet'][w][k] for w in v2['ozet'] if w.startswith('W') for k in v2['ozet'][w])
     ok &= v3['kosul']['tani'] == 'T2' and v3['kosul']['nakil'] == 'sifir'
-chk("8 sürüm 4 'sifir' (motor 11) = sürüm 2 (motor 10): dengeler ve sürüm 2 özet alanları bayt düzeyinde aynı", ok)
+chk("8 sürüm 5 'sifir' (motor 12) = sürüm 2 (motor 10): dengeler ve sürüm 2 özet alanları bayt düzeyinde aynı", ok)
+
+# ---- 11. sürüm 5: kopya oranı satırı, klasör denetimi, tek ↔ toplu yol (§24.122 C, E)
+import kapi_kisa as KK
+
+
+def sahte(oranlar, sinanan=1.0):
+    """Denge başına: kontrol kolunda kopya 1–7 / kopya 0 = verilen oran (None: dışarıda)."""
+    r = []
+    for o in oranlar:
+        if o is None:
+            r.append(dict(disarida='x')); continue
+        n = np.zeros((30, 8, 2)); n[:, 0] = [10, 390]; n[:, 1:, 0] = 10; n[:, 1:, 1] = 400 * o - 10
+        m = n.copy(); m[:, 1:] *= sinanan
+        r.append(dict(disarida=None, kontrol=dict(seri=dict(n=n.tolist())), sinanan=dict(seri=dict(n=m.tolist()))))
+    return r
+
+
+O = lambda x, **k: I.kopya_orani(sahte(x, **k), 48)
+u = {'1,0': O([1.0] * 48), '1,0099': O([1.0099] * 48), '1,0101': O([1.0101] * 48), '0,9899': O([0.9899] * 48), '0,9901': O([0.9901] * 48)}
+chk('11a oran sınırı 1 ± 0,01: 1; 1,0099; 0,9901 geçer, 1,0101 ve 0,9899 DUR; oran doğru', [u[k]['karar'] for k in u] ==
+    ['gecti', 'gecti', 'DUR', 'DUR', 'gecti'] and abs(u['1,0099']['oran'] - 1.0099) < 1e-12, str({k: v['karar'] for k, v in u.items()}))
+chk('11b log ortalaması: 1,05 ve 1/1,05 birbirini götürür (geçer); kopya 1–7 ya da kopya 0 boşsa DUR', O([1.05, 1 / 1.05] * 24)['karar'] == 'gecti'
+    and I.kopya_orani([dict(disarida=None, kontrol=dict(seri=dict(n=(np.ones((30, 8, 2)) * np.array([1] + [0] * 7)[None, :, None]).tolist())))] * 48, 48)['karar'] == 'DUR'
+    and I.kopya_orani([dict(disarida=None, kontrol=dict(seri=dict(n=(np.ones((30, 8, 2)) * np.array([0] + [1] * 7)[None, :, None]).tolist())))] * 48, 48)['karar'] == 'DUR')
+chk('11c 24 kullanılabilir denge yeter, 23 yetmez (denetlenemedi; oran sınır dışındayken de)', O([1.0] * 24 + [None] * 24)['karar'] == 'gecti'
+    and O([1.0] * 23 + [None] * 25)['karar'] == 'denetlenemedi' and O([2.0] * 23 + [None] * 25)['karar'] == 'denetlenemedi' and O([None] * 48)['karar'] == 'denetlenemedi')
+chk('11d sınanan kol satırı etkilemez', O([1.0] * 48, sinanan=0.5) == O([1.0] * 48))
+durum = {}
+for ad_, dosya in (('sürüm 4 sonucu', 'istila_lam4_belleksiz.json'), ('sürüm 4 parça kaydı', 'parcalar.json'), ('GECERSIZ', 'GECERSIZ_istila_s5_lam4_belleksiz.json')):
+    k_ = os.path.join(tmp, 'kl_' + str(len(durum))); os.makedirs(k_); open(os.path.join(k_, dosya), 'w').write('bozuk, açılırsa hata')
+    durum[ad_] = reddedilir(kos0[:7] + [k_] + kos0[8:], 'geçersiz' if 'GEC' in ad_ else 'bu sürümün olmayan') and os.listdir(k_) == [dosya]
+k_ = os.path.join(tmp, 'kl_iyi'); os.makedirs(k_)
+for x_ in ('j4_kapi.json', 'kapi_kisa_ufuk.json', 'parcalar_s5.json', 'istila_s5_lam0.00390625_bellekli.parca.json', 'istila_s5_lam4_belleksiz.json.tmp'): open(os.path.join(k_, x_), 'w').close()
+chk('11e klasörde sürüm 4 dosyası ya da GECERSIZ_ dosya: açılmadan DUR; bu sürümün adları geçer', all(durum.values()) and I.klasor_denetimi(k_) is None, str(durum))
+yk = {}
+for y_ in I.YOLLAR:
+    c_ = os.path.join(tmp, 'yol_' + y_); I.main(kos0[:7] + [c_, '--kucuk', '--lambdalar', '4', '--yerlesikler', 'belleksiz', '--R', '4', '--yol', y_])
+    yk[y_] = json.load(open(os.path.join(c_, 'istila_s5_lam4_belleksiz.json')))
+chk('11f tek tek yol toplu yolun sayımlarını verir (iki denge, iki kol, dört kopya; FMA\'sız) ve künyede yol yazılı', yk['tek']['kosul']['yol'] == 'tek'
+    and all(a_[kol]['seri']['n'] == b_[kol]['seri']['n'] for a_, b_ in zip(yk['tek']['dengeler'], yk['toplu']['dengeler']) for kol in ('kontrol', 'sinanan'))
+    and yk['toplu']['kopya_orani']['karar'] == 'betimsel')
+chk('11j ana koşuda λ kümesi sabit: başka λ (ya da varsayılan yedi) reddedilir', all(reddedilir(['--asama', 'kos', '--nakil', 'kopya', '--girdi', gir, '--cikti', cik] + x_) for x_ in ([], ['--lambdalar', '1'], ['--lambdalar', '4,1'])))
+chk('11g --kapili ve --yol tek ana koşuda reddedilir', reddedilir(['--asama', 'kos', '--nakil', 'kopya', '--girdi', gir, '--cikti', cik, '--yol', 'tek'])
+    and reddedilir(['--asama', 'kos', '--nakil', 'kopya', '--girdi', gir, '--cikti', cik, '--kapili']))
+# 11h uçtan uca: XLA kusurunun taklidiyle (sürüm 11 motoru, bellekte) ilk hücrede DUR; ikinci hücre koşulmaz, dosyalar ayrılır, ekranda yasak alan yok
+B = KK.dunya(os.path.dirname(os.path.abspath(I.__file__)), KK.V11[0], taklit=True); kayit = dict(oran={}); B.kapi = lambda *x, **k: kayit
+c_ = os.path.join(tmp, 'kusur'); t_ = io.StringIO()
+with contextlib.redirect_stdout(t_):
+    try:
+        B.main(kos0[:7] + [c_, '--kucuk', '--lambdalar', '4', '--R', '8', '--kapili']); hata = ''
+    except SystemExit as e:
+        hata = str(e.code)
+o_ = t_.getvalue(); d_ = sorted(os.listdir(c_))
+chk('11h kusur taklidinde kopya oranı DUR: kalan hücre koşulmaz, sonuç GECERSIZ_ adıyla ayrılır, kapı kaydında oran', 'DUR (kopya oranı' in hata
+    and d_ == ['GECERSIZ_istila_s5_lam4_belleksiz.json', 'kapi_kisa_ufuk.json', 'parcalar_s5.json'] and list(kayit['oran']) == ['istila_s5_lam4_belleksiz'], hata[:60] + str(kayit))
+chk('11i ekranda yalnızca oran ve karar: istilacı, kol, Δ yok', 'kopya oranı DUR: 0.' in o_ and not any(y in o_ for y in ('sinanan', 'kontrol', 'Delta', 'r_hat', 'tukenen')), o_[-200:])
 
 shutil.rmtree(tmp)
 print(f'K2 kapsamı (betimsel kayıt): {KAPSAM}', flush=True)

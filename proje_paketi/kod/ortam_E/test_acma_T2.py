@@ -1,4 +1,4 @@
-"""acma_T2.py surum 4 sinamalari (surum 3 sinamalari + §24.100: K15a-K15i, K3c degisti): sahte kucuk dosyalarla (sonuc verisi degildir). python3 test_acma_T2.py
+"""acma_T2.py surum 5 sinamalari (surum 4'un 78'i yeni dosya adlariyla + K16 kisa ufuk kapisi ve kopya orani). Surum 4 sinamalari (surum 3 sinamalari + §24.100: K15a-K15i, K3c degisti): sahte kucuk dosyalarla (sonuc verisi degildir). python3 test_acma_T2.py
 1-7: surum 1 sinamalari (--tani T2); R: surum 1 ile cikti birebirligi (acma_T2_v1.py); K: T2 x 'kopya' (§24.79 C).
 Surum 4: kapi kaydi (kapi_J4.kapi) ve eklenti kaydi (eklenti_denetimi.denetle) gercek ureticilerle, test_kapi_okuma.py'nin
 yardimcilariyla; kuralin butun dallari test_kapi_okuma.py'de, burada acma_T2'ye baglanisi (K15)."""
@@ -184,6 +184,17 @@ ORTAM_ORTAK = dict(kart='Tesla T4', platform='gpu', jax='0.12.9', jaxlib='0.12.9
 KAYDIR_K = {0.00390625: 0.0, 4.0: 0.45}          # kilitli hucrelerde sahte Delta_kopya: ~0 ve > 0
 
 
+def _kaynaktan(ad):
+    """o6_istila.py'den bir islev, jax yuklemeden (kaynak metinden)."""
+    import ast
+    m = open(os.path.join(BURA, 'o6_istila.py'), encoding='utf-8').read()
+    f = next(n for n in ast.parse(m).body if isinstance(n, ast.FunctionDef) and n.name == ad)
+    g = dict(np=np, ORAN_SINIRI=A.ORAN_SINIRI); exec(ast.get_source_segment(m, f), g); return g[ad]
+
+
+kopya_orani = _kaynaktan('kopya_orani')
+
+
 def kur_kopya(kok, degistir=None, eksik=None, ekle=None, tuken=None):
     sk = os.path.join(kok, 'T2kopya'); gk = os.path.join(kok, 'es'); gg = os.path.join(kok, 'gunluk'); t2 = os.path.join(kok, 'T2')
     os.makedirs(sk); os.makedirs(gk); os.makedirs(gg)
@@ -191,11 +202,11 @@ def kur_kopya(kok, degistir=None, eksik=None, ekle=None, tuken=None):
     for lam in LAMS:
         with open(os.path.join(gk, f'df_lam{lam:g}.json'), 'w') as f:
             json.dump(dict(G_belleksiz_genom=[0.0], G_ozgun_bellekli_genom=[1.0], x=lam), f)
-    saat = 0
+    saat = 0; oran = {}
     for lam in A.LAMBDALAR:
         for y in ('belleksiz', 'bellekli'):
-            ad = f'istila_lam{lam:g}_{y}'; gad = f'df_lam{lam:g}.json'
-            k = dict(halka='A0B0', tani='T2_kopya', nakil='kopya', surum=4, motor_surumu=11, bayraklar=dict(A.BAYRAK_KOPYA),
+            ad = f'istila_s5_lam{lam:g}_{y}'; gad = f'df_lam{lam:g}.json'
+            k = dict(halka='A0B0', tani='T2_kopya', nakil='kopya', surum=5, motor_surumu=12, yol='toplu', bayraklar=dict(A.BAYRAK_KOPYA),
                      kod=dict(A.KOD_KOPYA), girdi={gad: A.sha16(os.path.join(gk, gad))}, **ORT, ortam=dict(ORTAM_ORTAK),
                      python_surumu='3.12.0', argv=['o6_istila.py', '--nakil', 'kopya'],
                      asama='kos', lam=lam, lam_dizge=None, yerlesik=y, tohumlar=list(range(801, 849)), R=8, m=10, W=1000,
@@ -203,6 +214,8 @@ def kur_kopya(kok, degistir=None, eksik=None, ekle=None, tuken=None):
             saat += 1
             kd = KAYDIR_K.get(lam, -0.2) if y == 'belleksiz' else 0.1
             dl = sahte_hucre(lam, y, kd, rng)
+            for e in dl:                                       # kontrol kolunda kopyalarin toplam nufusu esit: oran 1
+                e['kontrol']['seri']['n'] = [[[a, 400 - a] for a, _ in g] for g in e['kontrol']['seri']['n']]
             if tuken and ad in tuken:
                 n0 = np.zeros_like(np.asarray(dl[0]['sinanan']['seri']['n'], np.float32))
                 dl[0]['sinanan']['seri']['n'] = n0.tolist()
@@ -210,13 +223,18 @@ def kur_kopya(kok, degistir=None, eksik=None, ekle=None, tuken=None):
                 dl[0]['sinanan']['r_hat'] = {str(W): r_istila(sr, 8, 10, W) for W in (1000, 2000, 3000)}
             obj = json.loads(json.dumps(dict(kosul=k, kollar=['kontrol', 'sinanan'], dengeler=dl,
                                              ozet=ozet3(dl, AYAR, ('kontrol', 'sinanan'))), default=float))
+            obj['kopya_orani'] = json.loads(json.dumps(kopya_orani(dl, 48)))
             if degistir and ad in degistir:
                 degistir[ad](obj)
             if eksik and ad in eksik:
                 continue
             with open(os.path.join(sk, ad + '.json'), 'w') as f:
                 json.dump(obj, f)
-    with open(os.path.join(sk, 'parcalar.json'), 'w') as f:     # o6_istila.py surum 4 Parcalar._yaz bicimi (K13c)
+            oran[ad] = obj['kopya_orani']
+    with open(os.path.join(sk, 'kapi_kisa_ufuk.json'), 'w') as f:   # o6_istila.kapi'nin yazdigi alanlar (K16a)
+        json.dump(dict(surum=1, yol='toplu', kod=dict(A.KOD_KOPYA, **{'o6_jax_e_v11.py': A.V11_OZETI}), ortam=dict(ORT), kucuk=False,
+                       denemeler=[], karar='gecti', neden=[], oran=oran), f)
+    with open(os.path.join(sk, 'parcalar_s5.json'), 'w') as f:     # o6_istila.py surum 5 Parcalar._yaz bicimi (K13c)
         json.dump([dict(no=1, baslama_utc='2026-12-20T02:10:00+00:00', son_utc='2026-12-20T09:00:00+00:00', sure_s=6.5 * 3600,
                         argv=['o6_istila.py'], **ORT)], f, ensure_ascii=False, indent=1)
     with open(os.path.join(sk, 'j4_kapi.json'), 'w') as f:       # kapi_J4.kapi'nin yazdigi liste (§24.100)
@@ -408,12 +426,12 @@ def main():
         sina('K3f T2kopya C2 --jax olmadan reddedilir (A2)', kj == 2)
         sina('K14a C2 parca kaydini yazar (1 parca, ~8,58 birim)', '1 parca, kestirilen ~8.58 birim' in o or
              '1 parca, kestirilen ~8.58 birim' in kosk('C2', sk, gk)[1])
-        pj = os.path.join(sk, 'parcalar.json'); asil_p = open(pj).read()
+        pj = os.path.join(sk, 'parcalar_s5.json'); asil_p = open(pj).read()
         os.remove(pj)
         k, o = kosk('C2', sk, gk)
-        sina('K14b parcalar.json yoksa C2 DUR (butunluk)', k == 2 and 'parcalar.json yok' in o)
+        sina('K14b parcalar_s5.json yoksa C2 DUR (butunluk)', k == 2 and 'parcalar_s5.json yok' in o)
         k0, o0 = kosk('C0', sk, gk)
-        sina('K14c C0 parcalar.json yoksa YOK yazar', 'parcalar.json: YOK' in o0)
+        sina('K14c C0 parcalar_s5.json yoksa YOK yazar', 'parcalar_s5.json: YOK' in o0)
         json.dump([dict(json.loads(asil_p)[0], no=i + 1) for i in range(7)], open(pj, 'w'))
         k, o = kosk('C2', sk, gk)
         sina('K14d 7 parca -> DUR', k == 2 and '7 parca > 6' in o)
@@ -426,20 +444,21 @@ def main():
         def kod_b(o): o['kosul']['kod']['o6_jax_e.py'] = 'x'
         def sur_k(o): o['kosul']['surdurme'] = [dict(utc='u', ilk_denge=5, **dict(ORT, jax_surumu='0.11.1'))]
         def sur_i(o): o['kosul']['surdurme'] = [dict(utc='u', ilk_denge=5, **ORT)]
-        sk2, gk2, _, _ = kur_kopya(os.path.join(t, 'K3'), degistir={'istila_lam0.000976562_belleksiz': kart,
-            'istila_lam0.000976562_bellekli': xla, 'istila_lam0.015625_belleksiz': bay, 'istila_lam0.015625_bellekli': nak,
-            'istila_lam0.0625_belleksiz': kod_b, 'istila_lam0.0625_bellekli': sur_k, 'istila_lam0.25_belleksiz': sur_i})
+        sk2, gk2, _, _ = kur_kopya(os.path.join(t, 'K3'), degistir={'istila_s5_lam0.015625_belleksiz': bay, 'istila_s5_lam0.015625_bellekli': nak,
+            'istila_s5_lam0.0625_belleksiz': kod_b, 'istila_s5_lam0.0625_bellekli': sur_k, 'istila_s5_lam0.25_belleksiz': sur_i})
         k, o = kosk('C2', sk2, gk2)
         def gecersiz(ad): return f'{ad}.json: GECERSIZ' in o
-        sina('K3d kart L4, XLA bayraksiz, bayrak, nakil, kod, surdurme ortami farkli -> gecersiz',
-             all(gecersiz(a) for a in ('istila_lam0.000976562_belleksiz', 'istila_lam0.000976562_bellekli',
-                                       'istila_lam0.015625_belleksiz', 'istila_lam0.015625_bellekli',
-                                       'istila_lam0.0625_belleksiz', 'istila_lam0.0625_bellekli')))
-        sina('K3e ayni ortamla surdurme gecerli, sinirlilik', 'istila_lam0.25_belleksiz.json: GECERLI' in o and 'sinirlilik: surdurme' in o)
+        sina('K3d bayrak, nakil, kod, surdurme ortami farkli -> gecersiz',
+             all(gecersiz(a) for a in ('istila_s5_lam0.015625_belleksiz', 'istila_s5_lam0.015625_bellekli',
+                                       'istila_s5_lam0.0625_belleksiz', 'istila_s5_lam0.0625_bellekli')))
+        for no, f_ in (('kart', kart), ('XLA', xla)):          # surum 5: ortam kapininkinden farkli -> butun klasor DUR
+            s7, g7, _, _ = kur_kopya(os.path.join(t, 'K3' + no), degistir={'istila_s5_lam1_belleksiz': f_}); k7, o7 = kosk('C2', s7, g7)
+            sina(f'K3d2 {no} farkli tek hucre -> DUR', k7 == 2 and 'kisa ufuk kapisininkinden farkli' in o7)
+        sina('K3e ayni ortamla surdurme gecerli, sinirlilik', 'istila_s5_lam0.25_belleksiz.json: GECERLI' in o and 'sinirlilik: surdurme' in o)
         k, o = kosk('C3', sk, gk)
         sina('K4a C3 kanonik λ, ham dizge yazilir', k == 0 and o.count('-> λ_') == 14 and 'ham dizge' in o and 'Delta' not in o)
         def lam_k(o): o['kosul']['lam'] = 0.000976562
-        sk3, gk3, _, _ = kur_kopya(os.path.join(t, 'K4'), degistir={'istila_lam0.000976562_belleksiz': lam_k})
+        sk3, gk3, _, _ = kur_kopya(os.path.join(t, 'K4'), degistir={'istila_s5_lam0.000976562_belleksiz': lam_k})
         k, o = kosk('C3', sk3, gk3)
         sina('K4b kanonik olmayan λ -> DUR', k == 2 and 'kanonik degil' in o)
         # C4
@@ -456,21 +475,21 @@ def main():
         sina('K5d C4 yalniz W1000 ve iki dosya; t araligi, oran, Delta_T2 satiri, tukenen',
              'W2000' not in o and 'bellekli.json' not in o and '0.015625' not in o and o.count('GA90 (t, betimsel)') == 2
              and o.count('genislik orani') == 2 and o.count('Delta_T2 Delta_kopya') == 2 and o.count('tukenen denge') == 2)
-        dd = {x: json.load(open(os.path.join(sk, f'istila_lam{x:g}_belleksiz.json')))['ozet']['W1000'] for x in A.KILITLI}
+        dd = {x: json.load(open(os.path.join(sk, f'istila_s5_lam{x:g}_belleksiz.json')))['ozet']['W1000'] for x in A.KILITLI}
         tt = {x: json.load(open(os.path.join(t2k, f'istila_lam{x:g}_belleksiz.json')))['ozet']['W1000'] for x in A.KILITLI}
         bek = [A.k1_satir(dd[x]['Delta_GA90'], tt[x]['Delta_GA90'][1], dd[x]['GA90_genislik'], tt[x]['GA90_genislik']) for x in A.KILITLI]
         sina('K5e C4 K1 satirlari beklenen hesapla ayni ve ortak karar', all(f'K1 satir {b} (bootstrap)' in o for b in bek)
              and (('KARISIK' in o) == (bek[0] != bek[1])), str(bek))
         sina('K5f sahte veride kilitli satirlar 0\'i iceren ve > 0', bek[1] == '1' and bek[0] in ('2', '2g', '3'), str(bek))
         def ozet_t(o): o['ozet']['W1000']['Delta_GA90_t'][0] += 1e-6
-        sk4, gk4, _, t2k4 = kur_kopya(os.path.join(t, 'K7'), degistir={'istila_lam4_belleksiz': ozet_t})
+        sk4, gk4, _, t2k4 = kur_kopya(os.path.join(t, 'K7'), degistir={'istila_s5_lam4_belleksiz': ozet_t})
         A.REF_T2 = ref_kur(t2k4)
         try:
             k, o = kosk('C4', sk4, gk4, '--t2_klasor', t2k4)
         finally:
             A.REF_T2 = eski_ref
         sina('K7 ozetin t araligi bozuk -> DUR', k == 2 and 'bootstrap, t, tukenen' in o)
-        sk5, gk5, _, t2k5 = kur_kopya(os.path.join(t, 'K9'), tuken=['istila_lam0.00390625_belleksiz'])
+        sk5, gk5, _, t2k5 = kur_kopya(os.path.join(t, 'K9'), tuken=['istila_s5_lam0.00390625_belleksiz'])
         A.REF_T2 = ref_kur(t2k5)
         try:
             k, o = kosk('C4', sk5, gk5, '--t2_klasor', t2k5)
@@ -511,9 +530,9 @@ def main():
              tuple(sabit('KOSUL_ANAHTARLARI')) == A.KOSUL_KOPYA and tuple(sabit('ORTAM_ALANLARI')) == A.ORTAM
              and sabit('PARCA_DOSYASI') == A.PARCA_DOSYASI and sabit('EN_COK_PARCA') == A.EN_COK_PARCA and sabit('BIRIM_SAAT') == A.BIRIM_SAAT
              and sabit('SURUM') == A.SABIT_KOPYA['surum'])
-        kk = json.load(open(os.path.join(sk, 'istila_lam4_belleksiz.json')))['kosul']
+        kk = json.load(open(os.path.join(sk, 'istila_s5_lam4_belleksiz.json')))['kosul']
         sina('K13b sahte kunye anahtarlari uretici listesiyle ayni (fazla ya da eksik yok)', set(kk) == set(sabit('KOSUL_ANAHTARLARI')))
-        pk = json.load(open(os.path.join(sk, 'parcalar.json')))[0]
+        pk = json.load(open(os.path.join(sk, 'parcalar_s5.json')))[0]
         sina('K13c sahte parca kaydi Parcalar.baslat alanlariyla ayni', set(pk) == {'no', 'baslama_utc', 'son_utc', 'sure_s', 'argv'}
              | set(sabit('ORTAM_ALANLARI')) and 'self.kayit = dict(no=len(liste) + 1, baslama_utc=simdi(), son_utc=simdi(), sure_s=0.0, '
              'argv=self.argv,' in open(oi, encoding='utf-8').read())
@@ -537,7 +556,7 @@ def main():
         bos = os.path.join(t, 'bos_ek'); os.makedirs(bos)
         k, o = kosk('C2', sk, gk, '--eklenti', bos)
         sina('K15e kapi oturumunda eklenti kaydi yok -> DUR', k == 2 and 'eklenti kaydı yok' in o)
-        pj = os.path.join(sk, 'parcalar.json'); asil_p = open(pj).read()
+        pj = os.path.join(sk, 'parcalar_s5.json'); asil_p = open(pj).read()
         p2 = json.loads(asil_p) + [dict(json.loads(asil_p)[0], no=2, baslama_utc='2026-12-20T10:00:00+00:00')]
         json.dump(p2, open(pj, 'w'))
         k, o = kosk('C2', sk, gk)
@@ -558,6 +577,46 @@ def main():
         k, o = kosk('C2', sk, gk)
         sina('K15i parca kapi kaydindan once -> DUR (kapisiz)', k == 2 and 'kapısız' in o, o[-200:])
         open(pj, 'w').write(asil_p)
+        # K16 surum 5'in iki butunluk satiri (§24.122 B, C)
+        yk = os.path.join(sk, 'kapi_kisa_ufuk.json'); asil = open(yk).read(); kd = json.loads(asil)
+        k, o = kosk('C2', sk, gk)
+        import ast
+        ky = open(oi, encoding='utf-8').read()
+        sina('K16a satirlar geciyor ve yaziliyor; sabitler o6_istila.py ile ayni; kapi kaydinin alanlari kaynakta', k == 0 and 'kisa ufuk kapisi gecti' in o and o.count('1.00000 (gecti)') == 14
+             and sabit('KAPI_KAYDI') == A.KISA_KAYDI and sabit('ORAN_SINIRI') == A.ORAN_SINIRI and sabit('YOL') == 'toplu' and sabit('GECERSIZ') == 'GECERSIZ_'
+             and A.KOD_KOPYA['kapi_kisa.py'] == A.sha16(os.path.join(BURA, 'kapi_kisa.py')) and A.V11_OZETI == A.sha16(os.path.join(BURA, 'o6_jax_e_v11.py'))
+             and "k = dict(surum=KK.SURUM, yol=YOL, kod=kod, ortam=oa, kucuk=bool(kucuk), denemeler=[], karar=None, oran={})" in ky, o[:300])
+        def dur(ad, beklenen, **deg):
+            open(yk, 'w').write(json.dumps(dict(kd, **deg))); q = [kosk(b, sk, gk, *(['--t2_klasor', t2k] if b != 'C2' else [])) for b in ('C2', 'C4', 'C5')]
+            open(yk, 'w').write(asil); sina(f'K16b {ad} -> C2, C4, C5 DUR; hicbir sonuc yazilmaz', all(x[0] == 2 and beklenen in x[1] and 'Delta_ort' not in x[1] and 'GA90 [' not in x[1] for x in q), q[1][1][-200:])
+        dur('kapi baslamaz', 'karar', karar='baslamaz'); dur('kapi karari yok', 'karar', karar=None); dur('kapi kucuk', 'kucuk', kucuk=True)
+        dur('kapi kod ozeti farkli', 'kod', kod=dict(kd['kod'], **{'kapi_kisa.py': 'x'})); dur('kapi ortami farkli', 'ortam', ortam=dict(ORT, jax_surumu='0'))
+        dur('hucre ortami kapininkinden farkli', 'ortam kisa ufuk', ortam=dict(ORT, numpy_surumu='0')); dur('oran satiri eksik', 'oran satirlari', oran={})
+        dur('kayitta baska oran', 'ayni degil', oran=dict(kd['oran'], istila_s5_lam4_belleksiz=dict(kd['oran']['istila_s5_lam4_belleksiz'], oran=1.001)))
+        open(yk, 'w').write(json.dumps(dict(kd, karar='gecti_sinirli', neden=['x']))); k, o = kosk('C2', sk, gk); open(yk, 'w').write(asil)
+        sina('K16c gecti_sinirli acilir, sinirlilik yazilir', k == 0 and "gecti_sinirli ['x']" in o)
+        os.rename(yk, yk + '_'); k, o = kosk('C4', sk, gk, '--t2_klasor', t2k); os.rename(yk + '_', yk)
+        sina('K16d kapi kaydi yok -> DUR', k == 2 and 'kapi_kisa_ufuk.json yok' in o)
+        g_ = os.path.join(sk, 'GECERSIZ_istila_s5_lam1_bellekli.json'); open(g_, 'w').write('acilirsa hata'); k, o = kosk('C4', sk, gk, '--t2_klasor', t2k); os.remove(g_)
+        sina('K16e GECERSIZ_ dosya -> DUR', k == 2 and 'GECERSIZ_' in o)
+        def oran_boz(ob, kac=48, kat=1.02, yeniden=True):
+            for e in ob['dengeler'][:kac]: e['kontrol']['seri']['n'] = [[g[0]] + [[a, b * kat] for a, b in g[1:]] for g in e['kontrol']['seri']['n']]
+            if yeniden: ob['kopya_orani'] = json.loads(json.dumps(kopya_orani(ob['dengeler'], 48)))
+        def az(ob, n):
+            for e in ob['dengeler'][n:]: e['disarida'] = 'x'
+            ob['kopya_orani'] = json.loads(json.dumps(kopya_orani(ob['dengeler'], 48))); ob['ozet'] = json.loads(json.dumps(ozet3(ob['dengeler'], AYAR, ('kontrol', 'sinanan'))))
+        for no, ad, f, bek in (('f', 'oran DUR', oran_boz, 'kopya orani DUR'), ('g', 'seri ile oran uyusmuyor', lambda ob: oran_boz(ob, yeniden=False), 'yeniden hesapla'),
+                               ('h', 'satir yok', lambda ob: ob.update(kopya_orani=None), 'kopya_orani yok')):
+            s6, g6, _, t6 = kur_kopya(os.path.join(t, 'K16' + no), degistir={'istila_s5_lam1_bellekli': f}); k, o = kosk('C4', s6, g6, '--t2_klasor', t6)
+            sina(f'K16{no} {ad} (kilitli olmayan tek hucrede) -> kilitli hucreler de acilmaz', k == 2 and bek in o and 'Delta_ort' not in o, o[-200:])
+        for n, kapa in ((23, True), (24, False)):
+            s6, g6, _, t6 = kur_kopya(os.path.join(t, f'K16i{n}'), degistir={'istila_s5_lam4_belleksiz': lambda ob, n=n: az(ob, n)}); A.REF_T2 = ref_kur(t6)
+            try:
+                k, o = kosk('C4', s6, g6, '--t2_klasor', t6); k5, o5 = kosk('C5', s6, g6, '--t2_klasor', t6)
+            finally:
+                A.REF_T2 = eski_ref
+            sina(f'K16i {n} denge: ' + ('o hucre okunmaz, obur kilitli hucre okunur' if kapa else 'okunur'), k == k5 == 0 and ('denetlenemedi -> okunmaz' in o) == kapa and o.count('K1 satir') == 2 - kapa
+                 and ('denetlenemedi, girmez' in o5) == kapa, o[-300:])
     finally:
         shutil.rmtree(t)
     gecen = sum(s for _, s in SONUC)

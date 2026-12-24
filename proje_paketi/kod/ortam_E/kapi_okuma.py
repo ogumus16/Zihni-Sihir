@@ -1,5 +1,6 @@
 """
-Okuyucuların kapı kaydı şartı (§24.95 B, D-020 m. 6 ve Ek m. 2, D-021 m. 1.8 ve Ek m. 1). Sürüm 1, 20 Aralık 2026.
+Okuyucuların kapı kaydı şartı (§24.95 B, D-020 m. 6 ve Ek m. 2, D-021 m. 1.8 ve Ek m. 1). Sürüm 2, 24 Aralık 2026: yalnızca
+kapi_J4.py sürüm 2'nin özeti (§24.125; sürüm 1 `024f9bc3c24a8b99`, 20 Aralık, Drive kod/tani'de kalır: okuma_T3 s2 onun özetini ister).
 Yardımcı; birincil veri üretmez, jax gerektirmez. okuma_T3.py sürüm 2 ve acma_T2.py sürüm 4 bunu özetini denetleyerek içe
 aktarır (kural tek yerde); colab_tani Hücre T1c eklenti_kaydi'nı T1 için kullanır (tani_T1 değişmez). kapi_J4.py'yi
 özetini denetleyerek yalnızca okur (kapi_kayitlari, ZORUNLU_KAPI, BEKLENEN_HEDEF); değiştirmez.
@@ -31,8 +32,8 @@ Sınırlılık: başlama ↔ kapı kaydı bağı zamana dayanır (sonuç dosyala
 """
 import datetime, glob, hashlib, json, os, sys
 
-SURUM = 1
-BEKLENEN = {'kapi_J4.py': '674425f66380fa5c'}                          # KOD_LISTESI.md (§24.94)
+SURUM = 2
+BEKLENEN = {'kapi_J4.py': '2901e4bf64862a26'}                          # KOD_LISTESI.md (§24.94)
 ZORUNLU_EKLENTI = ('j0', 'eklentiler', 'surumler', 'backend', 'platform_version', 'device_kind', 'oturum', 'kucuk',
                    'sonuc', 'ileti', 'kod', 'utc', 'surum')            # eklenti_denetimi.ZORUNLU (sınamada denetlenir)
 _BURA = os.path.dirname(os.path.abspath(__file__))

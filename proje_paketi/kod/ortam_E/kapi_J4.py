@@ -1,6 +1,9 @@
 """
-Oturum kapısı J4 (§24.94; §24.93 F bağ (1), kullanıcı kararı 16 Aralık 2026 15:41). Sürüm 1, 16 Aralık 2026. Yardımcı;
-birincil veri üretmez.
+Oturum kapısı J4 (§24.94; §24.93 F bağ (1), kullanıcı kararı 16 Aralık 2026 15:41). Sürüm 2, 24 Aralık 2026 (§24.122 E 5, §24.125; sürüm 1
+`674425f66380fa5c` Drive kod/tani'de kalır: tani_T1 ve j3_denetimi onun özetini ister). Yardımcı; birincil veri üretmez.
+
+Sürüm 2: o6_istila.py sürüm 5'in özeti; hedef o6_istila.py iken bu oturumun J2 izleri de aynı o6_istila.py ve motorla yazılmış olmalı
+(kod değişirse iz baştan; §24.122 Ek). Öbür kurallar aynı.
 
 Ne yapar: bir ölçüm oturumunun J ortam sınamasından geçtiğini, ölçümden ÖNCE ve kodda denetler (Hücre B'nin assert'i
 aşılsa da). Kural tani_T1 sürüm 7'nin ayrım oturumu denetimiyle (§24.92, §24.93) aynıdır ve oradan buraya taşındı:
@@ -31,7 +34,7 @@ Kullanım
 """
 import argparse, datetime, glob, hashlib, json, os, subprocess, sys
 
-SURUM = 1
+SURUM = 2
 ZORUNLU_LISTE = ('X', 'python', 'utc', 'dosyalar', 'yeniden', 'onceki_j0', 'surum')       # J0 liste.json (ortam_J ile aynı)
 ZORUNLU_J4 = ('j0_klasor', 'j0_kimligi', 'tur', 'oturum', 'kucuk', 'izler', 'kesik_ayni', 'j3_zaman', 'sonuc', 'utc',
               'surum')                                                  # J4 kaydı, ortam_J sürüm 5 ile aynı (§24.93)
@@ -39,7 +42,7 @@ BASTAN = 'j3_bastan.json'                                               # ortam_
 KAPI_DOSYASI = 'j4_kapi.json'
 ZORUNLU_KAPI = ('oturum', 'j0', 'j1', 'j2_izleri', 'j4', 'hedef', 'hedef_ozet', 'kapi_ozet', 'argv', 'kucuk', 'utc',
                 'surum')                                                # j4_kapi.json'un her kaydı
-BEKLENEN_HEDEF = {'tani_T3.py': '540743421e7a15a1', 'o6_istila.py': 'e6c9e420e9b48b05'}   # KOD_LISTESI.md
+BEKLENEN_HEDEF = {'tani_T3.py': '540743421e7a15a1', 'o6_istila.py': 'fdc41fe11365bc2a'}   # KOD_LISTESI.md
 HEDEF_ASAMA = {'tani_T3.py': 'olc', 'o6_istila.py': 'kos'}
 _BURA = os.path.dirname(os.path.abspath(__file__))
 
@@ -222,6 +225,18 @@ def hedef_denetimi(hedef, hargv):
     return yol, cikti, '--kucuk' in hargv
 
 
+def iz_kodu_denetimi(hedef, jk, izler):
+    """§24.122 Ek: istila izi, koşacak kodun (o6_istila.py ve motor) izi olmalı."""
+    if hedef != 'o6_istila.py':
+        return
+    ist = {f: ozet(os.path.join(_BURA, f)) for f in ('o6_istila.py', 'o6_jax_e.py', 'kapi_kisa.py')}
+    for x in izler:
+        z = (yukle(os.path.join(jk, x)).get('kod') or {})
+        fark = [f for f in ist if z.get(f) != ist[f]]
+        if fark:
+            raise Dur(f'{x}: J2 izi başka kodla yazılmış {fark}; iz bu kod için baştan (§24.122 Ek)')
+
+
 def kapi(a, hargv, jax_simdi=None, calistir=None):
     """Kapıyı denetler, kaydı yazar, hedefi koşar. Döner: hedefin çıkış kodu."""
     if not hargv:
@@ -237,6 +252,7 @@ def kapi(a, hargv, jax_simdi=None, calistir=None):
         raise Dur(f'{cikti} boş değil ama {KAPI_DOSYASI} yok: kapısız ölçülmüş dosya olabilir (§24.94); klasör değiştirilmez, '
                   f'karar kullanıcının')
     k = oturum_kapisi(a.j0, a.jkok, kucuk, jax_simdi, ot)
+    iz_kodu_denetimi(hedef, os.path.join(a.jkok, k['j0']['klasor']), k['j2_izleri'])
     eski = {d['j0']['kimlik'] for d in L}
     if eski and eski != {k['j0']['kimlik']}:
         raise Dur(f"{KAPI_DOSYASI}: önceki kayıtların J0'ı {sorted(eski)}, bu oturumunki {k['j0']['kimlik']} (aynı klasörde "

@@ -1,4 +1,4 @@
-"""kapi_okuma.py sürüm 1 sınamaları (§24.95 B, D-020 Ek m. 2, D-021 Ek m. 1; bulut CPU; jax gerekmez).
+"""kapi_okuma.py sürüm 2 sınamaları (§24.95 B, D-020 Ek m. 2, D-021 Ek m. 1; bulut CPU; jax gerekmez).
 python3 test_kapi_okuma.py
 
 Kayıtlar gerçek üreticilerle (A1): j4_kapi.json kapi_J4.kapi'nin kendisiyle yazılır (yalnızca J oturum kapısı, saat ve
@@ -45,7 +45,7 @@ def hedef_argv(hedef, cikti, kucuk):
 def kapi_listesi(j0_yolu, kayitlar, hedef='tani_T3.py'):
     """kayitlar: [dict(utc, oturum, bitis (None: kopan), cikis, kucuk)] → kapi_J4.kapi'nin yazdığı j4_kapi.json listesi."""
     C = tempfile.mkdtemp()
-    eski = KJ.oturum_kimligi, KJ.simdi, KJ.oturum_kapisi
+    eski = KJ.oturum_kimligi, KJ.simdi, KJ.oturum_kapisi, KJ.iz_kodu_denetimi; KJ.iz_kodu_denetimi = lambda *a: None   # iz dosyası yok
     try:
         for k in kayitlar:
             zaman = iter([k['utc'], k.get('bitis')])
@@ -67,7 +67,7 @@ def kapi_listesi(j0_yolu, kayitlar, hedef='tani_T3.py'):
                 pass
         return json.load(open(os.path.join(C, KJ.KAPI_DOSYASI)))
     finally:
-        KJ.oturum_kimligi, KJ.simdi, KJ.oturum_kapisi = eski
+        KJ.oturum_kimligi, KJ.simdi, KJ.oturum_kapisi, KJ.iz_kodu_denetimi = eski
         shutil.rmtree(C, ignore_errors=True)
 
 

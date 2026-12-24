@@ -1,7 +1,13 @@
 """
 Ortam sınaması J (§24.78 A4; ekler D-015 m. 4, m. 10.4; sınırlar §24.81 C; kod §24.84 F; sürüm 2 §24.90; sürüm 3 §24.91;
-sürüm 4 §24.92; sürüm 5 §24.93). Sürüm 5, 16 Aralık 2026 (sürüm 4 `68cd3b29ea4f65ac`, sürüm 3 `8b088316b64b4b0b`, sürüm 2
-`e5cd098824d5de87`, sürüm 1 `07dbd09d73aa98b2`; hiçbiri koşulmadı).
+sürüm 4 §24.92; sürüm 5 §24.93; sürüm 6 §24.122 Ek, §24.125). Sürüm 6, 24 Aralık 2026 (sürüm 5 `88cc73ec1f63ffb5` J3'ü ve
+A1c12, T1, T3, T2 × 'kopya' oturumlarını koştu, Drive kod/tani'de kalır; sürüm 4 `68cd3b29ea4f65ac`, sürüm 3 `8b088316b64b4b0b`, sürüm 2
+`e5cd098824d5de87`, sürüm 1 `07dbd09d73aa98b2`; bu dördü koşulmadı).
+
+Sürüm 6'da değişenler (varsayılan --kip tam aynen):
+  * --kip istila: motor sürüm 12 ve o6_istila.py sürüm 5 için ayrı J kökünde (aynı J0) yalnızca `istila_kopya` izi ve kesik sınama;
+    tani_T1, tani_T3 ve A1 yolu koşmaz, --girdi gerekmez. Zaman şartı: en az iki ayrı oturum, ilk izden ≥ 24 saat (§24.111 C, J5 kuralı).
+    kesik_bitir, kesik_basla'nın oturumunda DUR. Kayıtlarda `kip`; bir J kökünde iki kip karışırsa DUR.
 
 Sürüm 5'te değişenler (§24.93; D-019 m. 4 ve m. 10.1, kullanıcı kararı 16 Aralık 13:22, J0'dan önce; ölçüt, okuma kuralı ve
 eşik değişmedi):
@@ -58,12 +64,14 @@ import argparse, datetime, glob, hashlib, io, json, os, platform as _platform, s
 import contextlib
 import numpy as np
 
-SURUM = 5
+SURUM = 6
 KOD = ('o6_jax_e.py', 'o6_jax_e_v10.py', 'o6_degerC.py', 'o6_kademe1.py', 'kunye_ortak.py', 'o6_istila.py', 'tani_T1.py',
-       'tani_T3.py', 'ortam_J.py', 'olcum_A0B0_T4.py')
+       'tani_T3.py', 'ortam_J.py', 'olcum_A0B0_T4.py', 'kapi_kisa.py')
 KART = 'Tesla T4'
 DET_BAYRAK = '--xla_gpu_deterministic_ops=true'
 YOLLAR = ('e11_paylas', 'e11_kopya', 'es_adimi', 'istila_kopya', 't1_yolu', 't3_yolu', 'v10_standart', 'a1_yolu')
+KIP_YOLLARI = {'tam': YOLLAR, 'istila': ('istila_kopya',)}
+KESIK_OTURUM = 'kesik_oturum.json'
 ZORUNLU_LISTE = ('X', 'python', 'utc', 'dosyalar', 'yeniden', 'onceki_j0', 'surum')     # liste.json
 ZORUNLU_IZ = ('iz', 'ortam', 'kod', 'kucuk', 'j0_klasor', 'j0_kimligi', 'tur', 'oturum', 'utc', 'surum')   # iz_*.json, s4
 ZORUNLU_KESIK = ('istila_kopya', 'j0_klasor', 'j0_kimligi', 'tur', 'utc', 'surum')               # iz_kesik_*.json, sürüm 3
@@ -477,6 +485,13 @@ def a1_yolu(tmp, gir, kucuk):
     return json_ozeti({d: v['G'] for d, v in ayr.items()}), ayr
 
 
+def istila_izi(tmp):
+    import o6_degerC as dc, o6_istila as I
+    _, _, Gb, Gn = _genomlar(dc)
+    I._F.clear(); _sessiz(I.main, ISTILA_ARGV + ['--girdi', _gir(tmp, Gb, Gn), '--cikti', os.path.join(tmp, 'istila')])
+    return dict(istila_kopya=_istila_ozeti(os.path.join(tmp, 'istila'))), {}
+
+
 def izler(tmp, kucuk=False, girdi=None):
     import o6_jax_e as oe, o6_degerC as dc, o6_jax_e_v10 as o10
     import o6_istila as I, tani_T1 as T1, tani_T3 as T3
@@ -524,18 +539,18 @@ def iz(a):
     import kunye_ortak as ko
     j0k, kim, _ = j0_bilgi(a)
     hedef = tur_klasoru(a, True)
-    if not a.kucuk and not a.girdi:
+    if a.kip == 'tam' and not a.kucuk and not a.girdi:
         raise Dur('--girdi gerekli (a1_yolu A0B0 genomlarıyla; §24.91)')
     o = ko.ortam(); tmp = tempfile.mkdtemp()
     try:
-        z, ayr = izler(tmp, a.kucuk, a.girdi)
+        z, ayr = izler(tmp, a.kucuk, a.girdi) if a.kip == 'tam' else istila_izi(tmp)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     os.makedirs(hedef, exist_ok=True)
     with open(os.path.join(hedef, f'iz_{utc_ad()}.json'), 'w') as f:
         json.dump(dict(iz=z, ayrinti=ayr, ortam=o, kod=kod_ozetleri(), kucuk=bool(a.kucuk), j0_klasor=j0k, j0_kimligi=kim,
-                       tur=a.tur, oturum=oturum_kimligi(), utc=simdi(), surum=SURUM), f, ensure_ascii=False, indent=1)
-    for k in YOLLAR:
+                       tur=a.tur, oturum=oturum_kimligi(), utc=simdi(), surum=SURUM, kip=a.kip), f, ensure_ascii=False, indent=1)
+    for k in KIP_YOLLARI[a.kip]:
         print(f'J2 {k}: {z[k][:16]}')
     print(f'J2 kaydı: {j0k} ({kim}), tur {a.tur}')
     return 0
@@ -552,6 +567,8 @@ def kesik_basla(a):
     I._F.clear(); _sessiz(I.main, ISTILA_ARGV + ['--girdi', gir, '--cikti', os.path.join(k, 'istila'), '--en_cok_denge', '1'])
     if not glob.glob(os.path.join(k, 'istila', '*.parca.json')):
         raise Dur('kesik koşu kayıt noktası bırakmadı')
+    with open(os.path.join(k, KESIK_OTURUM), 'w') as f:
+        json.dump(dict(oturum=oturum_kimligi(), utc=simdi(), kip=a.kip), f)
     print('J3 kesik koşu başladı ve kayıt noktasında durdu; başka oturumda --asama kesik_bitir')
     return 0
 
@@ -563,10 +580,14 @@ def kesik_bitir(a):
     k = os.path.join(t, 'kesik')
     if not glob.glob(os.path.join(k, 'istila', '*.parca.json')):
         raise Dur('sürdürülecek kayıt noktası yok (önce kesik_basla)')
+    if a.kip == 'istila':
+        y = os.path.join(k, KESIK_OTURUM); o = json.load(open(y)) if os.path.exists(y) else {}
+        if o.get('kip') != 'istila' or not o.get('oturum') or o['oturum'] == oturum_kimligi():
+            raise Dur('kesik koşu başka bir oturumda sürdürülmeli (§24.111 C); kayıt noktası değiştirilmedi')
     I._F.clear(); _sessiz(I.main, ISTILA_ARGV + ['--girdi', os.path.join(k, 'es'), '--cikti', os.path.join(k, 'istila')])
     z = _istila_ozeti(os.path.join(k, 'istila'))
     with open(os.path.join(t, f'iz_kesik_{utc_ad()}.json'), 'w') as f:
-        json.dump(dict(istila_kopya=z, j0_klasor=j0k, j0_kimligi=kim, tur=a.tur, utc=simdi(), surum=SURUM), f, indent=1)
+        json.dump(dict(istila_kopya=z, j0_klasor=j0k, j0_kimligi=kim, tur=a.tur, utc=simdi(), surum=SURUM, kip=a.kip), f, indent=1)
     print(f'J3 kesik koşu sürdürüldü: istila_kopya {z[:16]}')
     return 0
 
@@ -582,10 +603,12 @@ def karsilastir(a):
     dosyalar = sorted(glob.glob(os.path.join(t, 'iz_2*.json')))
     if not dosyalar:
         raise Dur(f'iz dosyası yok: {t}')
-    izs = [json.load(open(f)) for f in dosyalar]
+    izs = [json.load(open(f)) for f in dosyalar]; yollar = KIP_YOLLARI[a.kip]
     for f, d in zip(dosyalar, izs):
         ad = os.path.basename(f)
-        eks = [k for k in YOLLAR if k not in d.get('iz', {})]
+        if d.get('kip', 'tam') != a.kip:
+            raise Dur(f"{ad}: kip {d.get('kip', 'tam')!r}, bu çağrı {a.kip!r} (J kökleri ayrıdır; §24.122 Ek)")
+        eks = [k for k in yollar if k not in d.get('iz', {})]
         if eks:
             raise Dur(f'{ad}: yol eksik {eks}')
         if 'kucuk' not in d:
@@ -596,7 +619,7 @@ def karsilastir(a):
                       f"tur {a.tur} (J0 ya da tur karışık; §24.91)")
     if len({bool(d['kucuk']) for d in izs}) != 1:
         raise Dur('iz dosyalarının kucuk alanı karışık (sınama izi ile Colab izi karşılaştırılmaz)')
-    fark = {k: sorted({d['iz'][k] for d in izs}) for k in YOLLAR}
+    fark = {k: sorted({d['iz'][k] for d in izs}) for k in yollar}
     farkli = [k for k, v in fark.items() if len(v) > 1]
     kesik = sorted(glob.glob(os.path.join(t, 'iz_kesik_*.json')))
     kesik_ayni = None
@@ -604,13 +627,16 @@ def karsilastir(a):
         kd = [json.load(open(f)) for f in kesik]
         for f, d in zip(kesik, kd):
             zorunlu(d, ZORUNLU_KESIK, os.path.basename(f))
-            if d['j0_kimligi'] != kim or d['tur'] != a.tur:
-                raise Dur(f'{os.path.basename(f)}: J0 ya da tur karışık (§24.91)')
+            if d['j0_kimligi'] != kim or d['tur'] != a.tur or d.get('kip', 'tam') != a.kip:
+                raise Dur(f'{os.path.basename(f)}: J0, kip ya da tur karışık (§24.91)')
         kesik_ayni = all(d['istila_kopya'] == izs[0]['iz']['istila_kopya'] for d in kd)
     t_ = sorted(_zaman(d['utc']) for d in izs); t0 = t_[0]
     farklar = [(x - t0).total_seconds() / 3600 for x in t_]
     j3_zaman = (len(t_) >= 2 and any(0 < x < 24 for x in farklar[1:])
                 and all(any(x >= e for x in farklar) for e in ZAMAN_ESIKLERI_SAAT))
+    if a.kip == 'istila':   # iki ayrı oturum, ≥ 24 saat
+        j3_zaman = any(x >= 24 and d.get('oturum') and d['oturum'] != izs[0].get('oturum') for x, d in
+                       (((_zaman(d['utc']) - t0).total_seconds() / 3600, d) for d in izs))
     j1d = sorted(glob.glob(os.path.join(base, 'j1_*.json')))
     j1 = [json.load(open(f)) for f in j1d]
     for f, d in zip(j1d, j1):
@@ -619,7 +645,7 @@ def karsilastir(a):
     suruculer = sorted({d.get('surucu') or '?' for d in j1})
     kaldi = sum(1 for d in j1 if not d.get('gecti'))
     print(f'J2/J3: {j0k} ({kim}), tur {a.tur}: {len(izs)} iz; yollar arası fark: {farkli or "yok"}')
-    print(f'J3 oturum zamanları (saat, ilkine göre): {[round(x, 1) for x in farklar]}; aynı gün + ≥24 + ≥72 tamam: {j3_zaman}')
+    print(f'J3 oturum zamanları (saat, ilkine göre): {[round(x, 1) for x in farklar]}; {"aynı gün + ≥24 + ≥72" if a.kip == "tam" else "iki oturum, ≥24"} tamam: {j3_zaman}')
     print(f'J3 kesik ↔ kesintisiz: {"sınanmadı" if kesik_ayni is None else kesik_ayni}')
     print(f'J1 kayıtları: {len(j1)}, KALDI {kaldi} (betimsel; §24.81 C (i) sayacı operatörün); sürücüler: {suruculer}'
           + (' (değişti: kayda geçer, iz aynıysa sorun değil; §24.78 J4)' if len(suruculer) > 1 else ''))
@@ -628,7 +654,7 @@ def karsilastir(a):
                        izler=[dict(dosya=os.path.basename(f), ozet=sha(f)[:16], oturum=d.get('oturum'), utc=d.get('utc'))
                               for f, d in zip(dosyalar, izs)],
                        kesik=[os.path.basename(f) for f in kesik], kesik_ayni=kesik_ayni, j3_zaman=bool(j3_zaman),
-                       farkli_yollar=farkli, sonuc=sonuc, utc=simdi(), surum=SURUM))
+                       farkli_yollar=farkli, sonuc=sonuc, utc=simdi(), surum=SURUM, kip=a.kip))
     print(f'J4 kaydı: {os.path.basename(y)} ({sonuc})')
     if sonuc == 'iz_degisti':
         print(f'J4: İZ DEĞİŞTİ -> §24.81 C (en çok {EN_COK_ARDISIK_DENEME} yeni çalışma zamanı; sonra yeniden tabanlama, '
@@ -817,6 +843,7 @@ def main(argv=None, indir=None):
     ap.add_argument('--j0ad', default=None, help='J0 klasörünün adı (kur ve denetlede varsayılan jax_<X>)')
     ap.add_argument('--tur', type=int, choices=TURLAR, default=1, help='J3 turu (2 yalnızca j3_bastan\'dan sonra)')
     ap.add_argument('--girdi', default=None, help='iz: A0B0 klasörü (df_lam*.json; a1_yolu)')
+    ap.add_argument('--kip', choices=sorted(KIP_YOLLARI), default='tam', help='istila: yalnızca istila_kopya izi (s12; ayrı J kökü)')
     ap.add_argument('--neden', default=None, help='j3_bastan: neden')
     ap.add_argument('--a1', default=None, help='a1_bagla: A1 ölçüm klasörü')
     a = ap.parse_args(argv)
@@ -833,6 +860,8 @@ def main(argv=None, indir=None):
         ap.error('denetle: --jax gerekli')
     if a.yeniden and a.asama != 'tekerlek':
         ap.error('--yeniden yalnızca --asama tekerlek ile')
+    if a.kip != 'tam' and a.asama not in ('iz', 'kesik_basla', 'kesik_bitir', 'karsilastir'):
+        ap.error('--kip istila yalnızca iz, kesik_basla, kesik_bitir ve karsilastir ile')
     if a.girdi and a.asama != 'iz':
         ap.error('--girdi yalnızca --asama iz ile')
     try:
