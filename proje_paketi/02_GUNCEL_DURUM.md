@@ -1,6 +1,6 @@
-# Güncel durum (25 Aralık 2026, saat 03:23, araçtan)
+# Güncel durum (25 Aralık 2026, saat 03:47, araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Son denetim: D-026 (Ek 2 dahil). Bekleyen not 4 (N-106…N-109): denetmen oturumu önerilir.
+En çok 3 KB; tarihçe yazılmaz. Son denetim: D-026 (Ek 2 dahil). Bekleyen not 5 (N-106…N-110): sıradaki oturum denetmen (kullanıcı kararı).
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX hatırlatması.
 
 ## Neredeyiz
@@ -13,7 +13,7 @@ Kod yalnızca depoda ve yedekte; sürümler KOD_LISTESI.md'de. Kart: T4 (§24.74
 ## Sıradaki adım
 1. **o6_istila.py sürüm 5 hazır** (§24.125; kod kesin). J izinin 1. oturumu tamam. 2. oturum **en erken 25 Aralık 18:28,** yeni çalışma zamanı: o6_colab_s12.ipynb, K-Y-B-JB-H-C (T2 × 'kopya'; > 20 birimse önce sor). Arada denetmen.
 2. Ön kapı dört katlı (§24.111 Ek 5, Ek 7); betiği sürüm 7'nin koduyla. TOPLU 32; birim sınırı 200.
-3. T2 × 'kopya' açma: acma_T2.py s5 (kullanıcı onayıyla); Gemini 8 (§24.64 E1 m. 3).
+3. **Açmadan önce** yön/bellek ayırma sınamasının tasarımı ve öngörüsü (N-110; çalışma oturumu). Sonra T2 × 'kopya' açma: acma_T2.py s5 (kullanıcı onayıyla); Gemini 8 (§24.64 E1 m. 3).
 4. Ölçüt tartışması (AS-25 + AS-32, AS-45, AS-33, K4, R22-2, R24-2; §24.118 F; §24.120 D). Gemini 9: şartlar §24.121, önce yansılar. P2 ölçütten sonra.
 5. Zincirin ölçütten sonraki maddeleri (§24.111 H); KAR-07 (c) damgası; AS-43.
 6. Aşama D ön kaydı: §24.120.
