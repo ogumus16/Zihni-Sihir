@@ -1,35 +1,33 @@
-# Güncel durum (25 Aralık 2026, saat 04:15, araçtan)
+# Güncel durum (25 Aralık 2026, saat 13:02, araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Son denetim: D-026 (Ek 2 dahil). Bekleyen not 7 (N-106…N-112): sıradaki oturum denetmen (kullanıcı kararı).
+En çok 3 KB; tarihçe yazılmaz. Son denetim: D-027 (Ek 1–6 dahil). Bekleyen not 2 (N-113, N-114).
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX hatırlatması.
 
 ## Neredeyiz
 1b-bellek, aşama C'den sonra. Kilitli: A1 (b) κ_h = 100 birincil; c = 8,59; zincir A0B0 → A0B0' → A0B1 → A1B1 (+ A1aB1, taban); birincilde 'paylas'.
-A0B0 sağlamlık, L3 GEÇMEDİ; r–K (§24.45). T2 kilitli öngörüyle uyumlu (§24.54). Okuma kuralları: T1 §24.83, T3 §24.85 A, A1 §24.78 A2, T2 × 'kopya' §24.71 K1. Çöken süreç §24.102 A.
-J tamam: J0 `jax_0.11.1` (`2ec6eba3139a249d`). Taban A1c12. T1 (§24.103) ve T3 (§24.106) okundu, betimseller dahil (§24.124 Ek, Ek 2): T1 "düştü" (A2 ile uyumlu); T3 1/256'da "dönmedi", 4'te "sınanamaz". ⛔ T2 × 'kopya' (§24.108) **geçersiz: açılmaz, silinmez** (§24.116 E3).
-Bilinen motor hatası AS-46 (ölüm koşulu; bütün sürümler): zincir bitene kadar değişmez; rapor metni §24.119 C, D.
-Kod yalnızca depoda ve yedekte; sürümler KOD_LISTESI.md'de. Kart: T4 (§24.74–§24.76).
+A0B0 sağlamlık, L3 GEÇMEDİ; r–K (§24.45). T2 kilitli öngörüyle uyumlu (§24.54). T1 "düştü"; T3 1/256'da "dönmedi", 4'te "sınanamaz" (§24.124, Ek 3–4). Okuma kuralı T2 × 'kopya' §24.71 K1.
+J0 `jax_0.11.1` (`2ec6eba3139a249d`). Taban A1c12. ⛔ Eski T2 × 'kopya' (§24.108) **geçersiz: açılmaz, silinmez.**
+Motor sürüm 12; AS-46 zincir bitene kadar değişmez (rapor metni §24.119 C, D). Çöken süreç §24.102 A. Duvarın rapor şartı §24.127 H. Kod yalnızca depoda ve yedekte; KOD_LISTESI.md. Kart T4.
 
 ## Sıradaki adım
-1. **o6_istila.py sürüm 5 hazır** (§24.125; kod kesin). J izinin 1. oturumu tamam. 2. oturum **en erken 25 Aralık 18:28,** yeni çalışma zamanı: o6_colab_s12.ipynb, K-Y-B-JB-H-C (T2 × 'kopya'; > 20 birimse önce sor). Arada denetmen.
-2. Ön kapı dört katlı (§24.111 Ek 5, Ek 7); betiği sürüm 7'nin koduyla. TOPLU 32; birim sınırı 200.
-3. **Açmadan önce** yön/bellek ayırma sınamasının tasarımı ve öngörüsü (N-110; çalışma oturumu). Sonra T2 × 'kopya' açma: acma_T2.py s5 (kullanıcı onayıyla); Gemini 8 (§24.64 E1 m. 3).
-4. Ölçüt tartışması (AS-25 + AS-32, AS-45, AS-33, K4, R22-2, R24-2; §24.118 F; §24.120 D). Gemini 9: şartlar §24.121, önce yansılar. P2 ölçütten sonra.
-5. Zincirin ölçütten sonraki maddeleri (§24.111 H); KAR-07 (c) damgası; AS-43.
-6. Aşama D ön kaydı: §24.120.
+1. ▶ 2. J oturumu, **en erken 25 Aralık 18:28,** yeni çalışma zamanı: o6_colab_s12.ipynb, K-Y-B-JB-H-C (> 20 birimse önce sor). Kapı çökerse §24.125 Ek 2: aynı klasörde yineleme yok.
+2. ⚑ §24.127 onayı (duvar kuralı, sonuç tablosu, 80 birim). Sonra: kör hakem, motor 13 ve betik, red team, Gemini, J izi, koşu. Zincirden önce.
+3. Yön ↔ bellek sınamasının kodu (§24.126); koşusu T2 × 'kopya' açıldıktan sonra.
+4. T2 × 'kopya' açma: acma_T2.py s5 (kullanıcı onayıyla); Gemini 8 (§24.64 E1 m. 3).
+5. Ölçüt tartışması: gündem §24.128; KAR-07 (c) damgası. P2 ölçütten sonra. Gemini 9: §24.121, önce yansılar.
+6. Zincir: §24.111 (ön kapı Ek 5, Ek 7; H), TOPLU 32, sınır 200. Aşama D: §24.120.
 
 ## Usul planı (§24.101)
 Faz 1 Faz 0'dan sonra. Duman sınaması yeni Opus'la (E). Plan D-023'te. Talimat s13'e Usul cümlesi (D-023 m. 8).
 
 ## Gündem (ana deneylerden sonra)
-"Sıfırdan yapay zekâya" ikinci doğrulama zinciri (D-017 Ek m. 2, Ek 2 m. 3). σ_ek / k_ek: (b) yolu. Yön kararı: aday (N-110, N-111), hareket geometrisi ve literatür taraması (N-112).
+İkinci doğrulama zinciri (D-017 Ek). σ_ek / k_ek: (b) yolu. Yön kararı, hareket geometrisi, literatür taraması (N-110…N-112).
 
 ## Kritik açık sorunlar (aşama kapısı sağlanmıyor)
-- AS-25: kapanış koşular, okumalar, ölçüt tartışması + denetmen.
-- AS-32: (c) dalı olasılığı yorum ağacında yazılı değil.
+AS-25: koşular, okumalar, ölçüt tartışması + denetmen. AS-32: (c) dalı yorum ağacında yazılı değil.
 
 ## Kullanıcıdan bekleyen
-RK-20: 18 Ocak 2027'de depo görünürlüğü.
+§24.127 (B, E, F). RK-20: 18 Ocak 2027'de depo görünürlüğü.
 
 ## Öbür açıklar
-AS-20 sınırlılık. AS-45 (Önemli), AS-46, AS-44, AS-42, AS-43, AS-35, AS-33, AS-18, AS-22, AS-27. Toplam 33.
+AS-47, AS-48 (Önemli; A1B1'den önce), AS-45, AS-44, AS-46, AS-42, AS-43, AS-35, AS-33, AS-18, AS-22, AS-27. Toplam 35.
