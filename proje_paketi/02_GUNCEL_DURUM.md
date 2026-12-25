@@ -1,6 +1,6 @@
-# Güncel durum (25 Aralık 2026, saat 03:47, araçtan)
+# Güncel durum (25 Aralık 2026, saat 04:01, araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Son denetim: D-026 (Ek 2 dahil). Bekleyen not 5 (N-106…N-110): sıradaki oturum denetmen (kullanıcı kararı).
+En çok 3 KB; tarihçe yazılmaz. Son denetim: D-026 (Ek 2 dahil). Bekleyen not 6 (N-106…N-111): sıradaki oturum denetmen (kullanıcı kararı).
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX hatırlatması.
 
 ## Neredeyiz
