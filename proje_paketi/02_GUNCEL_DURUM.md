@@ -1,6 +1,6 @@
-# Güncel durum (25 Aralık 2026, saat 13:02, araçtan)
+# Güncel durum (25 Aralık 2026, saat 17:41, araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Son denetim: D-027 (Ek 1–6 dahil). Bekleyen not 2 (N-113, N-114).
+En çok 3 KB; tarihçe yazılmaz. Son denetim: D-027 (Ek 1–6 dahil). Bekleyen not 3 (N-113…N-115): denetmen oturumu önerilir.
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX hatırlatması.
 
 ## Neredeyiz
@@ -11,7 +11,7 @@ Motor sürüm 12; AS-46 zincir bitene kadar değişmez (rapor metni §24.119 C, 
 
 ## Sıradaki adım
 1. ▶ 2. J oturumu, **en erken 25 Aralık 18:28,** yeni çalışma zamanı: o6_colab_s12.ipynb, K-Y-B-JB-H-C (> 20 birimse önce sor). Kapı çökerse §24.125 Ek 2: aynı klasörde yineleme yok.
-2. ⚑ §24.127 onayı (duvar kuralı, sonuç tablosu, 80 birim). Sonra: kör hakem, motor 13 ve betik, red team, Gemini, J izi, koşu. Zincirden önce.
+2. Duvar tekrarı (§24.127, Ek: onaylı, 25 Aralık 17:39; 80 birim, 8 parça): kör hakem, motor 13 ve betik, red team, Gemini, J izi, koşu. Zincirden önce.
 3. Yön ↔ bellek sınamasının kodu (§24.126); koşusu T2 × 'kopya' açıldıktan sonra.
 4. T2 × 'kopya' açma: acma_T2.py s5 (kullanıcı onayıyla); Gemini 8 (§24.64 E1 m. 3).
 5. Ölçüt tartışması: gündem §24.128; KAR-07 (c) damgası. P2 ölçütten sonra. Gemini 9: §24.121, önce yansılar.
@@ -27,7 +27,7 @@ Faz 1 Faz 0'dan sonra. Duman sınaması yeni Opus'la (E). Plan D-023'te. Talimat
 AS-25: koşular, okumalar, ölçüt tartışması + denetmen. AS-32: (c) dalı yorum ağacında yazılı değil.
 
 ## Kullanıcıdan bekleyen
-§24.127 (B, E, F). RK-20: 18 Ocak 2027'de depo görünürlüğü.
+RK-20: 18 Ocak 2027'de depo görünürlüğü.
 
 ## Öbür açıklar
 AS-47, AS-48 (Önemli; A1B1'den önce), AS-45, AS-44, AS-46, AS-42, AS-43, AS-35, AS-33, AS-18, AS-22, AS-27. Toplam 35.
