@@ -1,6 +1,6 @@
-# Güncel durum (25 Aralık 2026, saat 04:01, araçtan)
+# Güncel durum (25 Aralık 2026, saat 04:15, araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Son denetim: D-026 (Ek 2 dahil). Bekleyen not 6 (N-106…N-111): sıradaki oturum denetmen (kullanıcı kararı).
+En çok 3 KB; tarihçe yazılmaz. Son denetim: D-026 (Ek 2 dahil). Bekleyen not 7 (N-106…N-112): sıradaki oturum denetmen (kullanıcı kararı).
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX hatırlatması.
 
 ## Neredeyiz
@@ -22,7 +22,7 @@ Kod yalnızca depoda ve yedekte; sürümler KOD_LISTESI.md'de. Kart: T4 (§24.74
 Faz 1 Faz 0'dan sonra. Duman sınaması yeni Opus'la (E). Plan D-023'te. Talimat s13'e Usul cümlesi (D-023 m. 8).
 
 ## Gündem (ana deneylerden sonra)
-"Sıfırdan yapay zekâya" ikinci doğrulama zinciri (D-017 Ek m. 2, Ek 2 m. 3). σ_ek / k_ek: (b) yolu.
+"Sıfırdan yapay zekâya" ikinci doğrulama zinciri (D-017 Ek m. 2, Ek 2 m. 3). σ_ek / k_ek: (b) yolu. Yön kararı: aday (N-110, N-111), hareket geometrisi ve literatür taraması (N-112).
 
 ## Kritik açık sorunlar (aşama kapısı sağlanmıyor)
 - AS-25: kapanış koşular, okumalar, ölçüt tartışması + denetmen.
