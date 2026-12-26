@@ -1,4 +1,4 @@
-# Güncel durum (25 Aralık 2026, saat 17:41, araçtan)
+# Güncel durum (26 Aralık 2026, saat 15:39, araçtan)
 
 En çok 3 KB; tarihçe yazılmaz. Son denetim: D-027 (Ek 1–6 dahil). Bekleyen not 3 (N-113…N-115): denetmen oturumu önerilir.
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX hatırlatması.
@@ -22,6 +22,7 @@ Faz 1 Faz 0'dan sonra. Duman sınaması yeni Opus'la (E). Plan D-023'te. Talimat
 
 ## Gündem (ana deneylerden sonra)
 İkinci doğrulama zinciri (D-017 Ek). σ_ek / k_ek: (b) yolu. Yön kararı, hareket geometrisi, literatür taraması (N-110…N-112).
+Colab'ı Claude'un çalıştırması (kullanıcı, 26 Aralık): sonraki deneylerde denenebilir, **körlük zayıflamadan.** Drive'da açılmamış sonuç varken bağlanmaz; önce talimat değişir (koşuyu kullanıcı başlatır), yöntem tasarım kaydına yazılır.
 
 ## Kritik açık sorunlar (aşama kapısı sağlanmıyor)
 AS-25: koşular, okumalar, ölçüt tartışması + denetmen. AS-32: (c) dalı yorum ağacında yazılı değil.
