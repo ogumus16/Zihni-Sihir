@@ -73,8 +73,8 @@ Tablo biçimi (22 Aralık, §24.102 D): kod tablosunun her satırı 6 sütundur,
 | kapi_kisa.py | kod/ortam_E | 1b tanı T2 × 'kopya' | Kısa ufuk kapısı, **sürüm 1** (§24.122 B, Ek 4, Ek 5; §24.125): toplu ↔ tek 10 adım ve bir adım, itme kuralı, karar tablosu, inceleme adımı; o6_istila.py sürüm 5 özetiyle çağırır | Yardımcı | `2c4a106d5f988760` |
 | test_kapi_kisa.py | kod/ortam_E | 1b tanı T2 × 'kopya' | kapi_kisa.py ve o6_istila.kapi sınamaları (23/23, bulut CPU, FMA açık, ~10 dk; surum12_sinama.TAKLIT'i kullanır) | Yardımcı | `e15cf713700afd7b` |
 | test_s12_J.py | kod/ortam_E | 1b J ve tanılar | ortam_J.py `--kip istila` ve kapi_J4.py sürüm 2 sınamaları (11/11, bulut CPU, ~4 dk) | Yardımcı | `1a536ea908df558d` |
-| colab_s12.py | kod/ortam_E | 1b J ve tanılar | kod/s12'nin Colab hücreleri K, Y, B, JA, JB, H, C (§24.125): J izi, sonra T2 × 'kopya' | Yardımcı | `900707bf0833aa2d` |
-| o6_colab_s12.ipynb | kod/defterler | 1b J ve tanılar | colab_s12.py'nin hücreleri (defter_uret.py) | Yardımcı | `922bf0a0e4227712` |
+| colab_s12.py | kod/ortam_E | 1b J ve tanılar | kod/s12'nin Colab hücreleri K, Y, B, JA, JB, H, C (§24.125): J izi, sonra T2 × 'kopya'. Hücre Y önce Drive kopyasını denetler (§24.125 Ek 3); önceki hâl `900707bf0833aa2d` | Yardımcı | `a5d05d177487b16f` |
+| o6_colab_s12.ipynb | kod/defterler | 1b J ve tanılar | colab_s12.py'nin hücreleri (defter_uret.py); önceki hâl `922bf0a0e4227712` | Yardımcı | `e8ed81e52886b881` |
 | o6_istila_v4.py | kod/ortam_E | 1b tanı T2 × 'kopya' | o6_istila.py sürüm 4 (arşiv; geçersiz T2 × 'kopya' ölçümünün ve surum12_sinama'nın kodu) | Arşiv | `e6c9e420e9b48b05` |
 | o6_istila_v2.py | kod/ortam_E | 1b tanı T2 | o6_istila.py sürüm 2 (arşiv; T2 ana koşusunun kodu; test_o6_istila.py sınama 8 için gerekli) | Arşiv | `863504fb7d8eb381` |
 | acma_T2_v1.py | kod/ortam_E | 1b tanı T2 | acma_T2.py sürüm 1 (arşiv; T2 açmasının kodu, §24.54; test_acma_T2.py sınama R için gerekli) | Arşiv | `f39f876804a31c19` |

@@ -25,7 +25,7 @@ os.kill(os.getpid(), 9)   # çalışma zamanını yeniden başlatır; Colab'ın 
 
 # ---- Hücre Y (yeniden başlatmadan sonra, her oturum): dosyalar ve kısayollar
 from google.colab import drive; drive.mount('/content/drive')
-import datetime, hashlib, os, re, subprocess, urllib.request
+import datetime, hashlib, os, re, subprocess, time, urllib.request
 KOK = '/content/drive/MyDrive/YZDeney'; S12 = f'{KOK}/kod/s12'; os.makedirs(S12, exist_ok=True); X = '0.11.1'; J0AD = 'jax_0.11.1'
 COMMIT = '96ff29c10b4495a146b535c20985fb4d60b06dd5'
 DOSYA = {'o6_istila.py': 'fdc41fe11365bc2a',
@@ -40,11 +40,26 @@ DOSYA = {'o6_istila.py': 'fdc41fe11365bc2a',
          'kapi_J4.py': '2901e4bf64862a26',
          'kapi_okuma.py': 'ff03e6e1bcba366e',
          'acma_T2.py': '1c82985b6aad4bcf'}
-for ad, oz in DOSYA.items():
-    b = urllib.request.urlopen(f'https://raw.githubusercontent.com/ogumus16/Zihni-Sihir/{COMMIT}/proje_paketi/kod/ortam_E/{ad}', timeout=60).read()
-    assert hashlib.sha256(b).hexdigest()[:16] == oz, f'{ad} özeti'
-    open(f'{S12}/{ad}', 'wb').write(b)
-os.chdir(S12); print(len(DOSYA), 'dosya yazıldı ve özetleri doğru:', S12)
+def ozet(b): return hashlib.sha256(b).hexdigest()[:16]
+def indir(ad):
+    """Önce raw, sonra GitHub API; ağ hatasında en çok 3 tur. Dönen baytların özeti aşağıda denetlenir."""
+    yol = f'proje_paketi/kod/ortam_E/{ad}'; hata = None
+    for i in range(3):
+        for u, b in ((f'https://raw.githubusercontent.com/ogumus16/Zihni-Sihir/{COMMIT}/{yol}', {}),
+                     (f'https://api.github.com/repos/ogumus16/Zihni-Sihir/contents/{yol}?ref={COMMIT}', {'Accept': 'application/vnd.github.raw+json'})):
+            try: return urllib.request.urlopen(urllib.request.Request(u, headers=b), timeout=60).read()
+            except OSError as e: hata = e; print(f'{ad}: indirilemedi ({e})')
+        time.sleep(15 * (i + 1))
+    raise RuntimeError(f'{ad} indirilemedi (AĞ; bütünlük DUR\'u değil): {hata}')
+var = 0
+for ad, oz in DOSYA.items():   # Drive'daki kopyanın özeti doğruysa indirilmez (§24.125 Ek 3)
+    f = f'{S12}/{ad}'
+    if os.path.exists(f) and ozet(open(f, 'rb').read()) == oz: var += 1; continue
+    b = indir(ad); assert ozet(b) == oz, f'{ad} özeti'
+    open(f, 'wb').write(b)
+for ad, oz in DOSYA.items(): assert ozet(open(f'{S12}/{ad}', 'rb').read()) == oz, f'{ad} özeti (Drive)'
+print(var, "dosya Drive'da hazırdı,", len(DOSYA) - var, 'indirildi')
+os.chdir(S12); print(len(DOSYA), 'dosyanın özetleri doğru:', S12)
 os.environ.update(XLA_FLAGS='--xla_gpu_deterministic_ops=true', XLA_PYTHON_CLIENT_PREALLOCATE='false', PYTHONUNBUFFERED='1')
 GIRDI = f'{KOK}/sonuclar/es_v3'; JK = f'{KOK}/J_s12'; GUN = f'{KOK}/gunluk'; TEK = f'{KOK}/tekerlekler'; J0L = f'{TEK}/{J0AD}/liste.json'
 JA_ = f'--cikti {JK} --klasor {TEK} --j0ad {J0AD} --kip istila'; T2K = f'{KOK}/sonuclar/T2_kopya_s5'   # eski sonuclar/T2_kopya geçersiz: dokunulmaz
