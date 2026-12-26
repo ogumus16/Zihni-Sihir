@@ -1,19 +1,19 @@
-# Güncel durum (26 Aralık 2026, saat 18:21, araçtan)
+# Güncel durum (26 Aralık 2026, saat 21:34, araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Son denetim: D-027 (Ek 1–6 dahil). Bekleyen not 3 (N-113…N-115): denetmen oturumu önerilir.
+En çok 3 KB; tarihçe yazılmaz. Son denetim: D-028 (Ek dahil). Bekleyen not 1 (N-116).
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX hatırlatması.
 
 ## Neredeyiz
 1b-bellek, aşama C'den sonra. Kilitli: A1 (b) κ_h = 100 birincil; c = 8,59; zincir A0B0 → A0B0' → A0B1 → A1B1 (+ A1aB1, taban); birincilde 'paylas'.
-A0B0 sağlamlık, L3 GEÇMEDİ; r–K (§24.45). T2 kilitli öngörüyle uyumlu (§24.54). T1 "düştü"; T3 1/256'da "dönmedi", 4'te "sınanamaz" (§24.124, Ek 3–4). Okuma kuralı T2 × 'kopya' §24.71 K1.
+A0B0 sağlamlık, L3 GEÇMEDİ; r–K (§24.45). T2 kilitli öngörüyle uyumlu (§24.54). T1 "düştü"; T3 1/256'da "dönmedi", 4'te "sınanamaz" (§24.124, Ek 3–4). **T2 × 'kopya' bitti, sonuç kapalı** (`T2_kopya_s5`; §24.125 Ek 4); okuma kuralı §24.71 K1.
 J0 `jax_0.11.1` (`2ec6eba3139a249d`). Taban A1c12. ⛔ Eski T2 × 'kopya' (§24.108) **geçersiz: açılmaz, silinmez.**
 Motor sürüm 12; AS-46 zincir bitene kadar değişmez (rapor metni §24.119 C, D). Çöken süreç §24.102 A. Duvarın rapor şartı §24.127 H. Kod yalnızca depoda ve yedekte; KOD_LISTESI.md. Kart T4.
 
 ## Sıradaki adım
-1. ▶ 2. J oturumu (süresi doldu, üst sınır yok), yeni çalışma zamanı: o6_colab_s12.ipynb'nin 26 Aralık hâli (§24.125 Ek 3), K-Y-B-JB-H-C (> 20 birimse önce sor). Kapı çökerse §24.125 Ek 2: aynı klasörde yineleme yok.
-2. Duvar tekrarı (§24.127, Ek: onaylı, 25 Aralık 17:39; 80 birim, 8 parça): kör hakem, motor 13 ve betik, red team, Gemini, J izi, koşu. Zincirden önce.
-3. Yön ↔ bellek sınamasının kodu (§24.126); koşusu T2 × 'kopya' açıldıktan sonra.
-4. T2 × 'kopya' açma: acma_T2.py s5 (kullanıcı onayıyla); Gemini 8 (§24.64 E1 m. 3).
+1. ▶ Kör hakem (duvar kuralının sınıfı): gemini/KOR_HAKEM_duvar_1.md, şartlar §24.127 Ek 2 m. 3. Kullanıcı sorar; bir geçerli yanıt bağlayıcı. Duvar kodundan önce.
+2. Yön ↔ bellek sınamasının kodu ve sınamaları (§24.126 ve Ek: yedi kip).
+3. T2 × 'kopya' açma: acma_T2.py s5, C0'dan (kullanıcı onayıyla); sonra 2'nin koşusu.
+4. Duvar tekrarı (§24.127, Ek, Ek 2; 80 birim, 8 parça): motor 13 ve betik, red team, Gemini, J izi, koşu. Sınıf 4 çıkarsa durur, kullanıcıya. Zincirden önce. Gemini 8 (§24.64 E1 m. 3).
 5. Ölçüt tartışması: gündem §24.128; KAR-07 (c) damgası. P2 ölçütten sonra. Gemini 9: §24.121, önce yansılar.
 6. Zincir: §24.111 (ön kapı Ek 5, Ek 7; H), TOPLU 32, sınır 200. Aşama D: §24.120.
 
