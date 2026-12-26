@@ -209,7 +209,7 @@ Günlük: §24.39 ve sonrası belgeler/o6_deney_tasarimi_2.md; §24.38'e kadar o
 | belgeler/o6_deney_tasarimi_2.md | Günlük cilt 2 (§24.39); eklenmez | — |
 | o6_deney_tasarimi.md | Günlük cilt 1 (§1–§24.38; Kademe 1 dahil); değiştirilmez | OLC-20, AS-41; R42-1; D-004 |
 | §24.20 | Aşama A ve B sonuçları; RT-8 | ORT-02, ORT-03, OLC-18 |
-| gemini/KOR_HAKEM_duvar_1.md | Duvar kuralının sınıfı için kör hakem paketi (§24.127 Ek 2; dosyanın tamamı tek ileti; henüz sorulmadı) | CAN-13; AS-43, AS-48; N-116 |
+| gemini/KOR_HAKEM_duvar_1.md | Duvar kuralının sınıfı için kör hakem paketi (§24.127 Ek 2; dosyanın tamamı tek ileti; henüz sorulmadı) | CAN-13; AS-43, AS-48; N-116; D-028 |
 | gemini/GEMINI_INCELEME_6.md | Gemini 6: sınıflama ölçütü | AS-34; KAR-10 |
 | gemini/GEMINI_INCELEME_6_yanit.md | Gemini 6 yanıtları | AS-34; KAR-10 |
 | gemini/GEMINI_INCELEME_5.md | Gemini 5: ana koşu öncesi | R16 |
