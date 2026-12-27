@@ -1,6 +1,6 @@
-# Güncel durum (27 Aralık 2026, saat 09:55, araçtan)
+# Güncel durum (27 Aralık 2026, saat 11:11, araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Son denetim: D-028 (Ek 6 dahil). Bekleyen not 0.
+En çok 3 KB; tarihçe yazılmaz. Son denetim: D-028 (Ek 6 dahil). Bekleyen not 1 (N-117).
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX hatırlatması.
 
 ## Neredeyiz
@@ -11,11 +11,11 @@ J0 `jax_0.11.1` (`2ec6eba3139a249d`). Taban A1c12. ⛔ Eski T2 × 'kopya' (§24.
 Motor sürüm 12; AS-46 zincir bitene kadar değişmez. Çöken süreç §24.102 A. Kod yalnızca depoda ve yedekte; KOD_LISTESI.md. Kart T4.
 
 ## Sıradaki adım (D-028 Ek 6 m. 5)
-1. Yön ↔ bellek sınamasının kodu ve sınamaları (§24.126 ve Ek).
-2. A'nın tasarımı: dolu gölette istila, iki duvar, yedi λ; güç hesabı, okuma kuralı, birim sınırı.
-3. ⛔ T2 × 'kopya' açma: 1 ve 2 bitmeden ve kullanıcı onayı olmadan açılmaz. acma_T2.py s5, C0'dan.
-4. Yön ↔ bellek koşusu ve okuması.
-5. A'nın kodu, sınamaları, J izi, koşusu, okuması (koşu 3'ten sonra).
+1. Yön ↔ bellek kodu **hazır** (§24.129, 27/27).
+2. ⚑ A'nın tasarımı yazıldı (§24.130); bütçe (~14, sınır 20 birim), δ = 0,5 ve sonuç tablosu kullanıcı onayı bekliyor.
+3. ⛔ T2 × 'kopya' açma: 2'nin kararları ve kullanıcı onayı olmadan açılmaz. acma_T2.py s5, C0'dan.
+4. Yön ↔ bellek koşusu ve okuması: o6_colab_yb.ipynb.
+5. A'nın kodu (o6_jax_e_duvar.py), sınamaları, J izi, koşusu, okuması (koşu 3'ten sonra).
 6. ⚑ Evrim pilotu (B) koşulsun mu: A okunduktan sonra kullanıcıya.
 7. ⚑ Duvar değerlendirmesi: yeni duvarlı ayrı zincir, A1B1 ve evrim şartları.
 8. Ölçüt tartışması (4 ve 5'ten sonra; B'yi beklemez): §24.128, KAR-07 (c), L3'ün yeri. Gemini 9: §24.121.
