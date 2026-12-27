@@ -1,0 +1,29 @@
+(1) Ölçütün sırasıyla (1 → 2 → 4 → 3) değerlendirilmesi
+Sınıf 1 — Sağlanmıyor.
+Dayanılan ölçüt cümlesi: "Değişiklik, model ya da simülasyon belgelerinde önceden yazılı bir matematiksel ya da kavramsal belirtimden sapan kodu, bir fiziksel korunum ihlalini ya da sayısal yaklaşımın amaçlanmayan bilgi sızıntısını giderir." (Ayrıca Ek 1: "Sınıf 1'in dayandığı 'önceden yazılı belirtim', değişikliğe yol açan bulgudan ve değişikliğin etkileyeceği verinin görülmesinden önce yazılmış olmalıdır.")
+Dayanılan metin cümleleri: "Eski kural (koşulardan önce yazılı; kod buna uyuyor)." ve "Yeni kuralı ya da duvarda yön değişimini tanımlayan, önceden yazılmış bir proje kuralı yoktur."
+Gerekçe: Mevcut kod önceden yazılı belirtimden sapmamaktadır ve yeni kuralı tanımlayan önceden yazılı bir belirtim yoktur. Verilen metinde bir fiziksel korunum ihlali ya da sayısal yaklaşımın amaçlanmayan bilgi sızıntısı da tanımlanmamaktadır.
+Sınıf 2 — Sağlanmıyor.
+Dayanılan ölçüt cümlesi: "Değişiklik evrim motorunun, canlının ve ortamın dinamiklerine hiç dokunmaz. Yalnızca gözlem, değerlendirme ya da standart sınama düzeneğindeki bir yapay etkiyi (artifact) ya da tutarsızlığı giderir."
+Dayanılan metin cümleleri: "Izgara üzerinde yüzen canlıların simülasyonunda bir hareket kuralı değiştiriliyor." ve "İlerleyeceği hücre göletin dışındaysa canlının yönü, öbür iki eksenin göletin içinde kalan yönlerinden eşit olasılıkla yeniden çekilir ve canlı aynı adımda o yönde bir hücre ilerler."
+Gerekçe: Değişiklik yalnızca ölçüm ya da değerlendirme düzeneğine değil, doğrudan canlının hareketine ve gölet sınırıyla (ortamla) etkileşim dinamiğine dokunmaktadır.
+Sınıf 4 — Sağlanmıyor (doğrudan koşulları açıkça sağlanmıyor).
+Dayanılan ölçüt cümleleri:
+(a) "Kuramın kurallarına ya da canlının işlevsel kapasitelerine yeni bir bileşen ekler (yeni bir bellek türü, duyu ya da eylem kanalı, bedel ya da ödül mekanizması)."
+(b) "Ortama, sınanan öngörünün sorusundan bağımsız ikinci bir seçilim görevi ekler (deneysel yalıtımın ihlali)."
+(c) "Kuramdan, fiziksel sabitlerden ya da veriden bağımsız bir kalibrasyon kuralından türetilemeyen yeni bir serbest parametre getirir."
+Dayanılan metin cümleleri: "Bedel olağan hareket bedelidir. Yeni bir sayısal parametre, duyu ya da karar çıkışı yoktur. Öbür kurallar aynıdır."
+Gerekçe: (c) yeni sayısal parametre olmadığı ve seçim eşit olasılıkla yapıldığı için sağlanmaz. (b) metinde ortama ikinci bir seçilim görevi eklendiğine dair bir veri olmadığından sağlanmaz. (a) yönünden parantez içinde sıralanan hiçbir işlevsel kapasite (bellek, duyu, karar/eylem kanalı, bedel/ödül) eklenmemektedir; öte yandan eski kuralda yön yalnızca yuvarlanma adımında değişirken yeni kuralda duvar temasıyla yuvarlanmadan yön değiştirip aynı adımda ilerleme eklendiğinden, "Kuramın kurallarına ... yeni bir bileşen ekler" ifadesi açısından sınırda bir durum söz konusudur (ancak tek başına açık biçimde sağlandığı söylenemez).
+Sınıf 3 — Sağlanmıyor.
+Dayanılan ölçüt cümleleri: "Sınıf 3 — İdealleştirme düzeltmesi (pozitif koşul; artık sınıf değil). 1, 2 ve 4'ü sağlamayan değişiklik, sistemde zaten var olan bir kanalın ya da mekanizmanın gerçekdışı bir fiziksel ya da sayısal idealleştirmesini (ör. gürültüsüz aktarım, sonsuz hassasiyet) giderir. Bunu belgede tanımlı bir kalibrasyon ya da ölçekleme kuralıyla yapar."
+Dayanılan metin cümleleri: "Yeni kuralı ya da duvarda yön değişimini tanımlayan, önceden yazılmış bir proje kuralı yoktur. Dayanak olarak bazı bakterilerin yüzeye çarpınca yüzeye paralel yüzdüğünü bildiren yayınlar gösteriliyor."
+Gerekçe: Sınıf 3 eleme yoluyla kalan bir "artık sınıf" değildir; pozitif koşul taşır. Sınırda kırpmanın mevcut hareket mekanizmasının gerçekdışı bir idealleştirmesi olduğu ileri sürülse bile, ikinci koşul açıkça karşılanmaz: değişiklik belgede tanımlı bir kalibrasyon ya da ölçekleme kuralıyla yapılmamaktadır. Önceden yazılmış bir proje kuralı yoktur; yalnızca dış literatüre dayanılarak ayrık bir sınır koşulu başka bir hareket/yönelim kuralıyla değiştirilmektedir.
+(2) Tek sınıf
+Sınıf 4.
+Dayanak: Ölçütün Varsayılan kuralı ("Dört sınıftan birine açıkça girmeyen her değişiklik Sınıf 4 sayılır. Belirsizlik sürüyorsa önce kör hakeme gider.") uyarınca 1, 2 ve 3 sağlanmadığı ve 4'ün doğrudan koşulları en fazla sınırda kaldığı için değişiklik Sınıf 4 sayılır. (4(a)'daki "kuramın kurallarına yeni bir bileşen" ifadesi geniş yorumlansa da sonuç yine Sınıf 4'tür. Yorumda belirsizlik sürerse usul gereği önce kör hakeme gider.)
+(3) Kararı en çok hangi eksik bilgi değiştirirdi?
+En belirleyici eksik bilgi (Sınıf 4 → Sınıf 1): Eski sınır-kırpma kuralının modelde bir fiziksel korunum ihlaline ya da sayısal yaklaşımın amaçlanmayan bir bilgi sızıntısına yol açıp açmadığı. Metin Sınıf 1'in ilk koşulunu (yazılı belirtimden sapma) kesin olarak eliyor, fakat diğer iki koşul hakkında bilgi vermiyor. Sıralama 1 → 2 → 4 → 3 olduğundan bunlardan birinin varlığı kararı doğrudan Sınıf 1'e çevirirdi.
+Sınıf 3 / 4 ayrımını etkileyebilecek eksik bilgiler (Sınıf 4 → Sınıf 3 ihtimali):
+Proje belgelerinde genel bir kalibrasyon/ölçekleme kuralı bulunup bulunmadığı: Metin duvar yön değişimini tanımlayan özel bir proje kuralı olmadığını söylüyor; ancak ayrık sınır idealleştirmelerinin nasıl düzeltileceğini belirleyen belgede tanımlı genel bir kalibrasyon/ölçekleme kuralı varsa ve yeni kural bundan türetiliyorsa Sınıf 3'ün önündeki temel engel kalkabilirdi.
+Kuramın kapsamı ve sınanan öngörünün ne olduğu: 4(b)'deki deneysel yalıtım ihlalinin (sınanan öngörüden bağımsız seçilim görevi) kesin denetlenebilmesi ve duvar etkileşiminin kuramda zaten var olan bir mekanizmanın idealleştirmesi mi yoksa yeni bir kuramsal bileşen mi olduğunun netleşmesi bu bilgiye bağlıdır.
+(Not: Değişikliğin veri görülmeden önce mi sonra mı önerildiği de metinde eksiktir; ancak B bölümü uyarınca zamanlama "sınıftan ayrı uygulanır", dolayısıyla epistemik sınıfı değil yalnızca usulü değiştirir.)
