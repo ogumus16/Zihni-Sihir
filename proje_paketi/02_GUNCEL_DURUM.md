@@ -1,6 +1,6 @@
-# Güncel durum (28 Aralık 2026, saat 14:12, araçtan)
+# Güncel durum (28 Aralık 2026, saat 15:45, araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Son denetim: D-030 (Ek dahil). Bekleyen not 0.
+En çok 3 KB; tarihçe yazılmaz. Son denetim: D-030 (Ek dahil). Bekleyen not 1 (N-122).
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX hatırlatması.
 
 ## Neredeyiz
@@ -11,8 +11,8 @@ J0 `jax_0.11.1` (`2ec6eba3139a249d`). Taban A1c12. ⛔ Eski T2 × 'kopya' (§24.
 Motor sürüm 12; AS-46 zincir bitene kadar değişmez. Çöken süreç §24.102 A. Kod yalnızca depoda ve yedekte; KOD_LISTESI.md. Kart T4.
 
 ## Sıradaki adım (D-028 Ek 6 m. 5)
-1. **A'nın kodu** (o6_jax_e_duvar.py ve koşucusu) ve sınamaları: yazılıyor. Tasarım kilitli (§24.130 Ek 3 ve Ek 4: δ = ln 1,5, ~28 birim, sınır 45).
-2. A'nın J izi, koşusu, okuması.
+1. **A'nın J izi:** kod hazır (§24.133; o6_duvar.py, o6_jax_e_duvar.py). o6_colab_duvar.ipynb, 1. oturum K → Y → B → JA. Kod değişirse iz baştan.
+2. ≥ 24 saat sonra K → Y → B → JB → H → C (~28 birim, sınır 45, 6 parça; §24.130 Ek 3, Ek 4), sonra O (okuma). ⚑ N-122'nin denetimi C'den önce yapılsın mı (öneri: evet).
 3. ⚑ Evrim pilotu (B) koşulsun mu: A okunduktan sonra kullanıcıya.
 4. ⚑ Duvar değerlendirmesi: yeni duvarlı ayrı zincir, A1B1 ve evrim şartları.
 5. Ölçüt tartışması (B'yi beklemez): §24.128 ve Ek'i, KAR-07 (c), L3'ün yeri. Gemini 9: §24.121.
