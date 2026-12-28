@@ -8,7 +8,7 @@ Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s1
 A0B0 sağlamlık, L3 GEÇMEDİ; r–K (§24.45). T2 kilitli öngörüyle uyumlu (§24.54). T1 "düştü"; T3 1/256'da "dönmedi", 4'te "sınanamaz" (§24.124). T2 × 'kopya': 1/256 ve 4'te K1 satır 4, A2 tek başına yetmez (§24.131). Yön ↔ bellek: T1'in düşüşü yönden değil; λ ≤ 1/16'da iç durumdan, λ ≥ 1/4'te iç durum ve tek adımlık geçmişten (§24.132 Ek).
 **Duvar:** kör hakem Sınıf 4; duvar tekrarı (§24.127) başlamaz, eski duvarla devam (D-028 Ek 5, Ek 6).
 J0 `jax_0.11.1` (`2ec6eba3139a249d`). Taban A1c12. ⛔ Eski T2 × 'kopya' (§24.108) **geçersiz: açılmaz, silinmez.**
-Motor sürüm 12; AS-46 zincir bitene kadar değişmez. Çöken süreç §24.102 A. Kod yalnızca depoda ve yedekte; KOD_LISTESI.md. Kart T4.
+Motor sürüm 12; AS-46 zincir bitene kadar değişmez. Çöken süreç §24.102 A (A sınamasında §24.130 Ek 5). Kod yalnızca depoda ve yedekte; KOD_LISTESI.md. Kart T4.
 
 ## Sıradaki adım (D-028 Ek 6 m. 5)
 1. **Denetmen oturumu: N-123,** kısa: yalnızca o6_duvar.py sürüm 2'nin değişen yerleri (§24.130 Ek 5, §24.133 Ek). ⛔ O ana kadar JA yok.
