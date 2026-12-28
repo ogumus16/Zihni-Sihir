@@ -1,5 +1,6 @@
 """
-Ö6 – 1b-bellek, yön ↔ bellek sınaması (§24.126 ve Ek; kod kaydı §24.129). Sürüm 1, 27 Aralık 2026. Betimsel tanı; birincil veri üretmez.
+Ö6 – 1b-bellek, yön ↔ bellek sınaması (§24.126, Ek ve Ek 2; kod kaydı §24.129). Sürüm 2, 28 Aralık 2026. Betimsel tanı; birincil veri üretmez.
+Sürüm 2 (§24.126 Ek 2; D-029 m. 2.3 ve Ek m. 2): tipik h altı seçim tohumuyla; Hg'ye iki okunma şartı (`hg_sartlari`). Sürüm 1 (`0751c1a14a0062c7`) koşulmadı.
 Soru: T1'de bölünen hücrenin iç durumu, tek adımlık geçmişi ve yönü birlikte silinmişti; düşüşün ne kadarı hangisinden?
 o6_jax_e.py sürüm 12'yi ve o6_degerC.py sürüm 6'yı DEĞİŞTİRMEDEN kullanır: betik motorun `step`'ini çağırır, bölüneni adımın çıktısından
 bulur (canlı ve eski E + dE_prev > e_rep), sonra kipi uygular.
@@ -11,20 +12,21 @@ Kipler (bölünmede kalan hücreye; 'yok' dışında hepsi uyuyanı uyandırır)
 Kip derleme sabiti değil veridir: bütün kipler aynı derlenmiş işlevde koşar.
 
 Adımlar
-  --asama kos : λ başına önce tipik h (seçim tohumları 777–779, U kipi, 500.–3000. adım; tipik_lam<λ>.json), sonra 8 kol × 2 genom × 12 BAG
+  --asama kos : λ başına önce tipik h (seçim tohumları 777–779 ve 9401–9403, U kipi, 500.–3000. adım; tipik_lam<λ>.json), sonra 8 kol × 2 genom × 12 BAG
                 tohumu (yb_lam<λ>.json) ve denetim 2–4. Ekrana sonuç sayısı yazılmaz. Biten λ atlanır. En çok 2 parça, 3 birim.
-  --asama oku : denetim 1 (T1 kayıtlarına karşı) ve 2–4, sonra §24.126 D ve Ek'in okuma tablosu.
+  --asama oku : denetim 1 (T1 kayıtlarına karşı) ve 2–4, sonra §24.126 D, Ek ve Ek 2'nin okuma tablosu.
   --kucuk     : küçük gölet, kısa koşu (sınama; veri değildir).
 Çıkış kodu: 0 bitti; 2 DUR (bütünlük; hiçbir pay okunmaz); 3 bütçe sınırı (eksik λ "bütçe sınırı" diye yazılır).
 """
 import argparse, glob, json, os, sys, time
+from fractions import Fraction
 import numpy as np
 import kapi_J4 as KJ
 import kapi_okuma as KO
 import olcum_A0B0_T4 as OL                                                # yalnızca okuma kuralı (§24.64 F): lam_oku, karar
 from kapi_J4 import Dur, ozet, simdi, yukle, zorunlu
 
-SURUM = 1
+SURUM = 2
 BEKLENEN = {'o6_jax_e.py': '4181744559f3414d', 'o6_degerC.py': '3e72c2be3898b961', 'o6_kademe1.py': '1cbec5d3da7f0aa3',
             'kunye_ortak.py': '5772753bcb2cde50', 'kapi_J4.py': '2901e4bf64862a26', 'kapi_okuma.py': 'ff03e6e1bcba366e',
             'olcum_A0B0_T4.py': 'ce610a4905b0f14e'}                       # KOD_LISTESI.md
@@ -38,6 +40,8 @@ KIPLER = {'yok': (0, 0, 0, 0), 'U': (1, 0, 0, 0), 'Y': (1, 0, 0, 1), 'H': (1, 1,
 PAYLAR = ('Y', 'H', 'G', 'Hs', 'Hg')
 KUCUK_ESIK, COGU_ESIK = 0.25, 0.5                                         # §24.126 D
 KARAR_UYUM, EN_AZ_GIT = 0.90, 1000                                        # §24.126 Ek
+HG_U_FARK, HG_H_PAY = Fraction(10, 100), Fraction(5, 100)                    # §24.126 Ek 2: Hg okunur ⇔ U − Hg ≥ 0,10; 2b ⇔ Hg − H ≤ 0,05 (ilk adımdaki "kal" payları)
+SECIM_TOHUM = (777, 778, 779, 9401, 9402, 9403)                           # tipik h (§24.126 Ek 2); BAG tohumlarıyla (780–791) kesişmez
 PENCERE = (500, 3000)                                                     # tipik h'nin adımları (ikisi dahil; ilk adım 1)
 T90 = OL.T90                                                              # t(0,95; 11)
 KART, DET_BAYRAK = 'Tesla T4', '--xla_gpu_deterministic_ops=true'
@@ -160,7 +164,7 @@ def tipik_hesap(z, out0, uy, G, H, I, lay, en_az=EN_AZ_GIT):
 def tipik_olc(oe, dc, q, genom, pencere):
     f = islev(oe, q, dc.TAM, iz=True); H = q['H']; lay, _ = oe.layout(H); r = {}
     for aile, G in genom.items():
-        z, o, uy = (np.asarray(x)[:, pencere[0] - 1:pencere[1]] for x in f(durumlar(oe, dc, q, G, dc.TAM_TOHUM), kip_verisi(H, 'U')))
+        z, o, uy = (np.asarray(x)[:, pencere[0] - 1:pencere[1]] for x in f(durumlar(oe, dc, q, G, SECIM_TOHUM), kip_verisi(H, 'U')))
         if aile == 'belleksiz':                                           # tanım: h hep 0, iki vektör de 0 (§24.126 Ek)
             if np.any(z[..., oe.I_IN:] != 0):
                 raise Dur('belleksiz genomda h ≠ 0')
@@ -273,7 +277,7 @@ def kos(a, argv):
         raise Dur(f'girdide yedi λ yok: {[et(x) for x in sorted(dosya)]}')
     kunye = dict(tani='yon_bellek', surum=SURUM, ortam=o, kod={f: ozet(os.path.join(_BURA, f)) for f in BEKLENEN} | {'yon_bellek.py': ozet(os.path.abspath(__file__))},
                  oturum=ot, argv=list(argv), kucuk=bool(a.kucuk), TAM=dc.TAM, N_KLON=dc.N_KLON, TOPLU=dc.TOPLU, tohumlar=list(dc.BAG_TOHUM),
-                 secim_tohumlari=list(dc.TAM_TOHUM), baslama_utc=simdi())
+                 secim_tohumlari=list(SECIM_TOHUM), baslama_utc=simdi())
     os.makedirs(a.cikti, exist_ok=True)
     hedef = lambda L, on='yb': os.path.join(a.cikti, f'{on}_{et(L)}.json')
     for L in sorted(dosya):                                               # biten λ'nın denetimi de geçmiş olmalı (yinelemede atlanmaz)
@@ -345,13 +349,29 @@ CUMLE = {'1': "T1'in düşüşü belleğe yazılamaz; çoğu yönün yenilenmesi
          '6': 'Karışık; paylar yazılır, neden adlandırılmaz'}
 
 
-def satirlar(b, hs_okunur, hg_okunur):
-    """b: {kip: büyüklük}. Döner: uyan satırlar, sırayla (ilki geçerli)."""
+def kal_payi(v):
+    """Bölünmeden sonraki ilk adımda "kal" payı, tohumlar toplanarak; tam kesir (sınır değerinde yuvarlama olmasın). Uyanık yoksa None."""
+    n = 0 if v is None else sum(v['sonraki_uyanik'])
+    return Fraction(sum(v['sonraki_kal']), n) if n else None
+
+
+def hg_sartlari(bl, tipik_okunur):
+    """§24.126 Ek 2 (D-029 m. 2.3). bl: bellekli genomun kolları. okunur: tipik h'nin iki şartı (Ek) ve ilk adımda "kal" payı U'nunkinden en az
+    0,10 düşük; tutmazsa Hg okunmaz (2c). iki_b: ayrıca Hg'nin "kal" payı H'ninkini en çok 0,05 aşıyor; tutmazsa 2b yerine 2c.
+    Payı hesaplanamayan kip şartı sağlamaz."""
+    u, h, g = (kal_payi(bl.get(k)) for k in ('U', 'H', 'Hg'))
+    mudahale = None not in (u, g) and u - g >= HG_U_FARK; silme = None not in (h, g) and g - h <= HG_H_PAY
+    return dict(kal={k: None if x is None else float(x) for k, x in (('U', u), ('H', h), ('Hg', g))}, tipik_okunur=bool(tipik_okunur),
+                mudahale=bool(mudahale), silme=bool(silme), okunur=bool(tipik_okunur and mudahale), iki_b=bool(tipik_okunur and mudahale and silme))
+
+
+def satirlar(b, hs_okunur, hg_okunur, iki_b):
+    """b: {kip: büyüklük}; hg_okunur, iki_b: hg_sartlari. Döner: uyan satırlar, sırayla (ilki geçerli)."""
     out = []; hs = b.get('Hs') if hs_okunur else None; hg = b.get('Hg') if hg_okunur else None
     if b['Y'] == 'cogu':
         out.append('1')
     if b['H'] == 'cogu':
-        out.append({'cogu': '2a', 'kucuk': '2b'}.get(hg, '2c') if hs == 'kucuk' else '3' if hs == 'cogu' else '4')
+        out.append({'cogu': '2a', 'kucuk': '2b' if iki_b else '2c'}.get(hg, '2c') if hs == 'kucuk' else '3' if hs == 'cogu' else '4')
     if b['G'] == 'cogu':
         out.append('5')
     return out or ['6']
@@ -360,7 +380,8 @@ def satirlar(b, hs_okunur, hg_okunur):
 def lam_oku(d):
     bl, bz, t = d['kollar']['bellekli'], d['kollar']['belleksiz'], d['tipik']['bellekli']
     dz = {k: v['G'] for k, v in bl.items() if v is not None}
-    dusus = jack(lambda s: s['U'] - s['T'], dz); r = dict(dusus=dusus, tipik={k: v for k, v in t.items() if k not in ('Hs', 'Hg')})
+    dusus = jack(lambda s: s['U'] - s['T'], dz); sart = hg_sartlari(bl, t['Hg_okunur'])
+    r = dict(dusus=dusus, hg_sartlari=sart, tipik={k: v for k, v in t.items() if k not in ('Hs', 'Hg')})
     df = {k: dict(bellekli=jack(lambda s: OL.df_tanim(s['a'], s['b']), dict(a=dz[k], b=bz['U']['G'])),
                   ikisi=jack(lambda s: OL.df_tanim(s['a'], s['b']), dict(a=dz[k], b=bz[k]['G']))) for k in dz}
     top = lambda v, ad: int(sum(v[ad]))
@@ -373,7 +394,7 @@ def lam_oku(d):
     for v in pay.values():
         v['buyukluk'] = buyukluk(v['GA90'])
     etk = jack(lambda s: 1 - (3 * s['U'] - s['Y'] - s['H'] - s['G']) / (s['U'] - s['T']), dz)
-    return dict(r, pay=pay, etkilesim=etk, satir=satirlar({k: v['buyukluk'] for k, v in pay.items()}, t['Hs_okunur'], t['Hg_okunur']))
+    return dict(r, pay=pay, etkilesim=etk, satir=satirlar({k: v['buyukluk'] for k, v in pay.items()}, t['Hs_okunur'], sart['okunur'], sart['iki_b']))
 
 
 def denetim_1(dl, t1):
@@ -425,15 +446,17 @@ def oku(a):
     eksik = [et(L) for L in LAMBDALAR if L not in dl]; sayim = {}
     for v in tablo.values():
         sayim[v['satir'][0]] = sayim.get(v['satir'][0], 0) + 1
-    yaz(os.path.join(a.cikti, 'yb_okuma.json'), dict(kural='§24.126 D ve Ek', denetim_1=d1, tablo=tablo, eksik=eksik, sayim=sayim, cumle=CUMLE, utc=simdi(), surum=SURUM))
+    yaz(os.path.join(a.cikti, 'yb_okuma.json'), dict(kural='§24.126 D, Ek ve Ek 2', denetim_1=d1, tablo=tablo, eksik=eksik, sayim=sayim, cumle=CUMLE, utc=simdi(), surum=SURUM))
     satir(f"denetim 1: {d1}; denetim 2–4 geçti" + (f'; eksik λ (bütçe sınırı): {eksik}' if eksik else ''))
     g = lambda v: f"{v['d']:+.3f} [{v['GA90'][0]:+.3f}; {v['GA90'][1]:+.3f}]"
     for e, v in tablo.items():
         yildiz = '*' if e in [et(L) for L in KILITLI] else ''
         satir(f"{e}{yildiz}: satır {' (+ '.join(v['satir']) + ')' * (len(v['satir']) - 1)}: {CUMLE.get(v['satir'][0], 'düşüşün GA90 aralığı 0ı dışlamıyor; pay tanımsız')}")
         if v['pay']:
-            ok = {'Hs': v['tipik']['Hs_okunur'], 'Hg': v['tipik']['Hg_okunur']}
+            ok = {'Hs': v['tipik']['Hs_okunur'], 'Hg': v['hg_sartlari']['okunur']}
             satir('   ' + ' | '.join(f"{k} {g(x)} {x['buyukluk']}{'' if ok.get(k, True) else ' (OKUNMAZ)'}" for k, x in v['pay'].items()) + f" | etkileşim {g(v['etkilesim'])}")
+        s = v['hg_sartlari']; e_h = lambda x: 'evet' if x else 'hayır'
+        satir(f"   Hg şartları: tipik h {e_h(s['tipik_okunur'])}, U − Hg ≥ 0,10 {e_h(s['mudahale'])}, Hg − H ≤ 0,05 {e_h(s['silme'])} → okunur {e_h(s['okunur'])}, 2b yazılabilir {e_h(s['iki_b'])}")
         satir('   bölünmeden sonraki adımda "kal" payı: ' + ', '.join(f"{k} {x['sonraki_kal']:.3f}" for k, x in v['sayilar']['bellekli'].items()))
     satir(f'satır başına λ sayısı: {sayim}; λ\'lar arasında ortak karar türetilmez')
     return 0

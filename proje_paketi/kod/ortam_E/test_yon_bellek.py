@@ -1,4 +1,4 @@
-"""yon_bellek.py sürüm 1 sınamaları (§24.129; CPU). python3 -B test_yon_bellek.py
+"""yon_bellek.py sürüm 2 sınamaları (§24.129, §24.126 Ek 2; CPU). python3 -B test_yon_bellek.py
 Genomlar el yazımı; bellekli olan enerji değişimi kanalından (kanal 6), tam gölette ayrıca gürültü eklenmiş (A0B0 genomlarının bu sınamaya ait hiçbir sonucu hesaplanmaz). T1 kaydı gerçek üreticisiyle: tani_T1.py sürüm 8, motor sürüm 11 ve
 kapi_J4.py sürüm 1 (git 95f3fe5) ile alt süreçte. J1 ve eklenti kayıtları da gerçek üreticilerle."""
 import contextlib, copy, glob, io, json, os, shutil, subprocess, sys, tempfile
@@ -69,6 +69,9 @@ try:
     gs = [f'{x:.4f}' for v in d['kollar'].values() for w in v.values() if w for x in w['G']]
     ok('4 kos: çıkış 0, iki λ, denetim 2–4 temiz, ekranda ve günlükte ölçü yok', k == 0 and len(yb) == 2 and not d['denetim'] and not any(x in m for x in gs) and '9.87' not in m)
     k, m = kos(OKU); o = jo(cik + '/yb_okuma.json'); ok("6 oku: gerçek T1 kaydıyla denetim 1 'birebir', çıkış 0; eksik beş λ yazılıyor", k == 0 and o['denetim_1'] == 'birebir' and len(o['eksik']) == 5, o['denetim_1'])
+    tek = lambda t: (setattr(Y, 'SECIM_TOHUM', t), Y.tipik_olc(oe, dc, q, dict(bellekli=BL), (20, 120))['bellekli']['uyanik'])[1]; alti = Y.SECIM_TOHUM; n6, n3, m3 = tek(alti), tek(alti[:3]), tek(alti[3:]); Y.SECIM_TOHUM = alti
+    ok('30 tipik h altı seçim tohumuyla (kayıtta; BAG tohumlarıyla kesişmez); λ = 4 dosyasındaki sayı altısının toplamı; oku iki şartı yazar ve basar', alti == (777, 778, 779, 9401, 9402, 9403) and d['kunye']['secim_tohumlari'] == list(alti) and not set(alti) & set(dc.BAG_TOHUM)
+       and d['tipik']['bellekli']['uyanik'] == n6 == n3 + m3 and all(set(v['hg_sartlari']) == {'kal', 'tipik_okunur', 'mudahale', 'silme', 'okunur', 'iki_b'} for v in o['tablo'].values()) and m.count('Hg şartları:') == 2, f'{n3} + {m3} = {n6}')
     k, m = kos(KOS); ok('7 biten λ atlanır, yeni parça açılmaz', k == 0 and 'bütün λ var' in m and len(jo(cik + '/parcalar_yb.json')) == 1)
 
     def boz(ad, fn, argv, kopya=(cik, t1)):
@@ -126,12 +129,23 @@ try:
     B = lambda **k: dict(dict(Y='kucuk', H='cogu', G='kucuk', Hs='kucuk', Hg='cogu'), **k); S = Y.satirlar
     bek = [(B(), 1, 1, ['2a']), (B(Hg='kucuk'), 1, 1, ['2b']), (B(Hg='ara'), 1, 1, ['2c']), (B(), 1, 0, ['2c']), (B(Hs='cogu'), 1, 1, ['3']), (B(Hs='ara'), 1, 1, ['4']), (B(), 0, 1, ['4']),
            (B(H='ara'), 1, 1, ['6']), (B(H='ara', G='cogu'), 1, 1, ['5']), (B(Y='cogu'), 1, 1, ['1', '2a']), (B(G='cogu'), 1, 1, ['2a', '5'])]
-    x = {k: v for k, v in B().items() if k != 'Hg'}; ok('21 okuma tablosu: 2a, 2b, 2c, 3, 4, 5, 6, 1 ve sıra; Hg kolu yoksa 2c', all(S(p, u, v) == w for p, u, v, w in bek) and S(x, 1, 0) == ['2c'] and set(Y.CUMLE) == {'1', '2a', '2b', '2c', '3', '4', '5', '6'})
+    x = {k: v for k, v in B().items() if k != 'Hg'}; ok('21 okuma tablosu: 2a, 2b, 2c, 3, 4, 5, 6, 1 ve sıra; Hg kolu yoksa 2c; 2b şartı tutmazsa 2c, 2a etkilenmez', all(S(p, u, v, 1) == w for p, u, v, w in bek) and S(x, 1, 0, 0) == ['2c'] and S(B(Hg='kucuk'), 1, 1, 0) == ['2c'] and S(B(), 1, 1, 0) == ['2a'] and set(Y.CUMLE) == {'1', '2a', '2b', '2c', '3', '4', '5', '6'})
     ok('22 büyüklük sınırları: 0,25 ve 0,5 kapalı değil; NaN "ara"', [Y.buyukluk(x) for x in ([.1, .2499], [.1, .25], [.501, .9], [.5, .9], [float('nan')] * 2)] == ['kucuk', 'ara', 'cogu', 'ara', 'ara'])
-    rng = np.random.default_rng(1); u = 1 + .05 * rng.normal(size=12); e = lambda p: (u - p * .5 + .004 * rng.normal(size=12)).tolist(); kol = lambda g: dict(G=list(g), bolunme=[5] * 12, sayac=[5] * 12, uyuyan=[0] * 12, sonraki_uyanik=[4] * 12, sonraki_kal=[1] * 12)
-    dd = dict(kollar=dict(bellekli={k: kol(e(p)) for k, p in dict(yok=0, U=0, Y=.05, H=.9, G=.1, T=1, Hs=.1, Hg=.8).items()}, belleksiz={k: kol(u * .6) for k in Y.KIPLER}), tipik=dict(bellekli=dict(Hs_okunur=True, Hg_okunur=True)))
+    rng = np.random.default_rng(1); u = 1 + .05 * rng.normal(size=12); e = lambda p: (u - p * .5 + .004 * rng.normal(size=12)).tolist(); kol = lambda g, kal=100: dict(G=list(g), bolunme=[5] * 12, sayac=[5] * 12, uyuyan=[0] * 12, sonraki_uyanik=[100] * 12, sonraki_kal=[kal] * 12)
+    KAL = dict(H=66, T=66, Hg=60)
+    dd = dict(kollar=dict(bellekli={k: kol(e(p), KAL.get(k, 100)) for k, p in dict(yok=0, U=0, Y=.05, H=.9, G=.1, T=1, Hs=.1, Hg=.8).items()}, belleksiz={k: kol(u * .6) for k in Y.KIPLER}), tipik=dict(bellekli=dict(Hs_okunur=True, Hg_okunur=True)))
     x = Y.lam_oku(dd); p = x['pay']; ok('23 bilinen paylar geri alınıyor; satır 2a; etkileşim ≈ −0,05', all(abs(p[k]['d'] - v) < .02 for k, v in dict(Y=.05, H=.9, G=.1, Hs=.1, Hg=.8).items()) and x['satir'] == ['2a'] and abs(x['etkilesim']['d'] + .05) < .03)
     dd['kollar']['bellekli']['T'] = kol(e(0)); y = Y.lam_oku(dd); dd['kollar']['bellekli']['T'] = kol(e(-1)); w = Y.lam_oku(dd); ok('24 düşüş yoksa ya da T daha iyiyse pay tanımsız', y['pay'] is None and w['pay'] is None and y['satir'] == ['tanımsız'])
+    # Hg'nin okunma şartları (§24.126 Ek 2)
+    ks = lambda n, k: dict(sonraki_uyanik=[0] * 11 + [n], sonraki_kal=[0] * 11 + [k]); hs = lambda u, h, g, t=True: (lambda x: (x['mudahale'], x['silme'], x['okunur'], x['iki_b']))(Y.hg_sartlari(dict(U=u, H=h, Hg=g), t))
+    ok("28 Hg şartları, sınır değerleri: U − Hg 0,10 geçer, 0,099 durdurur; Hg − H 0,05 geçer, 0,051 durdurur; tipik şart tutmazsa, uyanık hücre ya da kol yoksa okunmaz",
+       hs(ks(1000, 1000), ks(1000, 850), ks(1000, 900)) == (True, True, True, True) and hs(ks(1000, 1000), ks(1000, 990), ks(1000, 901)) == (False, True, False, False)
+       and hs(ks(1000, 1000), ks(1000, 849), ks(1000, 900)) == (True, False, True, False) and hs(ks(1000, 1000), ks(1000, 850), ks(1000, 900), False) == (True, True, False, False)
+       and all(not hs(*x)[2] for x in ((ks(0, 0), ks(9, 0), ks(9, 0)), (ks(9, 9), ks(9, 0), ks(0, 0)), (ks(9, 9), ks(9, 0), None))) and hs(ks(9, 9), ks(0, 0), ks(9, 0)) == (True, False, True, False))
+    def tb(pay_hg, h, g):
+        x = copy.deepcopy(dd); x['kollar']['bellekli'].update(T=kol(e(1), h), H=kol(e(.9), h), Hg=kol(e(pay_hg), g)); return Y.lam_oku(x)
+    x = [tb(.1, 99, 95), tb(.8, 99, 95), tb(.1, 66, 66), tb(.1, 47, 60), tb(.8, 47, 60)]
+    ok('29 lam_oku: müdahale tutmazsa (1; 0,99; 0,95) küçük ya da çoğu Hg 2c; tutunca küçük 2b; Hg h = 0 kadar silmiyorsa küçük 2c, çoğu 2a', [v['satir'] for v in x] == [['2c'], ['2c'], ['2b'], ['2c'], ['2a']] and [v['hg_sartlari']['okunur'] for v in x] == [False, False, True, True, True], str([v['satir'] for v in x]))
     src = open(f'{BURA}/tani_T1.py', encoding='utf-8').read(); ns = dict(np=np, T90=OL.T90); exec(src[src.index('def _jack('):src.index('def sinif(')], ns); st = lambda s: s['a'] / s['b'] - 1; X_ = dict(a=rng.normal(5, 1, 12), b=rng.normal(3, .5, 12)); j = ns['_jack'](st, X_); i = Y.jack(st, X_)
     ok('25 jackknife-t tani_T1._jack ile aynı; ΔF tanımı o6_degerC._df ile aynı', [i['d'], *i['GA90']] == [j[0], *j[2]] and all(OL.df_tanim(a, b) == dc._df(a, b) for a, b in ((1., .5), (1., -2.), (-1., 1.))))
 
