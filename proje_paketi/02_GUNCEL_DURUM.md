@@ -1,4 +1,4 @@
-# Güncel durum (28 Aralık 2026, saat 08:36, araçtan)
+# Güncel durum (28 Aralık 2026, saat 09:15, araçtan)
 
 En çok 3 KB; tarihçe yazılmaz. Son denetim: D-028 (Ek 6 dahil). Bekleyen not 2 (N-117, N-118).
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX hatırlatması.
@@ -12,7 +12,7 @@ Motor sürüm 12; AS-46 zincir bitene kadar değişmez. Çöken süreç §24.102
 
 ## Sıradaki adım (D-028 Ek 6 m. 5)
 1. Yön ↔ bellek kodu **hazır** (§24.129, 27/27).
-2. ▶ **Denetmen oturumu** (onaylı): N-117, N-118; Gemini gerekli mi sorusu dahil. A'nın tasarımı §24.130 ve Ek: bütçe ~18, sınır 30 birim (onaylı); ⚑ δ = 0,5 ve sonuç tablosu bekliyor.
+2. ▶ **Denetmen oturumu** (onaylı): N-117, N-118; Gemini gerekli mi sorusu dahil. A'nın tasarımı §24.130, Ek, Ek 2: bütçe ~18, sınır 30 birim (onaylı); ⚑ δ = 0,5 ve sonuç tablosuna kullanıcı o oturumda karar verecek.
 3. ⛔ T2 × 'kopya' açma: 2 bitmeden ve kullanıcı onayı olmadan açılmaz. acma_T2.py s5, C0'dan.
 4. Yön ↔ bellek koşusu ve okuması: o6_colab_yb.ipynb.
 5. A'nın kodu (o6_jax_e_duvar.py), sınamaları, J izi, koşusu, okuması (koşu 3'ten sonra).
