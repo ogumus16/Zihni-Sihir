@@ -1,8 +1,12 @@
-# A sınaması: dolu gölette iki duvarlı istila (§24.130, Ek–Ek 4; kod §24.133; o6_duvar.py sürüm 1). Colab hücreleri. Betimsel; ölçüt ya da ön kayıt değil.
+# A sınaması: dolu gölette iki duvarlı istila (§24.130, Ek–Ek 5; kod §24.133 ve Ek'i; o6_duvar.py sürüm 2). Colab hücreleri. Betimsel; ölçüt ya da ön kayıt değil.
 # Çalışma zamanı: T4 GPU. Ekrana Δ, D ya da takılı pay yazılmaz; yalnızca kapı sayıları, kopya oranı, "olumlu denetim geçti / geçmedi", uzatmada genişlik ve ilerleme.
 # 1. oturum: K → (kendiliğinden yeniden başlar) → Y → B → JA.   2. oturum, JA'dan ≥ 24 saat sonra: K → Y → B → JB → H → C.
 # C ~21 saat sürer, bir oturuma sığmayabilir. Kopan C: yeni oturumda K → Y → B → C (aynı komut; biten dengeler ve geçmiş kapı yinelenmez). En çok 6 parça, 45 birim.
-# C'nin çıkış kodu: 0 → Hücre O; 4 (olumlu denetim geçmedi) → Hücre O; 3 (bütçe) ya da 2 (DUR) ya da hata → çıktı sohbete, yeniden deneme yok.
+# C'nin çıkış kodu (§24.130 Ek 5):
+#   0 (bitti), 4 (olumlu denetim geçmedi), 3 (bütçe ya da parça doldu), 6 (teknik son) → Hücre O. 3 ve 6'da λ = 4 bitmemişse Hücre O DUR verir, sonuç açılmaz.
+#   5 (teknik arıza: Drive, bellek, kart) ya da eksi sayı (süreç öldürüldü) → Hücre Y, sonra C aynen. Kod sayar: üçüncü arızada ya da üst üste iki boş parçada kendisi bitirir (6).
+#   2 (DUR) ya da 1 (hata) → çıktı sohbete, yeniden deneme yok.
+# Hücre O yalnızca koşu kesin bitince okur. Kopan koşudan sonra önce C.
 # Sınırlar: J1 ya da iz geçmeyen oturum kullanılmaz, arka arkaya en çok 3 yeni çalışma zamanı; J bu kod için en çok bir kez baştan (§24.122 Ek).
 
 # ---- Hücre K (colab_surum12.py'nin Hücre K'sı aynen): kurulum, cuda13'ün kaldırılması, eklenti denetimi
@@ -28,8 +32,8 @@ os.kill(os.getpid(), 9)   # çalışma zamanını yeniden başlatır; Colab'ın 
 from google.colab import drive; drive.mount('/content/drive')
 import datetime, hashlib, os, re, subprocess, time, urllib.request
 KOK = '/content/drive/MyDrive/YZDeney'; KD = f'{KOK}/kod/s_duvar'; os.makedirs(KD, exist_ok=True); X = '0.11.1'; J0AD = 'jax_0.11.1'
-COMMIT = 'da2176eb4913586f5aa11832f2ae53e3b02bdae5'
-DOSYA = {'o6_duvar.py': '3106b583da66a48f',
+COMMIT = '2d425de842bd5dd30673f8a08fa9d47d55456b16'
+DOSYA = {'o6_duvar.py': 'ee6274c5610951e4',
          'o6_jax_e_duvar.py': '215a86635f72a76c',
          'o6_jax_e.py': '4181744559f3414d',
          'o6_jax_e_v11.py': 'b9907bbd15b17ebc',
@@ -101,7 +105,13 @@ KL = f'{GUN}/A_duvar'; son = open(sorted(f'{KL}/{x}' for x in os.listdir(KL) if 
 BIRIM = float(re.search(r'saat \(~([\d.]+) birim\)', son).group(1)); assert BIRIM <= 45, f'{BIRIM} birim > 45: başlamadan kullanıcıya sorulur'
 EK = ''   # yalnızca DUR'dan sonraki tek yinelemede, karar sohbette verildikten sonra: ' --yineleme'
 k, g = kos('A_duvar', 'kos', f'python o6_duvar.py --asama kos --girdi {GIRDI} --cikti {A_} --t2kopya {T2K} --j0 {J0L} --jkok {JK} --eklenti {GUN}/J{EK}')
-print('çıkış kodu', k, "(0 ya da 4: Hücre O; 2, 3 ya da başka: çıktı sohbete, yeniden deneme yok)")
+print('çıkış kodu', k, '→', {0: 'bitti: Hücre O', 4: 'olumlu denetim geçmedi: Hücre O', 3: 'bütçe ya da parça doldu: Hücre O', 6: 'teknik son: Hücre O', 5: 'teknik arıza: Hücre Y, sonra bu hücre aynen'}.get(
+    k, 'süreç öldürüldü: Hücre Y, sonra bu hücre aynen' if k < 0 or k == 137 else 'DUR ya da hata: çıktı sohbete, yeniden deneme yok'))
 
 # ---- Hücre O: okuma (bütünlük, sınıflar, eğilim, F tablosu). ⚠ Sonuçlar burada açılır; çıktının tamamı sohbete
 k, g = kos('A_duvar', 'oku', f'python o6_duvar.py --asama oku --cikti {A_} --t2 {KOK}/sonuclar/T2{EK}'); print('çıkış kodu', k)
+if k == 0:   # §24.130 Ek 5 m. 3
+    import json
+    o = open(g, encoding='utf-8').read(); K_ = f"{A_}/{'karar_2' if 'yineleme' in EK else 'karar'}"
+    print('T2 satırı:', o.count('T2 (yavru belleği sıfırlanan'), "(1/64 ve 1/16'nın okunanı kadar olmalı)")
+    print('kapı:', {w: x['karar'] for w, x in json.load(open(f'{K_}/kapi_kisa_ufuk.json'))['duvar'].items()}, '(gecti_sinirli varsa raporda yazılır)')
