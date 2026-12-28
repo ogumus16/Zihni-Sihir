@@ -1,24 +1,22 @@
-# Güncel durum (28 Aralık 2026, saat 13:30, araçtan)
+# Güncel durum (28 Aralık 2026, saat 14:12, araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Son denetim: D-029 (Ek 2 dahil). Bekleyen not 3 (N-119…N-121): **denetmen oturumu önerildi.**
+En çok 3 KB; tarihçe yazılmaz. Son denetim: D-030 (Ek dahil). Bekleyen not 0.
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX hatırlatması.
 
 ## Neredeyiz
 1b-bellek, aşama C'den sonra. Kilitli: A1 (b) κ_h = 100 birincil; c = 8,59; zincir A0B0 → A0B0' → A0B1 → A1B1 (+ A1aB1, taban); birincilde 'paylas'.
-A0B0 sağlamlık, L3 GEÇMEDİ; r–K (§24.45). T2 kilitli öngörüyle uyumlu (§24.54). T1 "düştü"; T3 1/256'da "dönmedi", 4'te "sınanamaz" (§24.124). **T2 × 'kopya' okundu: 1/256 ve 4'te K1 satır 4,** A2 tek başına yetmez (§24.131). **Yön ↔ bellek okundu:** T1'in düşüşü iç durumdan, yönden değil; 2a dört λ'da, 2c üçünde (§24.132).
+A0B0 sağlamlık, L3 GEÇMEDİ; r–K (§24.45). T2 kilitli öngörüyle uyumlu (§24.54). T1 "düştü"; T3 1/256'da "dönmedi", 4'te "sınanamaz" (§24.124). T2 × 'kopya': 1/256 ve 4'te K1 satır 4, A2 tek başına yetmez (§24.131). Yön ↔ bellek: T1'in düşüşü yönden değil; λ ≤ 1/16'da iç durumdan, λ ≥ 1/4'te iç durum ve tek adımlık geçmişten (§24.132 Ek).
 **Duvar:** kör hakem Sınıf 4; duvar tekrarı (§24.127) başlamaz, eski duvarla devam (D-028 Ek 5, Ek 6).
 J0 `jax_0.11.1` (`2ec6eba3139a249d`). Taban A1c12. ⛔ Eski T2 × 'kopya' (§24.108) **geçersiz: açılmaz, silinmez.**
 Motor sürüm 12; AS-46 zincir bitene kadar değişmez. Çöken süreç §24.102 A. Kod yalnızca depoda ve yedekte; KOD_LISTESI.md. Kart T4.
 
 ## Sıradaki adım (D-028 Ek 6 m. 5)
-1. Denetmen oturumu (N-119…N-121). A'nın tasarımı **kilitli** (§24.130 Ek 3: δ = ln 1,5, ~28 birim, sınır 45).
-2. T2 × 'kopya' açıldı (§24.131).
-3. Yön ↔ bellek bitti (§24.132).
-4. A'nın kodu (o6_jax_e_duvar.py), sınamaları, J izi, koşusu, okuması. Tohum aralıkları §24.130 Ek 3 m. 4.
-5. ⚑ Evrim pilotu (B) koşulsun mu: A okunduktan sonra kullanıcıya.
-6. ⚑ Duvar değerlendirmesi: yeni duvarlı ayrı zincir, A1B1 ve evrim şartları.
-7. Ölçüt tartışması (3 ve 4'ten sonra; B'yi beklemez): §24.128, KAR-07 (c), L3'ün yeri. Gemini 9: §24.121.
-8. Aşama C sürüm 7, zincir (6 ve 7'den sonra): §24.111, TOPLU 32, sınır 200. Aşama D: §24.120.
+1. **A'nın kodu** (o6_jax_e_duvar.py ve koşucusu) ve sınamaları: yazılıyor. Tasarım kilitli (§24.130 Ek 3 ve Ek 4: δ = ln 1,5, ~28 birim, sınır 45).
+2. A'nın J izi, koşusu, okuması.
+3. ⚑ Evrim pilotu (B) koşulsun mu: A okunduktan sonra kullanıcıya.
+4. ⚑ Duvar değerlendirmesi: yeni duvarlı ayrı zincir, A1B1 ve evrim şartları.
+5. Ölçüt tartışması (B'yi beklemez): §24.128 ve Ek'i, KAR-07 (c), L3'ün yeri. Gemini 9: §24.121.
+6. Aşama C sürüm 7, zincir (4 ve 5'ten sonra): §24.111, TOPLU 32, sınır 200. Aşama D: §24.120.
 
 ## Usul planı (§24.101)
 Faz 1 Faz 0'dan sonra. Duman sınaması yeni Opus'la (E). Talimat s13'e Usul cümlesi (D-023 m. 8) ve bütçe ilkesi (D-029 Ek m. 3).
@@ -27,7 +25,7 @@ Faz 1 Faz 0'dan sonra. Duman sınaması yeni Opus'la (E). Talimat s13'e Usul cü
 İkinci doğrulama zinciri (D-017 Ek). σ_ek / k_ek: (b) yolu. Yön kararı, hareket geometrisi, literatür taraması (N-110…N-112). Colab'ı Claude'un çalıştırması: körlük zayıflamadan, önce talimat değişir.
 
 ## Kritik açık sorunlar (aşama kapısı sağlanmıyor)
-AS-25: koşular, okumalar, ölçüt tartışması + denetmen. AS-32: (c) dalı yorum ağacında yazılı değil.
+AS-25: ölçüt tartışması + denetmen. AS-32: (c) dalı yorum ağacında yazılı değil.
 
 ## Kullanıcıdan bekleyen
 RK-20: 18 Ocak 2027'de depo görünürlüğü.
