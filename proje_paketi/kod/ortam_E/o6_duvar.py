@@ -1,10 +1,17 @@
 """
-Dolu gölette iki duvarlı istila sınaması (A; §24.130, Ek–Ek 4; kod kaydı §24.133). Sürüm 1, 28 Aralık 2026. Betimsel tanı; birincil veri üretmez.
+Dolu gölette iki duvarlı istila sınaması (A; §24.130, Ek–Ek 5; kod kaydı §24.133 ve Ek'i). Sürüm 2, 28 Aralık 2026. Betimsel tanı; birincil veri üretmez.
 Soru: bellekli istilacının dolu göletteki kaybı duvarda takılmaya bağlı mı, bağımlılık λ ile değişiyor mu?
 
 İki kol da o6_jax_e_duvar.py ile koşar ('eski': duvar = None, 'paralel': yüzeye paralel dönme). O dosya, o6_jax_e.py sürüm 12 metnine YAMA_DOSYA uygulanmış
 hâlidir (sınamada bayt bayt denetlenir). Düzenek o6_istila.py sürüm 5'inkidir ve onun işlevleriyle koşar (denge, catal; nakil 'kopya'; toplu yol); yerleşik
 belleksiz, istilacı bellekli (sınanan) ya da belleksiz (kontrol). İstila 2000 adım, W = 1000 birincil, 500 ve 2000 betimsel.
+
+Sürüm 2 (§24.130 Ek 5; D-031 Ek, Ek 2). Ölçü, duvar kuralı, eşikler, denge sayıları ve uzatma aynı:
+  * Koşunun sonu tek kayıtta (kosu_sonu.json: bitti, olumlu_gecmedi, butce, teknik); `oku` onsuz DUR. Sonu yazılmış koşu yeniden ölçmez.
+  * Teknik arıza (yalnızca `teknik()`in listesi) ve kopma klasörü kapatmaz. Üçüncü arıza ya da üst üste iki boş parça: teknik son, tamamlanmış λ'lar okunur.
+    DUR, kod hatası ve listede olmayan her hata klasörü kapatır (dur.json); hiçbir λ okunmaz.
+  * Drive yazımı en çok dört kez denenir ve geri okunur; 'yok' ile 'okunamadı' ayrılır. Parça kaydında bitis ve kalici. Yineleme kestirimi bitmiş dengeleri düşer.
+  * İstilacı ve yerleşiğin enerjisi ve kaynağa uzaklığı kaydedilir: gözlemci verisi, betimsel; hücrelere verilmez, karara girmez, ekrana yazılmaz.
 
 Adımlar
   --asama kos : --tur karar (varsayılan): kısa ufuk kapısı (iki duvarda) → λ = 4 → olumlu denetim → 1, 1/4, 1/16, 1/256, 1/1024, 1/64 → uzatma (en çok bir kez).
@@ -14,15 +21,16 @@ Adımlar
   --asama oku : bütünlük (G), sonra E'nin sınıfları, eğilim ve F'nin tablosu (duvar_okuma.json).
   --hiz       : süre kestirimi (veri değil).      --kucuk : küçük gölet (sınama; veri değildir; kapı yalnızca --kapili ile).
 Klasör: <cikti>/karar (DUR'dan sonraki tek yineleme: karar_2, --yineleme), /hata_<ilk tohum>_<kod>, /kesif_…; <cikti>/parcalar_duvar.json üçünün ortak bütçesi (45 birim; karar en çok 6 parça).
-Çıkış kodu: 0 bitti; 2 DUR (bütünlük); 3 bütçe sınırı; 4 olumlu denetim geçmedi (öbür λ'lar koşulmaz).
+Çıkış kodu: 0 bitti; 2 DUR (bütünlük); 3 bütçe sınırı; 4 olumlu denetim geçmedi (öbür λ'lar koşulmaz); 5 teknik arıza (aynı komutla sürer);
+6 teknik son (koşu bitti, eksik λ'larla okunur). Kopan koşu okunmaz: önce aynı komut yeniden çağrılır.
 """
-import argparse, glob, json, math, os, sys, time, types
+import argparse, errno, glob, json, math, os, sys, time, types
 import numpy as np
 import kapi_J4 as KJ
 import kapi_okuma as KO
 from kapi_J4 import Dur, ozet, simdi, yukle, zorunlu
 
-SURUM = 1
+SURUM = 2
 MOTOR = 'o6_jax_e_duvar.py'
 BEKLENEN = {MOTOR: '215a86635f72a76c', 'o6_jax_e_v11.py': 'b9907bbd15b17ebc', 'o6_degerC.py': '3e72c2be3898b961', 'o6_kademe1.py': '1cbec5d3da7f0aa3',
             'o6_istila.py': 'fdc41fe11365bc2a', 'kapi_kisa.py': '2c4a106d5f988760', 'kunye_ortak.py': '5772753bcb2cde50',
@@ -39,13 +47,17 @@ AYAR = dict(n0=200, denge_adim=5000, pencere=3000, goz=100, istila_adim=2000, W=
 KUCUK = dict(n0=40, denge_adim=600, pencere=300, goz=50, istila_adim=200, W=100, W_betimsel=(50, 200), R=2, m=3)
 AYNI_AYAR = ('n0', 'denge_adim', 'pencere', 'goz', 'm', 'R')                # T2 × 'kopya' ile aynı olmalı
 KART, DET_BAYRAK = 'Tesla T4', '--xla_gpu_deterministic_ops=true'
-BIRIM_SAAT, BIRIM_SINIRI, EN_COK_PARCA, EN_COK_KAPI = 1.32, 45.0, 6, 2      # Ek 3; kapı: ilk + kopan oturumdan sonra bir
+BIRIM_SAAT, BIRIM_SINIRI, EN_COK_PARCA = 1.32, 45.0, 6                      # Ek 3
+EN_COK_ARIZA, EN_COK_BOS, BEKLE = 3, 2, (5, 30, 60)                         # Ek 5 m. 2: teknik son; Drive yazımının yeniden deneme araları (s)
+ARIZA_ERRNO = {getattr(errno, x) for x in ('EIO', 'ENOTCONN', 'ETIMEDOUT', 'ESTALE', 'EAGAIN', 'EBUSY', 'ENOSPC', 'EDQUOT', 'ENODEV', 'EREMOTEIO', 'ECONNRESET', 'ECONNABORTED')}
+KART_HATASI = ('RESOURCE_EXHAUSTED', 'INTERNAL', 'UNAVAILABLE')
 KAPI_LAMBDALAR = (4.0, 1 / 256)
 ORTAM_ESIT = ('kart', 'platform', 'jax', 'jaxlib', 'cuda_eklentisi', 'numpy', 'xla_flags', 'matmul_hassasiyeti')   # tür (1)
 ZORUNLU_HUCRE = ('kosul', 'dengeler', 'kopya_orani', 'denetim')
 ZORUNLU_KOSUL = ('surum', 'tur', 'duvar', 'motor', 'lam', 'lam_dizge', 'kod', 'girdi', 'ortam', 'ayar', 'E', 'ilk_tohum', 'kucuk', 'eski_kol', 'surdurme')
 ON_EK, GECERSIZ, KAPI_KAYDI, PARCALAR = 'duvar_lam', 'GECERSIZ_', 'kapi_kisa_ufuk.json', 'parcalar_duvar.json'
 OLUMLU, UZATMA, DURLAR, OKUMA = 'olumlu_denetim.json', 'uzatma.json', 'dur.json', 'duvar_okuma.json'
+SON, CIKIS = 'kosu_sonu.json', dict(bitti=0, olumlu_gecmedi=4, butce=3, teknik=6)
 _BURA = os.path.dirname(os.path.abspath(__file__))
 
 # ------------------------------------------------------------------ duvar yaması (§24.127 B; §24.130 Ek 4 (a), (d))
@@ -128,11 +140,42 @@ def satir(m):
     print(m, flush=True)
 
 
+def var(yol):
+    """Dosya var mı? os.path.exists her hatada False der; burada yalnızca 'yok' False'tur, okunamayan (Drive) hata verir (Ek 5)."""
+    try:
+        os.stat(yol)
+    except (FileNotFoundError, NotADirectoryError):
+        return False
+    return True
+
+
+def teknik(e, klasor=None):
+    """Ek 5 m. 2'nin kapalı listesi. ENOENT yalnızca sonuç klasörünün kendisi görünmüyorsa (Drive bağı düşmüş)."""
+    if isinstance(e, OSError):
+        return e.errno in ARIZA_ERRNO or (e.errno == errno.ENOENT and klasor is not None and not os.path.isdir(klasor))
+    if isinstance(e, MemoryError):
+        return True
+    import jax
+    return isinstance(e, jax.errors.JaxRuntimeError) and str(e).startswith(KART_HATASI)
+
+
 def yaz(yol, d):
-    os.makedirs(os.path.dirname(yol) or '.', exist_ok=True)
-    with open(yol + '.tmp', 'w', encoding='utf-8') as f:
-        json.dump(d, f, ensure_ascii=False, default=float)
-    os.replace(yol + '.tmp', yol)
+    """Geçici dosyaya yazar, geri okur, aynıysa yerine koyar. Girdi/çıktı hatasında en çok len(BEKLE) kez daha dener. Klasörü oluşturmaz: Drive bağı
+    düşmüşse aynı adla yerel klasör açılmasın."""
+    b = json.dumps(d, ensure_ascii=False, default=float).encode('utf-8')
+    for i in range(len(BEKLE) + 1):
+        try:
+            with open(yol + '.tmp', 'wb') as f:
+                f.write(b)
+            with open(yol + '.tmp', 'rb') as f:
+                if f.read() != b:
+                    raise OSError(errno.EIO, 'geri okunan içerik farklı', yol)
+            os.replace(yol + '.tmp', yol)
+            return
+        except OSError as e:
+            if i == len(BEKLE):
+                raise
+            satir(f'yazılamadı ({os.path.basename(yol)}: {e}); {BEKLE[i]} s sonra yeniden ({i + 1}/{len(BEKLE)})'); time.sleep(BEKLE[i])
 
 
 def tohum_denetimi(tur, ilk, E):
@@ -155,13 +198,22 @@ def _islevler(I):
             eng = I.oe.make_engine(q, tani_duvar=True); a = I._notr(q)
             rock = np.asarray(eng['rock_of'](jnp.asarray(I.oe.test_src(q), jnp.float32)) > 0)
 
+            (sx, sy), R0, zmax = I.oe.test_src(q), float(q['src_R']), q['shape'][2] - 1
+
+            def ek_gozlem(s, maske, n):                                     # formüller o6_istila.fonksiyonlar'ın gozlem'iyle aynı (sınamada karşılaştırılır)
+                pos = s['pos'].astype(jnp.float32); dxy = jnp.sqrt((pos[:, 0] - sx) ** 2 + (pos[:, 1] - sy) ** 2)
+                uz = jnp.sqrt(jnp.maximum(dxy - R0, 0.0) ** 2 + (zmax - pos[:, 2]) ** 2)
+                return dict(E=jnp.stack([jnp.where(k, s['E'], 0.0).sum() for k in maske]) / jnp.maximum(n.astype(jnp.float32), 1.0),
+                            uzaklik=jnp.stack([jnp.nanmedian(jnp.where(k, uz, jnp.nan)) for k in maske]))
+
             def tek(s):
                 s2, o = eng['chunk'](s, goz); return s2, o[-1, 0]
 
             def coklu(s):
                 s2, o = eng['chunk'](s, goz); lab = s2['G'][:, a]; d = o[:, 6:].sum(0).reshape(3, 2)
-                return s2, dict(n=jnp.stack([(s2['alive'] & (lab > 0)).sum(), (s2['alive'] & (lab < 0)).sum()]), takili=d[0], carpan=d[1], uyanik=d[2])
-            onbellek[k] = dict(tek=jax.jit(tek), coklu=jax.jit(jax.vmap(coklu)), bir=jax.jit(coklu), rock=rock)
+                maske = (s2['alive'] & (lab > 0), s2['alive'] & (lab < 0)); n = jnp.stack([k.sum() for k in maske])
+                return s2, dict(n=n, takili=d[0], carpan=d[1], uyanik=d[2], **ek_gozlem(s2, maske, n))
+            onbellek[k] = dict(tek=jax.jit(tek), coklu=jax.jit(jax.vmap(coklu)), bir=jax.jit(coklu), rock=rock, ust=uzaklik_ust(I.oe, q))
         return onbellek[k]
     f.onbellek = onbellek
     return f
@@ -195,16 +247,35 @@ def v11_dunyasi(ad, ek=(), taklit=False):
 
 
 # ------------------------------------------------------------------ ölçüm
+def uzaklik_ust(oe, q):
+    """Gölette kaynak diskine olabilecek en büyük uzaklık (köşelerden)."""
+    (sx, sy), (X, Y, Z) = oe.test_src(q), q['shape']
+    return math.hypot(max(max(math.hypot(x - sx, y - sy) for x in (0, X - 1) for y in (0, Y - 1)) - float(q['src_R']), 0.0), Z - 1)
+
+
+def ek_ozet(n, E, u, ust, ad):
+    """Bir gözlemin (kopya, [istilacı, yerleşik]) enerji ve uzaklığı → kopyaların canlı sayısıyla ağırlıklı ortalaması; canlı yoksa None. Canlı varken
+    geçersiz değer DUR (Ek 5 m. 4). Betimsel."""
+    n, E, u = (np.asarray(x, float) for x in (n, E, u)); v = n > 0
+    kotu = v & ~(np.isfinite(E) & (E >= 0) & np.isfinite(u) & (u >= 0) & (u <= ust + 1e-3))
+    if kotu.any():
+        k, i = np.argwhere(kotu)[0]
+        raise Dur(f'{ad}: kopya {k}, {("istilacı", "yerleşik")[i]}: canlı varken geçersiz enerji {E[k, i]} ya da uzaklık {u[k, i]} (0–{ust:.2f}) (§24.130 Ek 5 m. 4)')
+    ort = lambda x: [float(f'{(np.where(v, x, 0) * n)[:, i].sum() / n[:, i].sum():.7g}') if n[:, i].any() else None for i in (0, 1)]
+    return ort(E), ort(u)
+
+
 def istila(D, q, s, Gi, tohum, a):
     """o6_istila.istila'nın toplu yolu. n: (gözlem, kopya, [istilacı, yerleşik]); takili, carpan, uyanik: gözlem aralığının birey-adımı, kopyalar
-    toplanmış (gözlem, [istilacı, yerleşik])."""
+    toplanmış (gözlem, [istilacı, yerleşik]). E, uzaklik: ek_ozet (betimsel)."""
     F = D.fonksiyonlar(q, a['goz']); st = D.oe.stack_states([D.I.catal(q, s, Gi, tohum, k, a['m'], 'kopya')[0] for k in range(a['R'])])
-    r = {k: [] for k in ('n', 'takili', 'carpan', 'uyanik')}; adim = list(range(a['goz'], a['istila_adim'] + 1, a['goz']))
-    for _ in adim:
+    r = {k: [] for k in ('n', 'takili', 'carpan', 'uyanik')}; ek = dict(E=[], uzaklik=[]); adim = list(range(a['goz'], a['istila_adim'] + 1, a['goz']))
+    for t in adim:
         st, o = F['coklu'](st)
         for k in r:
             x = np.asarray(o[k]).astype(int); r[k].append((x if k == 'n' else x.sum(0)).tolist())
-    return dict(adim=adim, **r)
+        e, u = ek_ozet(o['n'], o['E'], o['uzaklik'], F['ust'], f'denge {tohum}, {t}. adım'); ek['E'].append(e); ek['uzaklik'].append(u)
+    return dict(adim=adim, **r, **ek)
 
 
 def denge_kos(D, q, gen, tohum, a):
@@ -217,9 +288,9 @@ def denge_kos(D, q, gen, tohum, a):
 
 
 # ------------------------------------------------------------------ T2 × 'kopya'dan alınan eski kol (§24.130 A; Ek 4 (b))
-def t2_oku(yol, beklenen, girdi, lam, a, kucuk):
+def t2_oku(yol, beklenen, girdi, lam, a, kucuk, ust=math.inf):
     """Döner: (dengeler, bu betiğin biçiminde ve istila_adim'a kadar; kaynak kaydı). Başka düzenle ölçülmüş dosya DUR."""
-    if not os.path.exists(yol):
+    if not var(yol):
         raise Dur(f"T2 × 'kopya' dosyası yok: {yol} (--t2kopya)")
     oz = ozet(yol)
     if not kucuk and oz != beklenen:
@@ -237,6 +308,8 @@ def t2_oku(yol, beklenen, girdi, lam, a, kucuk):
             for kol in ('kontrol', 'sinanan'):
                 sr = e[kol]['seri']; i = sr['adim'].index(a['istila_adim']) + 1
                 y[kol] = dict(seri=dict(adim=sr['adim'][:i], n=np.asarray(sr['n'][:i]).astype(int).tolist(), takili=None, carpan=None, uyanik=None))
+                ek = [ek_ozet(sr['n'][j], sr['E'][j], sr['uzaklik'][j], ust, f'{os.path.basename(yol)} {e["tohum"]} {kol}') for j in range(i)]
+                y[kol]['seri'].update(E=[x[0] for x in ek], uzaklik=[x[1] for x in ek])
         out.append(y)
     return out, dict(dosya=os.path.basename(yol), ozet=oz)
 
@@ -247,6 +320,18 @@ def sayim_farki(x, y):
     if x['disarida'] is None and y['disarida'] is None:
         f += [f'{kol}.{k}' for kol in ('kontrol', 'sinanan') for k in ('adim', 'n') if x[kol]['seri'][k] != y[kol]['seri'][k]]
     return f
+
+
+def ek_fark(x, y):
+    """Aynı iki dengenin enerji ve uzaklık kayıtlarındaki en büyük mutlak fark (sağlama; kolun alınmasına karar VERMEZ)."""
+    if x['disarida'] is not None or y['disarida'] is not None:
+        return {}
+    r = {}
+    for kol in ('kontrol', 'sinanan'):
+        for k in ('E', 'uzaklik'):
+            c = [(a, b) for u, v in zip(x[kol]['seri'][k], y[kol]['seri'][k]) for a, b in zip(u, v)]
+            r[f'{kol}.{k}'] = 'boş yerler farklı' if any((a is None) != (b is None) for a, b in c) else max([abs(a - b) for a, b in c if a is not None], default=0.0)
+    return r
 
 
 # ------------------------------------------------------------------ bir (λ, duvar) hücresi
@@ -276,6 +361,18 @@ def takili_pay(dengeler, kol, i, adim):
     return (t / u if u else None), n, t
 
 
+def olcu_ort(dengeler, kol, i, ad, adim):
+    """Enerji ya da uzaklığın ilk `adim` adımdaki, canlı sayısıyla ağırlıklı ortalaması (betimsel)."""
+    p = t = m = 0
+    for e in dengeler:
+        if e['disarida'] is None:
+            sr = e[kol]['seri']; j = sr['adim'].index(adim) + 1; m += 1
+            for n, v in zip(np.asarray(sr['n'])[:j, :, i].sum(1), sr[ad][:j]):
+                if n:
+                    p += int(n) * v[i]; t += int(n)
+    return dict(ort=p / t if t else None, denge=m)
+
+
 def denetim(dengeler, lam, duvar, a):
     """§24.130 G'nin hücre denetimleri. Döner: hata listesi."""
     h = []; ic = [e for e in dengeler if e['disarida'] is None]
@@ -294,20 +391,22 @@ def hucre(D, lam, E, gen, ks, a, klasor, parca, t2=None, sert=True):
     """Hücreyi E dengeye tamamlar (yeni, yarım ya da uzatılan). Kayıt noktası her denge; 96'dan sonra her len // 48 denge (Drive'a yazılan toplam;
     kopan oturumda en çok ~10 denge yinelenir, süresi bütçede kalır). t2: t2_oku çıktısı ya da None."""
     q = D.params(lam, ks['kucuk']); y = os.path.join(klasor, hucre_adi(lam, D.duvar)); yp = y[:-5] + '.parca.json'; dl = []; eski = None
+    if not os.path.isdir(klasor):                                          # Drive bağı düşmüşse "dosya yok" sanılıp hücre baştan koşulmasın
+        raise FileNotFoundError(errno.ENOENT, 'sonuç klasörü görünmüyor', klasor)
     for f in (y, yp):
-        if os.path.exists(f):
+        if var(f):
             d = hucre_oku(f, ks['tur'])
             fark = [k for k in ('kod', 'girdi', 'ayar', 'kucuk', 'ilk_tohum', 'lam', 'surum') if d['kosul'][k] != ks[k]] + [k for k in ORTAM_ESIT if not ks['kucuk'] and d['kosul']['ortam'].get(k) != ks['ortam'].get(k)]
             if fark:
                 raise Dur(f'{os.path.basename(f)} başka kod, girdi ya da ortamla yazılmış {fark}; aynı klasörde sürdürülmez')
             if eski is None or len(d['dengeler']) >= len(dl):
                 eski, dl = d['kosul'], d['dengeler']
-    bitti = os.path.exists(y) and len(hucre_oku(y)['dengeler']) >= E
+    bitti = var(y) and len(hucre_oku(y)['dengeler']) >= E
     if bitti:
         return hucre_oku(y)
     ks = dict(eski or ks, E=E, surdurme=(eski or ks)['surdurme'] + ([dict(utc=simdi(), ilk_denge=len(dl))] if eski else []))
     if t2 is not None and ks['eski_kol'] is None:
-        ks['eski_kol'] = dict(t2[1], ayni=None, fark=[])
+        ks['eski_kol'] = dict(t2[1], ayni=None, fark=[], betimsel_fark={})
     t0 = time.time(); im = f'[{ks["tur"]} λ {et(lam)} {D.duvar}]'
     while len(dl) < E:
         e = len(dl); ek = ks['eski_kol']; alinabilir = ek is not None and t2 is not None and e < len(t2[0])
@@ -315,18 +414,19 @@ def hucre(D, lam, E, gen, ks, a, klasor, parca, t2=None, sert=True):
             dl.append(t2[0][e]); continue
         parca.denge_oncesi(); k = denge_kos(D, q, gen, ks['ilk_tohum'] + e, a); dl.append(k)
         if alinabilir and e < YINELE and ek['ayni'] is not False:
-            f = sayim_farki(k, t2[0][e]); ek['fark'] += [f'{k["tohum"]}: {x}' for x in f]; ek['ayni'] = False if ek['fark'] else True if e == YINELE - 1 else None
+            f = sayim_farki(k, t2[0][e]); ek['betimsel_fark'][str(k['tohum'])] = ek_fark(k, t2[0][e]); ek['fark'] += [f'{k["tohum"]}: {x}' for x in f]; ek['ayni'] = False if ek['fark'] else True if e == YINELE - 1 else None
             if ek['ayni'] is not None:
                 satir(f"{im} T2 × 'kopya' ile {YINELE} dengelik bayt denetimi: {'aynı, kalan dengeleri alınır' if ek['ayni'] else 'FARKLI, kol baştan koşulur (DUR değil)'}")
-        if len(dl) % max(1, len(dl) // 48) == 0:
+        kalici = len(dl) % max(1, len(dl) // 48) == 0
+        if kalici:
             yaz(yp, dict(kosul=ks, dengeler=dl, kopya_orani=None, denetim=[]))
-        parca.isle()
+        parca.isle(1, kalici)
         satir(f'{im} denge {e + 1}/{E} bitti ({(time.time() - t0) / 60:.1f} dk)')
     o = D.I.kopya_orani(dl, E); h = denetim(dl, lam, D.duvar, a)
     if not sert:
         o['karar'] = 'betimsel'; h = [x + ' (küçük; betimsel)' for x in h]
-    d = dict(kosul=ks, dengeler=dl, kopya_orani=o, denetim=h if sert else [], denetim_kucuk=[] if sert else h); yaz(y, d)
-    if os.path.exists(yp):
+    d = dict(kosul=ks, dengeler=dl, kopya_orani=o, denetim=h if sert else [], denetim_kucuk=[] if sert else h); yaz(y, d); parca.isle(0, True)
+    if var(yp):
         os.remove(yp)
     satir(f"{im} yazıldı: {len(dl)} denge; kopya oranı {o['karar']} {o['oran']:.5f}")
     hata_varsa(klasor, d, os.path.basename(y))
@@ -349,14 +449,15 @@ def birim(liste):
 
 
 class Parca:
-    """parcalar_duvar.json: üç turun ortak bütçesi. Her başlatma bir parça; süre her dengeden ve kapıdan sonra yazılır."""
+    """parcalar_duvar.json: üç turun ortak bütçesi. Her başlatma bir parça; süre her dengeden ve kapıdan sonra yazılır. bitis: bitti, ariza, butce, dur
+    (kesik: yalnızca --kucuk); None: koptu ya da öldürüldü. kalici: bu parçada koşulup dosyaya yazılmış denge sayısı (Ek 5 m. 2)."""
 
     def __init__(self, kok, tur, klasor, kayit, en_cok=None):
         self.yol = os.path.join(kok, PARCALAR); self.liste = parcalar(kok); n = sum(x['tur'] == 'karar' for x in self.liste)
         if tur == 'karar' and n >= EN_COK_PARCA:
             raise Butce(f'karar turu {n} parça = {EN_COK_PARCA}')
         self.en_cok = None; self.denge_oncesi(); self.en_cok = en_cok; self.t0 = time.time()
-        self.liste.append(dict(tur=tur, klasor=klasor, baslama_utc=simdi(), son_utc=simdi(), sure_s=0.0, denge=0, **kayit)); yaz(self.yol, self.liste)
+        self.liste.append(dict(tur=tur, klasor=klasor, baslama_utc=simdi(), son_utc=simdi(), sure_s=0.0, denge=0, kalici=0, bitis=None, neden=None, **kayit)); yaz(self.yol, self.liste)
 
     def denge_oncesi(self):
         if birim(self.liste) >= BIRIM_SINIRI:
@@ -364,15 +465,54 @@ class Parca:
         if self.en_cok is not None and self.liste[-1]['denge'] >= self.en_cok:
             raise Durak
 
-    def isle(self, denge=1):
-        x = self.liste[-1]; x.update(son_utc=simdi(), sure_s=time.time() - self.t0, denge=x['denge'] + denge); yaz(self.yol, self.liste)
+    def isle(self, denge=1, kalici=False):
+        x = self.liste[-1]; x.update(son_utc=simdi(), sure_s=time.time() - self.t0, denge=x['denge'] + denge)
+        if kalici:
+            x['kalici'] = x['denge']
+        yaz(self.yol, self.liste)
+
+    def bitir(self, bitis, neden=None):
+        """Parçanın nasıl bittiği. Yazılamazsa (Drive) parça kopmuş sayılır; asıl sonucu örtmez."""
+        self.liste[-1].update(bitis=bitis, neden=neden)
+        try:
+            self.isle(0)
+        except OSError as e:
+            satir(f'parça kaydı yazılamadı ({e}); parça kopmuş sayılır')
 
 
 def parcalar(kok):
-    y = os.path.join(kok, PARCALAR); L = yukle(y) if os.path.exists(y) else []
+    y = os.path.join(kok, PARCALAR); L = yukle(y) if var(y) else []
     for i, x in enumerate(L):
-        zorunlu(x, ('tur', 'klasor', 'sure_s', 'denge', 'ortam', 'oturum', 'baslama_utc'), f'{PARCALAR}[{i}]')
+        zorunlu(x, ('tur', 'klasor', 'sure_s', 'denge', 'kalici', 'bitis', 'ortam', 'oturum', 'baslama_utc'), f'{PARCALAR}[{i}]')
     return L
+
+
+def teknik_son(liste, ad):
+    """Ek 5 m. 2: `ad` klasörünün parçalarında üçüncü teknik arıza ya da sonda üst üste iki boş parça. Döner: neden ya da None."""
+    P = [x for x in liste if x['klasor'] == ad]; n = sum(x['bitis'] == 'ariza' for x in P); s = P[-EN_COK_BOS:]
+    if n >= EN_COK_ARIZA:
+        return f'{n} teknik arıza (sınır {EN_COK_ARIZA})'
+    if len(s) == EN_COK_BOS and all(x['bitis'] is None and not x['kalici'] for x in s):
+        return f'üst üste {EN_COK_BOS} parça koptu ve yeni denge yazmadı'
+    return None
+
+
+def son_yaz(klasor, durum, neden=''):
+    """Karar turunun sonu, bir kez; üzerine yazılmaz."""
+    y = os.path.join(klasor, SON)
+    if not var(y):
+        yaz(y, dict(durum=durum, neden=neden, utc=simdi()))
+
+
+def son_oku(klasor):
+    """Döner: son kaydı ya da None. Tanınmayan kayıt DUR."""
+    y = os.path.join(klasor, SON)
+    if not var(y):
+        return None
+    d = yukle(y); zorunlu(d, ('durum', 'neden', 'utc'), SON)
+    if d['durum'] not in CIKIS:
+        raise Dur(f"{SON}: tanınmayan son {d['durum']!r}")
+    return d
 
 
 # ------------------------------------------------------------------ kısa ufuk kapısı, iki duvarda (§24.122 B; §24.130 G ve Ek 4 (a))
@@ -388,18 +528,16 @@ def incele(D, ad, lam, kucuk, pay, taklit, ilerle):
 
 
 def kapi(W, klasor, kod, ort, kucuk, parca, taklit=False):
-    """Klasör başına bir kez. Karar verilmiş kapı yinelenmez (belirlenimci); çöken kapı klasörü kapatır (dur.json); kopan oturumdan sonra bir kez yinelenir."""
+    """Klasör başına bir kez. Karar verilmiş kapı yinelenmez (belirlenimci); kopan ya da teknik arızalı kapı baştan koşulur, sayısını teknik_son sınırlar (Ek 5)."""
     import kapi_kisa as KK
     y = os.path.join(klasor, KAPI_KAYDI); oa = {k: ort.get(k) for k in ORTAM_ESIT}
-    k = yukle(y) if os.path.exists(y) else dict(kod=kod, ortam=oa, kucuk=bool(kucuk), denemeler=[], karar=None)
+    k = yukle(y) if var(y) else dict(kod=kod, ortam=oa, kucuk=bool(kucuk), denemeler=[], karar=None)
     if k['kod'] != kod or k['kucuk'] != bool(kucuk) or (not kucuk and k['ortam'] != oa):
         raise Dur(f'{KAPI_KAYDI} başka kod ya da ortamla yazılmış; kayıt değiştirilmedi')
     if k['karar'] == 'gecti':
         return k
     if k['karar'] is not None:
         raise SonDur(f"KAPI: {k['karar']} {k['duvar']}; koşu başlamaz, karar kullanıcının (§24.122)")
-    if len(k['denemeler']) >= EN_COK_KAPI:
-        raise SonDur(f"KAPI: {len(k['denemeler'])} deneme koptu; karar kullanıcının (§24.125 Ek 2)")
     k['denemeler'].append(dict(utc=simdi())); yaz(y, k); k['duvar'] = {}; k['olcum'] = {}
 
     def ilerle(m):
@@ -511,7 +649,7 @@ def tablo_f(r, eg):
 def uzatma_plani(klasor, a):
     """Bir kez yazılır; yalnızca genişliğe bakar. Döner: ucuzdan pahalıya [dict(lam, E, yari_genislik, ek, hedef)]."""
     y = os.path.join(klasor, UZATMA)
-    if not os.path.exists(y):
+    if not var(y):
         pl = []
         for L in sorted(E_PLAN):
             if L == 4.0:
@@ -556,22 +694,35 @@ def ortam_denetimi(o, kucuk):
         raise Dur('ortam: ' + '; '.join(h) + f' (beklenen gpu, {KART}, {DET_BAYRAK})')
 
 
+def kalan_denge(klasor):
+    """Karar planından bu klasörde henüz koşulmamış, yeni ölçülecek denge sayısı (T2 × 'kopya'dan alınanlar düşülür)."""
+    t = 0
+    for L in SIRA:
+        for w in DUVARLAR:
+            y = os.path.join(klasor, hucre_adi(L, w)); d = max((hucre_oku(f) for f in (y, y[:-5] + '.parca.json') if var(f)), key=lambda x: len(x['dengeler']), default=None)
+            ek = d and d['kosul']['eski_kol']; al = 48 - YINELE if w == 'eski' and L in T2K and not (ek and ek['ayni'] is False) else 0
+            t += max(0, E_PLAN[L] - al - sum(e['kaynak'] == 'bu' for e in (d['dengeler'] if d else ())))
+    return t
+
+
 def klasor_sec(a):
     """karar_2 yalnızca karar'da yinelenebilir bir DUR ya da çökme kaydı varken; kayıtlı klasör yeniden kullanılmaz (§24.130 H; §24.125 Ek 2)."""
     k = os.path.join(a.cikti, a.tur if a.tur == 'karar' else f"{a.tur}_{a.ilk_tohum or TOHUMLAR[a.tur][0]}_{ozet(os.path.abspath(__file__))[:8]}")
-    dk = lambda x: yukle(os.path.join(x, DURLAR)) if os.path.exists(os.path.join(x, DURLAR)) else None
+    dk = lambda x: yukle(os.path.join(x, DURLAR)) if var(os.path.join(x, DURLAR)) else None
     if a.yineleme:
         d = dk(k)
         if a.tur != 'karar' or not d or not d['yinelenebilir']:
             raise Dur(f'--yineleme: {k} klasöründe yinelenebilir bir DUR ya da çökme kaydı yok ({d and d["neden"]}); karar kullanıcının')
-        L = parcalar(a.cikti); n = sum(x['denge'] for x in L); plan = sum(E_PLAN.values()) * 2 - sum(48 - YINELE for _ in T2K)
+        L = parcalar(a.cikti); n = sum(x['denge'] for x in L); plan = kalan_denge(k + '_2')
         if n and not a.onay_butce and birim(L) + birim(L) / n * plan > BIRIM_SINIRI:
             raise Dur(f'yinelemenin kestirimi ~{birim(L) / n * plan:.1f} birim, kalan {BIRIM_SINIRI - birim(L):.1f}: başlamadan kullanıcıya sorulur (Ek 3 m. 4; onaydan sonra --onay_butce)')
         k += '_2'
-    d = dk(k)
+    d = dk(k); pd = [x for x in parcalar(a.cikti) if x['klasor'] == os.path.basename(k) and x['bitis'] == 'dur']
+    if pd and not d:                                                       # dur.json yazılamamış ya da elle kaldırılmış
+        d = dict(neden=f'{DURLAR} yok ama parça kaydı DUR: {pd[-1].get("neden")}', utc=pd[-1]['baslama_utc'], yinelenebilir=False)
     if d:
         raise SonDur(f"{k} kapalı: {d['neden']} ({d['utc']}); " + ('neden giderilince --yineleme ile yeni klasörde en çok bir kez' if d['yinelenebilir'] and not a.yineleme else 'karar kullanıcının'))
-    taninan = {KAPI_KAYDI, OLUMLU, UZATMA, OKUMA} | {hucre_adi(L, w)[:-5] + e for L in SIRA for w in DUVARLAR for e in ('.json', '.parca.json')}
+    taninan = {KAPI_KAYDI, OLUMLU, UZATMA, OKUMA, SON} | {hucre_adi(L, w)[:-5] + e for L in SIRA for w in DUVARLAR for e in ('.json', '.parca.json')}
     yab = [x for x in sorted(os.listdir(k)) if x.removesuffix('.tmp') not in taninan] if os.path.isdir(k) else []
     if yab:
         raise Dur(f'{k}: tanınmayan dosya {yab[:5]}; açılmadı')
@@ -586,7 +737,7 @@ def kos(a, argv, taklit=False):
         raise Dur('karar turunda λ kümesi, denge sayısı ve tohum kilitli (§24.130 Ek 3)')
     if not karar_ and not (a.lambdalar and a.E):
         raise Dur(f'{a.tur} turu --lambdalar ve --E ister')
-    if a.tur == 'kesif' and not any(os.path.exists(os.path.join(a.cikti, k, OKUMA)) for k in ('karar', 'karar_2')):
+    if a.tur == 'kesif' and not any(var(os.path.join(a.cikti, k, OKUMA)) for k in ('karar', 'karar_2')):
         raise Dur('keşif yalnızca karar okumasından sonra (§24.130 Ek 2)')
     lams = [next((L for L in SIRA if abs(L - float(x)) / L <= 1e-5), None) for x in a.lambdalar.split(',')] if a.lambdalar else list(SIRA)
     if None in lams or len(set(lams)) != len(lams):
@@ -594,21 +745,39 @@ def kos(a, argv, taklit=False):
     lams = [L for L in SIRA if L in lams]; ilk = a.ilk_tohum or TOHUMLAR[a.tur][0]; Es = {L: a.E or E_PLAN[L] for L in lams}
     for E in Es.values():
         tohum_denetimi(a.tur, ilk, E)
-    ot = None if a.kucuk and not a.jkok else oturum_denetimi(a, o['jax']); klasor = klasor_sec(a); kod = kod_ozetleri()
+    ot = None if a.kucuk and not a.jkok else oturum_denetimi(a, o['jax']); klasor = klasor_sec(a); kod = kod_ozetleri(); sd = son_oku(klasor) if karar_ else None
+    if sd:
+        satir(f"koşu daha önce bitti ({sd['durum']}: {sd['neden'] or 'tamam'}); ölçülmez"); return CIKIS[sd['durum']]
+    if karar_ and var(os.path.join(klasor, OKUMA)):
+        raise Dur(f'{OKUMA} var ama {SON} yok: okunmuş karar turu sürdürülmez (§24.130 Ek 5 m. 1)')
     W = dunya(); I = W['eski'].I; gen = {L: I.genomlar(a.girdi, L) for L in lams}; t2 = {}
     for L in (set(lams) & set(T2K) if karar_ and (a.t2kopya or not a.kucuk) else ()):
-        t2[L] = t2_oku(os.path.join(a.t2kopya or '', T2K[L][0]), T2K[L][1], gen[L][1], L, ay, a.kucuk)
+        t2[L] = t2_oku(os.path.join(a.t2kopya or '', T2K[L][0]), T2K[L][1], gen[L][1], L, ay, a.kucuk, uzaklik_ust(I.oe, W['eski'].params(L, a.kucuk)))
     for f in sorted(glob.glob(os.path.join(klasor, ON_EK + '*.json'))):    # biten hücrenin denetimi de geçmiş olmalı
         if '.parca.' not in f:
             hata_varsa(klasor, hucre_oku(f, a.tur), os.path.basename(f))
-    if karar_ and os.path.exists(os.path.join(klasor, OLUMLU)) and not yukle(os.path.join(klasor, OLUMLU))['gecti']:
-        satir('olumlu denetim önceki çağrıda geçmedi; koşulmaz'); return 4
-    if karar_ and set(lams) == set(SIRA) and os.path.exists(os.path.join(klasor, UZATMA)):
+    if karar_ and var(os.path.join(klasor, OLUMLU)) and not yukle(os.path.join(klasor, OLUMLU))['gecti']:
+        son_yaz(klasor, 'olumlu_gecmedi'); satir('olumlu denetim önceki çağrıda geçmedi; koşulmaz'); return 4
+    if karar_ and set(lams) == set(SIRA) and var(os.path.join(klasor, UZATMA)):
         hedef = {4.0: Es[4.0]} | {x['lam']: x['hedef'] for x in uzatma_plani(klasor, ay)}
         if all(len(hucre_oku(os.path.join(klasor, hucre_adi(L, w)))['dengeler']) >= E for L, E in hedef.items() for w in DUVARLAR):
-            satir('bütün hücreler ve uzatma tamam; bitti'); return 0
+            son_yaz(klasor, 'bitti'); satir('bütün hücreler ve uzatma tamam; bitti'); return 0
+
+    def teknik_bitir(neden):
+        if karar_:
+            son_yaz(klasor, 'teknik', neden)
+        satir(f"TEKNİK SON: {neden}; koşu biter" + (", tamamlanmış λ'lar okunur (F, 5. satır)" if karar_ else '')); return CIKIS['teknik']
+    ts = teknik_son(parcalar(a.cikti), os.path.basename(klasor))
+    if ts:
+        return teknik_bitir(ts)
     satir(f"jax {o['jax']}, kart {o['kart']} ({o['platform']}), XLA_FLAGS '{o['xla_flags']}', tur {a.tur}, kod {kod}")
-    parca = Parca(a.cikti, a.tur, os.path.basename(klasor), dict(ortam=o, oturum=ot, argv=list(argv), kod=kod), a.en_cok_denge); os.makedirs(klasor, exist_ok=True)
+    os.makedirs(klasor, exist_ok=True); cikis = 0
+    try:
+        parca = Parca(a.cikti, a.tur, os.path.basename(klasor), dict(ortam=o, oturum=ot, argv=list(argv), kod=kod), a.en_cok_denge)
+    except Butce as e:
+        if karar_:
+            son_yaz(klasor, 'butce', str(e))
+        raise
     try:
         if sert:
             kapi(W, klasor, kod, o, a.kucuk, parca, taklit); temizle(W)
@@ -623,32 +792,51 @@ def kos(a, argv, taklit=False):
                 g = olumlu(lam_oku(L, h['eski'], h['paralel'], ay['W'])[0]); yaz(os.path.join(klasor, OLUMLU), dict(gecti=bool(g), utc=simdi()))
                 satir('olumlu denetim ' + ('geçti' if g else "GEÇMEDİ: öbür λ'lar koşulmaz (§24.130 E)"))
                 if not g:
-                    return 4
-        if karar_ and set(lams) == set(SIRA):
+                    son_yaz(klasor, 'olumlu_gecmedi'); cikis = 4; break
+        if karar_ and set(lams) == set(SIRA) and not cikis:
             for x in uzatma_plani(klasor, ay):
                 satir(f"uzatma λ {et(x['lam'])}: yarı genişlik {x['yari_genislik']:.3f}, eklenecek {x['ek']}" + (f" ({'; '.join(x['neden'])})" if x['neden'] else ''))
                 tohum_denetimi('karar', ilk, x['hedef'])
                 for E in [*range(x['E'] + BLOK, x['hedef'], BLOK), x['hedef']] if x['ek'] else ():
                     tamamla(x['lam'], E)
                 temizle(W)
-    except Butce:
+            son_yaz(klasor, 'bitti')
+    except Butce as e:
+        parca.bitir('butce', str(e))
+        if karar_:
+            son_yaz(klasor, 'butce', str(e))
         raise
     except Durak:
-        satir('denge sınırı doldu; kayıt noktasından sürdürülür'); return 0
-    except Exception as e:                                                 # DUR ya da çökme: klasör kapanır; kopan oturum buraya gelmez
-        yaz(os.path.join(klasor, DURLAR), dict(neden=f'{type(e).__name__}: {e}'[:800], yinelenebilir=not isinstance(e, SonDur) and not a.yineleme, utc=simdi())); raise
-    satir('bitti'); return 0
+        parca.bitir('kesik'); satir('denge sınırı doldu; kayıt noktasından sürdürülür'); return 0
+    except BrokenPipeError:                                                # çıktı borusu kapandı: oturum koptu; kayıt bırakılmaz (Ek 5 m. 2)
+        raise
+    except Exception as e:
+        neden = f'{type(e).__name__}: {e}'[:800]
+        if teknik(e, klasor):                                              # klasör açık kalır
+            parca.bitir('ariza', neden); ts = teknik_son(parca.liste, os.path.basename(klasor)); satir(f'TEKNİK ARIZA: {neden}')
+            if ts:
+                return teknik_bitir(ts)
+            satir(f"klasör açık; aynı komutla sürer ({sum(x['bitis'] == 'ariza' for x in parca.liste if x['klasor'] == os.path.basename(klasor))}/{EN_COK_ARIZA})"); return 5
+        try:                                                               # DUR, kod hatası ya da tanınmayan hata: klasör kapanır, hiçbir λ okunmaz
+            yaz(os.path.join(klasor, DURLAR), dict(neden=neden, yinelenebilir=not isinstance(e, SonDur) and not a.yineleme, utc=simdi()))
+        except OSError as e2:
+            satir(f'{DURLAR} yazılamadı ({e2}); klasör kapalı sayılır, aynı komut yeniden çağrılmaz')
+        parca.bitir('dur', neden); raise
+    parca.bitir('bitti'); satir('bitti'); return cikis
 
 
 # ------------------------------------------------------------------ okuma
 def butunluk(klasor, kucuk):
-    """§24.130 G ve künye. Döner: {λ: (eski, paralel)}."""
-    if os.path.exists(os.path.join(klasor, DURLAR)) or glob.glob(os.path.join(klasor, GECERSIZ + '*')):
+    """§24.130 G, künye ve koşunun sonu (Ek 5 m. 1). Döner: {λ: (eski, paralel)}."""
+    if var(os.path.join(klasor, DURLAR)) or glob.glob(os.path.join(klasor, GECERSIZ + '*')):
         raise Dur(f'{klasor}: DUR kaydı ya da geçersiz sayılmış sonuç var; okunmaz')
+    sd = son_oku(klasor)
+    if sd is None:
+        raise Dur(f'{klasor}: koşu kesin bitmemiş ({SON} yok); okunmaz. Önce koşu komutu (Hücre C) aynen yeniden çağrılır (§24.130 Ek 5 m. 1)')
     H = {}; ilk = None
     for L in SIRA:
         y = [os.path.join(klasor, hucre_adi(L, w)) for w in DUVARLAR]
-        if not all(map(os.path.exists, y)):
+        if not all(map(var, y)):
             continue
         H[L] = tuple(hucre_oku(f, 'karar') for f in y)
         for f, d in zip(y, H[L]):
@@ -668,8 +856,10 @@ def butunluk(klasor, kucuk):
             raise Dur(f'λ {et(L)}: ' + '; '.join(h))
     if not H:
         raise Dur(f'{klasor}: iki duvarı da bitmiş λ yok')
+    if sd['durum'] == 'bitti' and len(H) != len(SIRA):
+        raise Dur(f"{SON} 'bitti' diyor ama {len(H)}/{len(SIRA)} λ var")
     if not kucuk:
-        y = os.path.join(klasor, KAPI_KAYDI); k = yukle(y) if os.path.exists(y) else {}
+        y = os.path.join(klasor, KAPI_KAYDI); k = yukle(y) if var(y) else {}
         if k.get('karar') != 'gecti' or set(k.get('duvar', ())) != set(DUVARLAR) or k.get('kod') != ilk['kod']:
             raise Dur(f'{KAPI_KAYDI}: kapı iki duvarda geçmiş değil')
         P = [x for x in parcalar(os.path.dirname(os.path.abspath(klasor))) if x['klasor'] == os.path.basename(klasor)]
@@ -686,10 +876,11 @@ def betimsel(L, h, a, t2_klasor):
         dl = d['dengeler'][:n]; x = r[w] = dict(N_ort=float(np.mean([e['N_ort'] for e in dl])), eski_kol=d['kosul']['eski_kol'], kopya_orani=d['kopya_orani']['oran'], takili={}, W={})
         for ad, kol, i in (('bellekli istilacı', 'sinanan', 0), ('belleksiz istilacı', 'kontrol', 0), ('yerleşik', 'kontrol', 1)):
             p, m, _ = takili_pay(dl, kol, i, a['W']); x['takili'][ad] = dict(pay=p, denge=m)
+            x.setdefault('enerji', {})[ad], x.setdefault('uzaklik', {})[ad] = (olcu_ort(dl, kol, i, z, a['W']) for z in ('E', 'uzaklik'))   # yalnızca JSON'a
         for W in (a['W'],) + tuple(a['W_betimsel']):
             S, K = toplamlar(d, W, n); x['W'][str(W)] = dict(Delta=float(delta(S.sum(), K.sum(), W)), tukenen=int((S == 0).sum()), T2_olcusu=log(S, K, W))
     y = os.path.join(t2_klasor or '', f'istila_lam{et(L)}_belleksiz.json')
-    if t2_klasor and L in (1 / 64, 1 / 16) and os.path.exists(y):          # Ek m. 3: yavru kuralı farkı, tür (2)
+    if t2_klasor and L in (1 / 64, 1 / 16) and var(y):          # Ek m. 3: yavru kuralı farkı, tür (2)
         S, K = toplamlar(yukle(y), a['W']); r['T2'] = dict(Delta=float(delta(S.sum(), K.sum(), a['W'])), tukenen=int((S == 0).sum()), denge=len(S))
     return r
 
@@ -700,12 +891,12 @@ def oku(a):
         r[L], cek[L] = lam_oku(L, *h, ay['W'])
         if L == 4.0 and not olumlu(r[L]):
             break
-    y = os.path.join(klasor, OLUMLU)
-    if 4.0 in r and (not os.path.exists(y) or yukle(y)['gecti'] != olumlu(r[4.0])):
+    y = os.path.join(klasor, OLUMLU); sd = son_oku(klasor)                   # kayıt yazılamadan bütçe ya da teknik son: aynı işlevle burada hesaplanır (Ek 5 m. 3)
+    if 4.0 in r and (yukle(y)['gecti'] != olumlu(r[4.0]) if var(y) else sd['durum'] not in ('butce', 'teknik')):
         raise Dur(f'{OLUMLU} yok ya da yeniden hesapla uyuşmuyor')
     tam = 4.0 in r and olumlu(r[4.0]); eg = egilim(cek, {L: x['D'] for L, x in r.items()}) if tam else dict(sinif='okunmadı'); s, eksik, ek = tablo_f(r, eg)
     b = {L: betimsel(L, H[L], ay, a.t2) for L in r}; anahtar = lambda d: {et(L): v for L, v in d.items()}
-    yaz(os.path.join(klasor, OKUMA), dict(kural='§24.130 C, E, F; Ek 3, Ek 4', delta=DELTA, satir=s, eksik=eksik, cumle=CUMLE[s], ek=ek, kapsam=KAPSAM, egilim=eg, tablo=anahtar(r), betimsel=anahtar(b), utc=simdi(), surum=SURUM))
+    yaz(os.path.join(klasor, OKUMA), dict(kural='§24.130 C, E, F; Ek 3, Ek 4, Ek 5', son=sd, delta=DELTA, satir=s, eksik=eksik, cumle=CUMLE[s], ek=ek, kapsam=KAPSAM, egilim=eg, tablo=anahtar(r), betimsel=anahtar(b), utc=simdi(), surum=SURUM))
     g = lambda v: f'[{v[0]:+.3f}; {v[1]:+.3f}]'
     for L in sorted(r):
         x = r[L]; satir(f"λ {et(L)}: {x['sinif']}; D {x['D']:+.3f} GA90 {g(x['GA90'])}, Bonferroni {g(x['Bonferroni'])}; {x['dislanan_oran']:.2f} kattan büyük etki dışlandı" +
@@ -718,6 +909,7 @@ def oku(a):
             satir(f"   T2 (yavru belleği sıfırlanan, tür (2)): Δ {b[L]['T2']['Delta']:+.3f}, tükenen {b[L]['T2']['tukenen']}/{b[L]['T2']['denge']}")
     if tam:
         satir(f"eğilim: {eg['sinif']}" + (f"; 1/1024'ten 1'e değişim {eg['degisim']:+.3f} {g(eg['GA90'])}" if 'GA90' in eg else f"; eksik {eg['eksik']}"))
+    satir(f"koşunun sonu: {sd['durum']}" + (f" ({sd['neden']})" if sd['neden'] else ''))
     satir(f'F satırı {s}' + (f" (5. satır da: eksik λ {eksik})" if eksik else '') + f': {CUMLE[s]}'); [satir(x) for x in ek + [KAPSAM, 'Son karar her satırda kullanıcınındır.']]
     return 0
 
@@ -758,6 +950,10 @@ def main(argv=None, taklit=False):
         satir(f'DUR: {e}'); return 2
     except Butce as e:
         satir(f'BÜTÇE SINIRI (§24.130 Ek 3: {BIRIM_SINIRI:g} birim, {EN_COK_PARCA} parça): {e}'); return 3
+    except Exception as e:                                                 # parça açılmadan ya da son kaydı yazılırken; sayılmaz
+        if not teknik(e):
+            raise
+        satir(f'TEKNİK ARIZA (parça kaydı dışında): {type(e).__name__}: {e}; aynı komut yeniden, aynı oturumda ikinci kez olursa çıktı sohbete'); return 5
 
 
 if __name__ == '__main__':
