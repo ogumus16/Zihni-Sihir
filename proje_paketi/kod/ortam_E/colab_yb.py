@@ -1,4 +1,4 @@
-# Yön ↔ bellek sınaması (§24.126 ve Ek; kod §24.129): Colab hücreleri. Betimsel; ölçüt ya da ön kayıt değil.
+# Yön ↔ bellek sınaması (§24.126, Ek ve Ek 2; kod §24.129; yon_bellek.py sürüm 2): Colab hücreleri. Betimsel; ölçüt ya da ön kayıt değil.
 # ⛔ C, T2 × 'kopya' AÇILDIKTAN sonra koşulur (kullanıcı sırası, D-028 Ek 6). Çalışma zamanı: T4 GPU.
 # Sıra: K → (kendiliğinden yeniden başlar) → Y → B → C → O. Kopan C: yeni oturumda K → Y → B → C (biten λ atlanır; en çok 2 parça, 3 birim).
 # DUR'da çıktı sohbete getirilir; neden giderilince yeni klasörde en çok bir yineleme (YB satırı elle değişir), ikincide karar kullanıcının.
@@ -26,8 +26,8 @@ os.kill(os.getpid(), 9)   # çalışma zamanını yeniden başlatır; Colab'ın 
 from google.colab import drive; drive.mount('/content/drive')
 import datetime, hashlib, os, re, subprocess, time, urllib.request
 KOK = '/content/drive/MyDrive/YZDeney'; S12 = f'{KOK}/kod/s12'; os.makedirs(S12, exist_ok=True); X = '0.11.1'; J0AD = 'jax_0.11.1'
-COMMIT = '416d833aa8d4bf65586668da0861726259ab3970'
-DOSYA = {'yon_bellek.py': '0751c1a14a0062c7',
+COMMIT = '752f10187294e2bc8fc2bb7c915af446870fd772'
+DOSYA = {'yon_bellek.py': 'ddee9e8422789ab7',
          'olcum_A0B0_T4.py': 'ce610a4905b0f14e',
          'o6_jax_e.py': '4181744559f3414d',
          'o6_degerC.py': '3e72c2be3898b961',
@@ -83,5 +83,5 @@ assert T2_KOPYA_ACILDI, "önce T2 × 'kopya' açılır (§24.126 F)"
 k, g = kos('yon_bellek', 'kos', f'python yon_bellek.py --asama kos --girdi {GIRDI} --cikti {YB} --j0 {J0L} --jkok {JK} --eklenti {GUN}/J')
 print('çıkış kodu', k, '(0: bitti → Hücre O; 2: DUR, çıktı sohbete; 3: bütçe sınırı, Hücre O eksik λ ile okur)')
 
-# ---- Hücre O: okuma (denetim 1 T1 kayıtlarıyla, sonra §24.126 D ve Ek'in tablosu); çıktının tamamı sohbete
+# ---- Hücre O: okuma (denetim 1 T1 kayıtlarıyla, sonra §24.126 D, Ek ve Ek 2'nin tablosu); çıktının tamamı sohbete
 k, g = kos('yon_bellek', 'oku', f'python yon_bellek.py --asama oku --cikti {YB} --t1 {T1}'); print('çıkış kodu', k)
