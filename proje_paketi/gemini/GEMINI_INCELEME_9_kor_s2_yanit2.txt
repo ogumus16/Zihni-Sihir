@@ -1,0 +1,98 @@
+Aşağıda Ö1–Ö7, D1–D4 ve 1–6. sorulara ilişkin değerlendirmem yer alıyor.
+
+---
+
+# 1. Nerede yıkılır? (Ö1–Ö7)
+
+- **Ö1 (3 ES, tek yönlü ANOVA, α = 0,05):**
+  - *Veri örüntüsü:* Koşullardan birinde tek bir ES takımı yerel çözüme takıldığında (örneğin bir λ'da ΔF = 0,70, 0,68, 0,05 gibi iki tepeli/çarpık dağılım) ya da gerçek fark orta boyda (2–3 ES standart sapması) olduğunda yıkılır.
+  - *Varsayım ve hesap:* Klasik ANOVA normallik ve eşvaryanslılık varsayar; n = 3 ile hata serbestlik derecesi yalnızca 6–8 olduğundan tek bir takılmış koşu grup içi kareler ortalamasını (MS_içi) patlatarak büyük gerçek farkta bile F istatistiğini çökertir. İdeal normal dağılımda dahi 2 katlık farkta güç 0,34, 3 katlık farkta 0,68'dir (sırasıyla %66 ve %32 olasılıkla gerçek etkiyi kaçırıp evrimi durdurur).
+- **Ö2 (Karar 3 ES ile, 2 taze ES yanında yazılır; sıralama 3 ES ortalamasıyla; yeniden seçim yok):**
+  - *Veri örüntüsü:* İlk ES'te düşük çıkarak "alt uç" seçilen λ'nın iki taze ES'i yüksek çıkarsa (örneğin ilk ES = 0,03, taze ES'ler = 0,55, 0,60 → ortalama 0,39) ya da üst uç (ii) seçilen λ ilk ES'te şans eseri tepe yapıp taze ES'lerde ortalamaya dönerse (kazananın laneti) yıkılır.
+  - *Varsayım ve hesap:* "Yeniden seçim yok" kuralı yüzünden artık ΔF ≈ 0 olmayan bir koşul alt uç etiketiyle kalıp (d) dalını bozabilir, iki koşulun 3-ES ortalaması çakışarak/yer değiştirerek M eğilim testinde belirsiz sıra oluşturabilir ve 3-ES ANOVA sırf ilk ES yüzünden p < 0,05 verip 2 taze ES p = 0,80 ve ters sıra gösterdiğinde dahi "yanında yazılır" ifadesi kararı durduramaz.
+- **Ö3 (c0, c1, c2 ayrı; üçünde de evrim çalıştırılmaz):**
+  - *Veri örüntüsü:* İki ayrı durumda yıkılır: (a) G_bellekli < 0 ve G_belleksiz ≤ 0 olduğunda ΔF formülü `G_bellekli / G_bellekli = +1` üreterek canlılığın çöktüğü koşulu sahte tepe değer olarak c0'dan kaçırır; (b) gerçekte ΔF = 0 iken Ö5 (A eşiği) %66–76 yanlış alarm verdiği için gerçek c0 vakaları c0'ı atlayıp c1/c2'ye dökülür.
+  - *Varsayım ve hesap:* Ayrıca Ö3'ün kendi gerekçesi ("koşullar sıralanamıyorsa eğilim testi neyin sırasını sınadığını bilemez") ANOVA geçtiğinde de kırılır: 1 koşul 3 kat ayrışıp kalan 3 koşul birbirine yapışıksa ANOVA 0,82 güçle geçer ama o 3 koşul yine sıralanamaz.
+- **Ö4 (T, c1'in eşdeğerlik sınırı olarak kalır):**
+  - *Veri örüntüsü:* λ = 1/256 ya da λ = 4'teki üç ES koşusundan biri yerel çözümde takılırsa T devasa olur (örneğin 0,65) ve c1 neredeyse tüm [0, 1] aralığına "T içinde sabit" diyerek anlamsız eşdeğerlik üretir; tersine o iki λ şans eseri çok dar çıkarsa (örneğin T = 0,03) gerçekte düz olan ΔF'de c1 imkânsızlaşır.
+  - *Varsayım ve hesap:* Eşdeğerlik sınaması (TOST) sabit ve önceden belirlenmiş bir etki sınırı varsayar; oysa T iki 3-gözlemli açıklığın maksimumu olan yüksek varyanslı rastgele bir değişkendir (normal dağılımda 3 gözlemli açıklığın ortalaması ≈ 1,69σ, standart sapması ≈ 0,89σ). Üstelik λ = 4 (üst uç (i)'de her zaman) veya λ = 1/256 seçildiğinde aynı ES verisi hem T'yi hem test edilen çift farkı aralığını belirleyerek döngüsellik yaratır; ek olarak metinde c1'deki çift farkı aralığının sınama mı ES düzeyi mi olduğu tanımsızdır (sınama aralığı kullanılırsa sahte c1 patlar).
+- **Ö5 (c0'ın eşiği A: yalnızca sınama tohumlarından %90 alt uç > 0):**
+  - *Veri örüntüsü:* Belleğin gerçekte hiçbir değeri yokken (tüm λ'larda gerçek ΔF = 0) ES gürültüsü sınama gürültüsünün 3 katıysa (0,3 varsayımı), 3–4 koşuldan en az birinde tek bir ES koşusu şans eseri pozitif tarafa düşer ve dar sınama aralığı sıfırın üstünde kalır.
+  - *Varsayım ve hesap:* Sınama tohumlarını bağımsız arama yinelemesi gibi saymak yalancı yinelemedir (pseudoreplication); doğrudan kendi tablonuzda bellek değersizken yanlış pozitif oranı 3 koşulda 0,66, 4 koşulda 0,76'dır.
+- **Ö6 (c1'de N ile λ koşulları karşılaştırılmaz):**
+  - *Veri örüntüsü:* Tüm λ'larda bellek yüksek ve sabit değer taşıyorsa (örneğin her λ'da ΔF ≈ 0,70, yani algı gürültüsü belleğin değerini düşürmüyorsa) deney c1'de tamamen durur ve belleğin yüksek değerli ortam ile değersiz ortam arasındaki evrimsel farkı hiç görülmez.
+  - *Varsayım ve hesap:* Hesap düzeyinde bir çöküş bulamadım; ancak kavramsal olarak Ö6'nın dayandığı "N'nin ekolojisi farklı" ilkesi, (d) dalındaki "N'de M > 0 öngörüyü çürütür" kuralıyla doğrudan gerilim yaratır (ekoloji farkı M'yi karıştırıyorsa N'deki M > 0 da öngörüyü temiz çürütemez).
+- **Ö7 (Bu dallarda ölçüm yinelenmez, ES eklenmez; sonrası yeni kayıtla):**
+  - *Veri örüntüsü:* Gerçekte 2–3 standart sapmalık fark varken Ö1 (3 ES) yüzünden deney c2'de durursa ve araştırmacılar c2 verisini gördükten sonra açtıkları "yeni kayıtta" eski 3 ES'in üstüne yeni ES ekleyerek veriyi birleştirirse Ö7'nin amacı çöker.
+  - *Varsayım ve hesap:* Mevcut veriye yeni ES eklenerek yapılan "yeni kayıt" matematiksel olarak isteğe bağlı durma (*optional stopping*) ile özdeştir ve I. tip hatayı şişirir; öte yandan eski veri tamamen atılırsa, baştan 4 ES ya da önceden kayıtlı iki aşamalı (alfa-harcamalı) bir tasarıma kıyasla ciddi bütçe israfı doğar. Ayrıca teknik/sayısal çökme (örneğin G_bellekli ≤ 0 veya kod hatası) ile istatistiksel belirsizlik ayrılmamıştır.
+
+---
+
+# 2. Öneriler İçin Hükümler
+
+- **Ö1:** **Koşullu kabul** — yalnızca kalan 63–70 birimlik bütçede 4 ES için gerekli ek ~13 birim başka zorunlu kalemler nedeniyle ayrılamıyorsa (ayrılabiliyorsa 4 ES tercih edilmeli) ve ES çıktılarının iki tepeli/eşitsiz varyanslı olması durumuna karşı dayanıklı bir ikincil çözümleme (Welch veya permütasyon ANOVA) önceden yazılırsa.
+- **Ö2:** **Koşullu kabul** — (d) dalındaki "ΔF ≈ 0 koşulu" etiketinin ilk ES'e göre değil güncel 3-ES (veya 4-ES) ortalamasına/aralığına göre doğrulanması ve ek ES'ler sonrası iki koşulun çakışması/sıra değiştirmesi durumunda M eğilim testinin bağları (ties) nasıl işleyeceğinin önceden yazılması koşuluyla.
+- **Ö3:** **Koşullu kabul** — G_bellekli ≤ 0 ve sistematik ΔF < 0 durumları için c0 öncesi bir canlılık/arama başarısızlığı kontrolü eklenmesi ve c0'ın içini boşaltan Ö5'in ES düzeyine çekilmesi koşuluyla.
+- **Ö4:** **Ret** — rastgele ve tek bir takılmış koşuyla patlayabilen, üstelik λ ∈ {1/256, 4} seçildiğinde aynı ES verisiyle döngüsel hale gelen T eşdeğerlik sınırı olamaz; bunun yerine c1 için ya yeni keyfi sayı eklemeden doğrudan en büyük çift farkının ES-düzeyi %90 güven aralığı raporlanmalı ya da mevcut tasarımdaki önceden kayıtlı kesirlere bağlı sabit bir eşik belirlenmelidir.
+- **Ö5:** **Ret** — 0,66–0,76 yanlış alarm oranıyla c0'ı işlevsizleştiriyor ve Ö1'de düzeltilen yalancı yineleme hatasını c0'da koruyor; üstelik ES düzeyindeki C eşiği (tercihen koşul sayısı için Holm-Bonferroni düzeltmesiyle) ek bütçe ve yeni keyfi sayı gerektirmiyor.
+- **Ö6:** **Kabul** — bu protokolün içinde N ile λ karşılaştırması yapılmaması λ ekseninin ve ekolojik tutarlılığın temizliğini korur (ancak N'nin (d) dalındaki rolünün ekoloji farkı nedeniyle taşıdığı sınırlılık ayrıca not edilmelidir).
+- **Ö7:** **Koşullu kabul** — "sonrası yeni bir kayıt" ifadesinin mevcut c2 verisinin üstüne ES ekleyerek birleştirmeyi açıkça yasaklaması (tamamen bağımsız yeni ölçüm gerektirmesi) ve teknik/sayısal hataların bu yasaktan ayrı tanımlanması koşuluyla.
+
+---
+
+# 3. İç Denetim İtirazları (D1–D4)
+
+- **D1:** **Yerinde** — A eşiği gerçekten Ö1'de giderilen yalancı yineleme kusurunu c0'da açık bırakıyor ve çözüm ES düzeyine (C eşiğine) geçmektir; ancak C'de de 3–4 koşul için çoklu karşılaştırma ve üst uç (ii) seçim yanlılığı dikkate alınmalıdır.
+- **D2:** **Kısmen** — Alt ucun kurulmasının fark gerektirdiği ve üst uç (ii) altında 1. seçeneğin yanlış alarmının 0,48–0,69'a çıktığı tespiti doğru olsa da, üst uç (i) seçildiğinde oran 0,44'ün üstüne çıkmayıp 0,19–0,29'a düşmektedir (yine de kabul edilemeyecek düzeyde kalarak Ö1'i destekler).
+- **D3:** **Yerinde** — Gerçekte hiç fark yokken bile 3 ES ile c1 olasılığı yalnızca 0,28–0,35, c2 olasılığı ise 0,60–0,67 olduğundan tasarım pratikte "değişmiyor" cümlesini üretmeye yetecek eşdeğerlik gücüne sahip değildir.
+- **D4:** **Yerinde** — Kalan 63–70 birimlik ölçüm bütçesinde yaklaşık 13 ek birimle 4 ES'e çıkılarak 3 katlık farkta güç 0,68'den 0,87'ye yükseltilebiliyorken 3 ES'te kalmak gereksiz bir II. tip hata ve c2'de durma riski yaratmaktadır.
+
+---
+
+# 4. Sağlamlık Halkasından Bilgilenmiş Olma Riski Metnin Neresinde En Yüksek?
+
+En yüksek risk **üç noktada** yoğunlaşıyor ve üçü de "tek yeni sayı α, T ise önceden kayıtlıydı" karşı önleminin **kapsamadığı** yapısal ve varsayımsal seçimlerdir:
+
+1. **Benzetim senaryolarının çok özgül seçimi (1. ileti, Bölüm 4):** Sınama gürültüsünün ES gürültüsüne oranının özellikle **0,3** alınması, gerçek ΔF'nin ES gürültüsünün **2–20 katı** aralığında taranması ve en çarpıcısı *"Üç katlık fark dört koşuldan yalnızca birinden geliyorsa 3 ES'in gücü 0,82"* biçiminde son derece spesifik bir "üç koşul düz, bir koşul düşük" profilinin sınanmış olması, sağlamlık halkasında bu tür bir gürültü oranının veya tek-uç düşüşlü ΔF şeklinin görülmüş olabileceği şüphesini en güçlü biçimde uyandırıyor.
+2. **D4'e ve bütçe boşluğuna rağmen Ö1'de 3 ES'te, Ö5'te A eşiğinde ve Ö4'te T'de ısrar edilmesi:** Kalan bütçe 4 ES'e elverirken 3 ES'in "yeterli" bulunması, sağlamlık halkasındaki ΔF farkının yeterince büyük (veya tek-koşul sıçramalı) göründüğü izlenimini; A eşiğinin %66–76 yanlış alarmına rağmen Ö5'te tutulması, sağlamlık halkasında ΔF'nin zaten belirgin biçimde pozitif çıkıp c0'ın "pratikte tetiklenmeyecek bir formalite" algılandığını; T'nin Ö4'te savunulması ise sağlamlık halkasındaki T büyüklüğünün beklentiyle uyumlu görünmüş olabileceğini düşündürür. (Araştırmacı serbestlik dereceleri yalnızca yeni sayı uydurarak değil, *hangi eski kuralın korunup hangisinin değiştirileceğini* seçerek de çalışır.)
+3. **Üst ucun (i) mi (ii) mi olacağının ayrı tutulması (1. ileti, Bölüm 1):** Bu karar da sağlamlık halkası görüldükten sonra veriliyorsa, (i) ile (ii) arasındaki fark hem 1. seçeneğin elenme gerekçesini (D2) hem de c0 ve ANOVA'daki seçim yanlılığını doğrudan değiştirdiği için en yüksek dolaylı bilgi sızıntısı kanallarından biridir.
+
+---
+
+# 5. Katalogda Olmayan Bağlar
+
+4. bölümdeki dört bağ ve iki iletide açıkça yazılan ilişkiler dışında kalan, metinlerde yazılmamış altı somut bağ:
+
+1. **Bağ (ii)'nin istatistiksel döngüselliği (T ↔ c1 çift farkı aralığı):** 4. bölümdeki (ii) bağı yalnızca T'nin ES koşularının 3. seçenekte *bütçeden/sayıdan düşülmesini* yazıyor; oysa λ = 4 (üst uç (i)'de kesin) veya λ = 1/256 seçildiğinde **aynı 3 ES verisinin hem eşdeğerlik sınırı T'yi hem de [-T; T] içine sığması sınanan çift farkı aralığını belirlemesi** istatistiksel döngüsellik yaratır.
+2. **Ö2 (ek ES'ler koşulları yeniden seçtirmez) ↔ (d) dalı ("ΔF ≈ 0 olan koşulda M > 0"):** İlk ES'te düşük çıkarak alt uç seçilen koşulun 3-ES ortalaması yükselirse, bu koşulun artık (d) dalını tetikleyip tetiklemeyeceği metinde tanımsızdır.
+3. **Ö1 (tek yönlü ANOVA) ↔ M eğilim testi sıralaması:** Tek yönlü ANOVA herhangi bir çift farkıyla (örneğin 1 koşul düşük, 3 koşul eşdeğer) anlamlı çıkabilir; yani Ö1'den geçmek Ö3'ün gerekçesinde varsayılan "koşullar sıralanabiliyor" durumunu garanti etmez ve M eğilim testini gürültülü/bağlı sıralara sokar.
+4. **ΔF formülündeki G_bellekli ≤ 0 tekilliği ↔ koşul seçimi, c0 ve ANOVA:** G_bellekli < 0 ve G_belleksiz ≤ 0 olduğunda formülün sahte ΔF = +1 üretmesi üst uç (ii) seçimini, 1/3–2/3 ara koşullarını, c0'ı ve ANOVA'yı zincirleme bozar.
+5. **Ö5 (A eşiği) ↔ Ö3 (ilk uyan satır → c1/c2 kirlenmesi):** D1 yalnızca A'nın yalancı yineleme hatasını yazıyor; ama karar tablosu "ilk uyan satır" kuralıyla çalıştığından A'nın %66–76 yanlış alarmı, belleğin değersiz olduğu (gerçek c0) vakaları c1/c2 dallarına taşıyarak "ΔF değişmiyor / ayırt edilemedi" cümlelerini yanlış öncülle üretir.
+6. **Ö6 ("N'nin ekolojisi farklı") ↔ (d) dalı ("N'de M > 0 öngörüyü çürütür") ve N'de ΔF ölçülmemesi:** N'nin farklı ekolojisi Ö6'da λ ile karşılaştırmayı geçersiz kılacak kadar güçlü sayılırken, aynı ekoloji farkı ve N'de ΔF'nin hiç ölçülmemesi (d) dalındaki çürütme kuralını da sorgulanabilir kılar. *(Ek olarak: 4. bölümdeki (iv) bağı alt ucun kurulamamasının koşul sayısını 3'e düşürmesini yazıyor ama alt uç aranırken "ızgara aşağı uzatılır" kuralının tam da c0/c1 durumlarında önceden bütçe yakarak D4'ün bütçesiyle yarıştığını yazmıyor; yine c1'deki çift farkı aralığının sınama mı ES düzeyi mi olduğu da tanımsız.)*
+
+---
+
+# 6. İlk Yanıtımdan Farklı Düşündüğüm Maddeler
+
+1. **c1'de N ile λ koşullarının karşılaştırılması (İlk yanıtta S6 → Şimdi Ö6):**
+   - *Eski seçim:* N'de ΔF ölçülüp sıfıra yakın olduğu doğrulanması ve ekoloji farkının sınırlılık yazılması şartıyla bu protokol içinde ayrı bir ikincil öngörüyle yapılsın.
+   - *Yeni seçim:* Bu protokolde yapılmasın (Ö6 kabul); istenirse N'de ΔF ölçümünü de içeren tamamen ayrı ve yeni bir kayıtla yapılsın.
+   - *Beni döndüren cümle:* Ö6'daki *"N'nin ekolojisi farklı; λ eksenini sınamaz"* gerekçesi ile Ö7'deki *"sonrası yeni bir kayıtla kararlaştırılır"* cümlesi (mevcut λ-ekseni protokolüne ekolojik olarak karıştırılmış bir ikincil sınama yamamak yerine temiz ayrım yapılmasını daha tutarlı kıldı).
+2. **c2'ye düşüldüğünde ek ES koşusu ekleyerek belirsizliği çözme önerisi (İlk yanıtta S4 gerekçesi → Şimdi Ö7):**
+   - *Eski seçim:* c2'de evrim çalıştırılmasın, ancak ölçüm bütçesi kalırsa ek ES takımları eklenerek c2 çözülebilir.
+   - *Yeni seçim:* c2'de ne evrim çalıştırılsın ne de mevcut verinin üstüne sonradan ES eklensin (güç baştan 4 ES ile alınmalı; c2 sonrası yalnızca bağımsız yeni bir kayıtla ele alınmalı).
+   - *Beni döndüren cümle:* Ö7'deki *"Sonuca bakarak uzatmayı önler"* gerekçesi (önceden kayıtlı ardışık tasarım olmadan c2 sonucunu görüp ES eklemenin isteğe bağlı durma / *optional stopping* yanlılığı doğurduğunu netleştirdi).
+
+---
+
+### Dayandığım Kaynaklar
+
+- Altman, D. G., & Bland, J. M. (1995). *BMJ*. (Farkın gösterilememesi ile farkın olmaması ayrımı — Ö3, D3.)
+- Armitage, P., McPherson, C. K., & Rowe, B. C. (1969). *Journal of the Royal Statistical Society: Series A (General)*. (Biriken veride yinelenen anlamlılık sınamaları ve isteğe bağlı durma şişmesi — Ö7, 6. soru.)
+- Holm, S. (1979). *Scandinavian Journal of Statistics*. (Sıralı çoklu karşılaştırma düzeltmesi — Ö5, D1.)
+- Hurlbert, S. H. (1984). *Ecological Monographs*. (Yalancı yineleme ve doğru deneysel birim — Ö1, Ö5, D1.)
+- Kriegeskorte, N., Simmons, W. K., Bellgowan, P. S. F., & Baker, C. I. (2009). *Nature Neuroscience*. (Döngüsel çözümleme ve seçim yanlılığı — Ö2, Ö4, 5. soru.)
+- Lakens, D. (2017). *Social Psychological and Personality Science*. (Eşdeğerlik sınamaları ve sabit etki sınırı gerekliliği — Ö4, D3.)
+- Schuirmann, D. J. (1987). *Journal of Pharmacokinetics and Biopharmaceutics*. (İki tek yönlü test [TOST] ile eşdeğerlik sınaması — Ö4.)
+- Simmons, J. P., Nelson, L. D., & Simonsohn, U. (2011). *Psychological Science*. (Araştırmacı serbestlik dereceleri, yapısal karar seçimleri ve sonradan veri eklemenin I. tip hataya etkisi — Ö7, 4. soru.)
+- Welch, B. L. (1951). *Biometrika*. (Eşitsiz varyans altında tek yönlü ortalama karşılaştırması — Ö1.)
