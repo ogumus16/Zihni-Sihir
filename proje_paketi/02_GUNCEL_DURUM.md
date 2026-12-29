@@ -1,4 +1,4 @@
-# Güncel durum (29 Aralık 2026, saat 12:06, araçtan)
+# Güncel durum (29 Aralık 2026, saat 12:57, araçtan)
 
 En çok 3 KB; tarihçe yazılmaz. Son denetim: D-032 (Ek dahil). Bekleyen not 1 (N-124; J izini bekletmez).
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX hatırlatması.
@@ -11,8 +11,8 @@ J0 `jax_0.11.1` (`2ec6eba3139a249d`). Taban A1c12. ⛔ Eski T2 × 'kopya' (§24.
 Motor sürüm 12; AS-46 zincir bitene kadar değişmez. Çöken süreç §24.102 A (A sınamasında §24.130 Ek 5). Kod yalnızca depoda ve yedekte; KOD_LISTESI.md. Kart T4.
 
 ## Sıradaki adım (D-028 Ek 6 m. 5)
-1. ▶ SEN: **A'nın J izi, 1. oturum:** o6_colab_duvar.ipynb (`6d21743c2b85ec2c`; Drive'daki eski kopya değil), K → Y → B → JA. o6_duvar.py ya da motor değişirse iz baştan.
-2. ≥ 24 saat sonra (JA'nın yazdığı saat) K → Y → B → JB → H → C (~28 birim, sınır 45, 6 parça), sonra O; çıkış kodları §24.130 Ek 5, kopma ve oturum dalları Ek 6. O, koşu kesin bitmeden okumaz.
+1. A'nın J izi, 1. oturum tamam (§24.133 Ek 3; J2 `841cadcaff507aff`). o6_duvar.py ya da motor değişirse iz baştan.
+2. ▶ SEN: **2. oturum, en erken 30 Aralık 12:56:** o6_colab_duvar.ipynb (`6d21743c2b85ec2c`), K → Y → B → JB → H → C (~28 birim, sınır 45, 6 parça), sonra O; çıkış kodları §24.130 Ek 5, kopma ve oturum dalları Ek 6. O, koşu kesin bitmeden okumaz.
 3. ⚠ C elle durdurulmaz: denge yazmadan üst üste iki kesme koşuyu kalıcı bitirir (Ek 6 m. 3).
 4. ⚑ Evrim pilotu (B) koşulsun mu: A okunduktan sonra kullanıcıya.
 5. ⚑ Duvar değerlendirmesi: yeni duvarlı ayrı zincir, A1B1 ve evrim şartları.
