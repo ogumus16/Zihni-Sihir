@@ -106,7 +106,7 @@ BIRIM = float(re.search(r'saat \(~([\d.]+) birim\)', son).group(1)); assert BIRI
 EK = ''   # yalnızca DUR'dan sonraki tek yinelemede, karar sohbette verildikten sonra: ' --yineleme'
 k, g = kos('A_duvar', 'kos', f'python o6_duvar.py --asama kos --girdi {GIRDI} --cikti {A_} --t2kopya {T2K} --j0 {J0L} --jkok {JK} --eklenti {GUN}/J{EK}')
 print('çıkış kodu', k, '→', {0: 'bitti: Hücre O', 4: 'olumlu denetim geçmedi: Hücre O', 3: 'bütçe ya da parça doldu: Hücre O', 6: 'teknik son: Hücre O', 5: 'teknik arıza: Hücre Y, sonra bu hücre aynen'}.get(
-    k, 'süreç öldürüldü: Hücre Y, sonra bu hücre aynen' if k < 0 or k == 137 else 'DUR ya da hata: çıktı sohbete, yeniden deneme yok'))
+    k, 'süreç öldürüldü: Hücre Y, sonra bu hücre aynen' if k < 0 or k >= 128 else 'DUR ya da hata: çıktı sohbete, yeniden deneme yok'))
 
 # ---- Hücre O: okuma (bütünlük, sınıflar, eğilim, F tablosu). ⚠ Sonuçlar burada açılır; çıktının tamamı sohbete
 k, g = kos('A_duvar', 'oku', f'python o6_duvar.py --asama oku --cikti {A_} --t2 {KOK}/sonuclar/T2{EK}'); print('çıkış kodu', k)
