@@ -1,0 +1,80 @@
+### S1. "Fark gösterildi" ölçüsü
+**Seçim:** **4 (seçilen koşul başına 4 ES takımı, ES düzeyinde tek yönlü ANOVA).**
+
+**Gerekçe:** 1 ve 2. seçenekler ES arama gürültüsünü ve çoklu karşılaştırmayı yok sayarak gerçek fark yokken %30–69 yanlış pozitif üretmekte, 5. seçenek ise ön-elemeyi kaldırarak manipülasyon başarısızlığında büyüklüğü metinde eksik olan evrim bütçesini riske atmaktadır. 4. seçenek, 3. seçeneğe göre yalnızca ~13 ek birim maliyetle 3 birimlik farkta gücü 0,68'den 0,87'ye (2 birimlik farkta 0,34'ten 0,51'e) yükseltir ve ölçüm bütçesinde kalan ~63–70 birime sığar. Ayrıca 4 ES takımı, grup içi serbestlik derecesini artırarak hem c0 hem c1 aralıklarını daraltır ve ilk ES'e dayalı seçim yanlılığını 3 ES'e kıyasla seyreltir (ancak 4 ES için seçimli Tip I hata ile c1/c2 sıklıkları benzetim tablosunda eksiktir).
+
+**Kararımı şu bulgu değiştirirdi:** Kalan ~63–70 birimlik ölçüm bütçesinin büyük bölümü alt uç için ızgarayı aşağı uzatmak gibi başka zorunlu harcamalara gereksiniyorsa (bu bilgi metinde eksiktir) 3. seçeneğe; ES varyanslarının $\lambda$'ya göre belirgin biçimde eşit olmadığı (heteroskedastik) görülürse de standart ANOVA yerine Welch ya da permütasyon tabanlı bir teste geçerdim.
+
+---
+
+### S2. α düzeyi
+**Seçim:** **$\alpha = 0,05$.**
+
+**Gerekçe:** 1. soruda seçilen 4 ES tasarımı $\alpha = 0,05$ düzeyinde zaten yüksek güç sağlamakta (3 birimlik farkta 0,87; 4 birimlik farkta 0,99) ve güç kazanmak için $\alpha$'yı 0,10'a gevşetmeye gerek bırakmamaktadır. Manipülasyon kontrolündeki bir Tip I hata yalnızca evrim bütçesini boşa harcamakla kalmaz, gerçekte düz olan $\Delta F$ üzerinde gürültüye göre sıralanmış koşullarda $M$'nin artmaması sonucu kuramın haksız yere "(b) öngörü desteklenmedi" dalına düşmesine yol açabilir. İlk ES'in koşul seçiminde kullanılması etkin Tip I hatayı zaten bir miktar yukarı çektiğinden, nominal $\alpha = 0,05$ eşiği hata oranını kontrol altında tutmak için gerekli bir tampon sunar.
+
+**Kararımı şu bulgu değiştirirdi:** Ölçüm bütçesi 3 ES ile sınırlı kalsaydı, beklenen gerçek $\Delta F$ açıklığı ~2 ES standart sapması düzeyinde dar olsaydı ve evrim bütçesinin görece ucuz olduğu (metinde eksiktir) bilinseydi, $\alpha = 0,10$ seçerdim.
+
+---
+
+### S3. Dal yapısı
+**Seçim:** **c0, c1 ve c2 ayrı kalsın; bunlara ek olarak bir "ölçüm/arama geçersizliği" dalı eklensin ve c1 eşiği sabit bir en küçük anlamlı farkla tanımlansın.**
+
+**Gerekçe:** c0 (bellek değerinin gösterilememesi), c1 (farkın yokluğunun/eşdeğerliğin gösterilmesi) ve c2 (kararsızlık) epistemik olarak farklı durumlardır; bunları birleştirmek 2. bölümde giderilmek istenen "farkın olmaması ile gösterilememesi" karışıklığını geri getirir. Bellekli uzay belleksiz uzayın üst kümesi olduğundan gerçekte $\Delta F \ge 0$ olmalıdır; dolayısıyla anlamlı biçimde $\Delta F < 0$ çıkması ya da $G_{\text{bellekli}} \le 0$ olması, belleğin değersizliğinden ziyade ES arama başarısızlığına veya tanımsız orana işaret eden ayrı bir geçersizlik dalı gerektirir. Ayrıca c1'deki eşdeğerlik sınırı, arama gürültüsüne bağlı rastlantısal $[-T; T]$ yerine kuramsal olarak önceden belirlenmiş sabit bir en küçük anlamlı fark (SESOI) olmalıdır (bu eşik metinde eksiktir).
+
+**Kararımı şu bulgu değiştirirdi:** Bellekli ES araması belleksiz en iyi genomla tohumlanarak (warm-start) $\Delta F < 0$ durumu yapısal olarak önleniyor ve tüm koşullarda $G_{\text{bellekli}} > 0$ garanti ediliyorsa, ek geçersizlik dalına gerek kalmazdı.
+
+---
+
+### S4. c2'de evrim
+**Seçim:** **Çalıştırılmasın.**
+
+**Gerekçe:** Benzetimlere göre gerçekte hiç fark yokken bile 3 ES ile c2 olasılığı %60–67'dir (4 ES için bu oran metinde eksiktir); c2'de evrim çalıştırmak, manipülasyon tamamen başarısız olduğunda bile deneyin ~%72 olasılıkla (Tip I + c2) evrime geçmesine yol açarak ön-eleme testini ve ek ES harcamasını fiilen işlevsiz kılar. Koşullar arası $\Delta F$ farkı ve sıralaması istatistiksel olarak ayırt edilememişken evrimde $M$'nin artmaması (b) dalı olarak yorumlanamaz; çünkü bunun kuramın yanlışlığından mı yoksa gürültülü sıralamadan mı kaynaklandığı bilinemez. Bu nedenle c2'de sınırlılık notuyla doğrulayıcı ağaca devam etmek yerine evrimi durdurup mevcut ölçüm hassasiyetiyle öngörünün sınanamadığını raporlamak tutarlıdır.
+
+**Kararımı şu bulgu değiştirirdi:** Evrim bütçesi çok ucuzsa (metinde eksiktir) ve c2'de koşulan evrimin kesinlikle (a)/(b) doğrulayıcı dallarına sokulmayıp yalnızca keşifsel raporlama ya da $N$ koşulunda (d) sınaması için kullanılacağı önceden kilitlenirse, sınırlılık yazılarak çalıştırılmasını desteklerdim.
+
+---
+
+### S5. c0'ın eşiği
+**Seçim:** **C'nin uyarlanmış biçimi (S1'deki 4 ES takımı üzerinden, koşul sayısına göre Holm/Šidák düzeltmeli —varyanslar eşdeğerse ANOVA artık varyansıyla havuzlanmış— ES-düzeyi tek yönlü aralık alt sınırı > 0).**
+
+**Gerekçe:** A ve B seçenekleri yalnızca sınama tohumlarına dayandığından ES arama gürültüsünü dışlar (yalancı yineleme); bu nedenle A bellek değersizken %66–76 yanlış pozitif üretir, B'deki 0,10 eşiğinin ise ES gürültüsüne oranı bilinmediğinden kalibrasyonu yoktur. C seçeneği belirsizliği doğru birimde (ES düzeyinde) ölçer, ancak 3–4 koşulda düzeltmesiz uygulandığında yanlış pozitif olasılığı %14–18'e çıkar ve üst uç (ii) seçimi kullanılırsa seçim yanlılığı bu oranı daha da yükseltir. S1'de seçilen 4 ES ve (eş-varyanslılık altında) havuzlanmış ES varyansı ile yapılan çoklu test düzeltmesi, küçük serbestlik derecesinin yarattığı ağır güç kaybına uğramadan aile-geneli yanlış pozitif oranını ~%5 düzeyinde tutar.
+
+**Kararımı şu bulgu değiştirirdi:** ES varyansları $\lambda$ koşulları arasında belirgin biçimde farklı çıkarsa havuzlama geçersizleşeceğinden koşul-içi düzeltmesiz C'ye (ya da üst uç (ii)'de yalnızca taze 3 ES'e) dönülür; ayrıca bellekli uzayın çok daha zor aranması nedeniyle ampirik $\Delta F$'nin sıfır altında güçlü biçimde yanlı olduğu gösterilirse çoklu düzeltme gevşetilebilirdi.
+
+---
+
+### S6. c1'de N ile λ koşullarının iki düzeyli karşılaştırması
+**Seçim:** **Ayrı bir (ikincil) öngörüyle yapılsın — ancak $N$'de de $\Delta F$'nin ölçülmesi ve çevre yapısı karıştırıcısının açıkça ayrılması koşuluyla.**
+
+**Gerekçe:** c1 durumunda en az bir $\lambda$ koşulunda $\Delta F > 0$ gösterildiğinden, birincil kademeli öngörü sınanamasa da önceden kaydedilmiş ayrı bir ikincil öngörüyle ($M_\lambda > M_N$ ve (d) dalı için $M_N \approx 0$) ikili düzeyde bilgilendirici bir sınama yapılabilir. Ancak $N$ ile $\lambda$ yalnızca bellek değeri bakımından değil, kimyasalın uzamsal dağılımı (tekdüze taban vs. tek nokta kaynak) bakımından da ayrıştığından bu karşılaştırma karıştırıcı taşır ve birincil (a) dalının yerine geçemez. Ayrıca mevcut tasarımda $N$'de $\Delta F$ ölçülmediği için $\Delta F_N \approx 0$ varsayımı sınanmamış kalır; bu ikincil dala geçilmeden önce $N$'de de $\Delta F$ ölçülerek iki düzeyli fark doğrulanmalıdır.
+
+**Kararımı şu bulgu değiştirirdi:** $N$'de $\Delta F$ ölçmek veya bu iki düzeyli evrimi koşmak için bütçe yoksa (evrim bütçesi metinde eksiktir) ya da çalışma yalnızca çevre yapısını sabit tutarak algı gürültüsü üzerinden nedensellik kurmayı hedefliyorsa, bu karşılaştırma yapılmamalıdır.
+
+---
+
+### S7. Zaman kaydı cümlesi
+**Seçim:** **Yeterli değil; bilgi sızıntısını ve kilitlenme zamanını belgeleyen ek bilgiler raporda yer almalıdır.**
+
+**Gerekçe:** Ölçüt henüz yapılmamış birincil ölçüme uygulanacak olsa da aynı düzeneğin eski biçimindeki sonuçların görülmesi eşik, ES sayısı ve dal kararlarını dolaylı biçimde yönlendirmiş (bilgi sızıntısı) olabilir; bu nedenle sağlamlık halkasından hangi bilgilerin kural tasarımını etkilediği açıkça belirtilmelidir. Eski düzenek ile birincil düzenek arasındaki yapısal farklar (metinde eksiktir), yeni karar kuralının birincil ölçümler başlamadan önce dondurulduğuna dair doğrulanabilir zaman damgası (ör. ön-kayıt/depo sürümü) ve önceki kayıtlı "ayırt edildi" kuralından neden ayrılındığı raporda yer almalıdır. Okurun bağımsız değerlendirme yapabilmesi için sağlamlık halkasının sonuçları (ör. ekte) özetlenmeli ve bu ölçütün tam başlangıç ön-kaydı değil, pilot-sonrası kilitlenmiş bir karar kuralı olduğu netleştirilmelidir.
+
+**Kararımı şu bulgu değiştirirdi:** Yeni karar kuralını belirleyen kişinin sağlamlık halkası sonuçlarına tamamen kör olduğu ve eski ölçümden hiçbir nicel bilginin aktarılmadığı belgelenebilseydi, mevcut cümleye yalnızca bu körleştirme protokolünü eklemek yeterli olurdu.
+
+---
+
+### S8. Katalogda olmayan bağlar
+**Seçim:** **Evet, katalogda yazılmamış beş kritik bağımlılık vardır: (1) $G_{\text{bellekli}} \le 0$ durumunda $\Delta F$ formülünün kırılması, (2) c1'deki $[-T; T]$ eşiğinin arama gürültüsüne ters bağımlılığı, (3) $\lambda$'ya bağlı değişen varyanslılık (heteroskedastisite), (4) ilk ES ile yapılan koşul seçiminin c0, $M$ sıralaması ve bütçeye yansıması, (5) bellekli uzayın daha zor aranmasının $\lambda$'ya bağlı optimizasyon yanlılığı üretmesi.**
+
+**Gerekçe:** Her iki aile de pozitif net enerji üretemediğinde ($G_{\text{bellekli}} < 0, G_{\text{belleksiz}} \le 0$) $\Delta F = (G_{\text{bellekli}} - 0)/G_{\text{bellekli}} = +1$ gibi sahte bir tavan değer üretir; ayrıca c1 eşiğinin rastlantısal $T$'ye bağlanması, arama gürültüsü arttıkça $T$'yi büyüterek "değişmiyor" (c1) demeyi paradoksal biçimde kolaylaştırır. Bağımsız değişken $\lambda$ doğrudan algı gürültüsünü belirlediğinden sınama ve ES varyanslarının $\lambda$'ya göre değişmesi beklenir; bu durum normal/eş-varyanslı benzetim varsayımını (gerçek sınama/ES gürültü oranı metinde eksiktir) bozar, $T$'yi en gürültülü uca kilitler ve yalnızca sınama aralıklarıyla yapılan alt uç seçimi üzerinden 3/4 koşul sayısı ile ızgara uzatma bütçesini etkiler. İlk ES'e göre seçilen koşullarda (özellikle üst uç (ii)'de) c0 yanlış pozitif oranları tablodaki 0,14/0,18'in üstüne çıkabilir, ek ES'lerin ortalaması $M$ eğilim testi için koşul sıralamasını ilk ES'ten farklılaştırabilir ve bellekli uzayın daha zor aranması gerçek bellek değeri yerine $\lambda$'ya bağlı arama zorluğu farkı yaratabilir.
+
+**Kararımı şu bulgu değiştirirdi:** Tüm $\lambda$'larda $G_{\text{bellekli}} > 0$ ve ES varyanslarının yaklaşık eşdeğer olduğu doğrulanır, c1 eşiği $T$ yerine sabit bir SESOI olarak tanımlanır, bellekli ES'ler belleksiz en iyi genomla tohumlanır ve hem c0 hem de $M$ sıralamasının hangi ES kümesine (ör. yalnızca taze ES ortalamasına) dayanacağı açıkça yazılırsa bu bağımlılıklar büyük ölçüde ortadan kalkardı.
+
+---
+
+### Kaynaklar
+- Holm, S. (1979). *Scandinavian Journal of Statistics* — Çoklu test düzeltmesi (S5).
+- Hurlbert, S. H. (1984). *Ecological Monographs* — Yalancı yineleme / yanlış belirsizlik birimi (S1, S5).
+- Kriegeskorte, N., Simmons, W. K., Bellgowan, P. S. F., & Baker, C. I. (2009). *Nature Neuroscience* — Seçim ve sınama verisinin ortak kullanımından doğan döngüsel analiz yanlılığı (S1, S5, S8).
+- Lakens, D. (2017). *Social Psychological and Personality Science* — Eşdeğerlik testleri ve kanıt yokluğu ile yokluğun kanıtının ayrılması (S3, S4).
+- Lakens, D., Scheel, A. M., & Isager, P. M. (2018). *Advances in Methods and Practices in Psychological Science* — En küçük anlamlı fark (SESOI) ve eşdeğerlik sınırlarının önceden belirlenmesi (S3, S8).
+- Nosek, B. A., Ebersole, C. R., DeHaven, A. C., & Mellor, D. T. (2018). *Proceedings of the National Academy of Sciences* — Ön-kayıt şeffaflığı, karar kurallarının veri öncesi kilitlenmesi ve bilgi sızıntısının raporlanması (S7).
+- Welch, B. L. (1951). *Biometrika* — Eşit olmayan varyanslar altında grup ortalamalarının karşılaştırılması (S1, S8).
