@@ -1,4 +1,4 @@
-# Güncel durum (29 Aralık 2026, saat 13:30, araçtan)
+# Güncel durum (29 Aralık 2026, saat 13:35, araçtan)
 
 En çok 3 KB; tarihçe yazılmaz. Son denetim: D-032 (Ek dahil). Bekleyen not 2 (N-124, N-125; J izini bekletmez).
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX hatırlatması.
@@ -16,7 +16,7 @@ Motor sürüm 12; AS-46 zincir bitene kadar değişmez. Çöken süreç §24.102
 3. ⚠ C elle durdurulmaz: denge yazmadan üst üste iki kesme koşuyu kalıcı bitirir (Ek 6 m. 3).
 4. ⚑ Evrim pilotu (B) koşulsun mu: A okunduktan sonra kullanıcıya.
 5. ⚑ Duvar değerlendirmesi: yeni duvarlı ayrı zincir, A1B1 ve evrim şartları.
-6. Ölçüt tartışması (B'yi beklemez): hazırlık §24.134, KAR-07 (c) §24.135; karar yok. ⚑ §24.134 D (L3, AS-48) ve B–C1 Hücre O'dan önce onaylanırsa "A sonrası" damgası düşer. Gemini 9: §24.121.
+6. Ölçüt tartışması (B'yi beklemez): hazırlık §24.134 (Ek: denetim listesi), §24.135; karar yok. ⚑ §24.134 D (L3, AS-48) ve B–C1 Hücre O'dan önce onaylanırsa "A sonrası" damgası düşer. Gemini 9: §24.121.
 7. Aşama C sürüm 7, zincir (5 ve 6'dan sonra): §24.111, TOPLU 32, sınır 200. Aşama D: §24.120.
 
 ## Usul planı (§24.101)
