@@ -1,0 +1,69 @@
+**S1.**
+**Seçim:** 3. seçenek (seçilen koşul başına 3 ES takımı ve ES düzeyinde tek yönlü varyans çözümlemesi).
+**Gerekçe:** 1. ve 2. seçenekler ES arama gürültüsünü hiç katmadığı ya da iki noktadaki dar bir açıklıkla zayıfça yakaladığı için gerçek fark yokken %19–%69 arasında kabul edilemez yanlış pozitif üretmektedir. 3. seçenek doğrudan doğru belirsizlik kaynağında (ES) yineleme sağlayarak Tip I hatayı 0,05–0,07 bandında tutar, 13–26 birimlik bedeliyle kalan ~63–70 birimlik bütçeye sığar ve S5'te C seçeneğini sıfır ek maliyetle mümkün kılar. 5. seçenek manipülasyon başarısızlığını öngörünün çürütülmesiyle karıştırır; 4. seçenek ise evrim bütçesinin 130–137 birime dahil olup olmadığı metinde eksik olduğundan bütçe açısından risklidir.
+**Kararımı şu bulgu değiştirirdi:** Evrim bütçesinin zaten ayrılan 130–137 birimin içinde olduğu kesinleşir ve beklenen gerçek ΔF farkının 2–3 ES standart sapması civarında olacağı öngörülürse 4. seçeneğe geçerdim; ayrıca üst uç (ii) seçildiğinde 3. seçeneğin seçim yanlılığıyla Tip I hatasının 0,07'nin belirgin üzerine çıktığı gösterilirse (metinde 3. seçenek için üst uç (i)/(ii) ayrımı eksiktir) yalnızca seçimden sonra koşulan 3 taze ES ile 4. seçeneği değerlendirirdim.
+
+---
+
+**S2.**
+**Seçim:** α = 0,10.
+**Gerekçe:** Bu sınama asıl kuramsal iddia değil evrime geçişi yöneten bir manipülasyon kapısıdır ve koşul başına 3 ES'lik küçük örneklemde α = 0,05, 2–3 ES standart sapmalık gerçek farkları %32–%66 olasılıkla kaçırarak yüksek yanlış negatif riski doğurur. α = 0,10, ek hesap bedeli olmadan 3 ES'in gücünü neredeyse 4 ES (α = 0,05) düzeyine (0,50–0,82) yükseltir ve asıl öngörü (a) evrim sonrası ayrı bir eğilim testiyle sınanacağı için (a) dalının yanlış pozitif oranını doğrudan şişirmez. S4'te c2'de evrimi durdurma kararıyla birlikte düşünüldüğünde, gerçekte fark yokken ~%10'luk (+ küçük seçim yanlılığı) bir evrime geçiş riski, orta boy gerçek farkları c2'ye kurban etmemek için dengeli bir takastır.
+**Kararımı şu bulgu değiştirirdi:** Bütçe 4. seçeneğe (4 ES) izin verseydi ya da S4'te c2'de evrim çalıştırılmasına karar verilseydi α = 0,05'e dönerdim; ayrıca üst uç (ii) kaynaklı seçim yanlılığının α = 0,10 altında gerçek Tip I hatayı 0,15'in üzerine taşıdığı benzetimle görülürse yine α = 0,05'i seçerdim.
+
+---
+
+**S3.**
+**Seçim:** c0, c1 ve c2 ayrı kalsın; ek olarak G_bellekli ≤ 0 veya anlamlı ΔF < 0 için ayrı bir "ölçüm/arama başarısızlığı" dalı eklensin ve c1'deki eşdeğerlik sınırı T yerine sabit bir en küçük anlamlı etki büyüklüğüyle (SESOI) tanımlansın.
+**Gerekçe:** c0 düzeneğin genel başarısızlığını (belleğin değeri yok), c1 manipülasyonun etkisizliğini (yokluğun kanıtı), c2 ise ölçüm gücünün yetersizliğini (kanıtın yokluğu) ayırdığı için birleştirilmeleri temelden farklı tanıları örter. Bellekli uzay belleksizin üst kümesi olduğundan belirgin ΔF < 0 çıkması belleğin değersizliğini değil ES aramasının çöktüğünü gösterir; benzer biçimde G_bellekli ≤ 0 olduğunda ΔF oranı tanımsızlaşır (bu durumların yönetimi metinde eksiktir) ve c0 ile karıştırılmamalıdır. Ayrıca c1'de eşdeğerlik sınırını arama gürültüsüne bağlı T ile kurmak, arama gürültüsü büyüdükçe daha büyük gerçek farklara bile "değişmiyor" deme paradoksu yarattığından sınır önceden sabitlenmiş bir ΔF büyüklüğü olmalıdır.
+**Kararımı şu bulgu değiştirirdi:** G_bellekli ≤ 0 ve arama kalitesi için evrim öncesi ayrı bir teknik geçerlilik kapısı zaten tanımlıysa yeni dala gerek kalmazdı; T'nin kuramsal ya da deneysel olarak çok dar ve kararlı bir üst sınıra oturduğu bilinseydi c1'deki [−T; T] tanımı korunabilirdi.
+
+---
+
+**S4.**
+**Seçim:** Çalıştırılmasın.
+**Gerekçe:** Benzetimlere göre gerçekte hiç fark yokken bile 3. seçenekle c2'ye düşme olasılığı %60–%67'dir; dolayısıyla c2'de evrim çalıştırmak, manipülasyonun tamamen başarısız olduğu durumların çoğunda evrim bütçesini boşa harcamak anlamına gelir. Üstelik ΔF'nin koşullar arasında değişip değişmediği ayırt edilememişken M'nin ΔF sırasına göre artışını sınamak, olumsuz sonuç çıktığında öngörünün desteklenmemesi (b) ile manipülasyon belirsizliği (c2) arasındaki ayrımı sınırlılık yazılsa bile geçersiz kılar. Evrimi durdurup (ek bütçe açılabilirse) yalnızca ES sayısını artırarak c2'yi çözmeye odaklanmak, S2'de α = 0,10 ile zaten düşürülmüş yanlış negatif riskiyle tutarlıdır.
+**Kararımı şu bulgu değiştirirdi:** Evrim koşusunun hesap bedelinin (metinde eksiktir) ek ES takımlarına kıyasla ihmal edilebilir düzeyde küçük olduğu bilinse ve c2'de yapılacak evrimin yalnızca keşifsel ön veri sayılıp kesinlikle (b) dalına bağlanmayacağı kurala yazilsaydı, sınırlılıkla çalıştırılmasına katılabilirdim.
+
+---
+
+**S5.**
+**Seçim:** C seçeneği (koşul başına üç ES'in ΔF'sinden kurulan aralığın alt ucu > 0).
+**Gerekçe:** A ve B yalnızca sınama tohumlarının belirsizliğini taşıyıp ES arama gürültüsünü yok saydığı için yanlış düzeyde çıkarsama (psödoreplikasyon) yapar; A %66–%76 yanlış pozitif üretirken, B'deki 0,10 eşiğinin ES gürültüsüne oranı metinde eksiktir ve kalibre edilememektedir. C doğrudan ES düzeyinde aralık kurarak doğru belirsizlik kaynağına dayanır, S1'de 3. seçenek seçildiğinde sıfır ek maliyet getirir ve 0,14–0,18'lik yanlış pozitif oranı bellekli uzayın daha zor aranması nedeniyle pratikte daha da düşük bir üst sınırdır. Üç ES'le (sd = 2) Bonferroni gibi katı çoklu test düzeltmeleri kritik t değerini aşırı büyüterek gerçek pozitifleri yok edeceğinden, C'yi düzeltmesiz kullanıp aile-geneli hata payını açıkça raporlamak en dengeli yaklaşımdır.
+**Kararımı şu bulgu değiştirirdi:** S1'de 1 veya 2. seçenek benimsenip koşul başına 3 ES koşulmazsa C uygulanamayacağından, 1/256 ve 4'teki üçlü ES'lerden arama gürültüsünü kestirip ona göre kalibre edilmiş bir B eşiğine geçmek zorunda kalırdım; ya da ES gürültüsünün çok küçük olduğu ve pratikte önemsiz pozitif ΔF değerlerinin (ör. 0,02) c0'ı geçmemesi gerektiği belirlenirse C'deki 0 sınırını sabit bir en küçük etki eşiğine (ör. > 0,05) yükseltirdim.
+
+---
+
+**S6.**
+**Seçim:** Ayrı bir ikincil öngörüyle yapılsın (birincil dereceli öngörünün sınanamadığı kayda geçirilerek, tek bir temsili λ ile N karşılaştırılarak ve ortam karıştırıcısı açıkça belirtilerek).
+**Gerekçe:** c1'de belleğin uyum değeri pozitif olduğu halde λ ekseni ΔF'yi değiştiremediğinden birincil dereceli öngörü sınanamaz; ancak "bellek değerli tek-kaynaklı ortamda M, tekdüze N ortamından büyüktür ve N'de M ≈ 0'dır" biçimindeki daha zayıf iki düzeyli öngörü hâlâ sınanabilir ve (d) dalıyla yanlışlanabilir. Bu karşılaştırma kesinlikle birincil öngörünün yerine geçirilmemelidir, çünkü N'de ΔF ölçülmemekte ve tek noktalı kaynak ile tekdüze dip arasındaki görev yapısı farkı ΔF ile karıştığı için nedensel mekanizmayı tek başına kanıtlayamamaktadır. Bütçeyi korumak için tüm λ'lar yerine yalnızca tek bir temsili λ (ör. sabit λ = 4 ya da en yüksek noktasal ΔF'li λ) ile N'nin karşılaştırılması yeterlidir.
+**Kararımı şu bulgu değiştirirdi:** Tek bir λ ile N'nin evrim bedeli (metinde eksiktir) kalan bütçeyi aşıyorsa ya da tekdüze N ortamında dahi belleğin (örneğin iç osilatör/hareket düzenleme yoluyla) pozitif ΔF üretebileceği bir mekanizma öngörülüyorsa bu karşılaştırmanın hiç yapılmamasını seçerdim.
+
+---
+
+**S7.**
+**Seçim:** Yeterli değil; raporda dışsal zaman damgası, eski–yeni düzenek farkları, sağlamlık halkasının hangi kararlara etki ettiği ve eski kayıtlı kuraldan sapma gerekçesi açıkça yazılmalıdır.
+**Gerekçe:** Ölçüt henüz yapılmamış birincil ölçüme uygulanacak olsa bile sağlamlık halkasının görülmesi pilot veri sızıntısı yaratır ve eşik/örneklem kararlarını (ör. 0,3 sınama/ES oranı varsayımı veya ES sayısı) dolaylı biçimde etkileyebilir; bu nedenle eski biçimde görülen bulguların hangi tasarım seçimlerini biçimlendirdiği ve eski ile yeni düzenek arasında nelerin değiştiği belirtilmelidir. İlk kayıtta yer alan "ayırt edildi" kuralından neden ve hangi noktada ayrıldığı ayrı bir kayıttan sapma (deviation) bölümünde gerekçelendirilmelidir. Ayrıca yeni ölçütün birincil ölçüm başlatılmadan önce dondurulduğunu doğrulayan bir zaman damgası (kayıt numarası/sürüm özeti) ve sağlamlık halkasının kendi sonuçları (pilot veri olarak ayrı tutularak) raporda yer almalıdır.
+**Kararımı şu bulgu değiştirirdi:** Bu karar kuralını yazan ve onaylayan ekip sağlamlık halkasının sonuçlarına hiç erişmemiş (körleştirilmiş) bağımsız bir alt grup olsaydı ve bu körlük belgelenseydi, yalnızca körleştirme beyanı ile zaman damgasının eklenmesi yeterli olurdu.
+
+---
+
+**S8.**
+**Seçim:** Evet; katalogda yazılmamış beş kritik bağımlılık var: (1) S1 ile S5(C)'nin ortak ES maliyeti ve bütçenin ızgara uzatma ile evrim kalemlerine bağımlılığı, (2) ilk ES'e dayalı koşul seçiminin S5(C), alt uç/(d) dalı ve evrimdeki ΔF sıralaması üzerindeki etkisi, (3) 1/256 ve 4'teki mevcut üçlü ES'lerin ek takım bütçesini azaltması ile c1 aralıklarının T'ye olası içsel bağımlılığı, (4) kırpılmış oran formüllü ΔF'nin normal/eşit-varyans benzetimini bozması ve (5) S2(α) ile S4(c2'de evrim) arasındaki karar bağımlılığı.
+**Gerekçe:** İlk ES'ten seçilen (özellikle üst uç (ii)) uç değerler 3 ES'lik C aralığına girerse S5(C)'nin 0,14–0,18'lik yanlış pozitif oranını şişirir; ek iki ES koşulduktan sonra koşulların ΔF sırası tersine dönebilir (evrimde hangi sıranın kullanılacağı metinde eksiktir) ve yalnızca sınama aralığıyla seçilen alt uç gerçekte pozitif ΔF taşıyıp evrimde öngörüyü haksızca (d) dalına düşürebilir. S1'de 3/4 ES seçmek S5(C)'yi bedava kılar ve λ = 1/256 veya λ = 4 seçilirse orada zaten 3 ES olduğundan ek takım maliyeti düşer; buna karşılık alt uç bulunamayıp ızgara aşağı uzatılırsa bütçe artar (uzatma ve evrim bütçeleri metinde eksiktir). Son olarak, ΔF = (G_bellekli − max(G_belleksiz, 0)) / G_bellekli formülündeki kırpma ve ≤ 1 sınırı uçlarda çarpıklık ve değişen varyans yaratarak normal/eşit-varyans benzetimini zayıflatırken, c1'deki çift fark aralıklarının nasıl kurulacağı metinde eksik olduğundan bunların 3 ES'ten kurulması halinde aynı ES verisinden gelen T ile içsel olarak bağımlılaşması (ve S2'deki α'nın S4'teki c2 sıklığını doğrudan belirlemesi) gözden kaçmaktadır.
+**Kararımı şu bulgu değiştirirdi:** Koşulların ilk ES yerine önceden sabit λ'larla belirlenmesi, evrim ve ızgara uzatma bütçelerinin ayrı kalemlerde güvenceye alınması, c1'in sabit bir SESOI eşiğiyle tanımlanması ve ΔF'nin çarpıklık/varyans yapısının ham benzetim yerine gerçekçi (kırpılmış/sınırlı) dağılımla doğrulandığının gösterilmesi bu gizli bağımlılıkların pratik etkisini ortadan kaldırırdı.
+
+---
+
+### Kaynaklar
+
+- Box, G. E. P. (1954). Some theorems on quadratic forms applied in the study of analysis of variance problems, I. Effect of inequality of variance in the one-way classification. *The Annals of Mathematical Statistics*.
+- Button, K. S., Ioannidis, J. P. A., Mokrysz, C., Nosek, B. A., Flint, J., Robinson, E. S. J., & Munafò, M. R. (2013). Power failure: Why small sample size undermines the reliability of neuroscience. *Nature Reviews Neuroscience*.
+- Chester, D. S., & Lasko, E. N. (2021). Construct validation of experimental manipulations in social psychology: Current practices and recommendations for the future. *Perspectives on Psychological Science*. (emin değilim)
+- Gelman, A., & Loken, E. (2014). The statistical crisis in science. *American Scientist*.
+- Hurlbert, S. H. (1984). Pseudoreplication and the design of ecological field experiments. *Ecological Monographs*.
+- Lakens, D. (2017). Equivalence tests: A practical primer for t tests, correlations, and meta-analyses. *Social Psychological and Personality Science*.
+- Lakens, D., Adolfi, F. G., Albers, C. J., Anvari, F., Apps, M. A. J., Argamon, S. E., ... & Zwaan, R. A. (2018). Justify your alpha. *Nature Human Behaviour*.
+- Lakens, D., Scheel, A. M., & Isager, P. M. (2018). Equivalence testing for psychological research: A tutorial. *Advances in Methods and Practices in Psychological Science*.
+- Nosek, B. A., Ebersole, C. R., DeHaven, A. C., & Mellor, D. T. (2018). The preregistration revolution. *Proceedings of the National Academy of Sciences*.
+- Schuirmann, D. J. (1987). A comparison of the Two One-Sided Tests procedure and the power approach for assessing the equivalence of average bioavailability. *Journal of Pharmacokinetics and Biopharmaceutics*.
+- Simmons, J. P., Nelson, L. D., & Simonsohn, U. (2011). False-positive psychology: Undisclosed flexibility in data collection and analysis allows presenting anything as significant. *Psychological Science*.
