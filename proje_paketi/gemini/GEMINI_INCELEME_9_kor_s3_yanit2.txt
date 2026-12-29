@@ -1,0 +1,105 @@
+# 1. Ö1–Ö7 Nerede Yıkılır?
+
+- **Ö1 (3 ES, tek yönlü ANOVA, $\alpha = 0,05$):**
+  1. *İki tepeli / yerel takılmalı dağılım + $n=3$:* Bir koşuldaki 3 ES'ten yalnızca biri yerel bir çözümde takılırsa (ör. $\Delta F$: 0,60; 0,62; 0,05), grup içi kareler toplamı ($SS_{\text{iç}}$) sıçrar ve gerçek büyük fark varken bile $F$ istatistiği çöker. Tersi biçimde, tavan/taban nedeniyle iki koşulda sıfır varyans ve diğerlerinde yüksek varyans oluşursa klasik ANOVA'nın eş-varyanslılık varsayımı bozulur.
+  2. *Normal varsayım altında bile orta farklarda yüksek kaçırma:* Dört eşit aralıklı koşulda gerçek fark 2 SS ise %66, 3 SS ise %32 olasılıkla c2'ye düşer; Ö3 ve Ö7 ile birleştiğinde bu, gerçek manipülasyonun geri dönüşsüz biçimde durdurulması demektir.
+
+- **Ö2 (Karar 3 ES ile; 2 taze ES yanında yazılır; sıralama 3 ES ortalamasıyla; koşullar yeniden seçilmez):**
+  1. *Alt uçta ortalamaya dönüş ve (d) dalı çakışması:* İlk ES'te rastlantısal düşük çıkıp alt uç seçilen bir koşulun (ör. 0,02) iki taze ES'i yüksek gelirse (ör. 0,45 ve 0,50), 3 ES ortalaması 0,32'ye sıçrar; koşul yeniden seçilmediği için artık $\Delta F \approx 0$ olmayan bir koşul evrime girer ve orada $M > 0$ gelişmesi (d) dalını yanlışlıkla tetikleyebilir.
+  2. *Tek koşuldan gelen anlamlılıkta gürültülü sıralama:* Gerçek fark yalnızca bir koşuldan geliyorsa (ör. 0,05; 0,50; 0,52; 0,53), ANOVA %82 güçle geçer; ancak üstteki üç koşulun 3 ES ortalamaları gürültüye bağlı keyfi bir sıra üretir ve tek yönlü eğilim testi bu rasgele permütasyonu sınar.
+  3. *Sağa çarpık / ağır kuyruklu dağılımda üst uç (ii):* 0,06–0,07 şişme hesabı normal dağılım varsayar; nadir bir yüksek çözüm üreten ağır kuyruklu bir ES dağılımında üst uç (ii)'nin ilk ES'i 3 ES ortalamasında 1/3 ağırlık taşıyarak yanlış pozitif oranını 0,07'nin çok üzerine çıkarır.
+
+- **Ö3 (c0, c1, c2 ayrı; üçünde de evrim çalıştırılmaz):**
+  1. *Ö1 + Ö7 ile çarpışma (gerçek orta farkta kesin durma):* 2–3 SS'lik gerçek bir $\Delta F$ rampası, Ö1'in düşük gücü yüzünden yüksek olasılıkla (%32–%66) c2'ye düşer ve Ö3+Ö7 bunu onarılamaz bir durmaya çevirir.
+  2. *Gerekçe–test uyumsuzluğu ve eksik dallar:* Gerekçe "koşullar sıralanamıyorsa" diyor, oysa Ö1 sırasız genel ANOVA'dır (geçmek sıralanabilirliği garantilemez, kalmak da iki uç arasında fark olmadığını kanıtlamaz); ayrıca $G_{\text{bellekli}} \le 0$ (payda tanımsızlığı) ve "istatistiksel olarak anlamlı ama eşdeğerlik bandında" hücresi dal tablosunda açıkta kalır.
+
+- **Ö4 ($T$, c1'in eşdeğerlik sınırı olarak kalır):**
+  1. *Değişen varyansta iki yönlü çöküş:* Arama gürültüsü $\lambda = 1/256$'da çok yüksek (ör. $T = 0,60$), seçilen diğer $\lambda$'larda küçükse (ör. $\text{SS} = 0,05$), $[-0,60; 0,60]$ bandı biyolojik olarak büyük farkları bile "eşdeğer" (c1) ilan eder. Tersi durumda — örneğin $1/256$'da $\Delta F \approx 0$ tabanı ve $4$'te $\Delta F \approx 1$ tavanı yüzünden iki uçta da açıklık çok daralırsa ($T \approx 0,02$), orta $\lambda$'larda gürültü büyükken hiçbir aralık $[-0,02; 0,02]$ içine sığamaz ve c1 olasılığı fiilen sıfıra çöker.
+  2. *Veri paylaşımı (döngüsellik) ve tanımsızlık:* $\lambda = 4$ (üst uç (i)'de garanti) veya $1/256$ seçilen kümedeyse, $T$'yi üreten 3 ES aynı zamanda c1'deki çift farkı aralığını üretir (sınır ile test istatistiği bağımsız değildir). Üstelik $T$ sabit bir minimum anlamlı etki büyüklüğü (SESOI) değil, yalnızca iki 3'lü açıklığın büyüğü olan yüksek varyanslı rastgele bir sayıdır ve c1'deki "çift farklarının aralığı"nın hangi varyans/güven düzeyiyle kurulacağı yazılı değildir.
+
+- **Ö5 (c0'ın eşiği A: alt uç > 0, yalnızca sınama tohumlarından):**
+  1. *Sözde-yineleme (doğrudan hesapla kanıtlı):* Bellek gerçekte tamamen değersizken ($\Delta F = 0$) ve sınama gürültüsü ES gürültüsünün 0,3'ü iken, yalnızca rastgele ES farkı yüzünden 3 koşulda %66, 4 koşulda %76 olasılıkla "$\Delta F > 0$ gösterildi" der.
+  2. *Ö1 ile operasyonel belirsizlik:* Her koşulda 3 ES varken A'nın ilk ES'e mi, 3 ES'ten herhangi birine mi (bu, yanlış alarmı 12 ES üzerinden %95'in üstüne taşır), yoksa ortalamaya mı uygulanacağı belirsizdir.
+
+- **Ö6 (c1'de $N$ ile $\lambda$ karşılaştırılmaz):**
+  - *İstatistiksel bir çöküş bulamadım; ancak bilimsel bir kör nokta vardır:* Eğer bu düzenekte $\Delta F(\lambda)$ pürüzsüz bir rampa değil de basamak fonksiyonuysa (tüm yaşayabilir $\lambda$'larda yüksek ve sabit bir plato, ör. $\Delta F \approx 0,60$, altında ise doğrudan yaşayabilirlik çöküşü), deney c1'e düşer; Ö6 bu durumda $N$ karşısında $M(\lambda) \le M(N)$ ya da $M(N) > 0$ bularak kuramı hâlâ **yanlışlayabilme** fırsatından vazgeçer. (Yine de $M(\lambda) > M(N)$ sonucu ekolojik karıştırıcı yüzünden kuramı doğrulamayacağı için Ö6'yı geçersiz kılmaz.)
+
+- **Ö7 (Hiçbir dalda ölçüm yinelenmez, ES eklenmez; sonrası yeni kayıtla):**
+  - *Gizli ardışık sınama veya bütçe israfı ikilemi:* "Yeni kayıt" önceki verinin üzerine ES ekleyip yeniden sınamaya izin veriyorsa, önceden tanımlı bir $\alpha$-harcama kuralı (grup ardışık tasarım) olmadan Tip I hata şişer (isteğe bağlı durdurma / optional stopping). Önceki veriyi tamamen çöpe atıp sıfırdan koşmayı gerektiriyorsa, Ö1'in düşük gücü (3 ES) yüzünden c2'ye düşen gerçek bir 2–3 SS farkta ~150+ birimlik bütçe boşuna harcanmış olur.
+
+---
+
+# 2. Her Öneri İçin Hüküm
+
+- **Ö1 — Ret:** Kalan ~63–70 birimlik ölçüm bütçesine sığan 4 ES (ek ~13 birim) 3 SS'te gücü 0,68'den 0,87'ye çıkarırken, Ö3+Ö7 ile c2'de kesin durma kuralı varken 3 ES fazla güçsüzdür; ayrıca yerel takılma ve değişen varyans için önceden kayıtlı dayanıklı bir eşlik/alternatif (ör. Welch ANOVA veya permütasyon testi) gerekir.
+- **Ö2 — Koşullu kabul:** (i) Ek ES'lerle alt ucun ortalaması $\Delta F \approx 0$ bölgesinin üstüne sıçrarsa bu koşulun (d) dalında kullanılmayacağı, (ii) taze ES sonucu ile tüm ES sonucu çeliştiğinde (ör. ters işaret) raporlama kuralının ne olacağı ve (iii) ayrışmayan ara koşullarda sıralama bağlarının eğilim testinde nasıl işleneceği önceden yazılmalıdır.
+- **Ö3 — Koşullu kabul:** (i) c0'dan önce $G_{\text{bellekli}} \le 0$ yaşayabilirlik ön-dalı eklenmeli, (ii) c2'deki yüksek yanlış-negatif bedelini düşürmek için Ö1 4 ES'e çıkarılmalı ve (iii) sabit bir SESOI tanımlanmayacaksa c1 ile c2 ayrı ikili dallar olarak değil, tek bir "fark gösterilemedi" dalı + ES-düzeyi çift farkı güven aralıkları biçiminde birleştirilmelidir.
+- **Ö4 — Ret:** $T$ rastgele, değişen varyansa duyarlı ve seçilen $\lambda$'larla döngüsel bir gürültü ölçüsüdür; eşdeğerlik iddiası ancak kuramsal/sabit bir SESOI ve ES-düzeyi TOST aralıklarıyla kurulabilir, yeni sayı eklenmeyecekse $T$'ye dayalı ikili c1 dalı kaldırılmalıdır.
+- **Ö5 — Ret:** A eşiği sözde-yineleme nedeniyle %66–%76 yanlış pozitif üretir; yeni sayı istemeyen ve ek bütçe gerektirmeyen C eşiği (ES düzeyinde aralık; üst uç (ii) seçilirse çoklu test/taze ES düzeltmesiyle) kullanılmalıdır.
+- **Ö6 — Kabul:** $N$'de $\Delta F$ ölçülmediği ve $N$'nin besin geometrisi $\lambda$ ekseniyle karıştığı için c1'de $N$–$\lambda$ karşılaştırması yapılmaması doğrudur.
+- **Ö7 — Koşullu kabul:** "Yeni kayıt"ın önceki ölçümden kalan ES verilerini yeni ES'lerle havuzlamayacağı (tamamen bağımsız yeni ölçüm olacağı) açıkça bağlanmalı ve gereksiz c2 durmalarını azaltmak için birincil ölçüm 4 ES ile başlatılmalıdır.
+
+---
+
+# 3. İç Denetimin İtirazları (D1–D4)
+
+- **D1 — Yerinde:** A eşiği arama gürültüsünü dışlayarak %66–%76 yanlış pozitif üretirken (sözde-yineleme), zaten koşulacak ES yinelemelerini kullanan ve yeni serbest sayı istemeyen C eşiğine geçmemek Ö1'in kendi mantığıyla çelişir.
+- **D2 — Kısmen:** Üst uç (ii) altında 1. seçeneğin yanlış alarmının 0,48–0,69'a çıktığı ve 1. seçeneği elediği doğrudur; ancak üst uç (i) ile koşul sayısının üçe inmesi yanlış alarmı 0,44'ün üstüne değil 0,19–0,29'a düşürür, ayrıca yüksek ES gürültüsünde gerçek fark yokken de rastlantısal olarak alt uç kurulabildiği için bu itiraz 3 ES'i 4 ES'e üstün kılmaz.
+- **D3 — Yerinde:** Gerçekte hiç fark yokken bile 3 ES + $T$ ile %60–%67 olasılıkla c2'ye (yalnızca %28–%35 olasılıkla c1'e) düşülmesi, c1 dalının eşdeğerlik kanıtlama gücünün pratikte çok zayıf olduğunu doğru biçimde saptamaktadır.
+- **D4 — Yerinde:** Ö3 ve Ö7 c2'yi geri dönüşsüz bir durma noktasına çevirdiğinden, 3 ES'in 2–3 SS'teki yüksek kaçırma riskine (%66 ve %32) karşılık kalan ~63–70 birimlik bütçeden yalnızca ~13 ek birimle 4 ES'te 3 SS gücünü 0,87'ye çıkarmak çok daha rasyoneldir.
+
+---
+
+# 4. Sağlamlık Halkasından Bilgilenmiş Olma Riski Nerede En Yüksek?
+
+"Tek yeni sayı $\alpha$, $T$ ise önceden kayıtlıydı" savunması yalnızca *yeni sayısal eşik* sızıntısını sınırlar; oysa veri görmüş olmanın en güçlü sızıntı yolu **yapısal karar serbestlikleri**dir (hangi testin, kaç ES'in, hangi benzetim varsayımının ve hangi dalların seçildiği). Metinde bu riskin en yüksek olduğu üç nokta sırasıyla şunlardır:
+
+1. **Birinci iletideki benzetim varsayımları ve Ö1'in 3 ES ile yetinmesi (en yüksek risk):** Özellikle *"sınama gürültüsü = ES gürültüsünün 0,3'ü"*, *"gerçek $\Delta F$'nin ES gürültüsünün 2–20 katı aralığında olması"* ve son derece özgül bir örüntü olan *"üç katlık farkın dört koşuldan yalnızca birinden gelmesi (güç 0,82)"* senaryoları, sağlamlık halkasında görülen gürültü oranına ve eğri şekline (ör. tek bir koşulun ayrışması) göre seçilmiş olma riski taşır. Benzer biçimde, 13 birimlik ek bütçe varken D4'e rağmen 4 ES yerine 3 ES'te kalınması, eski ölçümden "3 ES'in zaten yeteceği" (veya tersi, farkın zaten büyük/yok olduğu) izleniminin taşınmış olması ihtimalini açar.
+2. **Ö5'te A eşiğinde ısrar edilmesi:** C eşiği de yeni bir sayı istemezken ve A'nın kusuru D1 ile açıkça biliniyorken A'nın seçilmesi, sağlamlık halkasında $\Delta F$'nin dar sınama aralığıyla sıfırı rahatça aştığı ama geniş 3-ES aralığıyla (C eşiği) riske girdiği bir görüntüden etkilenmiş olma şüphesine çok açıktır. (Benzer biçimde, 1. iletideki B seçeneğinde beliren 0,10 sayısının kaynağı da belirtilmemiştir.)
+3. **Kapatılan boşlukların tam seçimi (c0 eklenmesi, c1/c2 ayrımı, alt ucun kurulamaması ve $N$–$\lambda$ sorusu):** Sağlamlık halkası görüldükten hemen sonra özellikle "$\Delta F$ hiçbir $\lambda$'da > 0 çıkmazsa" (c0), "alt uç kurulamadığında 3 koşul" (D2) ve "c1'de $N$ ile $\lambda$ karşılaştırılsın mı" (Ö6) sorularının gündeme gelmesi, eski ölçümde düz/zayıf bir $\Delta F$ eğrisi veya alt uç kurulum sorunu görüldüğü için karar ağacının tam o senaryoya göre örülmüş olma riskini artırır.
+
+*(Not: Bu maddeler sağlamlık halkasında ne çıktığına dair bir tahmin değildir; okurun ve hakemin haklı olarak veri sızıntısı kuşkusu duyacağı tasarım noktalarıdır.)*
+
+---
+
+# 5. Katalogda Olmayan Bağlar
+
+*(2. ileti §4'teki dört bağ ile iki iletide yazılı ilişkiler dışındakiler:)*
+
+1. **Katalog (ii)'nin yazılmamış istatistiksel yüzü — $T$ ile c1'in aynı ES verisini paylaşması:** Katalog (ii) yalnızca bütçe/sayım bağını ("ek ES'lerden sayılır") yazıyor. Oysa $\lambda = 4$ (üst uç (i)'de garanti) veya $1/256$ seçilen koşullardaysa, c1'deki çift farkı aralığı ile $[-T; T]$ eşdeğerlik sınırı aynı ES gözlemlerinden hesaplanır; yani test istatistiği ile eşdeğerlik sınırı birbirinden bağımsız değildir.
+2. **Ö2 ("koşullar yeniden seçilmez") $\leftrightarrow$ alt uç $\leftrightarrow$ (d) dalı:** İlk ES'te rastlantısal düşük çıkıp alt uç seçilen koşulun 3 ES ortalaması $\Delta F \approx 0$ dışına çıkarsa, yeniden seçim yapılmadığı için evrime girer; (d) dalının ("$\Delta F \approx 0$ koşulunda $M > 0$ öngörüyü çürütür") bu koşula hâlâ uygulanıp uygulanmayacağı tanımlı değildir.
+3. **Ö1 (sırasız ANOVA) $\leftrightarrow$ Ö2 (3 ES ortalamasıyla kesin sıralama) $\leftrightarrow$ birincil eğilim testi:** Ö1 yalnızca en az bir çiftin farkını doğrular, tüm koşulların sırasını çözmez; tek koşulun ayrıştığı durumda diğer 2–3 koşul gürültülü 3 ES ortalamalarıyla rasgele sıralanarak tek yönlü eğilim testine girer.
+4. **Ö5 (A eşiği) $\leftrightarrow$ Ö1 (3 ES) operasyonel bağı ve üst uç (ii) $\leftrightarrow$ c0 (C eşiği) seçim yanlılığı:** A eşiğinin 3 ES'ten hangisine uygulanacağı yazılı değildir; öte yandan C eşiğine geçildiğinde de üst uç (ii) seçiminin ilk ES'ten getirdiği "kazanan laneti", c0'daki yanlış pozitif oranını tablodaki 0,14/0,18'in üstüne iter (seçim yanlılığı yalnızca S1 için benzetilmiş, c0 için kataloglanmamıştır).
+5. **$\Delta F$ formülünün tavan/payda yapısı $\leftrightarrow$ $T$, ANOVA ve c0:** $G_{\text{belleksiz}} \le 0 < G_{\text{bellekli}}$ iken $\Delta F$ özdeş olarak $1$'e kilitlenir (tavan etkisi); bu durum gerçek $G_{\text{bellekli}}$ farklarını silip yapay c1 üretebilir, $\lambda = 4$'te tavan vurulursa $T$'yi yapay olarak küçültebilir ve ANOVA'nın eş-varyanslılık varsayımını bozabilir. $G_{\text{bellekli}} \le 0$ olduğunda ise oran tanımsızlaşır/işaret değiştirir.
+6. **c1 çift farkı aralığının tanımsızlığı $\leftrightarrow$ c1/c2 sıklıkları:** c1'de $[-T; T]$ içine düşüp düşmediği sınanan "bütün çift farklarının aralığı"nın hangi yöntemle (sınama tohumu mu, ES düzeyi mi, ANOVA ortak varyansı mı, çift başına $t$ mi, %90 TOST mu %95 mi) kurulacağı metinde yoktur; bu seçim c1/c2 oranını doğrudan belirler.
+7. **Alt uç için ızgaranın aşağı uzatılması $\leftrightarrow$ kalan bütçe ve ara koşul çakışması:** Alt uç bulunamadığında ızgaranın aşağı uzatılması kalan ~63–70 birimlik ölçüm bütçesinden yer (3 ES / 4 ES bütçe payını daraltır); ayrıca 1/3 ve 2/3 ara koşulları ile uçların aynı $\lambda$'ya çakışmasını engelleyen bir kural olmadığından koşul sayısı ve ANOVA serbestlik derecesi öngörülenden düşebilir.
+8. **Ö7 ("sonrası yeni bir kayıtla") $\leftrightarrow$ ardışık sınama hatası:** c2 sonrası "yeni kayıt" eski veriyi yeniden kullanırsa $\alpha$-harcama olmadan koşullu Tip I hata şişer; tamamen atarsa 3 ES'le başlatılan birincil ölçümün bütçe riski büyür.
+
+---
+
+# 6. İlk Yanıtımdan Farklı Düşündüğüm Maddeler
+
+1. **S3 (c1 ve c2'nin ayrı kalması):**
+   - *Eski seçim:* c0, c1 ve c2 ayrı kalsın (artı iki eksik dal).
+   - *Yeni seçim:* c0 ayrı kalsın (artı $G_{\text{bellekli}} \le 0$ ön-dalı); ancak sabit/kuramsal bir SESOI tanımlanmayacaksa c1 ile c2 ayrı ikili dallar olarak tutulmasın — tek bir "fark gösterilemedi" dalında birleştirilip yanında ES-düzeyi çift farkı güven aralıkları (ve betimsel referans olarak $T$) raporlansın.
+   - *Beni döndüren cümle:* **Ö4'ün gerekçesi + §3'teki karşı önlem + D3:** *"Önceden kayıtlı; yeni serbest sayı istemiyor"*, *"Karşı önlemimiz: tek yeni sayı $\alpha$, $T$ ise o ölçümden önce kayıtlıydı"* ve *"c1 seyrek çıkar (0,28); gerçekten fark olmasa bile en olası sonuç c2'dir."* Yeni bir sabit SESOI koymama kısıtı altında, $T$'ye bağlı bir c1 dalı hem istatistiksel olarak kusurlu (döngüsel, rastgele, değişen varyansa duyarlı) hem de pratikte nadiren tetiklenebilir olduğu için c1/c2 ayrımını sürdürmenin yararı kalmıyor.
+
+2. **S1 (4 ES için kullanılan testin biçimi):**
+   - *Eski seçim:* 4. seçenek (4 ES, klasik tek yönlü varyans çözümlemesi, $\alpha = 0,05$).
+   - *Yeni seçim:* 4 ES ve $\alpha = 0,05$ seçimini koruyorum; ancak saf klasik (eş-varyanslı, normal) ANOVA yerine, değişen varyansa ve yerel takılmalı çarpık/iki tepeli ES dağılımlarına dayanıklı bir çözümleme (ör. birincil veya önceden kayıtlı doğrulama olarak Welch ANOVA ya da permütasyon $F$ testi) eklenmeli.
+   - *Beni döndüren cümle:* **§3 (Kendi gördüğümüz zayıf noktalar):** *"ES sonuçları gerçekte çarpık ya da iki tepeli olabilir (arama yerel bir çözümde takılabilir). ES gürültüsünün gerçek büyüklüğü ölçülmedi."* ve *"arama gürültüsü $\lambda$ ile değişiyorsa"*. $n=3$–$4$ gibi çok küçük örneklem boyutlarında tek bir yerel takılma veya değişen varyans klasik ANOVA'yı kolayca kırar.
+
+*(Diğer seçimlerimde — S1'de 4 ES, S2'de $\alpha = 0,05$, S4'te c2'de evrim çalıştırılmaması, S5'te C eşiği, S6'da $N$–$\lambda$ karşılaştırması yapılmaması, S7'de zaman kaydının genişletilmesi — değişiklik yoktur; bilakis Ö3+Ö7 ve D1/D4 bunları güçlendirdi.)*
+
+---
+
+# Kaynaklar
+
+- **Armitage, P., McPherson, C. K., & Rowe, B. C. (1969).** *Journal of the Royal Statistical Society: Series A (General)*. (Ardışık anlamlılık sınamaları ve isteğe bağlı durdurmanın yanlış pozitif şişmesi.)
+- **Gelman, A., & Loken, E. (2014).** *American Scientist*. (Veriye bağlı karar yolları / "çatallanan yollar bahçesi" ve sayısal eşik dışındaki araştırmacı serbestlik dereceleri.)
+- **Hurlbert, S. H. (1984).** *Ecological Monographs*. (Sözde-yineleme ve yanlış deneysel birim seçimi.)
+- **Kriegeskorte, N., Simmons, W. K., Bellgowan, P. S. F., & Baker, C. I. (2009).** *Nature Neuroscience*. (Döngüsel çözümleme ve aynı verinin hem seçim/sınır hem sınama için kullanılması.)
+- **Lakens, D. (2017).** *Social Psychological and Personality Science*. (Eşdeğerlik sınamaları, sabit SESOI gerekliliği ve anlamlılık–eşdeğerlik dörtlüsü.)
+- **Schuirmann, D. J. (1987).** *Journal of Pharmacokinetics and Biopharmaceutics*. (İki tek yönlü sınama / TOST eşdeğerlik çerçevesi.)
+- **Simmons, J. P., Nelson, L. D., & Simonsohn, U. (2011).** *Psychological Science*. (Araştırmacı serbestlik dereceleri ve veriye bakarak örneklem eklemenin yanlış pozitif etkisi.)
+- **Welch, B. L. (1951).** *Biometrika*. (Eşit olmayan grup varyanslarında ortalama karşılaştırması / Welch ANOVA.)
