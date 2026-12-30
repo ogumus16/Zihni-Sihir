@@ -1,0 +1,118 @@
+### 1. Öneriler Nerede Yıkılır?
+
+- **A1 (c):** Birincil ölçümde tüm $\lambda$’larda $\Delta < 0$ ve evrimde tüm koşullarda $M_{\text{zaman}} \approx 0$ çıkarsa (veya $\Delta F$ ile $\Delta$ koşulları aynı sıraya dizip aynı işareti verirse) $\Delta F$ ile $\Delta$ arasında ayrım gücü kalmaz. Ayrıca $\Delta$ seyrek gölette eniyilenmiş tek bir ES genomuna dayandığı için kalabalığa uyumlu alternatif bir bellek stratejisi varsa $\Delta$ yanlış rakip kurar; D3 ve D4’teki eksikler (tüm $\Delta < 0$ iken iki rakip satırının çelişmesi; $M_{\text{zaman}} > 0$ ama sırasız, $\Delta > 0$ iken $M_{\text{zaman}} \approx 0$, belirsiz $\Delta$) kapatılmazsa sonuç geldiğinde tablo tanımsız kalır.
+- **A2 (b):** Evrimde tüm koşullarda $M_{\text{zaman}} \approx 0$ çıkmasının nedeni ekolojik seçilim ($\Delta < 0$) değil, evrimsel erişilemezlik (ES bile yalnızca elle yazılmış başlangıçtan bulabildi) ya da yaşam içi ağırlık değişiminin $M_{\text{zaman}}$’ı örtmesi (önceki deney: 0,006 vs 0,128) olduğunda "bellek evrilmedi sonucu da bir öngörüyü sınar" gerekçesi doğrudan çöker. Üstelik "bellek kaybediyor" sonuçlarından sonra durdurucu kuralı şartsız kaldırmak kayıt-sonrası yanlılık itirazını engelleyemez.
+- **A3 (a):** İlk formülde `>` yerine `≥` yazılmaması $e = v_{\max}$ sınırında geçilemeyen göleti "geçmedi" sayar; hız 20 000 adımlık sabit dönemden alınıyorsa $t^*$ tabanlı tavan yanlış hesap verir (D9’daki dal eksik). Veri tarafında ise aynı $\lambda$’nın $\Delta$’sı da istilacı tükenmesi nedeniyle tabana dayanırsa (ilk ölçümde $1/64$ ve $1/16$’da `†` olduğu gibi) veya işareti ayırt edilemezse yedek kanıt büyüklük/yön bilgisini kaybeder.
+- **A4 (c):** 1000 adımlık kısa istila penceresinin 20 000 adımlık kalabalık yarışı temsil ettiği varsayımı frekans-bağımlı seçilimde yıkılır: örneğin bellekli strateji azınlıkta istila edemezken yüksek başlangıç payında (100:100) üstünse ya da 1000 adımda geçici artış gösterip 20 000 adımda çöküyorsa, $\Delta$ ile yarış ters işaret verir ve asıl kanıt olarak $\Delta$ yanıltır.
+- **A5 (L3-3):** İki $\lambda$ gerçekte neredeyse eşit tepe $\Delta F$’sine sahipken gürültüyle biri seçilirse "kazanan laneti" (winner’s curse) $\widehat{\Delta F}(L3)$’ü şişirir; E3 (%10) ve L1/L2 (1/3, 2/3) bu şişkin tepeye göre ölçeklendiği için yanlış $\lambda$’lara kayar. Ayrıca L1/L2 için (p) kalırsa çakışmaların yaklaşık yarısında kural tanımsız kalır; birincil ölçümde $\Delta F$ profili düzleşirse L3-3 tepesi rastgele seçilir ve eğilim testi gücü düşer.
+- **A6 (Biçim X):** $\lambda = 4$’te $D > 0$ çıkarsa (Satır 1a) X zinciri durdurmaz ve verinin desteklemediği bir nedensel yargı yazar; yalnızca eğilim "var" olup tüm tekil $\lambda$’lar "yok" çıkarsa (Satır 3) "yalnızca 'yok' $\lambda$’lar" kuralı hiçbir koşulu elemez; Satır 4’te pilot koşulmazsa sınırlılık kapanışı askıda kalır ve "Her satır"da $\max \Delta F$’nin hangi kümeden alındığı tanımsızdır. Ek olarak, paralel dönüş duvarının tanıdaki rastgele yön yenilemeyle aynı yönde ($D < 0$) etki vereceği varsayımı tutmazsa olumlu denetim mekanizma farkı yüzünden yıkılır.
+- **A7 (b):** 0,74’lük takılı pay yalnızca ilk ölçümün ağırlık-sınırsız (20–8000) ve elle başlatılmış ES genomundan geldi; evrimleşen nüfuslar $\lambda = 4$’te duvar takılması olmadan gerçek bellek evrimleştirebiliyorsa (b) bunu hiç görmeden dışlar. Ayrıca A2 ve A5 zaten ara sonuçlardan sonra değiştirilirken A7’de projenin kendi genel kuralına istisna yazmak denetim zırhını yıkar.
+- **A8 (sınır b = 0,10; beklenen etki b = 0,10; bellek kullanan koşu sayısı):** Yaşam içi ağırlık değişimi $M_{\text{zaman}}$’ı sıfıra örterse (D11) sabit 0,10 sınırı N ve E3’ü haksız yere "eşdeğer" çıkarıp (d) dalını körleştirir; dağılım normal değil sıfırda yığılmış iki-tepeli olursa (örneğin %5 koşuda $M \approx 0,8$, 24 koşuda 0,52 "eşdeğer" olasılığı) parametrik TOST gücü ve kapsamı bozulur; birincil ölçümde ES’in en yüksek $M_{\text{zaman}}$’ı 0,20–0,25 bandına inerse 0,10 sınırı ulaşılabilir tavanın yarısına dayanıp anlamsızlaşır.
+- **A9 (a):** 12 tohumluk $\Delta F$ dağılımı $\max(G_{\text{belleksiz}}, 0)$ kırpılması nedeniyle taban/tavan yığılması, güçlü çarpıklık ya da ES yerel-tepe kaynaklı iki-tepelilik gösterirse jackknife-t’nin simetrik $t$-yaklaşımı bozulur ve gerçek kapsam %90’ın belirgin altına düşebilir.
+- **A10 (a):** Tanılar $h$ ile $\Delta E$ paylarının örtüştüğünü gösterdiği için, iki kanal birbirini yedeklediğinde $M_h \approx 0$ ama $M_{\text{zaman}} \approx 0,9$ çıkabilir; bu durumda $M_{\text{zaman}} - M_h$’yi "$\Delta E$’nin tek başına payı" gibi okumak artıklığı özgül katkı sanma hatasına düşürür.
+- **A11 (b):** $h$ sürekli küçük salınım yerine iki-durumlu anahtarlama ("kal" / "yuvarlan" biçiminde iki-tepeli dağılım) yapıyorsa birim-birim ortanca hiç uğranmayan ara bir değere düşüp sıfırlama kadar yapay hasar yaratır; tersine $h$ dinamik olarak değişiyor ama bunu geçmişi taşımak yerine yalnızca anlık girdilerin doğrusal-olmayan bileşimi (ileri-beslemeli katman) için kullanıyorsa (b) bunu zamansal bellekten ayıramaz.
+- **A12 (24 tohum):** Metinde bilinmeyen koşu kayıp oranı %10’a ulaşırsa beş koşulun tümünde $\ge 20$ okunabilir koşu olasılığı 0,64’e düşer; koşular arası ss $\ge 0,17$ ve dağılım ağır kuyruklu çıkarsa TOST gücü 0,75’in altına iner (üç $\lambda$’nın birden eşdeğer çıkma olasılığı 0,42); E3 kurulamayıp tasarım 4 (veya 3) koşula düşerse 5 koşul için hesaplanan 0,85 eğilim gücü düşer.
+- **A13 (Süre b, konum a):** Süre (b)’de yaşam içi ağırlık değişiminin zararı ilk 500 adımın içinde (örneğin 50–100 adımda) hızla oluşuyorsa 500 adımlık dilimler bunu yakalayamaz ve birincil $M_{\text{zaman}}$ yine 3000 adımdan alındığı için testi kurtarmaz. Konum (a)’da ise N’de $M_{\text{zaman}}$ eşdeğerlik sınırını aşarsa (dal d), bunun N’de gerçek bellek evrilmesinden mi yoksa başlangıç konumu ve açlık/hayatta kalma geometrisi farkından mı kaynaklandığı ayrılamaz.
+- **A14 (ii):** İlk ölçümde yedi $\lambda$’da da $\Delta < 0$ iken birincil ölçümde $\Delta$’nın işareti pozitife dönerse (veya profil kökten değişirse), üç tek-etken değişikliğinden (iç gürültü, ağırlık sınırı, yavruya kopyalama) hangisinin kalabalık rekabeti çevirdiği (ii) ile çözülemez.
+- **B5 (Bedel kolu eklenmez):** B4’teki $\kappa^*$ dallarındaki ters eşitsizlik düzeltilmezse (veya $P_3$ dışarıda bırakılırsa) duyarlılık analizi yanlış sınıf atar; ayrıca birincil ölçümde bellekli aile ağırlık sınırına ($|\theta| \le 8,59$) dayanıp belleksizden çok daha büyük $P_1, P_2, P_3$ üretir ve $\kappa^*$ ihmal edilebilir kadar küçük çıkarsa, "bedelsiz bellek" bulgusu biyolojik olarak makul herhangi bir maliyet altında tersine döneceğinden sınırlılık metni ana sonucun yorumlanabilirliğini kurtaramaz.
+
+---
+
+### 2. Her Öneri İçin Hüküm
+
+- **A1 (c):** **Koşullu kabul** — Koşul: D3 uyarınca rakip tek tutarlı öngörüye indirilmeli ($\Delta < 0 \implies M_{\text{zaman}} \approx 0$; sıralama yalnızca $\Delta > 0$ koşullar arasında), D4’teki eksik sonuç satırları ve A2 (b+)’nın 2. satır yumuşatması tabloya eklenmelidir.
+- **A2 (b):** **Ret** — Çıplak (b) D1 nedeniyle düşer; yerine **b+** (bellek-koruma sınamasının ölçütü, bütçesi ve ağırlık değişimi ayarı önceden yazılmak şartıyla; aksi halde **a**) kabul edilmelidir.
+- **A3 (a):** **Koşullu kabul** — Koşul: D9 uyarınca `>` yerine `≥` yazılmalı ve hız 20 000 adımlık dönemden alınıyorsa kodun süreklilik düzeltmesine uyan tavan dalı ($\ln((N-0,5)/0,5)/20$ veya $\ln(N/0,5)/20$) eklenmelidir.
+- **A4 (c):** **Koşullu kabul** — Koşul: A2 durdurucu olmamalı (`b+`), A14’te (ii) ile 48 dengeli $\Delta$ ölçülmeli ve A4’ün güç tablosu rapora girmelidir.
+- **A5 (L3-3):** **Koşullu kabul** — Koşul: D8 uyarınca L1/L2 için (q) kuralı seçilmeli ve $\max \Delta F$’nin izinli kümeden alındığı (A6 "Her satır" Y) açıkça bağlanmalıdır.
+- **A6 (Biçim X):** **Ret** — D6’daki boşluklar nedeniyle olduğu gibi kabul edilemez; satır satır karar (temelde Biçim Y, Satır 3 (iii) yoluna X’in "ikiden az 'yok' $\lambda$ kalırsa evrim tasarımı yazılmaz" kilidi ve pilotun ölçüt/bütçe tanımı eklenerek) benimsenmelidir.
+- **A7 (b):** **Ret** — D7 haklı: ara sonuçlardan sonra A2 ve A5 değiştirilirken genel kurala istisna yazmak denetim mekanizmasını bozar; toplam evrim bütçesi izin verdiği sürece **a** seçilmelidir.
+- **A8 (sınır b, beklenen etki b, koşu sayısı):** **Koşullu kabul** — Koşul: D10 uyarınca 0,10’un bir yargı olduğu açıkça yazılmalı ve TOST yanında dışlanan en büyük $M_{\text{zaman}}$ raporlanmalı; D11 uyarınca ağırlık değişimi dondurulmuş duyarlılık ölçümünde de N ve E3’ün eşdeğerlik/örtülme denetimi yapılmalıdır.
+- **A9 (a):** **Kabul** (ES arama belirsizliğinin kapsanmadığı ve kırpılmış/çarpık dağılım uyarısı sınırlılık olarak yazılmak şartıyla).
+- **A10 (a):** **Koşullu kabul** — Koşul: $M_{\text{zaman}} - M_h$’nin $\Delta E$’nin tek başına payı değil, örtüşen iki kanalda $h$ üzerine eklenen artımsal katkı olduğu açıkça şerh düşülmelidir.
+- **A11 (b):** **Koşullu kabul** — Koşul: Birim-birim ortancanın iki-tepeli bir $h$ dağılımında uğranmayan ara değere düşüp düşmediği kontrol edilmeli ve (b)’nin anlık ileri-beslemeli işlemeyi zamansal taşımadan ayırmadığı not edilmelidir.
+- **A12 (24 tohum):** **Koşullu kabul** — Koşul: Toplam evrim bütçesinin (metinde yok) 24 tohum + A7 (a) + A2 (b+) paketini karşıladığı doğrulanmalı ve teknik kayıp oranı körlüğü bozmadan izlenmelidir.
+- **A13 (Süre b, konum a):** **Kabul** (süre b’de ilk 500 adım içi erken hasar olasılığı, konum a’da başlangıç geometrisi farkı sınırlılık olarak yazılmak üzere).
+- **A14 (ii):** **Kabul** (birincil ölçümde $\Delta$’nın işareti tersine dönerse tek-etken ayrıştırmasının ayrı adım gerektireceği notuyla).
+- **B5 (Bedel kolu eklenmez):** **Koşullu kabul** — Koşul: B4’teki ters eşitsizlik ($\kappa_{m0} \ge \kappa_{n0}$) düzeltilmeli, $G$ ölçeği ile uyku etkisi netleştirilmeli ve $P_3$ ile $a$ düzeltmesi duyarlılık/geri-çekme denetimine bağlanmalıdır.
+
+---
+
+### 3. İç Denetim İtirazları (D1–D11) İçin Hüküm
+
+- **D1 — Yerinde:** Tüm $\lambda$’larda $\Delta < 0$ iken $M_{\text{zaman}} \approx 0$ çıkması ekolojik seçilimi, evrimsel erişilemezliği ve plastisite örtülmesini ayıramadığı için çıplak (b)’nin temel gerekçesini çökertir.
+- **D2 — Kısmen:** Çıplak (b)’nin ancak (b+) koşullarıyla savunulabileceği doğru olsa da, (a) altında verilecek "yeni kayıt" kararı birincil ölçüm görüldükten sonra alınacağından epistemik bedeli göründüğünden küçük değildir.
+- **D3 — Yerinde:** Tüm $\lambda$’larda $\Delta < 0$ iken "sıfır" ile "$\Delta$ ile sıralı" öngörüleri çelişeceğinden rakibi $\Delta < 0$’da ~0 ve yalnızca $\Delta > 0$ koşullarda sıralı tek bir biçime indirmek zorunludur.
+- **D4 — Yerinde:** Sırasız $M_{\text{zaman}} > 0$, $\Delta > 0$ iken $M_{\text{zaman}} \approx 0$ ve işareti belirsiz $\Delta$ gerçekçi çıktılardır; önceden tabloya yazılmazlarsa sonuç geldikten sonra keyfi yoruma kapı açarlar.
+- **D5 — Yerinde:** İki koşullu küçük evrimde $M_{\text{zaman}}$’ı okuyup ana evrime karar vermek o koşullarda körlüğü bozar ve veriye bağlı devam yanlılığı yaratır.
+- **D6 — Kısmen:** Biçim X’e yönelttiği tüm eleştiriler haklıdır, ancak Biçim Y’yi olduğu gibi almak Satır 3 (iii)’te X’teki "ikiden az 'yok' $\lambda$ kalırsa evrim tasarımı yazılmaz" kilidini düşürür ve pilot ölçütünü tanımsız bırakır.
+- **D7 — Kısmen:** Ara sonuçlar görüldükten sonra A5 ve A2 değiştirilirken projenin kendi genel kuralını koruma ilkesi haklıdır, ancak toplam evrim bütçesi metinde verilmediğinden +%20–25 maliyetin A12’deki 24 tohumu veya A2 (b+)’yı kesmemesi gerekir.
+- **D8 — Yerinde:** (q) kuralı (p)’deki tanımsız alt-nokta boşluğunu (çakışmaların yaklaşık yarısında ortaya çıkan) kapatarak her durumda kesin bir koşul seçimi sağlar.
+- **D9 — Yerinde:** Kural $v > e$ istediği için $e = v_{\max}$ durumu da geçilemez sayılmalı (`≥`) ve hız 20 000 adımlık sabit dönemden alınıyorsa kodun süreklilik düzeltmesine uyan tavan dalı açıkça yazılmalıdır.
+- **D10 — Yerinde:** 0,10 mekanistik bir sabit değil bilimsel önem yargısıdır; TOST yanında dışlanan en büyük $M_{\text{zaman}}$ (üst güven sınırı) yazıldığında okuyucu kendi sınırını doğrudan uygulayabilir.
+- **D11 — Yerinde:** Yaşam içi ağırlık değişimi $M_{\text{zaman}}$’ı 0’a bastırırsa N ve E3’te gizli bellek örtülerek (d) dalının çürütme gücü düşer; bu yüzden ağırlık değişimi dondurulmuş duyarlılık ölçümü N ve E3’te de okunmalıdır.
+
+---
+
+### 4. Üç Karar İçin Açık Yanıt
+
+- **(I) A2’de `a` mı, `b+` mı? — `b+`.** Birincil ölçümün sonucu henüz görülmeden üç güvenceyle (rakibin yumuşatılmış yorumu, ön-kayıtlı bellek-koruma sınaması, "eski kurala göre evrim başlamazdı" bildirimi) bağlanan `b+`, birincil sonuç görüldükten sonra yeni kayıt yazmaya (a) kıyasla daha şeffaftır ve seyrek-ES / kalabalık-evrim ayrışmasını sınama olanağını korur; ancak bellek-koruma sınamasının bütçesi ve yaşam içi ağırlık değişimi ayarı evrimden önce bağlanamıyorsa `a`’ya düşülmelidir.
+- **(II) A6’da X mi, Y mi, satır satır mı? — Satır satır.** Satır 1’de X/Y (aynı); Satır 1a, 2, 4, 5 ve "Her satır"da **Y**; Satır 3’te **Y’nin üç yolu ve yalnızca-eğilim kilidi + X’in "(iii)’te ikiden az 'yok' $\lambda$ kalırsa evrim tasarımı yazılmaz" koşulu** (ek olarak Satır 3 (i)’deki pilotun bütçesi ve "takılı pay artmıyorsa" ölçütü sınama öncesinde sayısal olarak tanımlanmalıdır).
+- **(III) A7’de `a` mı, `b` mi? — `a`.** A2 ve A5 zaten ara sonuçlardan sonra değiştirilirken projenin kendi genel kuralına istisna yazmak dışarıdan bakıldığında seçici raporlama şüphesini büyütür; $\lambda = 4$’ü betimsel koşmak hem bu denetim kuralını korur hem de duvar takılmasının yalnızca ES’e mi özgü yoksa evrimde de mi ortaya çıktığını doğrudan gösterir (yalnızca toplam evrim bütçesi A12’deki 24 tohumu veya A2 b+’yı kesmek zorunda bırakıyorsa belgeli bütçe istisnasıyla `b`’ye dönülür).
+
+---
+
+### 5. Sonuçlar Görüldükten Sonra Yazılmış Olmak En Çok Hangi Öneriyi Zayıflatıyor?
+
+En çok **A2’yi (özellikle çıplak `b`’yi, kısmen `b+`’yı)** zayıflatıyor. Ön-kayıtlı protokolde açık bir durdurma kapısı varken, ilk ölçümde belleğin yedi $\lambda$’nın altısında kaybettiğini ve tüm $\lambda$’larda $\Delta < 0$ çıktığını gördükten sonra o kapıyı kaldırmak, doğrudan "başarısız olacağı anlaşılan geçidi kaldırma" (moving the goalposts) görüntüsü verir; çıplak `b` bu eleştiriye karşı savunmasızdır, `b+` ise eski kuralı açıkça raporlayıp bellek-koruma sınamasını ön-kayıtla bağlayarak hasarı azaltır ama tamamen sıfırlamaz. İkinci sırada **A5 (`L3-3`) + A7 (`b`) birleşimi** gelir: ilk ölçümde $\lambda = 4$’ün düşük $\Delta F$ ve yüksek takılı pay verdiğini gördükten sonra hem kuralı değiştirip $\lambda = 4$’ü çıkarmak hem de genel kuralı atlayıp $\lambda = 4$’ü evrimde hiç görmemek (A7 b), kural değişikliğinin denetlenebilirliğini ortadan kaldırır.
+
+---
+
+### 6. Katalogda Olmayan Bağlar
+
+*(4. bölümdeki yedi bağ ve iki iletide açıkça yazılmış ilişkiler dışındaki bağımlılıklar)*
+
+1. **A11 (sabit iç durum / sıfırlama yanlılığı) $\leftrightarrow$ (d) dalı (N ve E3’te yanlış çürütme):** İki iletide (d) dalı yalnızca *örtülme* (D11 / bağ vi: $M_{\text{zaman}}$’ın haksız yere 0’a düşmesi) yönünden ele alınıyor; ters yönlü bağ yazılmamış: N veya E3’te canlılar dinamik bellek olmadan yalnızca sıfır-dışı sabit bir $h$ çalışma noktası evrimleştirirse, $h = 0$ sıfırlaması $M_{\text{zaman}} > 0,10$ üreterek öngörüyü **yanlışlıkla çürütebilir** (A11 N ve E3’e de uygulanmalıdır).
+2. **A9 (jackknife-t aralık genişlemesi) $\leftrightarrow$ E3’ün kurulabilirliği $\leftrightarrow$ Koşul sayısı $\leftrightarrow$ A8/A12 gücü:** Jackknife-t kapsamı ~%85–86’dan ~%90–91’e çıkarırken $\Delta F$’nin %90 üst sınırını yükseltir, bu da E3’ün kurulmasını zorlaştırır; E3 kurulmazsa (veya A5 q / A6 Satır 3 nedeniyle koşul sayısı düşerse) tasarım 5 koşuldan 4 veya 3 koşula iner ve 5 koşul için hesaplanan A8 eğilim gücü ile A12 tohum yeterliliği bozulur.
+3. **A5 (L3-3 kazanan laneti) $\leftrightarrow$ E3 (%10) ve L1/L2 (1/3, 2/3) hedefleri:** L3-3’te seçilen $\max \Delta F$ yukarı yanlı çıktığında yalnızca L3’ün değeri değil, $\max \Delta F$’ye göre tanımlanan E3 eşiği ve L1/L2 hedefleri de yukarı kayar.
+4. **A6 duvar mekanizması farkı (tanı: rastgele yön yenileme; sınama: yüzeye paralel dönme) $\leftrightarrow$ Olumlu denetim varsayımı (Satır 1 ve 1a):** Bilinen $D < 0$ etkisi rastgele yön yenilemeyle elde edilmişti; paralel dönme duvar boyunca kaymaya izin verdiği için aynı işareti üretmeyebilir ve olumlu denetim varsayımı iki farklı duvar fiziği arasında yazılmamış bir köprüye dayanır.
+5. **B’deki ağırlık sınırı asimetrisi ($|\theta| \le 8,59$ birincil ölçümde var, evrimde yok) $\leftrightarrow$ A1 ($\Delta$ rakip öngörüsü) ve A6 (duvar sınaması):** Birincil ölçümdeki $\Delta$ ve duvar sınaması sınırlı ağırlıklı ES genomlarıyla yapılırken sınırsız evrim hem duvar sınamasından "yok" alan $\lambda$’larda büyük ağırlıklarla duvar takılmasını yeniden üretebilir hem de sınırlı ES genomunun $\Delta < 0$ verdiği koşullarda kalabalıkta tutunan bir strateji bulabilir.
+6. **A2 (b+) bellek-koruma sınaması $\leftrightarrow$ Yaşam içi ağırlık değişiminin açık/kapalı olması:** Metinde bellek-koruma sınamasında ağırlık değişiminin açık mı kapalı mı olacağı yazılmamış; açık bırakılırsa plastisite ES genomunun ağırlıklarını hızla bozarak veya $h$’yi ikame ederek "bellek korunamadı" yönünde yanıltıcı sonuç üretebilir.
+7. **Normal dağılım varsayımı (3. bölüm) $\leftrightarrow$ Jonckheere–Terpstra ile TOST arasındaki yapısal asimetri:** 3. bölümde normal dağılım genel zayıf nokta olarak yazılmış, ama iki testin buna farklı duyarlılığı yazılmamış: sıralama-tabanlı Jonckheere–Terpstra iki-tepeliliğe/sıfır yığılmasına görece dayanıklıyken, ortalama ve ss kullanan TOST (özellikle %5 başarılı koşu gibi karışımlarda) nominal kapsamını ve gücünü ciddi biçimde kaybeder.
+8. **A10 ($M_h$) $\leftrightarrow$ D11 (örtülme):** Yaşam içi ağırlık değişimi yinelemeli iç durumu ($h$) örtüp tek adımlık $\Delta E$ girdisini örtmüyorsa (veya tersi), $M_{\text{zaman}}$ ile $M_h$ farklı ölçüde örtülür; D11 denetimi yalnızca $M_{\text{zaman}}$’da değil $M_h$’de de okunmalıdır.
+9. **B2 (4. madde geri çekme koşulu) $\leftrightarrow$ B4 ($\kappa^*$ türev koşulu) $\leftrightarrow$ Uyku (`sleep`) çıkışı:** B2 yalnızca $P_1, P_2$ büyüklüğünü sınarken, B4’te $\Delta F$’nin bedelle azalması $d \ge 0$ değil $\kappa_{m0} < \kappa_{n0}$ gerektirir; ayrıca iki ailenin uyku oranları (metinde eksik) farklıysa yalnızca hayatta kalmaya dayanan $a$ düzeltmesi bedel karşılaştırmasını saptırır.
+
+---
+
+### 7. İlk Yanıtımdan Farklı Düşündüğüm Maddeler
+
+1. **A7**
+   - **Eski seçim:** `b` ($\lambda = 4$ evrimde koşulmaz, genel kurala istisna yazılır).
+   - **Yeni seçim:** `a` ($\lambda = 4$ betimsel koşul olarak evrimde koşulur; yalnızca toplam evrim bütçesi A12’deki 24 tohumu veya A2 b+’yı kesmeye zorlarsa belgeli bütçe istisnasıyla `b`’ye dönülür).
+   - **Beni döndüren cümle:** *"A7'de b, projenin kendi genel kuralını atlıyor. $\lambda = 4$ betimsel koşul olarak koşulmalı. Karşılığında duvara duyarlı koşul, öngörünün sınamasına girmeden görülür."* (D7; toplam evrim bütçesinin kısıtlayıcı olup olmadığının metinde verilmemiş olması ve A2+A5 zaten ara sonuçlardan sonra değiştirilirken bu denetim kuralını korumanın önemi kararımı değiştirdi.)
+2. **A13 (Konum)**
+   - **Eski seçim:** `b` (N’nin genomları $\lambda = 1$ göletinde de betimsel olarak sınanır).
+   - **Yeni seçim:** `a` (yalnızca sınırlılık yazılır).
+   - **Beni döndüren cümle:** *"Ek koşu yok; N zaten aynı ekolojinin denetimi değil."* (1. bölüm A13 gerekçesi: düzgün kimyasalda evrimleşmiş N genomlarını tek-noktalı kaynak içeren $\lambda = 1$ göletine koymak ekoloji-dışıdır ve net enerji kazancı $G \le 0$ olduğunda oransal $M_{\text{zaman}}$ ölçüsünü tanımsız/kararsız kılar.)
+3. **A3 (Formül ayrıntısı — ana seçim `a` korundu)**
+   - **Eski seçim:** `a`, ölçüt `e > ln((N − 10)/10) / (t*/1000)`.
+   - **Yeni seçim:** `a`, `≥` işaretiyle ve 20 000 adımlık sabit dönem dalı (kodun 0,5 süreklilik düzeltmesine uyan tavanla) eklenerek.
+   - **Beni döndüren cümle:** *"A3: '>' yerine '≥' olmalı; kural v > e istiyor. Hız 20 000 adımlık dönemden alınıyorsa tavan ln(N/0,5)/20 olur; bu dal yazılmamış."* (D9.)
+
+*(Not: A1 `c` ve A8 `b, b` ana seçimleri değişmedi; ancak D3, D4, D10 ve D11’deki tablo ve raporlama ekleri koşullara dahil edildi.)*
+
+---
+
+### 8. Dayandığım Kaynaklar
+
+- **Jonckheere, A. R. (1954).** A distribution-free $k$-sample test against ordered alternatives. *Biometrika*.
+- **Terpstra, T. J. (1952).** The asymptotic normality and consistency of Kendall’s test against trend, when ties are present in one ranking. *Indagationes Mathematicae*.
+- **Schuirmann, D. J. (1987).** A comparison of the Two One-Sided Tests procedure and the Power approach for assessing the equivalence of average bioavailability. *Journal of Pharmacokinetics and Biopharmaceutics*.
+- **Lakens, D., Scheel, A. M., & Isager, P. M. (2018).** Equivalence testing for psychological research: A tutorial. *Advances in Methods and Practices in Psychological Science*.
+- **Efron, B. (1979).** Bootstrap methods: Another look at the jackknife. *The Annals of Statistics*.
+- **Hesterberg, T. C. (2015).** What teachers should know about the bootstrap: Resampling in the undergraduate statistics curriculum. *The American Statistician*. (başlık ayrıntısından emin değilim)
+- **Metz, J. A. J., Nisbet, R. M., & Geritz, S. A. H. (1992).** How should we define 'fitness' for general ecological scenarios? *Trends in Ecology & Evolution*.
+- **Button, K. S., Ioannidis, J. P. A., Mokrysz, C., Nosek, B. A., Flint, J., Robinson, E. S. J., & Munafò, M. R. (2013).** Power failure: why small sample size undermines the reliability of neuroscience. *Nature Reviews Neuroscience*.
+- **Laughlin, S. B., de Ruyter van Steveninck, R. R., & Anderson, J. C. (1998).** The metabolic cost of neural information. *Nature Neuroscience*.
+- **Attwell, D., & Laughlin, S. B. (2001).** An energy budget for signaling in the grey matter of the brain. *Journal of Cerebral Blood Flow & Metabolism*.
+- **Clune, J., Mouret, J.-B., & Lipson, H. (2013).** The evolutionary origins of modularity. *Proceedings of the Royal Society B: Biological Sciences*.
