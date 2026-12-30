@@ -1,5 +1,5 @@
-"""D-036 m. 2 ve m. 3.3'ün sayılarının ayrı kodla yinelenmesi (D-036 KARAR 4). Sürüm 1, 30 Aralık 2026. Yardımcı; sahte sayılar,
-proje verisi okumaz. Denetmenin betikleri görülmedi; tanımlar yalnızca D-036, D-035, §24.140, §24.143–§24.145 ve §24.26'nın metninden.
+"""D-036 m. 2 ve m. 3.3'ün sayılarının ayrı kodla yinelenmesi (D-036 KARAR 4). Sürüm 2, 30 Aralık 2026. Yardımcı; sahte sayılar,
+proje verisi okumaz. Sürüm 1 (fbeb4a2) koşuldu; sürüm 2 yalnızca --tani'yi ekler (tutmayan dört sayının nedeni; sonuç görüldükten sonra, hüküm vermez). Denetmenin betikleri görülmedi; tanımlar yalnızca D-036, D-035, §24.140, §24.143–§24.145 ve §24.26'nın metninden.
 paket10_dogrula.py ve gemini10_*_denetim.py içe aktarılmaz; sınama işlevleri burada yeniden yazıldı.
 
 OKUMA KURALI (ilk koşudan önce yazıldı):
@@ -153,5 +153,20 @@ def m33():
         s = np.sqrt(np.log1p(cv ** 2)); k = np.exp(s * rng.normal(size=(R // 2, 12))); y = (k * rng.chisquare(67, k.shape)).sum(1) / 67 / (k * rng.chisquare(1, k.shape)).sum(1); print(f'   K koşular arasında değişiyor, CV {cv}: yanlış "koruyor" {(y < .567).mean():.3f}')
 
 
+
+def tani():
+    global rng
+    rng = np.random.default_rng(77); print('== tanı (hüküm vermez): 1. aynı blok, c0, etki 0,3 / 0,6')
+    for k in (3, 4): print(f'   {k} koşul: ' + ' / '.join(f'{c0(rng.normal(size=(R, k, 4)) + o * rng.normal(size=(R, k, 1))):.3f}' for o in (.3, .6)))
+    print('   2. gerçek sıfır E3; tepe 3 / 5 / 8 sd; ortalama ve (%95 üst sınır): bütün seçimler | yalnızca seçilen E3 gerçekten sıfırsa')
+    for p in ORUNTU[0.] + ([0, 0, .25, .5, .75, 1, 1],):
+        o = [[], []]
+        for h in (3, 5, 8):
+            x = olc(np.array(p) * h, 5); s, g = sec(x[:, :, 0], True); y = al(x, s)[:, :, 1:]; m = y.mean(2); u = stats.t.ppf(.95, 12) * np.sqrt(y.var(2, ddof=1).mean(1) / 4)
+            for i, q in enumerate((g, g & (np.array(p)[s[:, 1]] == 0))): o[i].append(f'{(m[:, 1] < .1 * m[:, 0])[q].mean():.2f} ({(m[:, 1] + u < .1 * m[:, 0])[q].mean():.2f})')
+        print(f'   {p} | ' + ' | '.join(' / '.join(v) for v in o))
+
+
 if __name__ == '__main__':
-    a = argparse.ArgumentParser(); a.add_argument('--R', type=int, default=R); R = a.parse_args().R; m2(); m33(); print(f"tuttu {SAY['tuttu']}, tutmadı {SAY['tutmadi']}")
+    a = argparse.ArgumentParser(); a.add_argument('--R', type=int, default=R); a.add_argument('--tani', action='store_true'); a = a.parse_args(); R = a.R; m2(); m33(); print(f"tuttu {SAY['tuttu']}, tutmadı {SAY['tutmadi']}")
+    if a.tani: tani()
