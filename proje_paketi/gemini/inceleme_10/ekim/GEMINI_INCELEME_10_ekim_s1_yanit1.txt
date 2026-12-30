@@ -1,0 +1,163 @@
+Aşağıda önce **S1–S9** için seçimler, en çok üçer cümlelik gerekçeler ve karar değiştirecek bulgular yer almaktadır. Ardından istenen **dört özel soru** açıkça yanıtlanmış, **S10** başlığında katalogda olmayan bağlar ile ortak tasarıma itirazlar özetlenmiş ve sonda **kaynaklar** listelenmiştir. Metinde yer almayan bilgiler tahmin edilmemiş, eksik olarak belirtilmiştir.
+
+---
+
+# S1–S9 Seçimleri
+
+### S1. "Korundu / kayboldu" hangi ölçüyle okunsun?
+**Seçim:** **d** — Birincil hüküm ölçüsü olarak kırpılmış mutlak bellek katkısının başlangıca oranı, $R_{\text{bellek}} = \frac{\max(G_{\text{tam}}, 0) - \max(G_{\text{zaman}}, 0)}{G_{\text{tam},0} - \max(G_{\text{zaman},0}, 0)}$ (ve $G_{\text{tam}} > 0$ koşuluyla önceden belirlenmiş bir eşik); yanında $M_{\text{zaman}}$, $G_{\text{tam}}/G_{\text{tam},0}$ ve yaşayan sayısı tanısal olarak raporlanır.
+
+**Gerekçe:** $M_{\text{zaman}}$ bir oran olduğu için $G_{\text{zaman}} \le 0$ iken $G_{\text{tam}}$ neredeyse sıfırlansa bile 1'e kilitlenir; nötr yürüyüşte 91 yaşayan genomun 85'inin 0,10'un üstünde kalması bu körlüğü göstermektedir. Mutlak bellek katkısının başlangıca oranı (c'nin özü) işlevsel kaybı doğrudan yakalar, ancak $G_{\text{zaman}}$'ın negatif değerlerinin katkıyı yapay şişirmesini önlemek için $\max(G_{\text{zaman}}, 0)$ kırpması gerekir. $M_{\text{zaman}}$ ve $G_{\text{tam}}/G_{\text{tam},0}$'ın yanında raporlanması, ana deneyle hizalamayı korurken belleksiz yolun güçlenmesiyle gerçek bellek kaybını ayırmayı sağlar.
+
+**Kararımı şu bulgu değiştirirdi:** ES genomlarının başlangıç $G_{\text{tam}}$ ve $G_{\text{zaman}}$ değerleri (metinde eksik) incelendiğinde tüm $\lambda$'larda $G_{\text{zaman}} > 0$ olduğu ve $M_{\text{zaman}}$'ın ES genomlarındaki nötr yürüyüşte işlev kaybıyla paralel düştüğü görülseydi **b** seçeneğine dönerdim.
+
+---
+
+### S2. Mutasyonun tek başına yapacağı bozulma neyle karşılaştırılsın?
+**Seçim:** **e** — Motoru değiştirmeyen **nüfus-eşli (soy-ağacı / koalesans tabanlı) bellek-yolu nötr yürüyüşü + karışık gölet ölçümü**; yanına ekimden alınmış belleksiz arka plan + nötr yürümüş bellek yolu **kimera kontrolü**.
+
+**Gerekçe:** Tek-genom nötr yürüyüşünü (a) karışık-gölet ekim sonucuyla kıyaslamak ölçek hatası yaratır, çünkü Wright–Fisher hesabı tek-soy korunması 0,25'e indiğinde bile 500 canlılık nötr karışık göletin %40–%72 olasılıkla "var" çıktığını göstermektedir. Bütün genlerin yürüdüğü (b) ve rastgele vericili (d) kolları yaşamsal temel genlerdeki arındırıcı seçilimi de kapattığı, ayrıca (d) yeni motor sürümü ve yüksek varyanslı tek-gen eşlemesi gerektirdiği için karşılaştırmayı çarpıtır. Ekimdeki demografik soy ağacı (veya kestirilen $N$ ve $K$'ya eşli koalesans ağacı) boyunca bellek yolunu nötr yürütüp karışık gölette ölçmek motoru değiştirmeden ölçeği eşler; kimera kontrolü ise belleksiz arka plan değişiminden doğan epistatik etkileri ayırır.
+
+**Kararımı şu bulgu değiştirirdi:** Ekim sınıfı karışık gölet yerine birey-bazlı (tekil klonların dağılımı) okunsaydı ve tam soy ağacı kaydedilmiyorsa (metinde ekimin tam soy ağacının saklanıp saklanmadığı eksik), **a** birincil ve kimera kontrolü (veya **b**) yardımcı olarak seçilirdi.
+
+---
+
+### S3. Bellek kaybolduysa hangi cümle?
+**Seçim:** **b** (ek şerhle: "seçilim belleksiz davranışı öne geçirdi" cümlesinde eşeysiz üremedeki bağlantılı süpürme/otostop olasılığı da anılır).
+
+**Gerekçe:** (a) seçeneği, belleğe karşı doğrudan seçilim ile belleksiz yolun güçlenmesini (veya eşeysiz bağlantılı süpürmeyi) ayırmadan nedensel iddia kurar ve $\Delta$'nın işaretine bakmaksızın rakip öngörüyü destekler. (b) seçeneği, mutasyonla açıklanamayan hızlı kayıpta mekanizmalar arasındaki belirsizliği dürüstçe korurken rakip öngörü değerlendirmesini doğrudan $\Delta$'nın ölçülmüş işaretine bağlar. (c) seçeneği ise nötr karşılaştırmanın ürettiği zaman-ölçeği bilgisini gereksiz yere dışarıda bırakır.
+
+**Kararımı şu bulgu değiştirirdi:** Nötr karşılaştırmanın ekimdeki mutasyon yükünü ve kuşak sayısını yeterince eşleyemediği (örneğin $K$ kestiriminin nötr gen denetiminde 2 kattan fazla şaştığı) anlaşılırsa, mekanizma yorumu kurmayan **c** seçeneğine geçerdim.
+
+---
+
+### S4. Bellek korunduysa "seçilim koruyor" ne zaman denir?
+**Seçim:** **d** — Birincil ölçüt, S1'in duyarlı işlev ölçüsü ve S2'nin **karışık-gölet eşli** nötr yürüyüşü üzerinde tanımlanan **geç an** (nötr karışık göletlerin en çok dörtte birinin korunduğu anda ekimin $\ge 9/12$'sinde ve genomlar arası tutarlı korunma); gen uzaklığı oranı 0,5 eşiği olarak değil, gen-bazlı dağılımla iki yönlü tanısal kanıt olarak raporlanır.
+
+**Gerekçe:** Mevcut (a) seçeneği, tek-klon nötr yürüyüşü karışık göletle kıyasladığından nötr koşullarda bile sahte pozitif üretir ve $M_{\text{zaman}}$ kör kaldığı için geç an hiç gelmeyebilir. (b) ve (c)'deki "gen uzaklığı oranı < 0,5" eşiği, nötr gen denetiminin gözden kaçırabildiği 2–3 katlık $K$ hatalarında sahte pozitif, kalabalıkta yönlü seçilimle gelişen bellekte ise (oran > 1) sahte negatif verir. Ölçeği eşlenmiş nötr karışık göletlere karşı geç an ölçütü, fenotipik seçilim kanıtını hem $K$ hatasına hem yönlü seçilime karşı dayanıklı kılar.
+
+**Kararımı şu bulgu değiştirirdi:** Genoma birden çok (ör. 10+) tam nötr gen eklenerek $K$ kestiriminin hatası daraltılsaydı ve bellek yolunda yönlü seçilim (oran > 1) beklenmediği gösterilseydi **c** seçeneği uygulanabilir hâle gelirdi.
+
+---
+
+### S5. Sınıfların boşlukları
+**Seçim:** **1b** ("okunamaz"), **2b** ("bellek genomda duruyor"), **3b** ("ayırt edilemedi"), **4b** ("genom başına da").
+
+**Gerekçe:** Kalabalıkta evrimleşip seyrek standart sınamada $G_{\text{tam}} \le 0$ veren koşu belleksiz değil sınamayla okunamaz durumdadır; "var" + "örtülü" $\ge 9$ ise belleğin genomda korunduğunu ve 4. hipotezin (plastisite örtmesi) devrede olduğunu gösterir. Ara noktada kaybolup sonda geri gelen bir koşuya "kayıp görülmedi" demek yörünge bilgisini gizler, bu yüzden ayırt edilemedi olarak işaretlenmelidir. Yüksek ICC altında 12 koşunun 9'u yalnızca birkaç başlangıç ES genomundan gelebileceğinden, genom başına döküm yalancı yinelemeyi görünür kılmak için zorunludur.
+
+**Kararımı şu bulgu değiştirirdi:** Ekim koşusunun kendisinin kalabalık gölette soyunun tükendiği (seyrek sınama uyuşmazlığı değil gerçek yok oluş) durumlar varsa, 1. maddede bunun için ayrı bir "soyu tükendi" sınıfı açardım.
+
+---
+
+### S6. Bütçe aşılırsa hangi $\lambda$ kalsın?
+**Seçim:** **c** — $\Delta$ ölçüldüyse ve bütçe $\ge 2$ $\lambda$'ya yetiyorsa **kontrast seçimi** (en eksi $\Delta$ ile varsa $\Delta > 0$ ve en yüksek $\Delta F$'li $\lambda$); bütçe tek $\lambda$'ya yetiyorsa veya tüm adaylar $\Delta < 0$ ise en eksi $\Delta$ (eşitlikte en yüksek $\Delta F$); $\Delta$ ölçülmediyse en yüksek $\Delta F$.
+
+**Gerekçe:** (a) seçeneği $\Delta$ yeni biçimde henüz ölçülmediği için uygulanamayabilir ve yalnızca en eksi $\Delta$'yı seçmek rakip öngörünün kayıp öngörmediği alanı sınamasız bırakır. Bütçe iki $\lambda$'ya yettiğinde bir $\Delta < 0$ ve bir $\Delta > 0$ (ikisi de $\Delta F > 0$) koşulu birlikte sınamak, rakip öngörüyü ayrıştırıcı bir zıtlıkla (kontrastla) test eder. Tek $\lambda$ kaldığında veya $\Delta$ ölçülmediğinde kural (b)'ye indirgenerek iki öngörünün en keskin çatıştığı koşulu korur.
+
+**Kararımı şu bulgu değiştirirdi:** Yeni biçimde $\Delta$'nın eski biçimdeki gibi yedi $\lambda$'nın tümünde eksi çıktığı ölçülürse, kontrast oluşturacak $\Delta > 0$ koşulu olmayacağından seçimim doğrudan **b** olurdu.
+
+---
+
+### S7. Belleğin değişimi seçilimden mi, aktarımdan mı?
+**Seçim:** **c** (yapılmasın).
+
+**Gerekçe:** Price ayrıştırması birey düzeyinde doğrusal (toplanabilir) özellikler gerektirir; (a)'daki karışık gölet $M_{\text{zaman}}$'ı hem doğrusal olmayan bir oran hem de topluluk içi etkileşimli bir çıktıdır. (b) seçeneğinde seyrek göletteki 100 bireyin etkileşmediği (toplanabilirlik) metinde doğrulanmamıştır (eksik bilgi) ve $G_{\text{tam}}$ ile $G_{\text{zaman}}$'ın seçilim/aktarım terimlerinden $M_{\text{zaman}}$ için geçerli bir toplamsal ayrıştırma türetilemez. Bu nedenle üretilecek seçilim-aktarım payları yanıltıcı olacağından, bütçe S1/S2 ölçümlerine veya S8'in üçüncü koluna ayrılmalıdır.
+
+**Kararımı şu bulgu değiştirirdi:** Seyrek gölette 100 birey arasında etkileşim olmadığı ($G_{\text{tam}}$ ve $G_{\text{zaman}}$'ın doğrusal/toplanabilir olduğu) doğrulanır ve ayrıştırma $M_{\text{zaman}}$ türetilmeden doğrudan $G_{\text{tam}}$ ile $G_{\text{tam}} - G_{\text{zaman}}$ farkı üzerinde yapılırsa, **b**'nin bu düzeltilmiş hâlini seçerdim.
+
+---
+
+### S8. İstila ne söyler?
+**Seçim:** **c** (b'nin temkinli yorumu + üçüncü kol olarak ekim nüfusunun bellek yolu sıfırlanmış hâli).
+
+**Gerekçe:** Ekim ve ana evrim nüfusları farklı başlangıçlardan gelip bellek dışındaki 55 gende de ayrıştığından, iki yönlü istila tek başına üstünlüğün bellekten geldiğini (a) gösteremez. $\lambda$ başına ~0,6–0,8 birim gibi düşük maliyetli üçüncü kol, bellek sıfırlandığında üstünlük hâlâ sürüyorsa karıştırıcı bellek-dışı gen etkisini doğrudan yakalar. Bellek sıfırlanınca üstünlük kaybolsa bile bu durum epistatik bağımlılıktan (belleğe kenetlenmiş arka plan) doğabileceğinden, (b)'deki temkinli dilin korunması şarttır.
+
+**Kararımı şu bulgu değiştirirdi:** Üçüncü kolun yalnızca ekimle mi, yalnızca ana evrimle mi, yoksa her ikisiyle mi eşleştirileceği (metinde eksik) bütçeyi 40 birim sınırının üstüne taşıyorsa, üçüncü kolu yalnızca en öncelikli tek bir $\lambda$'da uygulardım.
+
+---
+
+### S9. Nötr yürüyüşte hangi genler?
+**Seçim:** **b** (yürüyüşe eklensin).
+
+**Gerekçe:** Mağarada saf gürültü olan ışık girdilerinin 8 iç-birim ağırlığı ekimde mutasyona açık olduğundan, iç birimlere gürültü sızdırarak belleği bozabilecek gerçek bir mutasyon yükü oluşturur. Bunları nötr yürüyüşün dışında bırakmak nötr bozulma hızını yapay olarak yavaşlatır ve ekimdeki kayıplarda sahte "seçilim aleyhine" (S3) sonuçlarına yol açar. Eklemenin hesaplama bedeli yoktur; yalnızca gen uzaklığı oranı incelenirken bu 8 ağırlığın gürültüyü bastıran arındırıcı seçilim görebileceği düşünülerek 67 temel genden ayrı da raporlanması gerekir.
+
+**Kararımı şu bulgu değiştirirdi:** Ekim koşularında ışık ağırlıklarının mutasyona kapalı tutulduğu (sıfırda sabitlendiği) bir tasarım kullanılsaydı **a** seçeneğini seçerdim.
+
+---
+
+# Dört Özel Sorunun Açık Yanıtları
+
+### 1. S1'de: $M_{\text{zaman}}$, işlevin büyük bölümü kaybolduğunda da 0,10'un üstünde kalıyorsa korunma hangi ölçüyle okunmalı?
+$M_{\text{zaman}} = (G_{\text{tam}} - \max(G_{\text{zaman}}, 0)) / G_{\text{tam}}$ göreli (oransal) bir ölçüdür ve iki yönde körleşir:
+- **$G_{\text{zaman}} \le 0$ iken çöküşe kördür:** $G_{\text{tam}}$ başlangıcın onda birine, hatta yüzde birine inse bile $G_{\text{tam}} > 0$ kaldığı sürece $M_{\text{zaman}} = 1,00$ çıkar.
+- **$G_{\text{zaman}}$ büyürken korunmaya kördür:** Evrim belleksiz yolu güçlendirirse ($G_{\text{zaman}}$ artarsa), belleğin mutlak katkısı değişmese bile payda büyüdüğü için $M_{\text{zaman}}$ düşer.
+
+Bu nedenle korunma, belleğin **mutlak enerji katkısının başlangıçtaki katkıya oranıyla** okunmalıdır:
+$$R_{\text{bellek}} = \frac{\max(G_{\text{tam}}, 0) - \max(G_{\text{zaman}}, 0)}{G_{\text{tam},0} - \max(G_{\text{zaman},0}, 0)} \quad (G_{\text{tam}} > 0 \text{ şartıyla}).$$
+Burada $\max(G_{\text{zaman}}, 0)$ kırpması, bellek kapatıldığında oluşan negatif enerji kaybının "bellek katkısı" gibi görünmesini önler. $M_{\text{zaman}}$ (ana deneyle köprü kurmak için) ve $G_{\text{tam}} / G_{\text{tam},0}$ (genel yaşama başarısını görmek için) ise ikincil/tanısal ölçüler olarak mutlaka yanında verilmelidir. (Not: $R_{\text{bellek}}$ için eşik değeri, metinde eksik olan ES genomlarının başlangıç $G_{\text{tam},0}$ ve $G_{\text{zaman},0}$ değerleri ile bunların nötr yürüyüş dağılımı dikkate alınarak deneyden önce sabitlenmelidir.)
+
+---
+
+### 2. S2 ve S3'te: Genomun kalanı sabitken "seçilim aleyhine" cümlesi kurulabilir mi; motoru değiştirmeyen daha iyi bir nötr karşılaştırma var mı?
+Genomun kalanı sabitken (S2a) ekimde belleğin hızlı kaybolmasına bakarak **"seçilim belleğin doğrudan aleyhine"** cümlesi **kurulamaz**. Bunun üç nedeni vardır:
+1. **Belleksiz yolun güçlenmesi (ikame etkisi):** Seçilim belleğe karşı olmasa bile belleksiz yolu ($G_{\text{zaman}}$) iyileştirirse $M_{\text{zaman}}$ düşer ve/veya bellek işlevsel olarak gereksizleşir.
+2. **Epistazi ve eşeysiz bağlantılı süpürme (hitchhiking):** Eşeysiz üremede rekombinasyon olmadığı için genom bir bütündür. Bellek dışı bir gende güçlü yararlı bir mutasyon taşıyan bir soy, tesadüfen bozulmuş bir bellek yoluyla birlikte nüfusu süpürebilir; ayrıca bellek dışı genlerdeki uyumsal değişimler başlangıçtaki bellek ağırlıklarıyla epistatik olarak uyumsuzlaşabilir.
+3. **Nötr yürüyüşteki eksik mutasyon yükü ve ölçek farkı:** S9'daki 8 ışık ağırlığı ve 0'dan başlayan plastisite hızı geni ekimde mutasyona uğrarken S2a'da sabit kalır; ayrıca tek-klon yürüyüşü ile karışık gölet aynı ölçekte değildir.
+
+**Motoru değiştirmeyen daha iyi bir nötr karşılaştırma vardır:**
+- **Soy-ağacı / koalesans tabanlı bellek-yolu nötr yürüyüşü (karışık göletle ölçülen):** Ekim koşusunun kendi kaydedilmiş soy ağacı (kaydedilmiyorsa kestirilen $N$ ve $K$'ya eşli Wright–Fisher koalesans ağacı) boyunca yalnızca bellek yolu genleri (8 ışık ağırlığı dahil) başlangıç ES genomundan itibaren nötr yürütülür ve elde edilen yapay nüfus, ekim koşusuyla **bire bir aynı biçimde karışık gölette** ölçülür. Bu, motoru hiç değiştirmeden hem demografiyi hem de karışık-gölet ölçeğini eşler.
+- **Kimera kontrolü (epistazi/arka plan ayrımı için):** Ekim koşusunun ara/son genomlarından alınan bellek-dışı genlerle, nötr yürümüş bellek yolu genleri birleştirilip ölçülür. Eğer kimera bellek işlevini korurken gerçek ekim genomu kaybetmişse, kaybın salt belleksiz arka plan değişiminden değil bellek yolundaki evrimsel değişimden geldiği güçlenir.
+
+---
+
+### 3. S4'te: Gen uzaklığı oranını ve 0,5 eşiğini $K$'nın hatası, aynı koşudaki bireylerin ortak soyu ve yönlü seçilim yanıltır mı?
+**Evet, üçü de ciddi biçimde yanıltır:**
+1. **$K$'nın hatası (payda hatası):** Oran, başlangıçtan kareli uzaklığın $0,0025 \cdot \hat{K}$'ya bölünmesidir. Nötr gen denetimi, 12 koşunun ortalaması beklenenin $1/3$–$3$ katı arasındaysa $\hat{K}$'yı kabul etmekte ve 3,25 katlık hatayı bile ancak %52–%63 olasılıkla yakalayabilmektedir. $\hat{K}$ gerçek $K$'nın 2,5 katı fazla kestirilirse (denetimden kolayca geçer), **tamamen nötr** (gerçek oranı 1,0) bir bellek yolu $1,0 / 2,5 = 0,40 < 0,50$ çıkarak **sahte biçimde "seçilim koruyor"** sonucu üretir; $\hat{K}$ yarı yarıya eksik kestirilirse gerçekten korunan bir bellek yolu (gerçek oran 0,35) $0,70 > 0,50$ çıkıp kaçırılır.
+2. **Aynı koşudaki bireylerin ortak soyu:** Eşeysiz bir ekim koşusunda örneklenen bireyler yakın ortak atadan (çoğunlukla tek bir baskın soydan) gelir ve mutasyonları paylaşır. Birincisi, bu soyun gerçek soy-hattı kuşak sayısı nüfusun ortalama demografik $K$'sından sapabilir. İkincisi, metinde uzaklığın **birey bazlı kareli uzaklıkların ortalamasından mı**, yoksa **nüfus ortalama genomunun başlangıçtan kareli uzaklığından mı** hesaplandığı eksik bırakılmıştır; eğer ortalama genom kullanılıyorsa, ortak atadan sonra dallanan nötr mutasyonlar ortalamada birbirini götürerek oranı sistematik olarak 1'in altına çeker. Ayrıca 12 koşunun 4 ES genomundan gelmesi (ICC), benzetimdeki 12 bağımsız koşu varsayımının güven aralığını yapay olarak daraltır.
+3. **Yönlü seçilim:** Gen uzaklığı oranının $< 0,5$ olması yalnızca **arındırıcı/dengeleyici** seçilimi (başlangıç ES ağırlıklarını olduğu gibi tutmayı) yakalar. Oysa ES genomları *seyrek, üremesiz* gölette bulunmuştur; *kalabalık, üremeli* ekim göletinde bellek ağırlıklarının yeni ortama uyarlanması (**yönlü seçilim**) kareli uzaklığı nötr beklentinin **üstüne** (oran $> 1$) taşır. Dahası, 67 genin bir bölümü sıkı arındırıcı seçilimle korunurken ($0,1\times$) bir bölümü yönlü seçilimle kayarsa ($3\times$), 67 genin ortalaması $\approx 1$ çıkıp güçlü seçilimi "nötr" gibi gizleyebilir.
+
+---
+
+### 4. S8'de: İstiladan bellek hakkında ne söylenebilir?
+- **Yalnızca iki yönlü istila (ekim vs. ana evrim):** İki nüfus farklı başlangıçlardan geldiği ve bellek dışındaki 55 gende de farklılaştığı için, ekim nüfusunun ana evrimi istila etmesi (ve tersinin olmaması) **bellek hakkında doğrudan hiçbir şey kanıtlamaz**; yalnızca ekim soyunun bir bütün olarak kalabalıkta üstün olduğunu gösterir.
+- **Üçüncü kol eklendiğinde (ekim nüfusunun bellek yolu sıfırlanmış hâli):**
+  - Eğer bellek yolu sıfırlanmış ekim nüfusu ana evrimi *hâlâ* istila edebiliyorsa, üstünlüğün bellekten değil bellek-dışı genlerden geldiği **güçlü biçimde gösterilir** (yanlış yorumu eler).
+  - Eğer bellek yolu sıfırlanınca ekim nüfusu üstünlüğünü kaybediyor (ana evrime giremiyor veya kendi bellekli hâline yeniliyor) ise, bu durum **ekim soyunun üstünlüğünün bellek yoluna bağımlı olduğunu** (gerekli koşul) gösterir. Ancak bu bile tek başına "bellek kalabalıkta en iyi belleksiz stratejiden mutlak olarak üstündür" demek değildir; çünkü ekim soyunun bellek-dışı genleri bellek yoluna bağımlı olacak şekilde birlikte-evrimleşmiş (*epistatik bağımlılık / entrenchment*) olabilir ve bellek aniden kapatıldığında ağ çöker. Dolayısıyla üçüncü kol karıştırıcıyı yakalamada çok değerlidir ama pozitif tarafta hâlâ temkinli yorum gerektirir.
+
+---
+
+# S10. Katalogda Olmayan Bağlar ve Ortak Tasarıma İtirazlar
+
+1. **Karışık-gölet ölçümü ile tek-klon nötr yürüyüşü arasındaki yapısal asimetri (Ortak tasarıma ana itiraz):**
+   Ortak tasarımda sınıf **karışık göletten** okunuyor ve %11 sağlam bireyin bile $M_{\text{zaman}} > 0,10$ çıkarabildiği biliniyor; buna karşın S2–S4'teki nötr eşikler tek-klon yürüyüşü üzerinden kurgulanmış. Bu durum S4'te ("seçilim koruyor") şiddetli sahte pozitif üretir. Ekim sınıfı mümkünse nüfustan örneklenen bireylerin tekil klon ölçümlerinin dağılımından (ör. medyan ya da eşiği geçen birey payı) okunmalı; bütçe elvermiyorsa nötr referans da mutlaka aynı büyüklükte karışık gölet olarak simüle edilmelidir.
+
+2. **Seyrek-gölet ölçümü ile kalabalık-gölet evrimi arasındaki ortam uyuşmazlığı ($G \times E$ bağı):**
+   Ekim 1 milyon adım boyunca **kalabalık gölette** evrimleşirken, belleğin varlığı **seyrek ve üremesiz** standart gölette ölçülüyor. Kalabalık gölete uyarlanmış bir bellek stratejisi seyrek gölette düşük $G_{\text{tam}}$ (hatta S5'teki $G_{\text{tam}} \le 0$) ya da düşük $M_{\text{zaman}}$ verebilir; tersine, kalabalıkta hiç iş görmeyen bir bellek kalıntısı seyrek gölette $M_{\text{zaman}} > 0,10$ üretebilir.
+
+3. **Plastisite hızı geninin nötr yürüyüşteki eksikliği (S9'a paralel gizli asimetri):**
+   Ekimde 0'dan başlayan plastisite hızı geni mutasyona açıkken, 67 genlik "bellek yolu" tanımında yer almadığı için S2a nötr yürüyüşünde sabit (0) kalmaktadır. Ekimde mutasyonla rastgele açılan ağırlık değişimi hem belleği örtebilir ("örtülü" sınıfı) hem de ağ dinamiklerini bozabilir; bu yüzden nötr yürüyüşte plastisite geninin dışarıda bırakılması, S9'daki ışık ağırlıklarına benzer biçimde ekimdeki gerçek mutasyon yükünü eksik modelleyebilir. Ayrıca S1'de ölçü $R_{\text{bellek}}$'e geçerse, "örtülü" sınıfındaki $M_d$ ölçütü de tutarlılık için aynı mutlak katkı oranının dondurulmuş hâliyle yeniden tanımlanmalıdır.
+
+4. **İki farklı bellek mekanizmasının tek ölçüde birleşmesi ($h$ iç birimleri vs. enerji değişimi girdisi):**
+   $G_{\text{zaman}}$ hesaplanırken hem 4 iç birim ($h$) hem de son enerji değişimi girdisi birlikte sıfırlanıyor. Dolayısıyla $M_{\text{zaman}}$, çok-adımlı yinelemeli ağ belleğiyle 1-adımlık türev (enerji değişimi) bilgisini birbirine karıştırır. Ekimde iç birimler tamamen nötr sürüklenip bozulsa ve yalnızca birkaç enerji-değişimi ağırlığı seçilimle korunsa bile, fenotip "var" çıkarken 67 genin ortalama gen uzaklığı oranı $\approx 1$ görünebilir.
+
+5. **4 ES genomunda yalancı yineleme (ICC) ile sabit $\ge 9/12$ hüküm kuralının uyumsuzluğu:**
+   Metindeki ICC tablosu, gerçek oran 0,5 iken ICC 0,9'da $\ge 9/12$ yanlış pozitif olasılığının %26'ya çıktığını göstermektedir. Buna rağmen ortak tasarımdaki hüküm kuralı yalnızca toplam sayıya ($\ge 9$) bağlıdır. Hüküm kuralına genom düzeyinde tutarlılık şartı (örneğin toplam $\ge 9/12$ **ve** en az 3/4 ES genomunda $\ge 2/3$ tohumun aynı sınıfta olması) eklenmelidir.
+
+6. **El yazımı genomlarla elde edilen nötr yürüyüş ön-verisinin ES genomlarına genellenememesi:**
+   Mevcut nötr yürüyüş tablosundaki iki $\lambda = 1/16$ genomu eniyilenmemiş ve düşük kazançlı el yazımı genomlardır (mutasyonla sıkça iyileşmişlerdir). Fisher'ın geometrik modeli gereği, ES ile eniyilenmiş (uyum tepesine yakın) genomlarda rastgele mutasyonların çok daha büyük payı zararlı olacaktır. Bu nedenle eşikler ve geç-an beklentileri, el yazımı ön-veriye değil, doğrudan ekimde kullanılacak 4 ES genomunun kendi nötr yürüyüşlerine göre kurulmalıdır.
+
+7. **Koşullu tetiklemeden doğan seçim yanlılığı:**
+   Ekim sınaması yalnızca ana evrimde $\Delta F > 0$ olduğu halde bellek *görülmezse* yapılmaktadır. Bu koşullandırma, gerçek $\Delta F$'nin gürültüyle olduğundan yüksek kestirildiği ya da şans eseri belleksiz kalan koşulları seçebilir; sonuçlar yorumlanırken bu koşullu seçim göz önünde tutulmalıdır.
+
+---
+
+# Kaynaklar
+
+- **Fisher, R. A.** (1930). *The Genetical Theory of Natural Selection*. Oxford: Clarendon Press (kitap; eniyilenmiş genomlarda mutasyonel kırılganlık / geometrik model için).
+- **Hurlbert, S. H.** (1984). Pseudoreplication and the design of ecological field experiments. *Ecological Monographs* (4 ES genomundan gelen 12 koşuda ICC ve yalancı yineleme için).
+- **Kimura, M.** (1968). Evolutionary rate at the molecular level. *Nature* (nötr mutasyon birikimi ve beklentisi için).
+- **Maynard Smith, J., & Haigh, J.** (1974). The hitch-hiking effect of a favourable gene. *Genetical Research* (eşeysiz üremede bağlantılı süpürme / otostop etkisi için).
+- **Nei, M., & Gojobori, T.** (1986). Simple methods for estimating the numbers of synonymous and nonsynonymous nucleotide substitutions. *Molecular Biology and Evolution* (dN/dS mantığı ve oran tabanlı seçilim testlerinin sınırları için).
+- **Price, G. R.** (1970). Selection and covariance. *Nature* (S7'deki seçilim ve aktarım ayrıştırması / Price denklemi için).
+- **Stoltzfus, A.** (1999). On the possibility of constructive neutral evolution. *Journal of Molecular Evolution* (S8 üçüncü kolunda epistatik bağımlılık / entrenchment yorumu için).
+- **Yang, Z., & Bielawski, J. P.** (2000). Statistical methods for detecting molecular adaptation. *Trends in Ecology & Evolution* (genler arası ortalama almanın yönlü ve arındırıcı seçilimi birbirini telafi ederek gizlemesi için).
