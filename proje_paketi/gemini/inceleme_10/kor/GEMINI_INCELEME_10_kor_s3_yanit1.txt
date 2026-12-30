@@ -1,0 +1,171 @@
+Aşağıdaki değerlendirme yalnızca metindeki bilgilere ve istatistiksel/deney tasarımı ilkelerine dayanır. Metinde verilmeyen (ör. ES'ler arası gerçek sd, tohum gürültüsünün gerçek payı, $\lambda$ koşulları arasında gerçek varyans oranı, üst uç kuralının sabit $\lambda=4$ mı yoksa en yüksek $\Delta F$ mi olacağı, (d) dalının istatistiksel sınama biçimi ve $M$'nin sıfır bellek değeri altındaki dağılımı) nicelikler için tahmin yapılmamış, eksiklikleri ilgili yerlerde belirtilmiştir.
+
+---
+
+### S1. c0'da varyans
+**Seçim: a** (yalnızca S2c'deki 3 taze ES üzerinden hesaplanması ve S5c'deki sınırlı ölçüyle birlikte kullanılması koşuluyla).
+
+Seçim yanlılığını gidermek için S2'de yalnızca 3 taze ES kullanıldığında (b) seçeneği koşul başına 2 serbestlik derecesine düşerek Holm düzeltmesi altında gücü işlevsiz düzeye indirir; ortak varyans ($df=2k=6$ veya $8$) gücü korur. Ortak varyansın en büyük tehlikesi olan payda tekilliği kaynaklı aşırı varyans şişmesi S5c ile ortadan kaldırılır. Koşullar arası gerçek sd oranı metinde ölçülmediği için kalan ılımlı eşvaryanssızlık riski yalnızca bu sınırlı ölçü varsayımı altında kabul edilebilir.
+
+**Kararımı şu bulgu değiştirirdi:** S5c'deki sınırlı ölçüde bile $\lambda$ koşulları arasında sd'nin $\ge 3$ kat değiştiği gösterilirse ortak varyansı terk eder, S11'de belirttiğim gibi taze ES sayısını artırarak (b)'ye geçerdim.
+
+---
+
+### S2. İlk ES'in iki işte kullanılması
+**Seçim: c** (yalnızca üç taze ES, $\alpha = 0,05$).
+
+Koşulları seçen ilk ES'i aynı koşulları doğrulayan sınamaya katmak döngüsel çıkarım (*double dipping*) yaratır; (b)'deki $\alpha = 0,03$ düzeltmesi ise yalnızca normal dağılımlı, eşvaryanslı ve sabit ızgaralı tek bir benzetim modeline bağlı olduğu için kırılğandır. Örneklem bölme (yalnızca taze ES'ler), dağılım biçiminden, E3 için ızgaranın uzatılmasından veya üst uç seçim kuralından bağımsız olarak I. tip hatayı kuramsal düzeyde $\le 0,05$ tutar. Güç kaybı 3 sd'de ihmal edilebilir düzeydedir (0,94'e karşı 0,97) ve ön kayıtlı bir kapı sınamasında yanlılık kontrolü 2 sd'deki 0,12'lik güç farkından daha önceliklidir.
+
+**Kararımı şu bulgu değiştirirdi:** Gerçek tepe $\Delta F$'nin 2 sd'nin altında olduğu bilinir ve bütçe kesinlikle artırılamazsa, ancak üst uç önceden sabitlenip ($\lambda=4$) seçim kuralı basitleştirilirse koşullu/düzeltilmiş bir yaklaşıma geçmeyi değerlendirirdim.
+
+---
+
+### S3. Sınama tohumları
+**Seçim: c (kendi önerim):** Her *(koşul, ES takımı)* çifti kendi bağımsız 12 tohumluk bloğunu alır; aynı *(koşul, takım)* içindeki bellekli ve belleksiz genomlar bu 12 tohumda eşleştirilir.
+
+(a) seçeneği sahte yineleme (*pseudoreplication*) yaratarak tohum gürültüsünü varyanstan gizler ve c0 yanlış alarmını 0,15–0,33'e fırlatır; üstelik gerçek tohum payı metinde ölçülmemiştir. (b) seçeneği c0'ı düzeltse de $j$. takımın aynı tohum bloğunu tüm koşullarda kullanması, 2. bölümdeki tek etkenli varyans çözümlemesinin koşullar arası bağımsızlık varsayımını bozar ve tohum etkileri pozitif ilişkiliyse "değişiyor" sınamasının gücünü düşürür. Önerilen (c) seçeneği ek hesap bedeli olmaksızın hem c0 hem tek etkenli ANOVA varsayımlarıyla tam uyumludur hem de S2c'nin gerektirdiği taze ES bağımsızlığını eksiksiz sağlar.
+
+**Kararımı şu bulgu değiştirirdi:** Tohum etkisinin $\lambda$ koşulları boyunca büyük ve yüksek pozitif ilişkili olduğu ölçülür ve 2. bölümdeki tek etkenli ANOVA bloklu (iki etkenli) ANOVA ile değiştirilirse (b) seçeneğini yeğlerdim.
+
+---
+
+### S4. "Değişiyor" sınaması ve sıralama hangi değişkenle?
+**Seçim: c:** $\Delta F$ karar verir ve sıralamayı belirler; $\Delta F_{\text{özgün}}$ (S5c'deki sınırlı biçimiyle) duyarlılık/tanı göstergesi olarak yanında raporlanır.
+
+Kuramsal öngörü ve koşul seçimi, belleksiz uzayın bellekli uzayın alt kümesi olduğu $\Delta F \ge 0$ kavramı üzerinde tanımlıdır; karar ve sıralamayı aynı değişkende tutmak kavram bütünlüğünü korur. $\Delta F_{\text{özgün}}$'ü karar değişkeni yapmak, belleğin değerinin gerçekte 0 olduğu koşullarda yalnızca ES eniyileme cezasının $\lambda$'ya göre değişmesinden kaynaklanan eksi değer farklarını "belleğin değeri değişiyor" diye okuma riski taşır. Benzetimler $\Delta F$'nin 0 civarında kırpılmasının yanlış alarm ve güç üzerindeki bozucu etkisinin çok küçük ($\le 0,03$) olduğunu gösterdiğinden, $\Delta F_{\text{özgün}}$'ün yanında raporlanması tanısal şeffaflık için yeterlidir.
+
+**Kararımı şu bulgu değiştirirdi:** Koşullar arasında ES varyansının büyük farklılık gösterdiği ve sıfır civarında kırpılmanın ($\mathbb{E}[\max(Z,0)] \propto \sigma_\lambda$) düz yokluk altında $\Delta F$'de yapay ortalama farkları doğurduğu gösterilirse karar değişkenini S5c'deki sınırlı $\Delta F_{\text{özgün}}$'e çevirirdim.
+
+---
+
+### S5. Tek bir ES'in büyük eksi değeri
+**Seçim: c (kendi önerim):** Eşik konmaz; ölçü $G^+ = \max(G, 0)$ olmak üzere $[-1, 1]$ aralığında sınırlı ve simetrik olan $d_{\text{özgün}} = \frac{G_{\text{bellekli}}^+ - G_{\text{belleksiz}}^+}{\max(G_{\text{bellekli}}^+, G_{\text{belleksiz}}^+)}$ oranıyla değiştirilir (pürüzsüz eşdeğeri: $\frac{G_{\text{bellekli}}^+ - G_{\text{belleksiz}}^+}{G_{\text{bellekli}}^+ + G_{\text{belleksiz}}^+}$).
+
+Sorun aykırı bir ES değil, $G_{\text{bellekli}} \to 0^+$ iken payda tekilliği ve yokluk altında bile sola çarpıklık üreten oran tanımıdır; önerilen $d_{\text{özgün}}$ tüm artı değerlerde $\Delta F_{\text{özgün}}$ ile birebir aynıdır, eşitlik noktasında $C^1$-pürüzsüz ve yokluk altında 0 etrafında tam ters-simetriktir, $-\infty$ durumunu da $-1$'e eşler. (b)'deki $-1$ eşiği keyfi bir basamak yaratır ve yüksek varyanslı koşulları veriye bağlı olarak ortak varyanstan dışladığı için kalan koşullarda c0'ın I. tip hatasını şişirir. Sıra/işaret tabanlı parametrik olmayan sınamalar ise $n=3$ veya $4$ ES ile tek yönlü en küçük $p$-değeri $1/2^4 = 0,0625$ olduğundan $\alpha=0,05$'te hiçbir zaman ret veremez.
+
+**Kararımı şu bulgu değiştirirdi:** $G_{\text{bellekli}}$'nin tüm yaşanabilir $\lambda$ değerlerinde 0'dan güvenli biçimde uzak kaldığı ve $\Delta F_{\text{özgün}}$ dağılımının ampirik olarak simetrik/kuyruksuz olduğu gösterilirse özgün ölçeği korurdum.
+
+---
+
+### S6. $\Delta F$'nin tanımsız çıktığı koşul
+**Seçim: b** (koşul iki sınamadan ve evrimden düşer; yeniden seçim yapılmaz; serbestlik derecesi kalan koşullardan hesaplanır).
+
+(a) seçeneği veriyi gördükten sonra ek karar kapısı açarak ön kayıtlı karar kuralının amacını bozar; (c) seçeneği ise 2. bölümdeki "yeniden seçim yapılmaz" ilkesini çiğneyip yeni bir seçim yanlılığı sokar. (d) seçeneği, iki ailenin de artı enerji üretemediği başarısız ES'i atarak sağkalım yanlılığı (*MNAR*) yaratır ve zaten dar olan taze ES sayısını 2'ye indirir. Tam bir ES takımının iki ailede de yaşanabilir genom bulamadığı bir $\lambda$'da belleğin göreli uyum değeri zaten güvenilir biçimde tanımlı olmadığından (b) en tutarlı kuraldır.
+
+**Kararımı şu bulgu değiştirirdi:** İki ailenin de $\le 0$ vermesinin ekolojik yaşanmazlıktan değil, kolayca çözülebilir düşük olasılıklı bir ES başlangıç takılmasından kaynaklandığı anlaşılırsa koşulu atmak yerine deney öncesinde ES başlangıç/yeniden başlatma protokolünü düzeltirdim.
+
+---
+
+### S7. E3, dört ES'le hâlâ alt uç mu?
+**Seçim: b** (ES düzeyinde tek yönlü %95 üst sınır, tepenin %10'undan küçükse evet; S2c uyarınca taze ES'lerle hesaplanarak).
+
+(d) dalı doğrudan öngörüyü çürütme kararı verdiğinden, belleğin gerçekte değerli olduğu bir koşulu yanlışlıkla alt uç tutmak doğru bir kuramı yanlış çürütmeye yol açar; (a) seçeneğinde tepe 3 sd iken gerçek değeri tepenin dörtte biri olan E3'ü yanlış tutma olasılığı %18, %10 sınırında ise %50'dir. Buna karşılık E3'ü yanlış elemenin bedeli çok daha düşüktür: E3 eğilim testinde kendi ortalamasıyla kalır ve (d) dalı N üzerinden çalışmaya devam eder, yalnızca ekolojisi eşleşmiş çürütme denetimi kaybedilir. (b) seçeneği yanlış tutmayı 0,00–0,01'e indirir; 3–5 sd tepede düşük tutma olasılığı ise 3–4 ES'nin standart hatası %10 eşiğinden büyükken sıfıra eşdeğerlik ilan edilemeyeceğinin dürüst yansımasıdır.
+
+**Kararımı şu bulgu değiştirirdi:** Gerçek tepenin 3–5 sd düzeyinde kalacağı öngörülüyor ve N'nin ekoloji farkı yüzünden E3'ün (d) dalında mutlaka yer alması isteniyorsa, (a)'ya gevşetmek yerine E3 koşuluna özel olarak daha fazla taze ES (ör. 8–10) koşarak (b)'nin gücünü artırırdım.
+
+---
+
+### S8. E3 hiç kurulamazsa koşu sayıları
+**Seçim: c** (N: 24 / her L: 32).
+
+Boştaki 24 koşuyu N'ye vermek (b), ekolojisi farklı olan N ile L'ler arasındaki sıçramanın ağırlığını iki katına çıkararak L'ler tamamen düzken (0,10/0,10/0,10) bütün eğilim testinin %86, L'ler ters sıradayken (0,15/0,10/0,05) bile %54 "artıyor" demesine yol açar. Ek koşuları L1–L3'e dağıtmak (c), bütün testte ters-sıra yanlış alarmını 0,13'ten 0,06'ya düşürürken yalnızca L'lerdeki eğilim testinin gücünü 0,62'den 0,73'e yükseltir. N'de kalan 24 koşu hem N–L karşılaştırması hem (d) dalı için yeterli gücü korur.
+
+**Kararımı şu bulgu değiştirirdi:** N koşulunda $M$'nin varyansının L koşullarına göre katbekat büyük olduğu ve 24 koşunun (d) dalındaki $M>0$ çürütme sınaması için yetersiz kaldığı gösterilirse N'ye ek koşu ayırmayı yeniden değerlendirirdim.
+
+---
+
+### S9. (a) dalının cümlesi ne ister?
+**Seçim: b** (tam cümle ayrıca L koşulları arasında da eğilim ister, $\alpha = 0,05$; yoksa kısmi cümle yazılır).
+
+Yalnızca bütün koşullardaki eğilim testine dayanmak (a), N'den L'ye ekoloji kaynaklı düz bir sıçramada dahi %54–86 olasılıkla "M, $\Delta F$ ile sıralı artıyor" gibi yanlış bir iddia üretir. Tam cümle için iki koşulun kesişimini (bütün test VE L-içi test) istemek kesişim-birleşim sınaması ilkesi gereği çoklu düzeltmeye gerek kalmadan tam iddianın I. tip hatasını $\le 0,05$ tutar. (c)'den farklı olarak (b), L-içi gücün yetmediği durumlarda gerçek N–L (ve varsa E3–L) farkını tamamen "desteklenmedi" diye çöpe atmaz, bulguyu tam hak ettiği kapsamda ifade eder.
+
+**Kararımı şu bulgu değiştirirdi:** Yalnızca L koşulları arasında $M$'nin beklenen eğiminin çok küçük olduğu bilinmiyor değil, kuramsal öngörünün kendisi "sıralı artış" yerine yalnızca "sıfıra karşı pozitif eşik etkisi" biçiminde yeniden formüle edilseydi (a)'ya dönerdim.
+
+---
+
+### S10. Birbirine yakın koşulların sırası
+**Seçim: a** (L koşulları ortalamayla dizilir; hiçbir ikisi bağlı sayılmaz).
+
+Komşu %90 aralıklarını zincirleme bağlamak (b), gerçekte düzgün ayrılan `0 / 1 / 2 / 3` durumunda L1–L2–L3'ü tek bağda eriterek eğilim testinin gücünü 0,77'den 0,26'ya (0,97'den 0,37'ye) çökertir ve S9b'deki L-içi eğilim testini fiilen uygulanamaz kılar. Sıralama evrim koşularından ($M$'den) tamamen bağımsız olan ES verisiyle önceden sabitlendiği için (a)'da birbirine yakın iki koşulun yer değiştirmesi Jonckheere–Terpstra testinin I. tip hatasını asla şişirmez. Üstelik `0 / 1 / 2 / 3` durumunda (a)'nın gücü doğru sıranın bilindiği duruma neredeyse eşittir (0,75'e karşı 0,77; 0,96'ya karşı 0,97).
+
+**Kararımı şu bulgu değiştirirdi:** L koşulları arasında gerçek $\Delta F$ sıralamasının büyük ölçüde düz (`0 / 5 / 5 / 5`) olmasının beklendiği ve aynı zamanda S9b'de L-içi eğilim şartından vazgeçildiği bir düzende (b) yeniden düşünülebilirdi; ancak mevcut S9b ile birlikte (b) savunulamaz.
+
+---
+
+### Dört özel soruya açık yanıtlar
+
+1. **S2'de — $\alpha$'yı düşürmek mi, yalnızca taze ES'ler mi, başka bir düzeltme mi?**
+   **Yalnızca taze ES'ler (örneklem bölme).** $\alpha$'yı $0,03$'e düşürmek yalnızca belirli bir normal dağılım, sabit ızgara ve belirli bir seçim kuralı varsayımı altında kalibredir; dağılım çarpıksa, E3 için ızgara aşağı uzatılırsa veya üst uç $\lambda=4$ olarak sabitlenirse kalibrasyonu bozulur. Koşullu seçici çıkarım (*post-selection inference*) ise bu kadar karmaşık (1/3, 2/3, tepe, E3 eşiği) ve normal olmayan bir seçim kuralı için analitik olarak kırılgandır. Taze ES'lere geçmek kuraldan ve dağılımdan bağımsız kesin koruma sağlar; güç kaybını gidermenin doğru yolu $\alpha$ oynaması değil, S11'de önerildiği gibi taze ES sayısını 4–5'e çıkarmaktır.
+
+2. **S5'te — $-1$ eşiği savunulabilir mi, yoksa ölçü mü değişmeli?**
+   **$-1$ eşiği savunulamaz; ölçü değişmelidir.** $-1$ eşiği, payda tekilliğinin yol açtığı yapısal hatayı veriye bağlı bir sansürlemeyle yamamaya çalışır: $-0,99$ ile $-1,01$ arasında yapay bir uçurum yaratır ve daha önemlisi, yüksek varyanslı koşulları ortak varyanstan eleyerek kalan koşulların standart hatasını yapay biçimde küçültür (I. tip hata şişmesi). Ölçüyü $[-1, 1]$ aralığında sınırlı ve yokluk altında 0 etrafında simetrik $d_{\text{özgün}}$ oranına çevirmek hem pozitif tarafta $\Delta F_{\text{özgün}}$ yorumunu aynen korur hem de sorunu kaynağında çözer.
+
+3. **S7'de — yanlış tutmanın ve yanlış elemenin (d) dalındaki bedeli nedir?**
+   İki hatanın bedeli güçlü biçimde asimetriktir:
+   - **Yanlış tutmanın bedeli (yüksek):** Belleğin gerçekte kayda değer uyum değeri taşıdığı (ör. tepenin %15–25'i) bir koşulda doğal olarak $M>0$ evrimleştiğinde, (d) dalı tetiklenir ve **doğru bir kuram yanlış yere çürütülmüş** sayılır.
+   - **Yanlış elemenin bedeli (daha sınırlı):** E3 deneyden veya eğilim testinden atılmaz (kendi ortalamasıyla dizilmeye devam eder) ve (d) dalı N koşulu üzerinden hâlâ yürürlüktedir; kaybedilen şey, N'nin ekoloji farkından arınmış, **ekolojisi eşleşmiş** ikinci bir çürütme denetiminin (yani yanlış bir kuramı nokta-kaynak ekolojisinde yakalama gücünün) yitirilmesidir.
+
+4. **S8 ve S9'da — "sıralı artar" demek için L'ler arasında ayrı bir eğilim şartı gerekli mi; ek koşular N'ye mi L'lere mi?**
+   **Evet, L'ler arasında ayrı eğilim şartı kesinlikle gereklidir ve ek koşular kesinlikle L'lere (24 / 32) verilmelidir.** N koşulunun ekolojisi L'lerden farklı olduğu için (tekdüze kimyasal), L'ler arasında $M$ tamamen düz (0,10/0,10/0,10) hatta ters yönde (0,15/0,10/0,05) olsa bile N–L sıçraması bütün eğilim testini kolayca anlamlı kılmaktadır. Ek koşuları N'ye vermek bu ekoloji kaynaklı yapay ağırlığı daha da büyütüp ters trendde bile %54 yanlış pozitif üretirken, L'lere dağıtmak hem L-içi eğilim gücünü (0,62 $\to$ 0,73) artırır hem de bütün testteki ters-sıra hatasını (0,13 $\to$ 0,06) azaltır.
+
+---
+
+### S11. Katalogda olmayan bağlar ve 2. bölümün ortak kısmına itirazlar
+
+#### A. Metinde (katalogda) yazılmamış bağımlılıklar
+
+1. **S2 (ilk ES'in kullanımı) $\leftrightarrow$ 2. bölümdeki "değişiyor" ANOVA'sı ve S7 (E3 onayı):**
+   Metin ilk ES'in seçim yanlılığını yalnızca **c0** için tartışmış, fakat aynı ilk ES'in **2. bölümdeki "değişiyor" tek etkenli ANOVA'sına** ve **S7'ye** girmesinin etkisini hiç ele almamıştır. İlk ES, L3'ü en yüksek, L1–L2'yi 1/3 ve 2/3, E3'ü en düşük olarak seçtiği için, gerçek $\Delta F$'nin tüm $\lambda$'larda eşit (sabit $>0$) olduğu yokluk altında bile ilk ES gruplar arası kareler toplamını sistematik olarak şişirir (ANOVA yanlış alarmı artar). Benzer biçimde ilk ES'i S7'ye katmak E3 ortalamasını aşağı, tepe ortalamasını yukarı çekerek E3'ün yanlışlıkla "alt uç" sayılma olasılığını artırır. **Düzeltme:** c0, "değişiyor" ANOVA'sı ve S7'nin tümü yalnızca taze ES'lerle yapılmalıdır.
+
+2. **S1 $\leftrightarrow$ S2 $\leftrightarrow$ S5 üçlü bağı:**
+   Bu üç seçenek bağımsız seçilemez. S2c (3 taze ES) ile S1b (kendi varyansı) birlikte seçilirse koşul başına $df=2$ kalır ve Holm düzeltmesi ($t_{2, 0.9833} \approx 5,36$) altında c0'ın gücü çöker. Öte yandan S1a (ortak varyans) ancak S5c (sınırlı ölçü) ile payda tekilliği önlendiğinde güvenlidir.
+
+3. **S3 $\leftrightarrow$ 2. bölümdeki "tek etkenli ANOVA" ve S3 $\leftrightarrow$ S2c bağı:**
+   S3b ($j$. takımın aynı tohum bloğunu tüm koşullarda kullanması) ile 2. bölümdeki **tek etkenli ANOVA** çelişir; çünkü aynı tohum bloğu koşullar arasında gözlemleri eşleştirir/ilişkilendirir. Ayrıca S3a (ortak 12 tohum) seçilirse taze ES'ler ilk ES'ten bağımsız olmaz ve S2c'nin örneklem-bölme garantisi bozulur.
+
+4. **S9b $\leftrightarrow$ S10b çatışması:**
+   S10b'deki zincirleme bağlama, L1–L2–L3'ü tek bir bağlı sırada topladığında S9b'nin gerektirdiği L-içi eğilim testi **tanımsız/geçilemez** hâle gelir (bağlı olmayan L çifti kalmaz).
+
+5. **1. bölümdeki "üst uç" kararı ($\lambda=4$ sabit vs en yüksek $\Delta F$) $\leftrightarrow$ S2, S4, S7:**
+   Metin bunun "ayrı bir karar" olduğunu söylüyor, ancak bu karar doğrudan S2'deki seçim yanlılığını, S7'deki tepe kestirimini (kazananın laneti tepeyi şişirip %10 eşiğini yükselterek E3'ü yanlış tutmayı kolaylaştırır) ve L1–L2'nin 1/3–2/3 hedeflerini değiştirir.
+
+6. **S4 ($\Delta F$ kırpılması) $\leftrightarrow$ S1 (eşvaryanssızlık):**
+   S4'teki benzetim büyük olasılıkla eşvaryanslılık altında yapıldı; oysa $\Delta F \approx \max(\Delta F_{\text{özgün}}, 0)$ olduğundan gerçek değer tüm $\lambda$'larda 0 olsa bile ES standart sapması $\sigma_\lambda$ koşullar arasında değişiyorsa $\mathbb{E}[\Delta F] \propto \sigma_\lambda$ nedeniyle "değişiyor" ANOVA'sında yapay ortalama farkları doğar.
+
+7. **S7 (E3'ün tutulması/elenmesi) $\leftrightarrow$ (d) dalının çoklu sınama hatası:**
+   E3 tutulursa (d) dalı hem E3'te hem N'de (2 sınama), elenirse yalnızca N'de (1 sınama) $M>0$ arar. Çoklu düzeltme yapılmazsa E3'ün tutulması (d) dalının yanlış çürütme oranını tek başına neredeyse iki katına çıkarır.
+
+#### B. 2. bölümün ortak kısmına ve eksik tanımlara itirazlar
+
+1. **Toplam ES sayısının 4'te (3 taze ES) sabitlenmesi:**
+   Hem seçim yanlılığından kurtulmak (S2c), hem koşullar arası olası eşvaryanssızlığa karşı kendi varyansını veya Welch ANOVA'sını kullanabilmek, hem de S7b'de 3–5 sd tepede E3'ü yakalayabilmek için 3 taze ES çok dardır. Evrim koşularının (4–5 koşul × 24–32 koşu) toplam hesap maliyeti yanında seçilen 3–4 koşulda taze ES sayısını 5–6'ya çıkarmak (toplam 6–7 ES) hem S1/S2/S5 gerilimini hem S7b'nin güç darlığını kökten çözer.
+
+2. **"Değişiyor" sınaması için standart tek etkenli ANOVA yerine eşvaryanssızlığa dayanıklı seçenek:**
+   S1'deki benzetimin de gösterdiği üzere tek bir koşulda 3–10 kat sd farkı "değişiyor" ANOVA'sının yanlış alarmını 0,09–0,12'ye çıkarır; $\Delta F$ tepede 1 tavanına sıkışırken alt $\lambda$'larda daha yaygın olabileceğinden (taze ES sayısı artırılmak kaydıyla) Welch ANOVA'sı daha güvenlidir. Ayrıca ANOVA geçmediğinde raporlanacak "en büyük çift farkı ve %90 aralığı" post-hoc seçilmiş en büyük fark olacağından, düzeltmesiz aralık yerine eşzamanlı güven aralığı (ör. Tukey) kullanılmalı ya da açıkça keşifsel olarak etiketlenmelidir.
+
+3. **(d) dalının ve "sıfıra eşdeğerlik" sınamasının karar kuralının eksik olması:**
+   Metin (d) dalında "$M$ sıfırdan büyük" ve 2. bölümde "sıfıra eşdeğerlik sınaması" ifadelerini kullanıyor, ancak $M$'nin sıfırdan büyük olup olmadığının hangi istatistiksel testle, hangi $\alpha$ düzeyiyle, E3 ve N için hangi çoklu düzeltmeyle ve $M$'nin sıfırlama kaynaklı küçük bozunum gürültüsüne karşı hangi eşdeğerlik/pratik sıfır sınırı ile sınanacağı metinde yoktur.
+
+4. **Ayrık 7 noktalı $\lambda$ ızgarasında koşul çakışması kuralının eksik olması:**
+   $\Delta F(\lambda)$ eğrisi dik bir geçiş gösterirse 1/3 ve 2/3 hedeflerine en yakın $\lambda$'lar aynı ızgara noktasına düşebilir ya da E3/tepe ile çakışabilir; metin L1, L2, L3'ün mutlaka farklı $\lambda$'lar olup olmayacağını ve çakışma hâlinde ne yapılacağını belirtmemiştir.
+
+5. **S9b'deki kısmi cümlede E3'ün yer almaması:**
+   E3 başarıyla kurulup (a) dalına girildiğinde bütün test geçip L-içi test geçmezse, S9b'deki "Bellek L koşullarında N'dekinden yüksek" ifadesi E3'ü dışarıda bırakır; "N'dekinden (ve varsa E3'ten) yüksek" biçiminde güncellenmelidir.
+
+6. **Ölçülmemiş parametrelerin karar kuralına etkisi (eksik bilgiler):**
+   Sağlamlık halkası görüldükten sonra kural yazılmış olmasına karşın ES'ler arası gerçek sd, tohum gürültüsü payı, koşullar arası sd oranı ve $M$'nin sıfır bellek değeri altındaki dağılımı metinde verilmemiştir; özellikle S1, S3 ve S7'nin performans duyarlılığı bu eksik parametrelere doğrudan bağlıdır.
+
+---
+
+### Kaynaklar
+
+- Berger, R. L. (1982). Multiparameter hypothesis testing and acceptance sampling. *Technometrics*.
+- Cox, D. R. (1975). A note on data-splitting for the evaluation of significance levels. *Biometrika*.
+- Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics*.
+- Hurlbert, S. H. (1984). Pseudoreplication and the design of ecological field experiments. *Ecological Monographs*.
+- Jonckheere, A. R. (1954). A distribution-free $k$-sample test against ordered alternatives. *Biometrika*.
+- Kriegeskorte, N., Simmons, W. K., Bellgowan, P. S. F., & Baker, C. I. (2009). Circular analysis in systems neuroscience: the dangers of double dipping. *Nature Neuroscience*.
+- Schuirmann, D. J. (1987). A comparison of the two one-sided tests procedure and the power approach for assessing the equivalence of average bioavailability. *Journal of Pharmacokinetics and Biopharmaceutics*.
+- Taylor, J., & Tibshirani, R. J. (2015). Statistical learning and selective inference. *Proceedings of the National Academy of Sciences*.
+- Terpstra, T. J. (1952). The asymptotic normality and consistency of Kendall's test against trend, when ties are present in one ranking. *Indagationes Mathematicae* (emin değilim — derginin tam serisi *Proceedings of the Koninklijke Nederlandse Akademie van Wetenschappen, Series A / Indagationes Mathematicae*).
+- Welch, B. L. (1951). On the comparison of several mean values: an alternative approach. *Biometrika*.
