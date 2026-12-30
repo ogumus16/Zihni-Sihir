@@ -1,6 +1,6 @@
-# Güncel durum (30 Aralık 2026, saat 19:20, araçtan)
+# Güncel durum (30 Aralık 2026, saat 21:01, araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Son denetim: D-035. Bekleyen not 3 (N-132, N-133, N-134).
+En çok 3 KB; tarihçe yazılmaz. Son denetim: D-036. Bekleyen not 0.
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX hatırlatması.
 
 ## Neredeyiz
@@ -13,8 +13,8 @@ Motor sürüm 12; AS-46 zincir bitene kadar değişmez. Çöken süreç §24.102
 
 ## Sıradaki adım
 1. A'nın J izi 1. oturumu tamam (§24.133 Ek 3). ▶ SEN: **2. oturum, en erken 30 Aralık 12:56:** o6_colab_duvar.ipynb (`6d21743c2b85ec2c`), K → Y → B → JB → H → C (~28 birim, sınır 45, 6 parça); sonra O (engeli kalktı; C bitince). Dallar §24.130 Ek 5, Ek 6. ⚠ "Tümünü çalıştır" yok; C elle durdurulmaz (Ek 6 m. 3). o6_duvar.py ya da motor değişirse J izi baştan.
-2. **Gemini 10 bitti:** kör §24.144, ekim §24.145 (yürütme §24.143 Ek). ▶ SEN: **ayrı denetmen oturumu:** N-132…N-134; KARAR 1–3 tartılır (§24.144 F, §24.145 F).
-3. ⚑ D-035 KARAR 1–3 (Q1–Q7, P1–P8): **açık, metinlere işlenmez;** denetmen oturumundan sonra. ⛔ A1B1'in yarış ve istilası o zamana kadar açılmaz; C1 b+ kalır.
+2. **D-036 KARAR 1–4 kabul (30 Aralık 20:26):** Q1′–Q7′, P1′–P8′; ikinci Gemini turu yok. **Metin yazılacak:** önce m. 2 ve m. 3.3'ün sayıları ayrı kodla yinelenir; tutmayan sayı kilidi durdurur. Tutarsa m. 6'nın ekleri §24.140, §24.141, §24.111, §24.120'ye.
+3. ⛔ Metin yazılıp kilitlenmeden A1B1'in yarış ve istilası açılmaz; o zamana kadar C1 b+ kalır.
 4. ⚑ A okununca: D tablosunun satırı; evrim pilotu (B) koşulsun mu; duvar değerlendirmesi.
 5. ⚑ §24.134'ün kalan önerileri (Ek 2 m. 5): sürüm 7'nin kilidinden önce.
 6. Aşama C sürüm 7, zincir: §24.111, TOPLU 32. Önce ayrı inceleme (§24.136 E). Evrim hızı `--hiz`. Aşama D: §24.120.
@@ -27,7 +27,7 @@ Faz 1 Faz 0'dan sonra. Duman sınaması (E). Talimat s13'e Usul cümlesi (D-023 
 İkinci doğrulama zinciri (D-017 Ek). σ_ek / k_ek. Yön kararı, hareket geometrisi, literatür (N-110…N-112). Colab'ı Claude'un çalıştırması: önce talimat değişir.
 
 ## Kritik açık sorunlar (aşama kapısı sağlanmıyor)
-AS-25, AS-32: red team yapıldı, kararlar denetmenden sonra.
+AS-25, AS-32: kararlar verildi (D-036 Ek), metin yazılacak.
 
 ## Kullanıcıdan bekleyen
 RK-20: 18 Ocak 2027'de depo görünürlüğü.
