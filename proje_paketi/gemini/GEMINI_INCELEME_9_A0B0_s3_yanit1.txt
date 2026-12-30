@@ -1,0 +1,127 @@
+### A1–A14
+
+**A1.** **Seçim:** c (okuma tablosunun ikinci satırı A2'deki b+ koşuluyla güncellenerek).
+**Gerekçe:** ΔF ana kuramsal öngörüyü ve koşul sıralamasını korurken, Δ kalabalık göletteki seçilim baskısına dair evrim öncesi net bir rakip öngörü koyar ve ~6–16 birimlik maliyetiyle 200 birimlik zincir bütçesine rahatça sığar. Δ tek bir seyrek-optimize genoma dayandığı için ΔF'nin yerini almamalı (b), iki eksenli yeniden tasarım ise (d) gereksiz karmaşıklık ve koşul artışı getirir.
+**Kararımı şu bulgu değiştirirdi:** Kalabalık gölette doğrudan optimize edilmiş bellekli genomlarla yapılan istilanın da tüm λ'larda negatif çıkması (b'yi güçlendirirdi) ya da birincil ölçüm zincirinin beklenmedik biçimde bütçeyi aşması.
+
+**A2.** **Seçim:** b+.
+**Gerekçe:** İlk ölçümdeki seyrek–kalabalık ayrışması, seyrekte eniyilenmiş tek bir genomun yarışına dayalı durdurucu bir ön koşulun, evrimin kalabalığa uygun başka bellek stratejileri bulup bulamayacağını görmeyi baştan engelleyeceğini gösteriyor. b+ seçeneği, sonuç görüldükten sonra karar yazma (a) ve körlük bozulması (c) risklerinden kaçınırken üç ek koşulla yorum disiplinini ve şeffaflığı korur.
+**Kararımı şu bulgu değiştirirdi:** Birincil ölçümde bellekli genomun kalabalık yarışta tutarlı üstünlük sağlaması (durma riski kalkardı) ya da toplam evrim bütçesinin (metinde eksik) ana koşullar yanında koruma sınamasını karşılayamaması.
+
+**A3.** **Seçim:** a (önerilen $e > \ln((N - 10)/10) / (t^*/1000)$ ölçütüyle).
+**Gerekçe:** Eşik $e$, ölçüm penceresinde ulaşılabilecek en büyük hız farkını aştığında göletin "geçmesi" matematiksel olarak olanaksızdır; bunu başarısızlık saymak (b) ölçüm kusurunu biyolojik kanıta dönüştürür, gölet sayısını artırıp oybirliği istemek (c) ise sorunu ağırlaştırır. Sınanamayan göletleri ayırıp aynı λ'nın Δ değerini okumak bilgi kaybını önler ve A1(c) ile A14(ii) kararlarıyla bütünleşir.
+**Kararımı şu bulgu değiştirirdi:** Yeni biçimde (iç gürültü ve ağırlık sınırı altında) erken tükenme/uzun sürme sorununun ortadan kalkması ya da yarışın ölçüm zamanı $t^*$ ve eşik $e$'nin sınanamazlık doğurmayacak biçimde yeniden tanımlanması.
+
+**A4.** **Seçim:** c.
+**Gerekçe:** Üç göletli oybirliği kuralı 2 ss gerçek üstünlükte bile yalnızca 0,44 güce sahip olduğundan zayıf bir ölçüttür; ancak A2(b+) ile durduruculuğu kaldırıldığında 12 gölete çıkmak (b) ek süre maliyetine değmez. Eski protokolle karşılaştırılabilirlik için mevcut kuralı korurken kanıt ağırlığını 48 dengeden ölçülen Δ'ya vermek (c) hem istatistiksel gücü hem bütçe verimliliğini sağlar.
+**Kararımı şu bulgu değiştirirdi:** A2'de ön koşulun durdurucu kalması (b zorunlu olurdu) ya da A14'te istilanın birincil ölçüme alınmaması (a zorunlu olurdu).
+
+**A5.** **Seçim:** L3 için **L3-3**; L1 ve L2 için **q**.
+**Gerekçe:** L3 başlangıçta "ΔF'nin en yüksek olması beklenen uç" olarak gerekçelendirildiğinden izinli kümedeki tepeyi L3 seçmek (L3-3) kuramsal niyete sadık kalır ve eğilim testinin gücünü korur (örnekte 0,61 yerine 0,89). q kuralı, p'de çakışmaların yarısında ortaya çıkan "alttaki nokta izinli değilse ne olacağı belirsiz" açığını kapatarak her profilde deterministik bir koşul kümesi garanti eder.
+**Kararımı şu bulgu değiştirirdi:** Birincil ölçümde ΔF'nin tüm λ'larda birbirine çok yakın (düz) çıkması nedeniyle en yüksek değer seçiminin (winner's curse) sıralamayı gürültüyle belirlemesi ya da ΔF'nin λ = 4'te tepe yapıp duvar etkisinin bulunmaması.
+
+**A6.** **Seçim:**
+- Satır 1: **X/Y (ortak)**.
+- Satır 1a: **Y**.
+- Satır 2: **Y**.
+- Satır 3: **Y** (ek: (i) yolundaki pilot için "takılı pay artmıyorsa" kararının sayısal eşiği pilot öncesi tanımlanmalıdır; bu eşik metinde eksiktir).
+- Satır 4: **Y**.
+- Satır 5: **Y**.
+- Her satır: **Y**.
+
+**Gerekçe:** Biçim Y; Satır 1a'da ters yönlü olumlu denetimde zinciri durdurarak, Satır 2'de diğer altı λ ve eğilim için "yok" koşulunu açık yazarak, Satır 4–5'te pilotun koşulmadığı ve eğilimin okunamadığı uç durumları kapatarak ve "Her satır"da izinli kümeyi netleştirerek Biçim X'teki mantıksal boşlukları giderir. Satır 3'teki pilot seçeneği ise bellek ölçülerine bakmadan (körlüğü koruyarak) evrimde duvar istismarının gerçekten ortaya çıkıp çıkmadığını görme olanağı verir.
+**Kararımı şu bulgu değiştirirdi:** Pilotun uygulanması için anlamlı ve düşük maliyetli bir takılı-pay eşiğinin tanımlanamaması (Satır 3'te X'e dönülürdü) ya da duvar sınamasının yeni biçimde eski duvardan farklı bir artefakt yarattığının görülmesi.
+
+**A7.** **Seçim:** b (istisna yalnızca A6 kapsamında duvar artefaktı nedeniyle λ = 4 dışlandığında geçerli olacak biçimde önceden kayda geçirilerek).
+**Gerekçe:** λ = 4'ün dışlanma nedeni doğrulanmış bir duvar artefaktı olacaksa, yapısal olarak bozuk bilinen bir koşula evrim bütçesinin %20–25'ini harcamak yerine bu kaynağı tohum sayısına (A12) veya koruma sınamasına (A2) ayırmak daha yüksek bilgi değeri üretir. Toplam evrim bütçesi metinde eksik olduğundan kesin fırsat maliyeti hesaplanamasa da, duvar kaynaklı dışlama için evrim öncesi yazılmış bir istisna genel kuralın engellemek istediği keyfi eleme riskini doğurmaz.
+**Kararımı şu bulgu değiştirirdi:** Toplam evrim bütçesinin hem 24+ tohumu hem de betimsel λ = 4 koşusunu daraltmadan karşılaması ya da duvar sınamasının λ = 4'te etki göstermeyip dışlanmanın yalnızca L3-3 kural değişiminden kaynaklanması (bu durumda a seçilirdi).
+
+**A8.** **Seçim:** Eşdeğerlik sınırı için **b (sabit 0,10)**; beklenen etki için **b (0,10)**.
+**Gerekçe:** Sabit 0,10 sınırı (b), eşdeğerlik ölçütünü birincil ölçümdeki tekil ES genomlarının sonucuna bağımlı olmaktan çıkarır ve kazancın %10'unu baştan sabitlenmiş en küçük anlamlı etki olarak tanımlar. Güç hesabında da beklenen etkiyi tepe yarısı (0,44–0,50) gibi aşırı iyimser bir değer yerine 0,10 almak (b), gerçekçi bir örneklem gücü planlaması sağlar.
+**Kararımı şu bulgu değiştirirdi:** Birincil ölçümde bellekli genomların $M_{\text{zaman}}$ değerlerinin genel olarak çok düşük (ör. 0,15–0,20) çıkması (sabit 0,10 toplam olası aralığın yarısını kaplayıp eşdeğerliği anlamsızlaştırır) ya da koşular arası standart sapmanın 0,17'yi belirgin biçimde aşması.
+
+**A9.** **Seçim:** a.
+**Gerekçe:** $n = 12$ küçük örnekleminde yüzdelik bootstrap'ın gerçek kapsamı (~%85–86) nominal %90'ın altında kalmakta ve E3 gibi üst sınıra dayalı seçim kurallarını doğrudan çarpıtmaktadır. Jackknife-t ihmal edilebilir hesap maliyetiyle doğru kapsama (~%90–91) ulaşır; bootstrap'ı yanında tutmak ve ilk ölçümü yeniden hesaplamak tam karşılaştırılabilirlik sağlar.
+**Kararımı şu bulgu değiştirirdi:** 12 tohumluk $\Delta F$ dağılımlarının aşırı çarpık veya çok uç değerli çıkarak jackknife-t aralıklarını simülasyon beklentisinin aksine kararsız ya da aşırı geniş hale getirmesi.
+
+**A10.** **Seçim:** a.
+**Gerekçe:** Yüksek λ'larda tek adımlık enerji değişimi girdisi tek başına %59–77 pay taşıdığından, yalnızca $M_{\text{zaman}}$'ı raporlamak yinelemeli iç bellek evrimiyle hazır girdi kullanımını birbirine karıştırır. Zaten kayıtlı bir ikincil ölçü olan $M_h$'yi ve $M_{\text{zaman}} - M_h$ farkını (iki payın örtüşebileceği notuyla) her λ'da yazmak, ek kuramsal risk yaratmadan mekanizmayı ayrıştırır.
+**Kararımı şu bulgu değiştirirdi:** $M_h$ ölçümünün (ek hesap maliyeti metinde eksik) beklenmedik biçimde değerlendirme bütçesini zorlaması.
+
+**A11.** **Seçim:** b (ikincil tanı ölçüsü olarak, $M_{\text{zaman}}$'ın yanında).
+**Gerekçe:** İlk ölçüm tanısı, iç durumu sıfıra çekmenin büyük kayıp yaratırken tipik değere sabitlemenin en çok 0,07 kayıp yarattığını göstermiş; bu durum $M_{\text{zaman}}$'ın zamansal bellek yerine sabit bir iç sapmayı (bias) ölçme riskini somutlaştırmıştır. $h$'yi birim birim ortanca tipik değerde sabitlemek (b), "sabit bir iç durum yetiyor mu?" sorusunu doğrudan sınar ve makul bir ek yükle sahte pozitif yorumu engeller.
+**Kararımı şu bulgu değiştirirdi:** Yeni biçimde (ağırlık sınırı ve iç gürültüyle) sıfırlama ile tipik değere sabitleme arasında kayda değer bir fark kalmaması ya da evrimleşen genomlarda iç durumun çok-modlu dağılıp ortanca değerin tipik durumu temsil edememesi.
+
+**A12.** **Seçim:** 24 tohum.
+**Gerekçe:** 20 tohumla %2'lik küçük bir kayıp oranında bile beş koşulun tümünde 20 okunabilir koşuya ulaşma olasılığı 0,13'e düşmekte, alt sınırı 16'ya çekmek ise TOST ve eğilim testi gücünü zayıflatmaktadır. 24 tohum (%20 bütçe artışıyla) %5 kayba kadar 0,97 okunabilirlik olasılığı ve A8'de ss = 0,17 iken 0,85 eğilim gücü sağlar; ancak gerçek kayıp oranı ve toplam evrim bütçesi metinde eksik olduğundan 30 tohumun (+%50) maliyet-fayda dengesi kesinleştirilememektedir.
+**Kararımı şu bulgu değiştirirdi:** Pilot veya erken incelemede koşu kayıp oranının %10'a yakın çıkması ya da toplam bütçenin +%50 artışı kaldırabildiği durumda ss'nin $\ge 0,17$ olarak tahmin edilmesi (her ikisi de 30 tohumu gerektirirdi).
+
+**A13.** **Seçim:** Süre için **b**; konum için **b**.
+**Gerekçe:** Sürede 500 adımlık dilimleri raporlamak (b), $\Delta F$ ile $M_{\text{zaman}}$'ın 3000 adımlık ölçüm birliğini bozmadan (c) yaşam içi ağırlık değişiminin birikimli etkisini sıfır ek koşuyla gösterir. Konumda N genomlarını $\lambda = 1$ göletinde betimsel olarak sınamak (b), N'de sıfır bellek görülmesinin gradyan yokluğundan mı yoksa gerçek bellek yokluğundan mı kaynaklandığını ayırır (sınama süresinin toplam evrim bütçesindeki payı metinde eksiktir).
+**Kararımı şu bulgu değiştirirdi:** Konum için ek ~+%20 sınama süresinin toplam bütçede ihmal edilemez bir pay tutması ya da N genomlarının $\lambda = 1$ ortamında istikrarlı biçimde hızla ölerek ölçümü yorumlanamaz kılması (konumda a'ya dönülürdü).
+
+**A14.** **Seçim:** ii.
+**Gerekçe:** A1(c)'deki rakip öngörü, A3(a)'daki sınanamayan gölet yedeği ve A4(c)'deki kanıt temeli için birincil ölçümde yedi λ'lık istila koşusu zorunludur ve ~6–16 birimlik bedeliyle 200 birimlik zincir bütçesine rahatça sığar. Tüm ara ölçümlerde istila koşmak (iii) maliyeti dört katına çıkarıp bütçeyi zorlarken birincil evrim kararları için zorunlu değildir.
+**Kararımı şu bulgu değiştirirdi:** Birincil ölçümde $\Delta$'nın işaretinin ilk ölçümden farklı çıkıp bu değişimin hangi tekil etken değişikliğinden (iç gürültü, ağırlık sınırı, yavruya kopyalama) kaynaklandığını ayırmanın zorunlu hale gelmesi.
+
+---
+
+### B1–B5
+
+**B1.** Sınırlılık metni genel olarak şeffaftır ve öngörüyü metabolik bedelsiz seçilim değeriyle sınırlaması kuramsal olarak doğrudur. Ancak bellekli ağlar daha fazla parametre nedeniyle evrimde dolaylı bir mutasyon hedefi/yükü ödeyebileceğinden "bedelsiz" ifadesi "doğrudan metabolik bedelsiz" diye daraltılmalı ve ağırlık sınırının yalnızca $\Delta F$ aramasında bulunup evrimde bulunmadığı asimetrisi eklenmelidir. Ayrıca "$\Delta F > 0$" brütlüğü yalnızca metabolik bedeli değil, seyrek–kalabalık ekolojik farkı da düşmediği için A1 çerçevesiyle uyumlu ifade edilmelidir.
+
+**B2.** Yargı yalnızca seyrek sınamadaki bireysel kazanç ($\Delta F$) düzeyinde yaklaşık olarak geçerlidir; dolu göletteki yarış ve evrim için genel olarak doğru değildir, çünkü her iki aileye binen metabolik bedel denge nüfusunu düşürerek göleti seyreltebilir ve bellekli genomun seyrekte üstün olduğu (ilk ölçümde payı 0,56–0,72) bir rejime kayarak bellek lehine dolaylı ekolojik etki yaratabilir. Ek olarak "bedel bellekliye hafif düşmüyorsa" koşulu yalnızca $P_1$ ve $P_2$ ile değil, birim adım etkinliği ($P_3$) ve yaşam süresi çarpanıyla ($P_m \cdot a_m \ge P_n \cdot a_n$) sınanmalıdır. Son olarak, koşulun evrim öncesi tekil ES genomlarında sağlanması, evrimde seçilecek ağırlık büyüklükleri için garanti vermez.
+
+**B3.** Üç gösterge yalnızca ağırlık normlarını ve iç durum düzeyini yakalar; nöroenerjetik literatürüne göre sinir sistemi maliyetinin iki temel bileşeni olan yapısal bakım maliyeti (etkin bağlantı ve birim sayısı, $L_0$ normu) ile dinamik sinyal iletimi maliyeti eksiktir. Biyolojik maliyetler yalnızca anlık duruma ($|h|$) değil, adım başına durum değişimine ($\sum |h(t) - h(t-1)|$) ve etkin sinaptik iletime ($\sum |\theta_{ij} x_j(t)|$) bağlıdır. $P_3$ belleksizde yapı gereği sıfır olduğundan, özellikle etkin sinaptik iletim ve $L_0$ göstergeleri iki aile arasında daha adil bir bedel kıyaslaması sunar.
+
+**B4.** Birinci mertebe yaklaşımda $G$ olası birey-adım başına ortalama değil de toplam üretimse $a$ oranının toplam birey-adım ($100 \times 3000$) ile çarpılması gerekir (G'nin ölçeği metinde eksiktir); ayrıca $G_m > G_n > 0$ ve $d \le 0$ iken $\kappa_{m0} > \kappa_{n0}$ matematiksel olarak zorunlu olduğundan "Azaltmaz" dalının ($d \le 0$ ve $\kappa_{n0} \ge \kappa_{m0}$) koşulu boştur—gerçek ayrım $\kappa_{m0} < \kappa_{n0}$ ("Sıfırlar"), $\kappa_{m0} > \kappa_{n0}$ ($\Delta F$ artarak $\kappa_{n0}$'da 1'e ulaşır: "Önce belleksiz yaşanamaz") ile $G_n \le 0$ veya $\kappa_{m0} = \kappa_{n0}$ durumlarıdır. Yok sayılan geri etkilerden erken ölüm ve davranış değişikliği, enerji marjı dar veya $P$'si yüksek ailede kazancı doğrusal tahminden daha hızlı düşürerek $\kappa^*$'ı bozabilir. Buna karşılık bedel altında yeniden arama (ES/evrim) daha küçük $P$'li tutumlu çözümler bulacağından, sabit genomlardan hesaplanan $\kappa^*$ belleğin gerçek bedel direncini genellikle olduğundan düşük tahmin eder.
+
+**B5.** Bedel katsayısı $\kappa$ ve bedel işlev biçimi mevcut kalibrasyon kuralından türetilemeyen serbest parametreler olduğundan, bedel kolu projenin kuralına uygun olarak Sınıf 4 kapsamında bu deneyin dışında kalmalıdır. Ana öngörü sınanmadan önce motora ayrı bir bedel sağlamlık kolu eklemek hem Sınıf 4 disiplinini ihlal eder hem de keyfi $\kappa$ seçimine bağlı kırılgan sonuçlar için evrim bütçesini böler. Düzeltilmiş birinci mertebe duyarlılık analizi bu deney için yeterlidir; gerçek bir bedel kolu ancak mevcut deneyin sonuçları görüldükten sonra ayrı bir ön-kayıtlı izleme çalışması olarak açılmalıdır.
+
+---
+
+### C1. Birlikte Karara Bağlanması Gereken Maddeler ve Tutarsız Seçim Çiftleri
+
+**Birlikte karara bağlanması gereken kümeler:**
+1. **İstila ve ön koşul kümesi (A1, A2, A3, A4, A14):** İstila uygunluğu $\Delta$'nın ölçülüp ölçülmeyeceği (A14), rakip öngörü statüsü (A1), ön koşulun durdurucu olup olmayacağı (A2), sınanamayan göletlerin yedeği (A3) ve kanıt ağırlığı (A4) tek bir paket oluşturur.
+2. **Üst koşul ve duvar kümesi (A5, A6, A7):** L3'ün dinamik seçimi (A5), duvar sınamasının izinli kümeyi belirlemesi (A6) ve dışlanan $\lambda = 4$'ün betimsel koşulup koşulmayacağı (A7) birbirine doğrudan bağlıdır.
+3. **Güç, eşdeğerlik ve bütçe kümesi (A7, A8, A12 ve A2'nin koruma sınaması):** Eşdeğerlik sınırı ve beklenen etki (A8) gerekli tohum sayısını (A12) belirler; A12'deki tohum artışı (+%20/+%50), A7(a) (+%20–25) ve A2(b+)'daki koruma sınaması aynı evrim bütçesini paylaşır.
+4. **Bellek ayrıştırma kümesi (A10, A11):** $M_{\text{zaman}}$'ın enerji değişimi girdisinden (A10) ve sabit iç sapmadan (A11) arındırılması birlikte değerlendirilmelidir.
+5. **Bölüm B ve A1:** Brüt değerin ekolojik/metabolik yorumu (B1, B2) ile seyrek–kalabalık ayrımı (A1) tutarlı kurulmalıdır.
+
+**Tutarsız seçim çiftleri:**
+- **A14(i)** ile **A1(b/c/d)**, **A3(a)** veya **A4(c):** Birincil ölçümde istila koşulmadan $\Delta$'ya dayalı hiçbir karar/yedek/kanıt uygulanamaz.
+- **A2(b+)** ile **A1(a)** veya **A1(b):** b+'nın birinci koşulu doğrudan A1(c)'nin okuma tablosuna atıf yapar.
+- **A2(a)** ile **A4(a)** (ya da durdurucu kapıyı zayıf bırakan her seçenek): 2 ss'de 0,44 güçlü bir kuralı evrimi durdurucu kapı olarak tutmak yöntemle çelişir; durdurucu kalacaksa A4(b) gerekir, tersine A2(b/b+) ile A4(b) gereksiz maliyettir.
+- **A5(L3-1, L3-2 veya L3-4)** ile **A6 (Satır 2 ve Satır 4'teki L3-3 kararları):** Sabit L3 seçimi duvar sınamasına koşullu dinamik L3-3 ile doğrudan çelişir.
+- **A5(L3-3)** ile **A6 ("Her satır" Biçim X):** İzinli küme tanımlanmadan L3-3 ve E3'ün %10 eşiği belirsiz kalır.
+- **A5(L3-1 veya L3-2)** ile **A7(a/b):** $\lambda = 4$ zaten ana koşulsa betimsel koşul sorusu boşa düşer.
+- **A8(sınır = 0,10, etki = 0,10)** ile **A12(20 tohum veya alt sınır = 16):** Bu etki büyüklüğünde ve ss = 0,17'de hem okunabilirlik olasılığı (0,01–0,13) hem de TOST/eğilim gücü yetersiz kalır.
+
+---
+
+### C2. Katalogda Olmayan (Yazılmamış) Bağımlılıklar
+
+1. **A9 (Jackknife-t) $\rightarrow$ E3'ün kurulabilirliği $\rightarrow$ A5, A8 ve A12:** Katalog A9'u yalnızca aralık kapsamı olarak ele alıyor; oysa E3'ün tanımı $\Delta F$'nin %90 üst sınırına dayalıdır. Daha dar olan bootstrap'tan (~%85 kapsam) daha geniş olan jackknife-t'ye (~%90–91) geçmek üst sınırı büyütür ve E3'ün kurulma olasılığını azaltır; E3 kurulamazsa koşul sayısı 5'ten 4'e düşer, bu da A8'deki beş koşullu eğilim testi güç hesabını ve A12'deki "beş koşulun beşi" okunabilirlik tablosunu doğrudan değiştirir.
+2. **A5(L3-3) seçim yanlılığı (winner's curse) ve A6 izinli küme $\rightarrow$ E3 ve L1/L2 kayması:** A5'te tepe $\Delta F$'nin şişkin çıkacağı belirtilmiş, ama bunun zincirleme etkisi yazılmamıştır: şişkin $\max(\Delta F)$, E3'ün %10 eşiğini yukarı çeker (E3 kurmayı kolaylaştırır) ve L1 (1/3) ile L2 (2/3) hedeflerini yukarı kaydırır. Tersine, A6 nedeniyle $\lambda = 4$ dışlanır ve gerçek tepe oradaysa izinli $\max(\Delta F)$ düşer, E3 kurmak zorlaşır.
+3. **A11 (Sabit iç durum artefaktı) $\rightarrow$ Yorum ağacı (d) dalı (çürütme):** Yorum ağacının (d) dalı, N veya E3'te $M_{\text{zaman}}$ eşdeğerlik sınırını aşarsa Ö'yü çürütür. Oysa A11'in gösterdiği gibi bir genom, zamansal bellek kullanmadan yalnızca $h$'yi sıfırdan farklı sabit bir eşik/sapma olarak kullanarak (ör. uyku/hareket dengesi için) N veya E3'te yüksek $M_{\text{zaman}}$ üretebilir ve Ö'yü sahte biçimde çürütebilir.
+4. **Yaşam içi ağırlık değişiminin açık/kapalı asimetrisi $\rightarrow$ Yorum ağacı, A8 ve A12:** Önceki deneyde yaşam içi ağırlık değişimi açıkken bellek payı 0,006, dondurulunca 0,128 çıkmıştır (~21 kat fark). Evrimde ağırlık değişimi açık olduğundan canlılar zamansal izi $h$ yerine yavaş değişen ağırlıklarda tutabilir; bu durumda standart ölçümde $M_{\text{zaman}} \approx 0$ çıkıp dondurulduğunda $> 0,10$ çıkması halinde sonucun (b) dalı mı yoksa alternatif bir bellek mekanizması mı sayılacağı katalogda tanımlı değildir.
+5. **Elle başlatılmış tek ES çekirdeğinin ortak bağımlılığı (Tablo 1 altı not $\rightarrow$ A1, A2, A6):** Tüm $\lambda$'larda en iyi bellekli genomun elle yazılmış stratejiden gelmesi; A1'deki rakip öngörü ($\Delta$), A2'deki ön koşul ile koruma sınaması ve A6'daki duvar sınamasının bağımsız kanıtlar olmayıp aynı yerel optimumun kalabalık/duvar kırılganlığını ortaklaşa ölçmesine yol açabilir.
+6. **Ağırlık sınırı asimetrisi (B $\rightarrow$ A1 ve B2):** Birincil ölçümdeki ES araması $|\theta| \le 8,59$ ile sınırlıyken evrimde ağırlık sınırı yoktur; dolayısıyla evrim, $\Delta F$/$\Delta$ aramasının erişemediği büyük ağırlıklı stratejilere ulaşabilir ve B2'deki $P_1$/$P_2$ denetiminin ES genomlarında geçmesi evrimleşen genomları kapsamaz.
+7. **Metabolik bedel $\rightarrow$ Kalabalıklaşma ve ekolojik rejim (B $\rightarrow$ A1/A2):** Bölüm B bedeli yalnızca seyrek sınamadaki bireysel $\Delta F$ üzerinden ele almış; oysa bedel dolu gölette denge nüfusunu düşürerek seyrek–kalabalık dengesini ve dolayısıyla $\Delta$'nın işaretini değiştirebilir.
+
+---
+
+### Dayandığım Kaynaklar
+
+- Attwell, D., & Laughlin, S. B. (2001). *Journal of Cerebral Blood Flow & Metabolism*.
+- Hesterberg, T. C. (2015). *The American Statistician*.
+- Ioannidis, J. P. A. (2008). *Epidemiology*.
+- Jonckheere, A. R. (1954). *Biometrika*.
+- Lakens, D., Scheel, A. M., & Isager, P. M. (2018). *Advances in Methods and Practices in Psychological Science*.
+- Laughlin, S. B. (2001). *Current Opinion in Neurobiology*.
+- Metz, J. A. J., Nisbet, R. M., & Geritz, S. A. H. (1992). *Trends in Ecology & Evolution*.
+- Niven, J. E., & Laughlin, S. B. (2008). *Journal of Experimental Biology*.
+- Schenker, N. (1985). *Journal of the American Statistical Association*.
+- Schuirmann, D. J. (1987). *Journal of Pharmacokinetics and Biopharmaceutics*.
+- Simmons, J. P., Nelson, L. D., & Simonsohn, U. (2011). *Psychological Science*.
