@@ -1,0 +1,142 @@
+Aşağıda tüm soruları yalnızca iki iletideki bilgilere ve istatistiksel ilkelere dayanarak yanıtlıyorum. Metinde bulunmayan ampirik büyüklükler (ES gürültüsünün gerçek boyutu, tohumların ortak payı, koşullar arası gerçek sd oranı, iki tepeliliğin sıklığı, (d) dalının test tanımı) tahmin edilmemiş, etkileri koşullu olarak belirtilmiştir.
+
+---
+
+### 1. Nerede yıkılır? (Ö1–Ö10)
+
+- **Ö1 (S2 — ilk ES'in c0'da kullanımı)**
+  - *Yürürlükteki taslak (a: 4 ES, $\alpha = 0,05$):* Tüm $\lambda$'larda gerçek $\Delta F = 0$ iken en yüksek ilk ES'in seçilip c0'a katılması normal dağılımda bile 3 koşulda yanlış alarmı 0,082'ye çıkarır; ızgara E3 için aşağı uzatılırsa veya ES sonuçları sağa çarpık/iki tepeliyse bu oran daha da büyür.
+  - *Önerilen değişiklik (b: 4 ES, $\alpha = 0,03$):* 0,03 tek bir benzetim noktasına (3 koşul, normal dağılım, sabit ızgara ve en yüksek $\Delta F$ seçimi) tutturulmuştur. E3 için ızgara uzatıldığında ya da ES dağılımı ağır kuyruklu/iki tepeli olduğunda 0,03 yanlış alarmı 0,05'in altında tutamaz; buna karşılık 4 koşul (E3 var) ya da sabit üst uç ($\lambda=4$) düzeninde aşırı sıkılaşıp (yanlış alarm 0,031–0,036) gücü gereksiz düşürür.
+
+- **Ö2 (S3 — sınama tohumları)**
+  - *Yürürlükteki taslak (a: hepsi aynı 12 tohumda):* 12 tohumun ortak rastgele etkisi 4 ES'in ortalamasına girer ama ES'ler arası varyanstan çıkar (sahte yineleme); tohum payı 0,3 sd iken c0 yanlış alarmı 0,15'e, 0,6 sd iken 0,33'e fırlar.
+  - *Önerilen değişiklik (b: her ES kendi bloğunda, blok tüm koşullarda ortak):* $j$. takımın tohum bloğu koşullar arasında pozitif ilişkili etki yarattığında 2. bölümdeki tek etkenli ANOVA'nın bağımsızlık varsayımı yıkılır: blok varyansı grup içi kareler ortalamasını ($MS_W$) şişirirken gruplar arası farkta ($MS_B$) sadeleşir ve ANOVA gereksiz güçsüzleşir (etki koşullar arasında ters işaretliyse bu kez yanlış alarm şişer). Ayrıca c0'daki ortak varyansın $3k$ serbestlik dereceli $\chi^2$ dağılımı varsayımı da koşullar arası bağımlılık nedeniyle bozulur.
+
+- **Ö3 (S5 — tek ES'in büyük eksi $\Delta F_{\text{özgün}}$ değeri)**
+  - *Yürürlükteki taslak (a: yalnızca $-\infty$ ayrılır):* Tek bir ES'te $G_{\text{bellekli}}$ sıfıra yakın küçük bir artı sayı kalıp $G_{\text{belleksiz}} > 0$ olursa (ör. $-20$ sd), ortak varyansı patlatarak gerçek $\Delta F$'si 3–4 sd olan diğer koşullarda bile c0'ın geçme olasılığını 0,00'a çökertir.
+  - *Önerilen değişiklik (b: $\Delta F_{\text{özgün}} \le -1$ olan koşul "geçmedi" ve varyansa girmez):* İki ayrı mekanizmayla yıkılır: (1) İki tepeli ES aramasında gerçekte bellek değerli bir koşulda 4 ES'ten biri yerel çözüme takılıp $\le -1$ verirse o koşul haksız yere "geçmedi" ilan edilir; (2) yüksek varyanslı koşulları veriye bağlı olarak ortak varyanstan dışlamak kalan koşullardaki ortak varyans kestirimini aşağı yanlı küçültüp (kuyruk kesme) diğer koşullarda c0 yanlış alarmını şişirir, öte yandan $-0,99$ gibi değerler varyansı şişirmeye devam eder.
+
+- **Ö4 (S6 — $\Delta F$'nin tanımsız çıktığı koşul)**
+  - *Yürürlükteki taslak (a: iki sınamadan çıkar, evrim yazılı değil):* Ön kayıtlı karar kuralında boşluk bırakır; evrime alınıp alınmama kararının veri görüldükten sonra verilmesi araştırmacı serbestlik derecesi doğurur.
+  - *Önerilen değişiklik (b: evrimden de düşer, yeniden seçim yok):* Ekolojik olarak aslında yaşanabilir ve değerli bir $\lambda$'da, yalnızca iki tepeli ES aramasının kötü bir başlangıçta takılmasıyla tek bir ES'te iki ailenin de $\le 0$ kalması tüm koşulu (kalan koşul $<2$ olursa tüm deneyi) gereksiz yere iptal ettirir.
+
+- **Ö5 (S7 — E3'ün 4 ES'le alt uç onayı)**
+  - *Yürürlükteki taslak (b: %95 üst sınır < tepenin %10'u):* Tepe 3–5 sd düzeyindeyken 4 ES'in standart hatası ($0,5$ sd) %10 eşiği ($0,3$–$0,5$ sd) mertebesindedir; gerçek değeri 0 olan E3'ü 0,76–0,86 olasılıkla eler. Daha da yıkıcı olarak, 3. bölümde belirtilen değişken belirsizliği nedeniyle E3'te $\Delta F \ge 0$ kullanılırsa ortalama asla eksi olamayacağından 3–5 sd tepede %95 üst sınır fiilen *hiç* geçemez.
+  - *Önerilen değişiklik (a: ortalama karar verir, üst sınır yanında):* Gerçek değeri tepenin dörtte biri olan (belleğin işe yaradığı) bir koşul, tepe 3 sd iken 0,18 (%10 sınırında 0,50) olasılıkla alt uç tutulur; ilk ES'in seçim yanlılığı (en düşük seçilen E3'ü aşağı, tepeyi yukarı çekmesi) bu oranı daha da artırır ve o koşulda $M>0$ evrimleştiğinde doğru kuram (d) dalında haksız çürütülür.
+
+- **Ö6 (S4 — "değişiyor" ve sıralama $\Delta F$ ile; $\Delta F_{\text{özgün}}$ yanında)**
+  - *Korunan kural:* Tüm $\lambda$'larda gerçek bellek değeri 0 iken ES standart sapması $\sigma_\lambda$ koşullar arasında büyük ölçüde değişiyorsa, $\Delta F$'nin 0'da kırpılması yüzünden $\mathbb{E}[\Delta F] \propto \sigma_\lambda$ oluşur; eşvaryanslı benzetimin görmediği bu etki, yokluk altında bile "değişiyor" ANOVA'sında yapay ortalama farkı ve yanlış alarm üretir.
+
+- **Ö7 (S8 ve S9 — E3 yoksa koşu sayıları ve (a) dalı şartı)**
+  - *Yürürlükteki taslak (S8b: N=48 / L=24 ve S9a: yalnızca bütün test):* L'lerde $M$ tamamen düzken (0,10/0,10/0,10 — salt N–L ekoloji sıçraması) %86, hatta L'lerde tersine azalırken (0,15/0,10/0,05) bile %54 olasılıkla "M, $\Delta F$ ile sıralı artıyor" ilan eder.
+  - *Önerilen değişiklik (S8c: N=24 / L=32 ve S9b: L-içi eğilim şartı):* İki noktada yıkılır/aksar: (1) S9b yalnızca E3'süz duruma uygulanırsa, 5 koşullu planda N+E3 aynı sırada 48 koşu oluşturduğu için aynı düz/ters-L yanlış alarmı orada aynen sürer (D6); (2) gerçek artış 0,05→0,15 düzeyindeyken L-içi gücün 0,62–0,73 kalması nedeniyle doğru öngörülerin %27–38'i tam cümleye ulaşamaz.
+
+- **Ö8 (S1a — c0'da ortak varyans)**
+  - *Korunan kural:* Arama zorluğunun veya iki tepeliliğin $\lambda$'ya göre değişmesiyle bir koşulun sd'si diğerlerinin 3–10 katına çıkarsa, yüksek varyanslı koşulda standart hata küçümsendiği için c0 yanlış alarmı 0,09–0,12'ye yükselir; eşzamanlı olarak bu gürültülü koşul diğer temiz koşulların ortak varyansını şişirip güçlerini kırar.
+
+- **Ö9 (S10a — L koşullarında bağlı sıra yok)**
+  - *Korunan kural:* Sıralama $M$'den bağımsız olduğu için I. tip hatasını bozan bir yıkılma örüntüsü **bulamadım**. Yalnızca L'lerin gerçek $\Delta F$'si birbirine çok yakın ama sıralıysa (ör. `0 / 0,5 / 1 / 1,5` sd) ES gürültüsü sırayı ters çevirip L-içi JT testinin gücünü düşürür; `0 / 5 / 5 / 5` durumunda ise S9a altında küçük bir güç farkı (0,86'ya karşı 0,92) vardır ama S9b altında o durum zaten sıralı artış değildir.
+
+- **Ö10 ("değişmiyor" hiç ilan edilmez)**
+  - *Korunan kural:* Bu ilkeyi geçersiz kılacak bir veri örüntüsü **bulamadım**; aksine D9'daki 0,51 güç bu ilkenin vazgeçilmez olduğunu kanıtlar. Yıkılan şey Ö10 değil, 0,51 güçteki bir "değişiyor" ANOVA'sının evrimi durdurma kapısı olarak kullanılmasıdır.
+
+---
+
+### 2. Her satır için hüküm
+
+- **Ö1 (S2):** **ikisi de değil** — yerine **yalnızca taze ES'ler ($\alpha = 0,05$, S2c)** kullanılmalı (taze ES kuralı c0 yanında "değişiyor" sınaması ve S7'ye de uygulanmalı; güç darboğazını gidermek için mümkünse taze ES sayısı 5–6'ya çıkarılmalı).
+- **Ö2 (S3):** **ikisi de değil** — yerine **her *(koşul, ES takımı)* çiftine kendi bağımsız 12 tohumluk bloğu** verilmeli (aynı hücredeki bellekli ve belleksiz genomlar bu 12 tohumda eşleştirilerek). *(Eğer 2. bölümdeki tek etkenli ANOVA bloklu/iki etkenli ANOVA ile değiştirilecekse ancak o zaman Ö2 koşullu kabul edilebilir.)*
+- **Ö3 (S5):** **ikisi de değil** — yerine serbest eşik koymadan ölçü **$d_{\text{özgün}} = \frac{G_{\text{bellekli}}^+ - G_{\text{belleksiz}}^+}{\max(G_{\text{bellekli}}^+, G_{\text{belleksiz}}^+)}$** ($G^+=\max(G,0)$, $[-1,1]$ aralığında sınırlı ve simetrik) ile değiştirilmeli.
+- **Ö4 (S6):** **değişiklik kabul** (b: evrimden de düşer, yeniden seçim yok).
+- **Ö5 (S7):** **taslak kalsın** (b: %95 üst sınır) — ancak şu iki eksik kapatılarak: (1) ölçünün $\Delta F$ değil **$\Delta F_{\text{özgün}}$ (veya $d_{\text{özgün}}$)** olduğu açıkça yazılmalı, (2) ilk ES seçim yanlılığını önlemek için taze ES'lerle hesaplanmalı.
+- **Ö6 (S4):** **koşullu** — koşullar arası ES varyans farkının $\Delta F$'de yapay kırpma farkı üretmediği (yanında raporlanan sınırlı $\Delta F_{\text{özgün}}$ ile denetlenerek) varsayımıyla kabul; aksi durumda karar değişkeni sınırlı $\Delta F_{\text{özgün}}$ olmalı.
+- **Ö7 (S8, S9):** **değişiklik koşullu** — S8c (24/32) ve S9b (L-içi eğilim şartı) kabul; **koşul:** (1) L-içi eğilim şartı yalnızca E3'süz planda değil, N+E3'ün 48 koşuluk taban oluşturduğu **5 koşullu planda da** geçerli olmalı (D6), (2) kısmi cümlede E3 varsa "N'den ve E3'ten yüksek" yazılmalı.
+- **Ö8 (S1a, ortak varyans):** **koşullu** — yalnızca 3 taze ES bütçesi artırılamıyorsa, S5c sınırlı ölçüsü benimsendiyse ve koşullar arası sd farkı küçükse ($<3$ kat) kabul; taze ES sayısı artırılabilirse veya iki tepeli ES araması koşullar arası varyans farkı doğuruyorsa **ret** (yerine koşula özgü varyans, S1b).
+- **Ö9 (S10a, bağlı sıra yok):** **kabul**.
+- **Ö10 ("değişmiyor" hiç ilan edilmez):** **kabul** (ancak D9'un gösterdiği düşük güç yüzünden "değişiyor" kapısı 4 ES'li yönsüz ANOVA olarak bırakılmamalı; bkz. 6. ve 7. yanıtlar).
+
+---
+
+### 3. İtirazlar (D1–D9) için hükümler
+
+- **D1:** **Yerinde** — 0,03 eşiği yalnızca tek bir normal, eşvaryanslı ve sabit ızgaralı benzetim varsayımına bağlıdır; seçim kuralı, ızgara veya dağılım değiştiğinde geçerliliğini yitirirken taze ES'ler hiçbir ayar gerektirmeden kesin koruma sağlar.
+- **D2:** **Kısmen** — Tohum bloğunun koşullar arasında ortak kalması tek etkenli varyans çözümlemesinin (ve ortak varyansın $\chi^2$ dağılımının) bağımsızlık varsayımını gerçekten bozar, ancak Holm yöntemi bağımsızlık varsaymaz ve her türlü bağımlılık altında aile boyu I. tip hatayı korur.
+- **D3:** **Yerinde** — $-1$ keyfi bir serbest sayıdır, $-1$ ile $0$ arasındaki asimetrik kayıplar varyansı bozmaya devam eder ve iki tepeli aramada tek bir yerel-çözüm takılması gerçekte değerli bir koşulu "geçmedi" yapıp (üstelik ortak varyansı küçültüp) hem gücü hem I. tip hata kontrolünü zedeler.
+- **D4:** **Yerinde** — Ortalama kuralı belleğin gerçekte tepenin dörtte biri kadar değerli olduğu koşulu 3 sd tepede %18 olasılıkla alt uç sayarak doğru öngörüyü (d) dalında haksız çürütme riski taşır ve bu bedel, E3 elendiğinde (d)'nin N'ye kalmasından daha ağırdır.
+- **D5:** **Kısmen** — L-içi testin 0,62–0,73 gücü gerçekten kayda değer bir II. tip hata riskidir, ancak bu durum düz/ters L'lerde %54–86 yanlış pozitif veren S9a'ya dönmeyi değil, koşu bütçesinin veya etki büyüklüğünün sınırını kabul etmeyi gerektirir.
+- **D6:** **Yerinde** — Beş koşullu planda N ve E3 aynı alt sırada birleşerek zaten 48 koşuluk bir taban oluşturduğundan, S9b'deki L-içi eğilim şartı beş koşullu plana da uygulanmadıkça aynı kusur aynen devam eder.
+- **D7:** **Yerinde** — Arama zorluğu ve iki tepelilik $\lambda$ ile değişebileceğinden eşvaryanslılık doğrulanmamıştır ve ortak varyans tek bir gürültülü koşulun hatasını diğer tüm koşullara bulaştırır (yine de Ö3'teki büyük eksi patlamanın kök nedeni payda tekilliğidir).
+- **D8:** **Yersiz** — ES ortalamasıyla evrim öncesi kurulan sıra $M$'den bağımsız olduğundan JT'nin I. tip hatasını bozmaz; bağlamanın tek kazanımı (0,92'ye karşı 0,86) L'lerin düz olduğu (`0/5/5/5`) ve S9b altında zaten sıralı artış sayılamayacak durumdadır, buna karşılık gerçek sıralı artışta (`0/1/2/3`) gücü 0,77'den 0,26'ya çökertir.
+- **D9:** **Kısmen** — Dört ES'li yönsüz ANOVA'nın 2 sd uç farkında 0,51 güçle kalıp evrimi gereksiz yere durdurması tüm düzenek için çok yerinde bir itirazdır, fakat bu düşük güç Ö10'u çürütmez, aksine "değişmiyor" ilan edilmemesini daha da zorunlu kılar.
+
+---
+
+### 4. Değişiklikler arası bağımlılıklar
+
+1. **Ö2 (tohum blokları) $\to$ Ö1 (c0 $\alpha$'sı / taze ES):** Ö2 reddedilip taslaktaki ortak 12 tohumda (S3a) kalınırsa, Ö1'in $\alpha = 0,03$ düzeltmesi de taze ES'lere geçmek de **anlamını yitirir**; çünkü tohum kaynaklı 0,15–0,33 yanlış alarmı Ö1 ile hiç azalmaz.
+2. **Ö8 (ortak varyans) $\leftrightarrow$ Ö3 ($-1$ eşiği) $\leftrightarrow$ Ö1 (taze ES):** Ö8 reddedilip koşula özgü varyansa (S1b) geçilirse Ö3'ün *diğer koşulları sıfırlama* gerekçesi ortadan kalkar (yalnızca etkilenen koşulun kendi sınaması için ölçü değişimi gerekir). Öte yandan Ö1 yerine S2c (3 taze ES) seçilirse, ES sayısı artırılmadıkça Ö8'i reddetmek $df=2$ yüzünden c0'ı felç eder.
+3. **Ö7 içindeki S8c $\leftrightarrow$ S9b ve Ö9 (S10a):** S9b reddedilip S9a'da kalınırsa S8c'nin L-içi gücü 0,62'den 0,73'e çıkarma hedefi boşa düşer; S9b kabul edilip S8b (N=48) kalırsa D5'teki düşük güç sorunu büyür. Ayrıca **Ö9 reddedilip** bağlamaya (S10b) geçilirse L1–L2–L3 zincirleme bağlandığında **Ö7'deki S9b tamamen tanımsız/işlevsiz** kalır.
+4. **Ö5 (E3 kuralı) $\leftrightarrow$ Ö7 (5 koşullu planda L şartı):** Ö5 kabul edilip E3 sıkça alt uç tutulursa 5 koşullu plan baskın hâle gelir ve D6 uyarınca S9b'nin 5 koşullu planda da kilitlenmesi zorunlu olur; Ö5 reddedilip S7b korunursa 3–5 sd tepede E3 çoğunlukla elenir ve (d) dalı N'ye yaslanır.
+5. **Ö4 (S6) $\leftrightarrow$ Ö3 (S5) $\leftrightarrow$ Ö8 (S1a):** Ö4 ile tanımsız koşul düşerken Ö3 ile $\le -1$ veren koşul da varyanstan atılırsa ortak varyansın serbestlik derecesi hızla erir ve 3 koşullu düzende geriye tek koşul kalma olasılığı artar.
+
+---
+
+### 5. Sağlamlık halkasından bilgilenmiş olma riski nerede en yüksek?
+
+Risk en yüksek biçimde **kuralı gevşeten veya yeni serbest sayı ekleyen üç öneride — özellikle Ö5, Ö3 ve Ö1'de —** yoğunlaşıyor:
+
+1. **Ö5 (S7'de %95 üst sınırdan ortalamaya gevşetme — en yüksek risk):** Yürürlükteki taslak zaten sıkı olan %95 üst sınırdır. Sağlamlık halkası görüldükten sonra kuralın tam da *"tepe 3–5 sd iken b gerçek E3'ü eliyor"* gerekçesiyle **gevşetilmesi**, sağlamlık halkasında tepenin 3–5 sd civarında çıktığı ve E3'ün üst sınırı geçemediği ama ortalamanın %10'un altında kaldığı bir örüntüye göre kale direklerinin kaydırılması (*moving the goalposts*) riskini çok yüksek kılar.
+2. **Ö3 (S5'te yeni $-1$ serbest eşiği — çok yüksek risk):** Metnin kendisi Ö3'e "sağlamlık halkası görüldükten sonra" damgası koyuyor. Neden tam olarak $-1$ eşiğinin seçildiği (ve $-10, -200$ örneklerinin verildiği), sağlamlık halkasında tek bir kötü ES'in ortak varyansı patlattığının görülmüş olması olasılığıyla doğrudan örtüşür; veriye bakılarak eşik uydurma riski taşır. (Oysa S5c'deki simetrik $[-1,1]$ oran veriden bağımsız matematiksel düzeltmedir.)
+3. **Ö1 (taze ES yerine 4 ES + $\alpha = 0,03$):** Benzetimlerin sistematik olarak 2–3 sd ve 3–5 sd tepeler etrafında kurulması ve taze ES'ler yerine 2 sd'de gücü koruyan $\alpha=0,03$'ün seçilmesi, sağlamlık halkasından beklenen sinyal-gürültü büyüklüğüne dair örtük bilgi sızmış olma riskini artırır.
+4. **Süreç riski:** 3. bölümde dürüstçe belirtildiği gibi taslağı yazan, denetleyen ve öneren aynı projenin oturumlarıdır; bu yapı, özellikle gevşetici/serbest-sayılı önerilerde (Ö5, Ö3, Ö1) farkında olunmadan çatallanan yollar (*garden of forking paths*) yanlılığı üretir. Buna karşılık **Ö2, Ö4 ve Ö7** kuralı sıkılaştıran/boşluk kapatan, genel istatistik ilkelerinden türeyen ve sağlamlık halkasından bağımsız olarak savunulabilir değişikliklerdir.
+
+---
+
+### 6. Katalogda olmayan bağlar
+
+(4. bölümdeki beş bağ ve iki iletide açıkça yazılı D1–D9 ile 3. bölüm noktalarının **dışında** kalan ilişkiler:)
+
+1. **İlk ES seçim yanlılığı $\leftrightarrow$ "Değişiyor" ANOVA'sı (ve D9 gücü) ile S7 (E3 onayı):** Katalog (4-i ve D1) ilk ES yanlılığını yalnızca c0 ile bağlıyor. Oysa ilk ES tepeyi (L3) en yüksek, L1–L2'yi ara değer, E3'ü en düşük seçtiği için: (a) sabit $\Delta F > 0$ yokluğu altında "değişiyor" ANOVA'sının yanlış alarmını şişirir; (b) S7'de E3'ü aşağı, tepeyi yukarı çekerek özellikle Ö5 (ortalama) altında E3'ü haksız tutma olasılığını büyütür; (c) ilk ES ANOVA'dan çıkarılırsa D9'da 0,51 olan 2 sd gücü (3 taze ES ile) yaklaşık 0,32'ye kadar düşer.
+2. **S7'deki değişken belirsizliği ($\Delta F$ vs $\Delta F_{\text{özgün}}$) $\leftrightarrow$ S7b'nin fiilen geçememesi:** 3. bölüm yalnızca değişkenin yazılı olmadığını söylüyor; ama $\Delta F \ge 0$ kullanılırsa ortalama eksi olamayacağından, 3–5 sd tepede 4 ES'le %95 üst sınırın $< 0,10 \times \text{tepe}$ koşulunu sağlamasının (ör. $\bar{y} + 0,89\text{ sd} < 0,30\text{–}0,50\text{ sd}$) neredeyse imkânsız (0,14–0,24 değil, $\approx 0$) hâle gelmesi katalogda yok.
+3. **Ö3'ün veriye bağlı dışlaması ($\le -1$) $\leftrightarrow$ kalan koşullarda c0 I. tip hatasının şişmesi:** D3 yalnızca güç kaybını ve $-1..0$ aralığını söylüyor; yüksek varyanslı koşulları ortak varyanstan atmanın kalan koşullarda ortak varyans kestirimini aşağı çekip c0 yanlış alarmını büyütmesi katalogda yok.
+4. **Ö7 (S9b: L-içi şart) $\leftrightarrow$ Ö9 (S10a) ve D8'in 0,92 sayısı:** D8'in bağlama lehine sunduğu 0,92 (vs 0,86) kazanımı L'lerin düz olduğu `0/5/5/5` durumundadır ve S9b altında sıralı artış sayılamaz; dahası S10b L1–L2–L3'ü zincirleme bağladığında S9b'nin L-içi testi **tanımsız** kalır.
+5. **Ö6 (S4: $\Delta F$ kırpılması) $\leftrightarrow$ D7 (koşullar arası varyans farkı):** S4'ün eşvaryanslı benzetiminde küçük görünen kırpma etkisi, D7'deki gibi $\sigma_\lambda$ koşullar arasında değişiyorsa $\mathbb{E}[\Delta F] \propto \sigma_\lambda$ üzerinden düz yokluk altında "değişiyor" ANOVA'sında yapay ortalama farkı ve yanlış sıralama doğurur.
+6. **İlk ES'ten gelen ön-sıralama $\leftrightarrow$ D9'daki genel ANOVA güç darboğazı:** 2. bölüm "değişiyor" kapısında 3 serbestlik dereceli yönsüz bir genel ANOVA kullandığı için 2 sd'de 0,51 (3 taze ES ile ~0,32) güçte kalıyor; oysa ilk ES koşulların sırasını (E3 < L1 < L2 < L3) önceden belirlediği için, **yalnızca 3 taze ES üzerinde** bu önceden sabitlenmiş sıraya uygulanan 1 serbestlik dereceli tek yönlü doğrusal/sıralı kontrast ($df = 1, 8$) aynı 2 sd uç farkında gücü yaklaşık 0,75'e çıkarır ve hem seçim yanlılığını hem D9 darboğazını birlikte çözer!
+7. **Üst uç kuralı ($\lambda=4$ sabit vs en yüksek $\Delta F$) $\leftrightarrow$ Ö5 (E3 %10 eşiği) ve Ö1:** En yüksek $\Delta F$ seçildiğinde tepe kestirimi kazananın lanetiyle yukarı yanlı olur; bu da S7'deki %10 eşiğini yapay büyütüp E3'ü haksız tutmayı kolaylaştırır ve Ö1'deki 0,03 kalibrasyonunu bozar.
+8. **İki tepeli ES araması (3. bölüm) $\leftrightarrow$ Ö4 (S6) ve D9:** Arama takılması iki ailenin de $\le 0$ kalmasına yol açarsa Ö4 (S6b) yaşanabilir bir koşulu düşürür; ayrıca iki tepelilik, normal dağılımla hesaplanan D9 ANOVA gücünü (0,51) daha da aşağı çeker.
+9. **S7 (E3'ün tutulması/elenmesi) $\leftrightarrow$ (d) dalının çoklu sınama hatası:** E3 tutulursa (d) dalı iki test (E3 ve N), elenirse tek test (N) yürütür; (d) dalında çoklu düzeltme tanımlı değilse E3'ü tutmak (d)'nin yanlış çürütme oranını yaklaşık iki katına çıkarır.
+
+---
+
+### 7. İlk yanıtımdan farklı düşündüğüm / keskinleştirdiğim maddeler
+
+Temel S1–S10 seçimlerimin hiçbirinden (S1a koşullu, S2c, S3c, S4c, S5c, S6b, S7b, S8c, S9b, S10a) geri dönmedim; ancak ikinci iletideki üç yeni bilgi aşağıdaki noktalarda kararımı değiştirdi veya zorunlu koşullarla genişletti:
+
+1. **2. bölümdeki "değişiyor" ANOVA'sı (Ö10 / bütün düzen)**
+   - *Eski yaklaşımım:* 2. bölümdeki tek etkenli ANOVA yapısını (yalnızca eşvaryanssızlık için Welch ANOVA ve daha fazla taze ES önererek) temelde kabul etmiştim.
+   - *Yeni yaklaşımım:* 4 ES'li (hele 3 taze ES'li) 3 serbestlik dereceli yönsüz genel ANOVA'yı evrim kapısı olarak **yetersiz** buluyorum; yerine ilk ES'in önceden belirlediği sırada taze ES'ler üzerinden **1 serbestlik dereceli sıralı kontrast** (veya taze ES sayısının artırılması) öneriyorum.
+   - *Beni döndüren cümle:* D9 — *"'Değişiyor' sınaması uçlar arası 2 sd'lik gerçek farkı yalnızca 0,51 olasılıkla buluyor (3 sd: 0,87; dört koşul, eşit aralıklı). Kaçarsa evrim boş yere durur."*
+
+2. **Ö7 (S9b — L-içi eğilim şartının kapsamı)**
+   - *Eski yaklaşımım:* S9b'yi öncelikle E3'süz durumda N'nin ekoloji farkına karşı zorunlu görmüş, E3'lü 5 koşullu planda yalnızca kısmi cümlede küçük bir ifade düzeltmesi önermiştim.
+   - *Yeni yaklaşımım:* S9b'nin **5 koşullu (E3'lü) planda da zorunlu** olmasını Ö7'nin kabul koşulu hâline getirdim.
+   - *Beni döndüren cümle:* D6 — *"E3 kurulduğunda N ile E3 aynı sırada, yani alt sırada zaten 48 koşu var. L şartı yalnızca E3'süz durum için mi geçerli? Aynı kusur beş koşullu planda da duruyor olabilir."*
+
+3. **Ö5 (S7b — %95 üst sınır kuralının değişken tanımı) ve Ö8 (S1a) / Ö4 (S6b) risk ağırlığı**
+   - *Eski yaklaşımım:* S7b'yi doğrudan kabul etmiş, S1a'yı ise S5c ile birlikte makul ölçüde güvenli saymıştım.
+   - *Yeni yaklaşımım:* S7b'yi artık **koşulsuz değil**, yalnızca ölçünün $\Delta F$ yerine $\Delta F_{\text{özgün}}$ (veya $d_{\text{özgün}}$) olduğu açıkça yazılırsa uygulanabilir görüyorum; ayrıca S1a'dan S1b'ye (+ daha fazla taze ES'e) geçme aciliyetini ve S6b'de ES takılması riskini belirgin biçimde yukarı çektim.
+   - *Beni döndüren cümleler:* Bölüm 3 — *"S7'nin iki seçeneğinde de E3'ün hangi değişkenle (ΔF mi, ΔF_özgün mü) ölçüleceği yazılı değil. Tepe ΔF ile, alt ucun eski kuralı ΔF_özgün ile tanımlı."* ve *"ES sonuçları iki tepeli olabilir (arama yerel bir çözümde takılabilir)."*
+
+---
+
+### Kaynaklar
+
+- Berger, R. L. (1982). Multiparameter hypothesis testing and acceptance sampling. *Technometrics*.
+- Cox, D. R. (1975). A note on data-splitting for the evaluation of significance levels. *Biometrika*.
+- Gelman, A., & Loken, E. (2014). The statistical crisis in science. *American Scientist*.
+- Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics*.
+- Hurlbert, S. H. (1984). Pseudoreplication and the design of ecological field experiments. *Ecological Monographs*.
+- Jonckheere, A. R. (1954). A distribution-free $k$-sample test against ordered alternatives. *Biometrika*.
+- Kriegeskorte, N., Simmons, W. K., Bellgowan, P. S. F., & Baker, C. I. (2009). Circular analysis in systems neuroscience: the dangers of double dipping. *Nature Neuroscience*.
+- Terpstra, T. J. (1952). The asymptotic normality and consistency of Kendall's test against trend, when ties are present in one ranking. *Indagationes Mathematicae* (emin değilim — derginin tam serisi *Proceedings of the Koninklijke Nederlandse Akademie van Wetenschappen, Series A / Indagationes Mathematicae*).
+- Welch, B. L. (1951). On the comparison of several mean values: an alternative approach. *Biometrika*.
