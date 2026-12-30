@@ -2,6 +2,7 @@
 
 En çok 3 KB; tarihçe yazılmaz. Son denetim: D-035. Bekleyen not 3 (N-132, N-133, N-134).
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX hatırlatması.
+⛔ Yedek eksik (bilgisayar bağlı değildi): 02, iki katalog, dayanak_agi, D-036, N-132…N-134. Bağlı oturumun ilk işi.
 
 ## Neredeyiz
 1b-bellek, aşama C'den sonra. Kilitli: A1 (b) κ_h = 100 birincil; c = 8,59; zincir A0B0 → A0B0' → A0B1 → A1B1 (+ A1aB1, taban); birincilde 'paylas'.
