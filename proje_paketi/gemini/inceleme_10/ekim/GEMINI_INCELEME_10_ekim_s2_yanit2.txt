@@ -1,0 +1,175 @@
+# 1. Nerede Yıkılır? (E1–E8)
+
+### E1 (S1, S2, S9)
+- **Yürürlükteki tasarım (`S1a, S2c, S9a`) nerede yıkılır?**
+  - *Veri örüntüsü:* Başlangıç ES genomunda $G_{\text{zaman}} \le 0$ iken ekim koşusunda bellek ağır hasar görüp $G_{\text{tam}}$ başlangıcın %5'ine düşer.
+  - *Hesap:* $M_{\text{zaman}} = (G_{\text{tam}} - 0) / G_{\text{tam}} = 1 > 0,10$ çıkar; işlevinin %95'ini yitirmiş nüfus "var" ve 9/12 ile "korundu" sayılır.
+  - *Varsayım:* `S9a` 8 ışık→h ağırlığını dışladığından nötr yürüyüş gerçek ekimden daha az gürültü görür; `S2b` (tüm genler yürür) ise ayıklayıcı seçilimsiz temel canlılığı çökerttiği için iki uçta da geçersiz bir nötr ölçek üretir.
+- **Önerilen değişiklik (`S1b, daraltılmış S2c [12 yürüyüş/genom], S9b`) nerede yıkılır?**
+  - *Veri örüntüsü:* `S1b` hüküm kuralını değiştirmediğinden yukarıdaki %95 işlev kaybı örüntüsü **hâlâ "korundu" hükmü** verir (D1).
+  - *Hesap/varsayım:* Genom başına yalnızca 12 tek-klonlu yürüyüşte ampirik korunma oranının standart hatası $p = 0,75$ (veya $0,25$) dolayında $\sqrt{0,75 \times 0,25 / 12} \approx 0,125$'tir (%95 binom aralığı ~0,43–0,95); ayrıca tek klon ile karışık gölet (%11 sağlam bireyle "var" çıkma olasılığı $K=1000$'de 0,35–0,48) aynı ölçekte değildir. D2'de görüldüğü gibi başlangıç genomu tam eniyilenmemişse nötr yürüyüşte $G_{\text{tam}}$ artabilir ve "bozulma ölçeği" işlevini yitirir.
+
+### E2 (S4)
+- **Yürürlükteki tasarım (`S4a: geç an`) nerede yıkılır?**
+  - *Veri örüntüsü:* Doymuş $M_{\text{zaman}}$ (ve `S2a`) kullanıldığında nötr yürüyüş 1000–2200 kuşakta bile $\le 1/4$ korunmaya hiç inmez (1/256'da 1000 kuşakta 14/16, 1/16'da 15/16 hâlâ $> 0,10$); dolayısıyla geç an hiç gelmez ve deney seçilimle korumayı hiç sınayamaz.
+  - *Hesap:* Geç an gelse bile tek-klon nötr yürüyüş 0,25'e indiğinde 500 canlılık nötr bir karışık gölet $K=1000$'de 0,48 olasılıkla hâlâ "var" verir; yüksek ICC ile birleşince nötr ekim koşusu geç anda sahte "seçilim koruyor" üretebilir.
+- **Önerilen değişiklik (`S4b: gen uzaklığı oranı < 0,5`) nerede yıkılır?**
+  - *Hesap (yanlış pozitif):* Gerçek $K_{\text{soy}} = 1000$ iken demografi $\hat{K} = 2000$ kestirirse tek nötr genli denetim (3 kata kadar geçirir) $\hat{K}$'yı kabul eder; buna karşın tamamen nötr bir bellek yolunun oranı $1000/2000 = 0,50$ etrafına düşer ve %51 olasılıkla $< 0,5$ çıkarak sahte "seçilim koruyor" verir (D3).
+  - *Varsayım/örüntü (yanlış pozitif + negatif):* Bellek yokken bile birkaç gen sabit bir eğilim (bias) için korunursa oran düşebilir (D4); tersine 55 gen $0,1$ düzeyinde güçlü korunurken yalnızca 12 sınırsız ağırlık kalabalığa uyarlanıp yönlü seçilimle $R_j = 6$ uzaklaşırsa ortalama oran $(55\cdot 0,1 + 12\cdot 6)/67 = 1,16 > 0,5$ çıkar ve güçlü seçilim "henüz bozulmamış olabilir" diye reddedilir (D6). Ayrıca birey-ortalaması mı nüfus-ortalaması mı alınacağı tanımsızdır (D5).
+
+### E3 (S3)
+- **Yürürlükteki tasarım (`S3a`) nerede yıkılır?**
+  - *Veri örüntüsü:* $\Delta > 0$ olan (veya $\Delta$'sı hiç ölçülmemiş) bir λ'da kalabalığa uyarlanan bellek-dışı genler $G_{\text{zaman}}$'ı yükselterek $M_{\text{zaman}}$'ı 0,10'un altına indirir ya da negatif epistazla başlangıç bellek ağırlıklarını bozar.
+  - *Varsayım:* `S3a` bunu hem "doğrudan belleğin aleyhine seçilim" hem de (ölçülmemiş veya $\Delta > 0$ olsa bile) "rakip desteklenir" diye yanlış yorumlar.
+- **Önerilen değişiklik (`S3b`) nerede yıkılır?**
+  - *Veri örüntüsü ve sansürleme (D7):* `S2a` nötr yürüyüşünde bellek-dışı genler sabit olduğundan belleği bozulan genom belleksiz yaşamaya geçemez — ya ölür ($G_{\text{tam}} \le 0$) ya da $G_{\text{zaman}} \le 0$ olduğu için $M_{\text{zaman}} = 1$ kalır (96 yürüyüşün yalnızca 6'sı yaşayan `M_zaman ≤ 0,10`). Ekimde ise bellek-dışı seçilim canlılığı koruduğundan mutasyonla belleği bozulan genomlar "yaşayan ve `M_zaman ≤ 0,10`" yani "yok" olarak görünür.
+  - *Sonuç:* Ölümle sansürlü bir nötr yürüyüşte 3/4 sağlam görünürken ekimde 9/12 "yok" çıkması, belleksiz davranış lehine aktif bir seçilim olmasa bile gerçekleşebilir; dolayısıyla `S3b`'nin *"mutasyonla açıklanamayacak biçimde kayboldu; seçilim belleksiz davranışı öne geçirdi"* cümlesi de E1 altında yıkılır.
+
+### E4 (S5 3. satır, S8 ve "yerel tepe")
+- **Yürürlükteki tasarım (`S5a, S8a`, koşulsuz "yerel tepe") nerede yıkılır?**
+  - *Veri örüntüsü 1 (S5 3. satır):* Bellek 3. ara noktada 10/12 koşuda kaybolur, sonra 7. noktada (yeniden evrim veya plastisite/sıklık salınımıyla) 9/12'de geri döner; `S5a` buna "kayıp görülmedi" diyerek gözlenen kaybı siler.
+  - *Veri örüntüsü 2 (S8a):* Ekim nüfusu, ES'ten gelen daha iyi bellek-dışı genleri (veya plastisitesi) sayesinde ana evrimi yenerken bellek yolu aslında nötr/işlevsizdir; `S8a` bunu "bellek kalabalıkta değerli; ana evrim ulaşamadı" diye yanlış yazar.
+  - *Veri örüntüsü 3 ("yerel tepe"):* Belleksiz ana evrim ekim nüfusunu yenerken ekim nüfusu yalnızca mutasyonla bozulmaya vakit bulamadığı için bellekli kalmıştır; tasarım buna kanıtsız "yerel tepede tutuluyor" der.
+- **Önerilen değişiklik (`S5b, S8b`, "yerel tepe" yalnızca E2 oranı < 0,5 ise) nerede yıkılır?**
+  - *Veri örüntüsü:* "Yerel tepe" kararını doğrudan E2'nin `< 0,5` oranına bağladığı için E2'nin tüm yıkım senaryolarını (D3–D6) devralır: $\hat{K}$ iki kat fazla kestirilirse henüz bozulmamış nötr bir soy "yerel tepede" ilan edilir; tersine gerçekten yerel tepede tutulan ama birkaç ağırlığı yönlü uyarlanan (veya yarısından çoğu yedek gen içeren) bir soy, oranı $> 0,5$ çıktığı için "henüz bozulmamış olabilir" diye yanlış sınıflanır. (`S5b` ve `S8b`'nin kendi başına yıkıldığı somut bir durum **bulamadım**; kırılma noktası "yerel tepe"nin E2'ye bağlanmasıdır.)
+
+### E5 (S5 öbür satırlar)
+- **Yürürlükteki tasarım (`a, a, a`) nerede yıkılır?**
+  - *Veri örüntüsü:* Ekim nüfusu kalabalık gölete uyarlandığı için seyrek standart sınamada $G_{\text{tam}} \le 0$ çıkan 9/12 koşu üretir; `a` tanımsız $M_{\text{zaman}}$'ı sessizce "yok" yazıp "bellek kayboldu" hükmü verir. Veya 5 "var" + 5 "örtülü" (10/12 genetik süreklilik) "ayırt edilemedi" olur; ya da 3 ES genomu 9/9 koruyup 1 ES genomu 0/3 kaybederken yalnızca toplam 9/12 raporlanır.
+- **Önerilen değişiklik (`b, b, b`) nerede yıkılır?**
+  - *Veri örüntüsü (satır 1 — ters yönlü ölüm sansürü):* Başlangıç ES genomunda $G_{\text{zaman}} \le 0$ iken gerçek bellek kaybı organizmanın seyrek sınamada yaşayabilirliğini düşürür: 4 koşu $G_{\text{tam}} \le 0$ ("okunamaz"), 8 koşu "yok" çıkar. Bellek 12/12 koşuda çökmüş olmasına karşın sabit 9/12 kuralı yüzünden "okunamaz"lar 8 "yok"u 9'un altında bırakır ve deney yanlış biçimde **"ayırt edilemedi"** hükmü verir.
+  - *Veri örüntüsü (satır 2):* Plastisite bellek-dışı ağırlıklara bağımlı bir etkiyle $M_d$'yi yapay sıçratırsa veya "bellek genomda duruyor" sonucu aşağı akışta aktif korunmayla (`var`) karıştırılırsa yorum sapar. (Satır 4'te genom başına sayıları eklemenin yıkıldığı bir durum **bulamadım**; yalnızca D10'daki 9/12 karar kuralını düzeltmeye tek başına yetmez.)
+
+### E6 (S6)
+- **Yürürlükteki tasarım (`a`: Δ'sı en eksi olan) nerede yıkılır?**
+  - *Varsayım/veri:* Yeni biçimde $\Delta$ henüz ölçülmemiştir; bütçe kesintisi gerektiğinde $\Delta$ ölçülmemişse kural hiç uygulanamaz. Ölçülmüşse bile tüm bütçeyi en eksi $\Delta$'lılara gömmek, $\Delta > 0$ koşullarıyla yapılabilecek en güçlü hipotez zıtlığını kaçırır.
+- **Önerilen değişiklik (`b`: Δ ölçülüyse en eksi, yoksa en yüksek ΔF) nerede yıkılır?**
+  - *Veri örüntüsü 1:* Bütçe 2 λ'ya yetiyordur; $\Delta F > 0$ olup ana evrimde belleksiz kalanlar arasında $\lambda_1$'de $\Delta = -0,4, \Delta F = 0,02$, $\lambda_2$'de $\Delta = -0,3, \Delta F = 0,40$, $\lambda_3$'te $\Delta = +0,2, \Delta F = 0,45$ vardır. `b`, $\lambda_1$ ile $\lambda_2$'yi seçer; hem zayıf sinyalli $\lambda_1$'i alır hem de rakip öngörünün kayıp beklemediği $\lambda_3$'ü atarak iki kuramı ayıracak en kritik karşılaştırmayı kaybeder.
+  - *Hesap (maliyet):* λ başına maliyet 4–12 birim arasında 3 kat oynadığından, 12 birimlik tek bir en eksi $\Delta$ seçmek iki adet 5 birimlik bilgilendirici λ'yı bütçe dışına itebilir.
+
+### E7 (S7)
+- **Yürürlükteki tasarım (belirtilmemiş) nerede yıkılır?**
+  - *Hesap:* Analist karışık göletin $M_{\text{zaman}}$'ını (`a`) kullanırsa, $M_{\text{zaman}}$ bireyler üzerinde doğrusal toplanabilir olmadığı (ve ~%11 sağlam bireyle eşiği aşabildiği) için Price ayrıştırması matematiksel olarak geçersiz olur.
+- **Önerilen değişiklik (`b`: $G_{\text{tam}}$ ve $G_{\text{zaman}}$ ortalamaları, $M_{\text{zaman}}$ sonda türetilir) nerede yıkılır?**
+  - *Varsayım 1 (ekolojik toplanamazlık):* 100 ata tek noktalı kimyasal kaynağa birlikte konduğunda kaynak tüketimi veya atık yoluyla etkileşirse (seyrek sınamada etkileşimin sıfır olduğu metinde yok), karışık gölet ortalaması bireysel değerlerin ağırlıklı ortalamasına eşit olmaz ve Price kimliği bozulur.
+  - *Hesap 2 (Bağ vi — nötr gen çakışması):* 55 kuşak sonunda tek nötr gen $\text{sd} = 0,05\sqrt{55} \approx 0,37$ (±3 sd ≈ ±1,1) sürüklenir; 600 atayı tek bir reel gende etiketlerken kuyruk çakışması hem yanlış ata eşleştirmesine hem de yanlış etiket çıkarılmasına yol açıp $K$ denetimini bozar.
+  - *Varsayım 3 (eşeysiz darboğaz + doğrusalsızlık):* 25–55 eşeysiz kuşakta torunlar birkaç klona çöker (yüksek kovaryans gürültüsü + bellek-dışı otostop) ve sonda $\max(G_{\text{zaman}}, 0)$ ile bölme işlemi doğrusalsızlığı geri getirir.
+
+### E8 (S8 üçüncü kol)
+- **Yürürlükteki tasarım (üçüncü kol yok) nerede yıkılır?**
+  - *Veri örüntüsü:* Ekim nüfusu iki yönlü istilada ana evrimi rahatça yener, ama bu üstünlüğün %100'ü ES başlangıcından gelen daha iyi bellek-dışı genlerden kaynaklanır; bellek yolu aslında etkisiz (hatta hafif zararlı) olduğu hâlde tasarımda bunu yanlışlayacak hiçbir kol yoktur.
+- **Önerilen değişiklik (`c`, isteğe bağlı) nerede yıkılır?**
+  - *Varsayım (D9 — lezyon asimetrisi):* Sıfırlanmış ekim nüfusu ana evrime yenildiğinde bunun "bellek, belleksiz stratejilerden üstündür" diye okunması geçersizdir; çünkü 1000–2000 kuşak bellekle birlikte uyarlanmış bir ağı aniden kesmek uyarlanmış bir belleksiz strateji değil, sakatlanmış bir nakavt üretir.
+  - *Tasarım (isteğe bağlılık):* Kolu "isteğe bağlı" bırakmak, hangi λ'da ve hangi sonuçtan sonra çalıştırılacağına sonradan karar verilmesine (seçici raporlama / deney-sonrası esneklik) kapı açar.
+
+---
+
+# 2. E1–E8 Hükümleri
+
+| No | Hüküm | Açıklama / Koşul / Alternatif |
+|---|---|---|
+| **E1** | **İkisi de değil** | S9b kabul; ancak S1 için kırpılmış mutlak bellek katkısı oranı $C_{\text{bellek}} = (G_{\text{tam}}-\max(G_{\text{zaman}},0))/(G_{\text{tam},0}-\max(G_{\text{zaman},0},0))$ (ES nötr yürüyüşüyle kalibre eşik) ve S2 için motoru değiştirmeyen soy-ağaçlı karışık gölet + evrilmiş bellek-dışı arka planlı kimerik kontrol kullanılmalı. |
+| **E2** | **İkisi de değil** | E2'nin `< 0,5` oranı D3–D6 nedeniyle reddedilmeli; yerine S1'in doymayan ölçüsü ve karışık göletli nötr yürüyüşle kalibre edilmiş **geç an** (+ en az 3/4 ES genomu şartı) birincil olmalı; gen uzaklığı yalnızca birey-bazlı tanımı netleştirilmiş betimsel dağılım olarak raporlanmalı. |
+| **E3** | **Değişiklik koşullu** | `b`, **yalnızca** E1'deki doyma ve ölüm sansürü (D7) giderildiğinde (doymayan S1 katkısı + evrilmiş arka planlı ve S9b'li S2 karşılaştırmasıyla) kabul edilmeli; mevcut E1 ile devam edilirse `b` de geçersizdir ve `S3c`'ye çekilmelidir. |
+| **E4** | **Değişiklik koşullu** | S5 satır 3 = `b` ve S8 = `b` kabul; ancak "yerel tepede tutuluyor" koşulu kırılgan E2 oranından koparılıp kalibre edilmiş geç an ile S8c (kalabalıkta sağlam vs sıfırlanmış istila) sonucuna bağlanmalı. |
+| **E5** | **Değişiklik koşullu** | Üç `b` de kabul; ancak $G_{\text{tam}} \le 0$ ("okunamaz") koşuların sayısı hüküm paydasında sessizce kayıp gizlememeli (mutasyon çöküşü ile ortam uyumsuzluğu ayrılmalı) ve genom başına sayılar yalnızca raporlanmakla kalmayıp D10 gereği hüküm kuralına girmeli. |
+| **E6** | **İkisi de değil** | Bütçe ≥ 2 λ'ya yetiyor ve $\Delta$ ölçüldüyse bir en eksi $\Delta$'lı (güçlü $\Delta F$'li) + bir $\Delta > 0$'lı (en yüksek $\Delta F$'li) zıt çift seçilmeli; tek λ kalır veya tümü aynı işaretliyse $\Delta$ ölçüldüyse en eksi $\Delta$ (yüksek $\Delta F$ ile dengelenmiş), ölçülmediyse en yüksek $\Delta F$ seçilmeli. |
+| **E7** | **İkisi de değil** | S7 tamamen çıkarılmalı (`c`): tek nötr geni soy etiketiyle kirletme riski (Bağ vi), karışık gölet toplanamazlığı ve eşeysiz klonal darboğaz yüzünden bütçe kaybına değmez. |
+| **E8** | **Değişiklik koşullu** | Üçüncü kol `c` "isteğe bağlı" olmaktan çıkarılıp (bütçe başka bir λ'yı kesmiyorsa) ön-kayıtlı standart kol olarak kabul edilmeli; ama yorumu "mutlak değer kanıtı" değil, **bellek-dışı üstünlüğü yanlışlama ve kalabalıkta yerel bağımlılık/kilitlenme testi** ile sınırlandırılmalı. |
+
+---
+
+# 3. İtirazlar (D1–D10) İçin Hükümler
+
+- **D1:** **Yerinde** — Hüküm hâlâ doyan $M_{\text{zaman}} > 0,10$ eşiğine bağlı kaldığından yanına $G_{\text{tam}}/\text{başlangıç}$ eklemek işlevinin %90'ını yitirmiş bir nüfusun "korundu" sayılmasını engellemez.
+- **D2:** **Kısmen** — Doymanın henüz ES genomlarında gösterilmediği ve 1/16 el yazımı genomların oynaklığı doğrudur, ancak $G_{\text{zaman}} \le 0$ olan herhangi bir ES genomunda doyma yine ortaya çıkacağından ölçüt değişikliğini gereksiz kılmaz.
+- **D3:** **Yerinde** — Üç kata kadar $K$ hatasını geçiren bir denetimle iki katlık $K$ hatasında nötrken bile %51 yanlış pozitif veren 0,5 oranı matematiksel olarak birbiriyle çelişir.
+- **D4:** **Yerinde** — Sabit eğilim gibi bellek-dışı işlevler gen uzaklığını küçülterek yanlış pozitif, etkisiz/yedek genler ise oranı 1'e çekerek (yarısı korunsa bile 0,44–0,66 aralığıyla) yanlış negatif üretir.
+- **D5:** **Yerinde** — Birey-bazlı ortalama kareli uzaklık ile nüfus ortalamasının başlangıçtan uzaklığı farklı beklentilere sahiptir ve aynı koşudaki yakın akrabalar bağımsız değil koşu başına tek gözlem sayılmalıdır.
+- **D6:** **Yerinde** — Sınırsız ağırlıklarda birkaç genin yönlü seçilimle $K^2$ hızında uzaklaşması, geri kalan genlerdeki ayıklayıcı korumayı aritmetik ortalamada kolayca örtüp oranı 1 dolayına taşır.
+- **D7:** **Yerinde** — Sabit arka planlı nötr yürüyüşte belleği bozulan genomlar çoğunlukla "yok"a değil ölüme veya doymuş $M_{\text{zaman}} = 1$'e düştüğünden, sansürlü bu referansa dayanan E3b cümlesi de temelsiz kalır.
+- **D8:** **Kısmen** — Belleksiz yol iyileştiğinde bellek yalnızca gereksizleşip $M_{\text{zaman}}$'ı düşürebileceğinden bellekli soyun mutlaka daha az yavru bırakması gerekmez, ancak gerçek bir dışlama/ödünleşim varsa iki mekanizma net soy seçilimi açısından ekim verisinde örtüşür.
+- **D9:** **Kısmen** — Üçüncü kolun uyarlanmış bir belleksiz stratejiye göre mutlak değeri değil sökülme zararını (bağımlılığı) ölçtüğü doğrudur, ama ~0,6–0,8 birim/λ gibi çok düşük bir maliyetle bellek-dışı üstünlüğü yanlışlayıp yerel tepe kilitlenmesini sınayabildiği için bütçeye değer.
+- **D10:** **Yerinde** — On iki koşu dört ES genomunda kümelendiği için yüksek ICC altında gerçek korunma 0,5 iken yanlış "korundu" olasılığının 0,26'ya fırlaması, küme yapısını yok sayan 9/12 eşiğini geçersiz kılar.
+
+---
+
+# 4. Bu Sınama Dört Nedenden Hangilerini Ayırabilir, Hangilerini Ayıramaz?
+
+1. **(4) Yaşam içi ağırlık değişimi belleği örttü — EN TEMİZ AYIRABİLDİĞİ NEDEN:**
+   - Donuk plastisiteli ölçüm ($M_d$, veya bunun katkıya dayalı karşılığı $C_d$) doğrudan "örtülü" sınıfını ("var" ve "yok"tan) ayırır.
+   - *Eksik halka:* Ana evrimin son nüfusunda da $M_d$ ölçülüp ölçülmediği metinde yok; ana evrimde ölçülmezse plastisitenin belleği ana evrimde de örtüp örtmediği doğrudan bağlanamaz. Ayrıca ters kadran ($M_{\text{zaman}} > 0,10, M_d \le 0,10$) hâlâ sınıflanmamış durumda.
+
+2. **(1) Evrim belleğe ulaşamadı — YALNIZCA KISMEN / DOLAYLI AYIRABİLİR:**
+   - Bellek ekimde korunur, sağlam ekim nüfusu ana evrimi kalabalık istilada yener, kendi sıfırlanmış hâlini de yener ve sıfırlanmış hâl ana evrimi yenemezse "(1) ulaşamadı" güçlü biçimde desteklenir.
+   - *Ayıramadığı sınır:* Yine de bu örüntü, ana evrimin farklı bir başlangıçtan ulaştığı yerel belleksiz tepe ile ES'in başlattığı **birlikte-uyarlanmış (bellek + bellek-dışı) paket** arasındaki farktır; "belleğe evrimsel erişim olanaksız" ile "yeterince uzun/farklı tohumda ulaşılabilirdi"yi kesin ayırmaz. Ayrıca belleksiz ana evrim ekimi yenerse (yerel tepe), (1) zaten açıklayıcı olmaz.
+
+3. **(2) Seçilim belleğin aleyhine vs (3) Mutasyon biriktiği için bellek korunamadı — MEVCUT TASARIM VE E1–E3 İLE AYIRAMAZ:**
+   - Doyan $M_{\text{zaman}}$, ölümle sansürlü sabit-arka-plan nötr yürüyüşü (D7) ve 3 kata kadar hataya açık $K$ kestirimi (D3) yüzünden "mutasyon tek başına bunu yapar mıydı?" sorusunun güvenilir bir yanıtı yoktur; bu yüzden (2) ile (3) birbirine karışır.
+   - Önerdiğim **S1d + S2e (karışık göletli & kimerik nötr kontrol) + S9b + S8c** paketi uygulanırsa (2) ile (3) büyük ölçüde ayrılabilir; ancak bu durumda bile (2)'nin iki alt biçimi olan *"belleğin doğrudan içsel maliyeti/zararı"* ile *"daha iyi bir belleksiz yenilikle ödünleşim/klonal dışlama"* ayrımı yalnızca ekim verisiyle sınırlı kalır.
+
+---
+
+# 5. Bütçe Aynı Kalırken Tek Bir Şey Eklenecek ya da Çıkarılacak Olsa Ne Olurdu?
+
+**Tek hamle (çıkarma): S7'yi (Price ayrıştırmasını ve tek nötr genin soy etiketi olarak kullanılmasını) tamamen çıkarmak.**
+
+- **Neden bu tek hamle en yüksek kaldıraçlıdır?**
+  1. Dört pencerede × 12 koşuda yapılacak tüm karışık gölet ölçümlerini boşa çıkararak 40 birimlik sabit bütçe içinde S8c'ye (~0,6–0,8 birim/λ) ve ES genomlarının kimerik/karışık-göletli nötr yürüyüş kontrollerine yer açar (standart sınamanın kesin maliyeti metinde eksik olsa da S7'nin bütçe payı doğrudan daha bilgilendirici kontrollere aktarılır).
+  2. Bağ (vi)'yı kökten keser: eldeki **tek** nötr geni soy etiketi olarak yüklemekten ve etiket çıkarırken çakışma/hata ile $K$ denetimini kirletmekten kurtarır.
+  3. Zaten karışık gölet toplanamazlığı, 25–55 eşeysiz kuşakta klonal darboğaz ve otostop yüzünden (2) ile (3)'ü ayıramayan bir analizi feda ettiği için bilgi kaybı neredeyse sıfırdır. *(Not: S1 formülünü $C_{\text{bellek}}$'e çevirmek ise bütçe harcamayan bir hesap değişikliği olduğundan bu bütçe tercihinin yanında bedelsiz olarak yapılabilir.)*
+
+---
+
+# 6. Katalogda Olmayan Bağlar
+
+*(4. bölümdeki (i)–(vi) bağları ve iki iletide açıkça yazılanlar dışında kalan yeni etkileşimler:)*
+
+1. **Bağ (vi) × S7 pencere uzunluğu (25–55 kuşak) × E2/E4 bulaşması:** Tek nötr genin hem $K$ denetimi hem soy etiketi olması katalogda yazılı, ancak 55 kuşakta nötr sürüklenmenin $\text{sd} \approx 0,37$ (±3 sd ≈ ±1,1) ulaşmasıyla 600 atanın etiketleri arasında kuyruk çakışması doğacağı ve yanlış etiket çıkarmanın $K$ denetimini (ve oradan E2 ile E4'ün "yerel tepe" hükmünü) doğrudan bozacağı katalogda yok.
+2. **E5b ("okunamaz") ↔ D7 (ölüm sansürü) ↔ sabit 9/12 hüküm eşiği:** Ölüm sansürü yalnızca nötr yürüyüşte (D7) görülmüş, ama aynı mekanizmanın ekim koşularında E5b ile birleşip sabit 9/12 paydası üzerinden gerçek bir bellek çöküşünü (örn. 4 "okunamaz" + 8 "yok") "ayırt edilemedi"ye çevireceği katalogda yok.
+3. **E8c (üçüncü kol) ↔ E4'ün "belleksiz girer" kolu ("yerel tepe" testi):** E8c yalnızca "bellekli girer" koluna bağlı düşünülüyor; oysa belleksiz ana evrim ekimi yendiğinde sağlam ekim vs sıfırlanmış ekim istilası, E2'nin kırılgan `< 0,5` oranına hiç dayanmadan kalabalıkta gerçek bir "yerel tepe / kilitlenme" testi sunar.
+4. **Ana evrimde $M_d$ ölçümü (metinde eksik) ↔ Ekim sınamasının tetiklenmesi:** Ekim sınaması ana evrimde $M_{\text{zaman}}$ görülmediğinde tetikleniyor; ana evrimde bellek aslında evrilmiş ama plastisiteyle örtülmüşse ($M_{\text{zaman}} \le 0,10, M_d > 0,10$), $M_d$ bakılmadan 40 birimlik ekim sınaması gereksiz yere başlatılmış olur.
+5. **E1'in "genom başına 12 yürüyüş" önerisi ↔ 4 ES genomunun heterojen bozulma hızı ↔ S3 (3/4) ve S4 (1/4) kesimleri:** Dört ES genomu arasında yüksek ICC varsa nötr bozulma hızları da farklı olacaktır; genom başına 12 yürüyüşün yüksek örnekleme hatası ($\text{SE} \approx 0,125$) ile 4 heterojen genomun havuzlanması, ekim koşularındaki küme yapısıyla uyumsuz bir "3/4" veya "1/4" zaman noktası üretir.
+6. **Sınırsız ağırlık ölçeği ↔ E2'nin gen uzaklığı oranı:** Farklı ES genomları çok farklı ağırlık büyüklüklerine sahipse (sınırsız ağırlıklar), sabit sd = 0,05 mutasyonu büyük ağırlıklı bir ağda küçük göreli etki yapar; bu da aynı ayıklayıcı işlevsel kısıt altında büyük ağırlıklı genomda daha yüksek gen uzaklığı oranına (E2'de yanlış negatif) yol açar. *(Etkinleştirme işlevinin doyuma ulaşıp ulaşmadığı metinde eksik.)*
+
+---
+
+# 7. İlk Yanıtımdan Farklı Düşündüğüm Maddeler
+
+1. **S3 (E3 — kayıp cümlesi)**
+   - **Eski seçim:** `b` (S2e ve S9b sağlandığı varsayımıyla genel kabul).
+   - **Yeni seçim:** **Değişiklik koşullu** — mevcut E1 (S1b + S2c) altında `b` de geçersizdir ve `c`'ye çekilmelidir; `b` ancak S1d + S2e ile ölüm sansürü kaldırıldığında kabul edilebilir.
+   - **Beni döndüren cümle:** **D7** (*"b'nin cümlesi de seçilimi varsayıyor. Nötr yürüyüş 'kayboldu'yu yapı gereği seyrek veriyorsa, 'mutasyonla açıklanamaz' demenin dayanağı da zayıflar: karşılaştırma ölümle sansürlü"*) ve E3 gerekçesindeki *"96 ölçümün 6'sı"* verisi.
+
+2. **S4 (E2 — gen uzaklığı dağılımının destekleyici gücü)**
+   - **Eski seçim:** S4d — kalibre edilmiş geç an birincil, gen uzaklığı dağılımı (alt çeyrek/medyan) "belleğin korunduğuna" destekleyici moleküler kanıt.
+   - **Yeni seçim:** S4d korunuyor, ancak gen uzaklığı dağılımının yorumu daraltıldı: düşük gen uzaklığı bellek yolunun *bellek için* değil, sabit bir eğilim gibi bellek-dışı bir işlev için korunduğunu da gösterebileceğinden yalnızca yapısal kısıt notu olarak verilmeli, işlevsel koruma iddiası taşımamalı.
+   - **Beni döndüren cümle:** **D4** (*"Oran, genlerin korunduğunu gösterir, belleğin korunduğunu değil. Bellek yolunun bir bölümü başka bir iş için korunuyor olabilir (örneğin sabit bir eğilim)."*).
+
+3. **S5 1. satır (E5 — $G_{\text{tam}} \le 0$ koşusu)**
+   - **Eski seçim:** Koşulsuz `b` ("okunamaz").
+   - **Yeni seçim:** **Koşullu `b`** — "okunamaz" etiketi korunmalı ama sabit 9/12 hüküm kuralına körlemesine bağlanmamalı; çünkü bellek kaybı canlılığı çökerttiğinde (örn. 4 okunamaz + 8 yok) koşulsuz `b` gerçek bir 12/12 kaybı "ayırt edilemedi"ye çevirir.
+   - **Beni döndüren cümle:** **D7** (*"karşılaştırma ölümle sansürlü"*) ile **E3 gerekçesindeki** *"belleği bozulan genom belleksiz yaşamaya geçemez, ölür"* cümlesinin E5b'deki ekim koşuları için de simetrik sansür yarattığını fark etmem.
+
+4. **S8 ve E4 (üçüncü kolun yorumu ve "yerel tepe" bağlantısı)**
+   - **Eski seçim:** S8c (bellekli girer durumunda nedensel destek; yerel tepe için kullanımı yoktu).
+   - **Yeni seçim:** S8c isteğe bağlı değil standart (bütçe λ kesmiyorsa), ancak yorumu "belleğin değeri" değil **bağımlılık/kilitlenme + bellek-dışı üstünlüğü yanlışlama** ile sınırlandı ve E4'ün "yerel tepe" kararında E2'nin yerine önerildi.
+   - **Beni döndüren cümle:** **D9** (*"Üçüncü kol belleğin değerini değil, sökülmenin zararını ölçer"*) ve **E4** (*"'Yerel tepede' yalnızca E2'nin oranı tutuyorsa"*).
+
+*(S1d, S2e, S6c, S7c ve S9b seçimlerim değişmedi; D2 S1d'nin ES genomlarında kalibre edilmesi gereğini pekiştirdi, Bağ (vi) ise S7c kararımı ilk yanıttakinden daha güçlü kıldı.)*
+
+---
+
+# Kaynaklar
+
+- **Gerrish, P. J., & Lenski, R. E. (1998).** The fate of competing beneficial mutations in an asexual population. *Genetica*, 102/103, 127–144.
+- **Hill, W. G., & Robertson, A. (1966).** The effect of linkage on limits to artificial selection. *Genetical Research*, 8, 269–294.
+- **Hurlbert, S. H. (1984).** Pseudoreplication and the design of ecological field experiments. *Ecological Monographs*, 54, 187–211.
+- **Kingman, J. F. C. (1982).** The coalescent. *Stochastic Processes and their Applications*, 13, 235–248.
+- **Maynard Smith, J., & Haigh, J. (1974).** The hitch-hiking effect of a favourable gene. *Genetical Research*, 23, 23–35.
+- **Metz, J. A. J., Nisbet, R. M., & Geritz, S. A. H. (1992).** How should we define 'fitness' for general ecological scenarios? *Trends in Ecology & Evolution*, 7, 198–202.
+- **Nei, M., & Gojobori, T. (1986).** Simple methods for estimating the numbers of synonymous and nonsynonymous nucleotide substitutions. *Molecular Biology and Evolution*, 3, 418–426.
+- **Price, G. R. (1970).** Selection and covariance. *Nature*, 227, 520–521.
+- **Price, G. R. (1972).** Extension of covariance selection mathematics. *Annals of Human Genetics*, 35, 485–490.
+- **Wright, S. (1931).** Evolution in Mendelian populations. *Genetics*, 16, 97–159.
+- **Yang, Z., & Bielawski, J. P. (2000).** Statistical methods for detecting molecular adaptation. *Trends in Ecology & Evolution*, 15, 496–503.
