@@ -1,9 +1,11 @@
-"""Yan ölçünün ve ana sınamanın davranışı, sürüm 1 (yardımcı; §24.134 Ek 11, §24.120 Ek 2).
+"""Yan ölçünün ve ana sınamanın davranışı, sürüm 2 (yardımcı; §24.134 Ek 11, §24.120 Ek 2, Ek 3).
+
+Sürüm 2: bölüm 7 (3 katı) ve 8 (A0B0'ın açık değişim katsayılarıyla gürültü). Bölüm 1-6 sürüm 1 ile aynı.
 
 D-041 m. 2.2, m. 3.1, m. 3.4 ve Ek 3'ün sayılarını yalnızca kayıttaki tanımlardan
 yeniden hesaplar; denetmenin betikleri görülmedi. Bölüm 4 ve 5 bu oturumun sorusudur:
-eşik hangi genomun gürültüsünden alınmalı? Sahte M_zaman; proje verisi okumaz
-(girdi: paket11_dogrula.py'deki A0B0 ΔF'leri).
+eşik hangi genomun gürültüsünden alınmalı? Sahte M_zaman; dosya okumaz
+(girdi: paket11_dogrula.py'deki A0B0 ΔF'leri ve CV'deki A0B0 sayıları).
 
 Yan ölçü: M < eşik ise 0, değilse M; aynı sıra sınaması (N + L'ler) ve L şartı.
 Eşik çok sayıda bağ (0) üretir: sıra sınamasının varyansı bağ düzeltmeli olmalı.
@@ -18,6 +20,9 @@ import paket11_dogrula as P
 ALT = ['1/1024', '1', '1/64']                      # ΔF'ye göre artan L koşulları
 S = np.array([P.DF[c] / P.DF['1/64'] for c in ALT])
 YIN = 8000
+# A0B0, df_lam*.json: 12 tohumda G'nin sd / ortalaması (özgün bellekli, belleksiz en iyi genom)
+CV = {'1/1024': (.117, .123), '1/256': (.084, .134), '1/64': (.086, .124), '1/16': (.079, .078),
+      '1/4': (.079, .106), '1': (.035, .069), '4': (.092, .074)}
 
 
 def jt(gr):
@@ -113,6 +118,25 @@ def main():
         ay, o = h[0] != h[1], (h[0] == 0) != (h[1] == 0)
         print(f'   n {n}: ayrı {ay.mean():.2f} | {(ay & ~fark).mean():.2f}; '
               f'biri olumlu, öbürü desteklenmedi {o.mean():.2f} | {(o & ~fark).mean():.2f}')
+
+    print('7. eşik katı (gürültü M = 0\'da ölçülmüş, 0,05 / 0,05 / 0,07 / 0,10): 64 koşuda en az bir aşma | yanlış "tam" | güç: iki tepeli 0,20; tek tepeli 0,10')
+    b0, b1 = bellek(0 * S, 64, 48, gur, False), bellek(.2 * S, 64, 48, gur, False)
+    t1 = veri(.1 * S, 64, 48, 'normal', .05)
+    for c in (2, 2.5, 3):
+        print(f'   {c}: {1 - ndtr(c) ** 64:.2f} | ' + ' | '.join(f'{huk(esik(x, c * gur))[0].mean():.3f}' for x in (b0, b1, t1)))
+    print('8. A0B0 değişim katsayılarıyla: M = 0\'ın gürültüsü √(2/n)·CV (iki aileden büyüğü), 3 katı sınır, M > 0,10 yanlış payı')
+    for n in (3, 12, 24):
+        print(f'   {n} tohum: ' + '; '.join(
+            f'{k} {np.sqrt(2 / n) * max(v):.3f}, {3 * np.sqrt(2 / n) * max(v):.2f}, {1 - ndtr(.1 / (np.sqrt(2 / n) * max(v))):.2f}'
+            for k, v in CV.items()))
+    print('   sınır 48 değerden (sd 44) kestirilince, koşullar N = 1, 1/1024, 1, 1/64: yanlış "tam" | iki tepeli güç; doğru ailede ve yalnızca bellekli ailede')
+    for n in (3, 12):
+        g = np.sqrt(2 / n) * np.array([max(CV[k]) for k in ('1', *ALT)])
+        for ad, e in (('büyük aile', g), ('bellekli aile', np.sqrt(2 / n) * np.array([CV[k][0] for k in ('1', *ALT)]))):
+            q = 3 * e[:, None] * np.sqrt(P.R.chisquare(44, (4, YIN)) / 44)
+            r = [huk([np.where(x < t[:, None], 0., x) for x, t in zip(bellek(m * S, 64, 48, g, False), q)])[0].mean()
+                 for m in (0, .2)]
+            print(f'   {n:2d} tohum, {ad:13s}: {r[0]:.3f} | {r[1]:.2f}')
 
 
 if __name__ == '__main__':
