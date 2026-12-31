@@ -1,6 +1,7 @@
-"""Yan ölçünün ve ana sınamanın davranışı, sürüm 2 (yardımcı; §24.134 Ek 11, §24.120 Ek 2, Ek 3).
+"""Yan ölçünün ve ana sınamanın davranışı, sürüm 3 (yardımcı; §24.134 Ek 11, §24.120 Ek 2, Ek 3, Ek 5).
 
 Sürüm 2: bölüm 7 (3 katı) ve 8 (A0B0'ın açık değişim katsayılarıyla gürültü). Bölüm 1-6 sürüm 1 ile aynı.
+Sürüm 3: bölüm 9 (koşu başına sınır); bölüm 1-8 sürüm 2 ile aynı.
 
 D-041 m. 2.2, m. 3.1, m. 3.4 ve Ek 3'ün sayılarını yalnızca kayıttaki tanımlardan
 yeniden hesaplar; denetmenin betikleri görülmedi. Bölüm 4 ve 5 bu oturumun sorusudur:
@@ -137,6 +138,37 @@ def main():
             r = [huk([np.where(x < t[:, None], 0., x) for x, t in zip(bellek(m * S, 64, 48, g, False), q)])[0].mean()
                  for m in (0, .2)]
             print(f'   {n:2d} tohum, {ad:13s}: {r[0]:.3f} | {r[1]:.2f}')
+
+    print('9. sınır biçimleri, 12 tohum, koşular N, 1/1024, 1, 1/64: belleksiz koşunun aşma payı (en kötü koşul) | yanlış "tam" | güç (iki tepeli 0,20)')
+    print('   A: koşul (ES, 48 değer, 3 kat); B: koşunun kendi 12 G_tam\'ı (t11, aynı tek yönlü olasılık); C: ikisinin büyüğü')
+    from scipy import stats
+    kt = stats.t.isf(ndtr(-3), 11)
+    print(f'   t11 katı {kt:.2f}')
+    cv0 = np.array([max(CV[k]) for k in ('1', *ALT)])
+    yin = 3000
+    for ad, kat, yay in (('evrim = ES gürültüsü', 1., 0.), ('koşular farklı (log sd 0,4)', 1., .4),
+                         ('evrimde 1,5 kat, farklı', 1.5, .4)):
+        q = 3 * np.sqrt(2 / 12) * cv0[:, None] * np.sqrt(P.R.chisquare(44, (4, yin)) / 44)
+        out = {}
+        for m in (0., .2):
+            gr = {'A': [], 'B': [], 'C': []}
+            pay = {'A': [], 'B': [], 'C': []}
+            for i, (x, n) in enumerate(zip([0., *(m * S)], [48, 64, 64, 64])):
+                cv = np.minimum(cv0[i] * kat * np.exp(P.R.normal(0, yay, (yin, n))), .8)
+                ger = .8 * (P.R.random((yin, n)) < x / .8)
+                gt = 1 + cv[..., None] * P.R.normal(0, 1, (yin, n, 12))
+                gz = (1 - ger) * (1 + cv * P.R.normal(0, 1, (yin, n)) / np.sqrt(12))
+                o = gt.mean(2)
+                M = 1 - gz / o
+                e = {'A': q[i][:, None] + 0 * M, 'B': kt * np.sqrt(2 / 12) * gt.std(2, ddof=1) / o}
+                e['C'] = np.maximum(e['A'], e['B'])
+                for k in gr:
+                    gr[k].append(np.where(M <= e[k], 0., M))
+                    pay[k].append((M > e[k])[ger == 0].mean())
+            for k in gr:
+                out[k, m] = huk(gr[k])[0].mean(), max(pay[k])
+        for k in 'ABC':
+            print(f'   {ad:28s} {k}: {out[k, 0.][1]:.4f} | {out[k, 0.][0]:.3f} | {out[k, .2][0]:.2f}')
 
 
 if __name__ == '__main__':
