@@ -1,0 +1,88 @@
+### S1. Teşhis
+
+**Sonuç:** Bu kusur, hem ana öngörünün yapı geçerliliği ve λ içi sıralı eğilim sınaması hem de rakip öngörünün sınanması için **yüksek (ciddi) bir tehdit** oluşturuyor; ancak evrim ve yeni biçim henüz hiç ölçülmediği için evrimleşen M_zaman üzerindeki net büyüklüğü doğrudan kanıtlanmış değil.
+
+**Gerekçe:** (1) Tehdidi en açık biçimde gösteren bulgu, belleksiz canlılarda her λ'da ≤ 0,01 olan takılı payın bellekli istilacılarda λ ile 0,000'dan 0,63'e tırmanmasıdır; bu durum eski duvarın yalnızca bellekli genomların sömürebildiği, fiziksel karşılığı olmayan bir "kaynakta burnunu duvara dayayıp durma" stratejisi yarattığını ve bu yapaylığın λ ekseniyle karıştığını kanıtlar. (2) D değerlerinin yedi λ'nın dördünde "var" çıkması (λ = 4'te tam tükenme ve D ≤ −6,4; en yüksek ΔF'li λ = 1/64'te D = −0,58) ve λ = 1'de büyüklük eşiğine göre "yok" sınıfında kalmasına karşın Δ'nın işaretini tersine çevirmesi (+0,20'den −0,04'e), kusurun özellikle yalnızca Δ'nın işaretine dayanan rakip öngörünün sınama koşulunu doğrudan bozduğunu gösterir. (3) Eski biçimde ΔF kuralıyla seçilecek orta koşuldaki (λ = 1, ΔF = 0,261) takılı pay (0,200), en yüksek ΔF koşulundakinin (λ = 1/64, ΔF = 0,423; takılı pay 0,090) iki katından fazladır; evrimde duvar-takılma stratejisi M_zaman'ı şişirirse orta koşulu tepe koşulun üstüne itip λ'lar arası sıralı eğilimi bozarak "tam hüküm"ü yanlış negatifle "kısmi"ye veya sıfıra düşürebilir. (4) Buna karşılık üç λ'daki ΔF kontrolü (+0,005; +0,002; −0,008) ΔF'nin güvende olduğunu **göstermez**, çünkü hem başka bir duvar kuralıyla (rastgele yön yenileme) hem de ES yeniden koşulmadan, seyrek ve üremesiz gölette yapılmıştır (λ = 4'te ΔF değişmezken kalabalık Δ'nın −6,4 çökmesi bu ölçümün körlüğünü ortaya koyar). (5) Altı λ'daki r = +0,20 [−0,73; +0,87] korelasyonu ve eğilim anlamsızlığı da düşük güç (n = 6) ve tek-genom gürültüsü nedeniyle güven vermezken, mevcut D ölçümleri eski duvara uyumlanmış tekil genomları yeni duvara koyduğu için "gerçek duvar etkisi" ile "ortam uyumsuzluğu (out-of-distribution) cezasını" birbirine karıştırmaktadır.
+
+**Kararımı şu bulgu değiştirirdi:** Yeni biçimde, her iki duvar için ayrı ayrı yeniden optimize edilmiş çoklu ES genomlarıyla (λ başına ≥ 3 çift) ölçüldüğünde eski duvar takılı payı her λ'da ≤ 0,02 kalır, ΔF sıralaması korunur ve Δ'nın işareti hiçbir λ'da değişmezse, ayrıca evrimin küçük bir pilotunda (M_zaman'a bakmadan yalnızca takılı pay ölçülerek) duvar-takılma evrimleşmezse tehdidi "düşük" düzeyine indirirdim.
+
+---
+
+### S2. Kendi önerin
+
+**Sonuç:** En iyi iki yol öncelik sırasıyla şunlardır:
+1. **(Kısıtsız — 1. tercih):** Değişiklik kuralına "ön kayıt ve ana ölçüm öncesi fiziksel kusur düzeltme" istisnası tanıyıp **yeni duvarı birincil modele almak**, 4 halkalı ara zinciri daraltıp doğrudan yeni biçime geçmek ve seçilen koşullarda hedefli bir **eski-duvar duyarlılık kolu** eklemek.
+2. **(Kısıtla — 2. tercih):** Değişiklik kuralına harfiyen uyup **eski duvarı birincil modelde tutmak**, ancak kural yalnızca birincil modeli bağladığı için aynı ön kayda **yeni duvarlı ikincil duyarlılık kolunu (Deney 1B)** paralel eklemek ve bunun bütçesini 4 ara halkayı daraltarak/erteleyerek açmak.
+
+#### 4. bölümdeki kısıtların eleştirisi ve eksik bilgiler
+- **Yanlış bulduğum kısıt:** *Değişiklik kuralı*nın bu vakaya uygulanması yöntem olarak hatalıdır. Bu tür kilit kurallar ana sonuçlar görüldükten sonra başarısız öngörüyü kurtaran *ad-hoc* model yamalarını (çatallanan yollar / HARKing) önlemek içindir; oysa burada ne ana ölçüm (yeni biçim) ne de evrim (M_zaman) hiç koşulmamış, körlük tam korunmuş ve sorun kuramsal bir ekleme değil düz yüzeyde biyolojik karşılığı olmayan bir tanımlama/sınır-koşulu kusurudur. Bilinen bir fiziksel artefaktı 200+ birimlik birincil deneye kilitlemek, yöntem disiplini adına III. tip hata (yanlış sistemi yüksek titizlikle sınamak) üretir.
+- **Metinde eksik olan ve bütçeyi doğrudan etkileyen bilgiler:** (i) 195–212 birimlik planlanan zincire evrimin dahil olup olmadığı ve dört ara halkanın tek tek maliyeti belirtilmemiş; (ii) "tek λ'da bir ES takımı ~3,25 birim" maliyetinin eski biçime mi yeni biçime mi ait olduğu açık değil (yeni biçim 1,45–3,45× yavaş olduğundan yeni biçimde tek ES ~4,7–11,2 birime çıkabilir); (iii) N koşulunun hangi λ ile koşulacağı belirtilmemiş. Aşağıdaki kaba bütçeler bu aralığı açıkça yansıtmaktadır.
+
+#### 1. Yol (Önerilen — Kısıtsız: Yeni duvar birincil, eski duvar duyarlılık kolu)
+- **Duvarlar:** Birincil deney (yeni biçim + evrim) **yeni duvar**; seçilen koşullarda köprü/duyarlılık kolu **eski duvar**.
+- **λ'lar:** Ön taramada tüm 7 λ (1/1024, 1/256, 1/64, 1/16, 1/4, 1, 4); evrimde yeni duvarla ölçülen ΔF'ye göre seçilen **3 (veya 4) λ + N** (en yüksek ΔF, 2/3, 1/3, kurulabilirse ~0). Eğer λ = 1 seçilenlere girmezse, rakip öngörüdeki Δ işaret duyarlılığını izlemek için ön Δ/duyarlılık kontrolüne eklenir.
+- **Sıra, koşu uzunluğu/sayısı ve kaba bütçe (sınır: 240 birim):**
+  1. **Adım 1 — Kör hız/maliyet kalibrasyonu (0,5–1 birim):** Yeni biçimde 1–2 evrim ve ES koşusunun yalnızca GPU süresini ölç (M_zaman kesinlikle hesaplanmaz/okunmaz). Bu adım 2–8 birim/24 koşu ve 1,45–3,45× belirsizliğini kapatır.
+  2. **Adım 2 — Doğrudan yeni biçim + yeni duvar ön ölçümleri (~65–115 birim):** 4 ara tek-etken halkasını şimdilik ertele/daralt; 7 λ'da yeni biçim + yeni duvarla ES taraması (mümkünse her λ'da tek yerine ≥ 2–3 ES tohumu), ΔF ve gürültü tabanı ölç, seçilen 3–4 λ'da toplam 5 ES'e tamamla ve yeni duvarla Δ ölç. (Tek-etken ara halkalar yalnızca yeni biçim eski biçimden açıklanamaz biçimde koparsa ve bütçe artarsa seçilen 3 λ'da geriye dönük koşulur.)
+  3. **Adım 3 — Eski duvar köprü ön ölçümü (~25–45 birim):** Yalnızca seçilen 3–4 λ'da (ve seçilmediyse λ = 1'de) yeni biçim + **eski duvar** ile yeniden optimize edilmiş ES (≥ 3 tohum), ΔF, Δ ve takılı pay ölç.
+  4. **Adım 4 — Zaman damgalı ön kayıt (0 birim, M_zaman hâlâ kör):** "Eski biçim Δ'ları görüldü; yeni biçim ve M_zaman görülmedi" şeffaf damgasıyla yeni duvarı birincil model olarak kilitle; evrimde takılı payı ve taban-temas oranını zorunlu tanı çıktısı yap.
+  5. **Adım 5 — Birincil evrim, yeni duvar (~10–40 birim [3 λ] / ~13–51 birim [4 λ]):** N'de 24, seçilen her λ'da 32 bağımsız koşu; koşu başına ≥ 1 milyon adım (~900–2200 kuşak).
+  6. **Adım 6 — Duyarlılık evrimi, eski duvar (~7–30 birim):** Aynı N (16–24 koşu) ve seçilen λ'larda (16–24 koşu, bütçe elverirse tam 24/32), ≥ 1 milyon adım.
+  - **Toplam kaba bütçe (1. Yol):** ~110–230 birim (240 sınırının içinde; 4 ara halka daraltıldığı için güvenlik payı kalır).
+
+#### 2. Yol (Kısıtla — Eski duvar birincil, yeni duvar ön-kayıtlı ikincil kol / Deney 1B)
+- **Duvarlar:** Birincil model **eski duvar** (kilitli kurala tam uyum); kural yalnızca birincil modeli bağladığından aynı ön kayıt altında **yeni duvar** "ikincil duyarlılık kolu (Deney 1B)".
+- **Sıra, koşu uzunluğu/sayısı ve kaba bütçe:**
+  1. **Adım 1 — Kör hız kalibrasyonu (0,5–1 birim):** 1. Yoldaki gibi (M_zaman'a bakmadan).
+  2. **Adım 2 — Yeni biçim + eski duvar birincil ön ölçümleri (~65–115 birim):** 4 ara tek-etken halkasını bütçe sonuna bırakarak doğrudan yeni biçim uç noktasında 7 λ ES + ΔF + gürültü tabanı + seçilen 3–4 λ'da 4 ek ES + eski duvar Δ ölç. *(Not: Eğer 4 ara halkanın tamamı da değiştirilemez biçimde kilitliyse ve 195–212 birim harcanacaksa, 240 sınırında iki duvarlı evrim sığmaz [~215–300+ birim]; o durumda ek bütçe yoksa yeni duvar kontrolü yalnızca en yüksek ΔF koşulu + λ = 1 [veya en yüksek takılı paylı λ] ile sınırlandırılır, ~15–25 birim.)*
+  3. **Adım 3 — İkincil kol (yeni duvar) ön ölçümleri (~25–45 birim):** Birincil deneyde seçilen 3–4 λ'da (ve seçilmediyse λ = 1'de) yeni biçim + **yeni duvar** ile yeniden optimize edilmiş ES (≥ 3 tohum), ΔF ve Δ ölç.
+  4. **Adım 4 — Ön kayıt (0 birim, körlük tam):** Eski duvarı birincil sınama, yeni duvarı "Deney 1B duvar duyarlılık sınaması" olarak kilitle; eski duvar evriminde takılı payı birincil artefakt tanısı olarak kaydet.
+  5. **Adım 5 — Birincil evrim, eski duvar (~10–51 birim):** N: 24, seçilen 3–4 λ: 32'şer koşu, ≥ 1 milyon adım.
+  6. **Adım 6 — İkincil evrim, yeni duvar (~8–40 birim):** Aynı N ve λ'larda ≥ 1 milyon adım; bütçeye göre tam 24/32 veya en az 16/24 koşu.
+  - **Toplam kaba bütçe (2. Yol, ara halkalar daraltılırsa):** ~110–240 birim.
+
+#### Hangi sonuçta hangi cümle? (Her iki yol için şeffaf karar matrisi)
+- **Her iki duvarda da JT testi anlamlı (λ'lar arasında da) ve eski duvar evriminde takılı pay düşük (< %5):** *"Ana öngörü duvar sınır koşulundan bağımsız olarak tam desteklendi."*
+- **Eski duvarda eğilim anlamlı (ve takılı pay yüksek / λ ile artıyor), yeni duvarda eğilim yok:** *"Eski duvardaki eğilim fiziksel duvar-takılma kusurunun ürünüdür; ana öngörü biyolojik olarak geçerli sınır koşulunda desteklenmedi."* (2. Yolda: birincil sonuç biçimsel olarak pozitif görünse de duyarlılık kolu bunun artefakt olduğunu gösterir.)
+- **Yeni duvarda eğilim anlamlı, eski duvarda yok (veya yalnızca "kısmi"):** *"Eski duvar kusuru (orta/yüksek λ'da takılı payın ΔF sıralamasını bozmasıyla) gerçek eğilimi maskelemiştir."* (1. Yolda: ana öngörü tam desteklendi; 2. Yolda: birincil sonuç sıfır/kısmi, yeni duvarlı bağımsız doğrulama deneyi gerekir.)
+- **Her iki duvarda da eğilim yok (veya yalnızca N eklenince var):** *"Ana öngörü duvar kuralından bağımsız olarak desteklenmedi / yalnızca kısmi destek buldu."*
+- **Rakip öngörü için:** Her duvar kendi Δ işaretine göre değerlendirilir. Δ < 0 olan λ'larda M_zaman N'den anlamlı biçimde yüksek ve sıfırdan belirgin uzak çıkarsa rakip öngörü reddedilir; Δ'nın işaret değiştirdiği bir λ'da (ör. λ = 1) M_zaman yalnızca Δ > 0 olan duvarda pozitif, Δ ≤ 0 olan duvarda ~0 çıkarsa rakip öngörü güçlü biçimde desteklenir.
+
+**Kararımı şu bulgu değiştirirdi:** (a) Adım 1'deki kör hız kalibrasyonu tek bir evrim setinin ≥ 50 birim tuttuğunu ve 240 bütçesinde iki duvarlı karşılaştırmanın kesinlikle olanaksız olduğunu gösterirse, tüm bütçeyi 1. Yolda yalnızca yeni duvara (2. Yolda yalnızca eski duvara + en kritik tek λ'da küçük bir yeni-duvar kontrolüne) ayırırdım; (b) Adım 3'te yeni biçim + eski duvar genomlarında takılı pay her λ'da ≤ 0,02 çıkar ve Δ işareti/ΔF sıralaması duvarlar arasında değişmezse, duvar kusuru yeni biçimde kendiliğinden etkisizleşmiş olacağından iki duvarlı evrimden vazgeçip bütçeyi 4 ara halkaya geri verirdim; (c) yeni duvarın kendisi tabanda 2B sıkışma veya kaynak üstünde uyku-parkı yoluyla eski duvarla kıyaslanabilir büyüklükte yeni bir yapaylık yaratırsa, yeni duvarı da birincil yapmaz, kaynağı tabandan koparan (ör. gölet içinde yukarı kaldıran) yeni bir geometri kurardım.
+
+---
+
+### S3. Taşınma
+
+**Sonuç:** Hayır; eski biçimin tekil genomlarıyla elde edilen "yok" ve "var" sınıfları yeni biçimin genomlarına güvenilir biçimde **taşınmaz**.
+
+**Gerekçe:** (1) Yeni biçimdeki iç gürültü ve sınırlı ağırlıklar, eski duvarda "aşağı bakıp takılı kalma" durumunu sürdüren keskin iç çekicileri bozabileceği gibi, tersine gürültülü iç belleği dengelemek için fiziksel duvarı dışsal bir çapa olarak kullanma eğilimini de kökten değiştirebilir. (2) Eski biçim istila ölçümlerinde yavru ebeveynin iç durumunu bire bir kopyalarken yeni biçimde bölünmede iç durumun iki hücre arasında paylaşılması, kalabalık soyların büyüme dinamiğini (Δ) ve dolayısıyla D farkını doğrudan kaydırır. (3) Mevcut sınıflar her λ'da ES'in bulduğu **tek** bellekli ve tek belleksiz genoma dayanmaktadır; aynı λ içinde farklı ES tohumları duvar-takılma yerine gerçek kemotaksiye yakınsayabileceğinden genomdan genoma D varyansı ölçülmeden bu etiketler yeni biçime aktarılamaz. (4) Üstelik mevcut D değerleri eski duvara göre eğitilmiş genomları yeni duvara koyarak ölçüldüğü için duvarın gerçek yapısal etkisini ortam uyumsuzluğu cezasıyla karıştırır ve ±0,405 büyüklük eşiğindeki "yok" sınıfı λ = 1'deki gibi rakip öngörüyü değiştiren Δ işaret dönüşümlerini gizler. (5) Bu nedenle taşınma varsayımı yerine, yeni biçimde aday λ'larda (en azından çapa koşullar olan 1/64, 1 ve 4 veya seçilen λ'larda) her iki duvar için **ayrı ayrı yeniden optimize edilmiş çoklu ES genomlarıyla** (λ başına ≥ 3 çift) yeni bölünme kuralı altında ΔF sıralaması, Δ (ve özellikle işareti), genomlar arası D varyansı ve takılı pay doğrudan ölçülmelidir.
+
+**Kararımı şu bulgu değiştirirdi:** Yeni biçimde üç çapa koşulda (ör. λ = 1/64, 1 ve 4) her iki duvar için ayrı ayrı eğitilmiş en az üçer ES çiftiyle yapılan ölçümde genomlar arası D standart sapması < 0,15 çıkar, "yok/var" sınıfları ve tüm Δ işaretleri eski biçimle bire bir örtüşürse kalan λ'lar için sınıfların taşındığını kabul ederdim.
+
+---
+
+### S4. Gözden kaçan bağ ya da riskler
+
+**Sonuç:** Evet; metinde yazılı olmayan **beş kritik yapısal risk** var: yaşam içi plastisitenin M_zaman ölçümünden kaçması, seyrek ES genomlarıyla kalabalık Δ ölçülmesinin rakip öngörüyü yapay olarak çarpıtması, yeni duvarın 2B taban tuzağı ve N koşulundaki olası dikey gradyan, uyku çıkışının alternatif park stratejisine dönüşmesi ve M_zaman'ın yinelemeli bellekle hazır enerji-değişimi girdisini birbirine karıştırması.
+
+**Gerekçe:** (1) Evrimde ağırlık plastisitesi açık, ΔF'de kapalıdır; yeni biçimde iç birimler gürültülü olacağından evrim zamansal belleği plastik ağırlıklara aktarabilir ve metinde M_zaman ölçülürken plastisitenin dondurulup dondurulmadığı belirtilmediğinden (eksik bilgi), yalnızca iç birimleri ve enerji değişimi girdisini sıfırlamak ağırlık-temelli belleği ıskalayıp yanlış düşük M_zaman üretebilir. (2) ΔF tüm λ'larda yüksek pozitif (+0,105 ile +0,423) iken Δ'nın yeni duvarda tüm λ'larda (eski duvarda 6/7'sinde) sertçe negatif çıkması, seyrek ve üremesiz ortamda eğitilmiş ES genomlarının kalabalık dengede uyumsuz olmasından (veya tek-nokta kaynağın kalabalıkta tükenip gradyanı zayıflatmasından) kaynaklanabilir; bu durum rakip öngörüyü yapay olarak her yerde Δ < 0 tahminine iterek hem rakip sınamayı hem de seyrek ΔF'nin kalabalık evrimi öngörme gücünü tehdit eder. (3) Gölet 3B (128 × 128 × 8) ve kimyasal yalnızca tabanda olduğu için denetim koşulu N'de bile tabandan yukarı dikey bir gradyan bulunabilir (N'nin λ değeri ve dikey kimyasal dağılımı metinde eksik), bu da N'de M_zaman > 0 doğurabilir; ayrıca **yeni duvar** tabana çarpanı yatay düzleme kilitlediği için 3B aramayı 2B taban aramasına indirgeyerek bellekli/belleksiz avantaj dengesini sessizce değiştirebilir. (4) Eski duvarda uyanıkken duvara yaslanarak park eden canlılar, yeni duvarda bu yol kapanınca **uyku** çıkışıyla kaynak üstünde durmaya yönelebilir (uykunun beslenmeyi ve enerji giderini nasıl etkilediği metinde eksik); bu durumda yeni duvar park yapaylığını yok etmek yerine uyanık takılmadan uyku-parkına kaydırmış olur. (5) Son olarak M_zaman hem 4 iç birimi hem de bir adımlık zamansal türev olan enerji-değişimi girdisini aynı anda sıfırladığı için, evrimleşen M_zaman'ın gerçekten yinelemeli iç birimlerden mi yoksa (yeni biçimde iç gürültüden muaf olabilecek) hazır enerji-değişimi girdisinden mi kaynaklandığı ayrıştırılamaz kalır.
+
+**Kararımı şu bulgu değiştirirdi:** M_zaman ölçümünde plastisitenin dondurulduğu ve iç birimler ile enerji-değişimi girdisinin ayrı ayrı sıfırlanarak raporlandığı, kalabalık ortam için doğrudan optimize edilmiş bellekli genomların da seyrek ES genomlarıyla aynı Δ işaretini verdiği, N koşulunda dikey kimyasal gradyanın bulunmadığı ve yeni duvarda kaynak üstünde uyku-parkı oranının ≤ %1 kaldığı gösterilirse bu risklerin etkisiz olduğunu kabul ederdim.
+
+---
+
+### Kaynaklar
+
+- Berg, H. C., & Brown, D. A. (1972). Chemotaxis in *Escherichia coli* analysed by three-dimensional tracking. *Nature*.
+- Berke, A. P., Turner, L., Berg, H. C., & Lauga, E. (2008). Hydrodynamic attraction of swimming microorganisms by surfaces. *Physical Review Letters*.
+- Gelman, A., & Loken, E. (2014). The statistical crisis in science: Data-dependent analysis—a "garden of forking paths"—explains why many statistically significant comparisons don't hold up. *American Scientist*.
+- Jonckheere, A. R. (1954). A distribution-free *k*-sample test against ordered alternatives. *Biometrika*.
+- Kimball, A. W. (1957). Errors of the third kind in statistical consulting. *Journal of the American Statistical Association*.
+- Lakens, D. (2017). Equivalence tests: A practical primer for *t* tests, correlations, and meta-analyses. *Social Psychological and Personality Science*.
+- Lauga, E., DiLuzio, W. R., Whitesides, G. M., & Stone, H. A. (2006). Swimming in circles: Motion of bacteria near solid boundaries. *Biophysical Journal*.
+- Lehman, J., Clune, J., Misevic, D., Adami, C., Altenberg, L., Beaulieu, J., ... & Yosinski, J. (2020). The surprising creativity of digital evolution: A collection of anecdotes from the evolutionary computation and artificial life research communities. *Artificial Life*.
+- Li, G., Tam, L.-K., & Tang, J. X. (2008). Amplified effect of Brownian motion in bacterial near-surface swimming. *Proceedings of the National Academy of Sciences* (yazar sırası ve tam başlık ayrıntılarından emin değilim).
+- Metz, J. A. J., Nisbet, R. M., & Geritz, S. A. H. (1992). How should we define 'fitness' for general ecological scenarios? *Trends in Ecology & Evolution*.
+- Nosek, B. A., Ebersole, C. R., DeHaven, A. C., & Mellor, D. T. (2018). The preregistration revolution. *Proceedings of the National Academy of Sciences*.
+- Terpstra, T. J. (1952). The asymptotic normality and consistency of Kendall's test against trend, when ties are present in one ranking. *Indagationes Mathematicae*.
