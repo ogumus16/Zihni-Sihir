@@ -1,4 +1,4 @@
-# Güncel durum (31 Aralık 2026, saat 08:35, araçtan)
+# Güncel durum (31 Aralık 2026, saat 09:00, araçtan)
 
 En çok 3 KB; tarihçe yazılmaz. Son denetim: D-037. Bekleyen not 1 (N-137).
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX.
@@ -12,7 +12,7 @@ J0 `jax_0.11.1` (`2ec6eba3139a249d`). Taban A1c12. ⛔ Eski T2 × 'kopya' (§24.
 Motor sürüm 12; AS-46 zincir bitene kadar değişmez. Çöken süreç §24.102 A. Kod yalnızca depoda ve yedekte. Kart T4.
 
 ## Sıradaki adım
-1. A'nın 2. oturumu bitti (kullanıcı); **sonuç okunmadı.** ⚑ Önce beş boşluk (§24.134 Ek 3 m. 5; §24.141 Ek 4 m. 3): ilk dördü O'dan önce verilirse "A okunmadan" sayılır. ▶ SEN: sonra **Hücre O,** yalnızca C'nin çıkış kodu 0, 3, 4 ya da 6 ise. 5 ya da kopma: Y, sonra C. 1 ya da 2: çıktı sohbete. Dallar §24.130 Ek 5, Ek 6. o6_duvar.py ya da motor değişirse J izi baştan.
+1. A koştu: Hücre C **çıkış kodu 0** (olumlu denetim geçti); **sonuç okunmadı.** ⚑ Önce beş boşluk (§24.134 Ek 3 m. 5; §24.141 Ek 4 m. 3): ilk dördü O'dan önce verilirse "A okunmadan" sayılır. ▶ SEN: sonra **Hücre O.** Dallar §24.130 Ek 5, Ek 6. o6_duvar.py ya da motor değişirse J izi baştan.
 2. **Denetmen oturumu:** N-137; AS-25'in iki kapanış şartı yazıldı mı (D-037 m. 4).
 3. C1 b+ geçerli (2. şart karşılandı).
 4. ⚑ A okununca: D tablosunun satırı; evrim pilotu (B) koşulsun mu; duvar değerlendirmesi.
