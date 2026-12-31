@@ -1,6 +1,6 @@
-# Güncel durum (31 Aralık 2026, saat 09:56, araçtan)
+# Güncel durum (31 Aralık 2026, saat 11:22, araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Son denetim: D-038. Bekleyen not 2 (N-139, N-140).
+En çok 3 KB; tarihçe yazılmaz. Son denetim: D-039 (bekleyen not 0 bıraktı). Sonra yazılan 1: N-141.
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX.
 
 ## Neredeyiz
@@ -13,8 +13,8 @@ Motor sürüm 12; AS-46 zincir bitene kadar değişmez. Çöken süreç §24.102
 
 ## Sıradaki adım
 1. **A okundu: F'nin 3. satırı** (§24.147). "Var": 1/256, 1/64, 1/16, 4; "yok": 1/1024, 1/4, 1, eğilim. ⛔ Zincir, yol seçilene kadar başlamaz.
-2. ⚑ Yol (§24.147 D): (i) önce evrim pilotu (eşik yazılana kadar kapalı; "A görüldükten sonra" damgası), (ii) yeni duvarlı ayrı zincir, (iii) eski duvar, küme {1/1024, 1/4, 1}.
-3. **Denetmen oturumu:** N-139, N-140; AS-48'in derecesi. C1 b+ geçerli.
+2. ▶ SEN: **Gemini 11, sohbet 1** (§24.148 C, E; 3 geçerli, en çok 5; gönderilen 0). Metinler YZ_Deney\gemini\gemini_paketi_11.
+3. Sonra: çalışma oturumu karşılaştırır (§24.148 D), **ayrı** denetmen oturumu tartar. ⚑ Ancak ondan sonra D-039 KARAR 1–4 (yol, evrim pilotu, yolun metni, AS-25'e ek cümle). Yol seçilmedi. C1 b+ geçerli.
 4. ⚑ §24.134'ün kalan önerileri (Ek 2 m. 5): sürüm 7'nin kilidinden önce.
 5. Aşama C sürüm 7, zincir: §24.111, TOPLU 32. Önce ayrı inceleme (§24.136 E). Evrim hızı `--hiz`. Aşama D: §24.120.
 - gemini/ yolları depoda §24.142 tablosuyla.
@@ -26,7 +26,7 @@ Faz 1 Faz 0'dan sonra. Duman sınaması (E). Talimat s13'e Usul cümlesi (D-023 
 İkinci doğrulama zinciri (D-017 Ek). σ_ek / k_ek. Yön kararı, hareket geometrisi, literatür (N-110…N-112). Colab'ı Claude'un çalıştırması: önce talimat değişir.
 
 ## Kritik açık sorunlar
-⛔ AS-48: A'nın 3. satırı çıktı; Kritik'e çıkar (denetmen kaydıyla), aşama kapısı kapanır (§24.134 Ek 2 m. 1). Başka Kritik yok.
+⛔ **AS-48 Kritik** (D-039); aşama kapısı kapalı. Başka Kritik yok.
 
 ## Kullanıcıdan bekleyen
 RK-20: 18 Ocak 2027'de depo görünürlüğü.
