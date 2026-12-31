@@ -1,6 +1,6 @@
-# Güncel durum (1 Ocak 2027, saat 02:27, araçtan)
+# Güncel durum (1 Ocak 2027, saat 02:53, araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Son denetim: D-041 (Ek 4'e kadar). Bekleyen not 12: N-147…N-158.
+En çok 3 KB; tarihçe yazılmaz. Son denetim: D-041 (Ek 4'e kadar). Bekleyen not 13: N-147…N-159.
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX.
 
 ## Neredeyiz
@@ -13,7 +13,7 @@ Motor sürüm 12; AS-46 zincir bitene kadar değişmez. Çöken süreç §24.102
 
 ## Sıradaki adım
 1. **Yol: E ve betimsel tarama, altı λ** (D-040 Ek 3): eski duvar birincil, yanında yalnızca duvarı farklı yeni kol. Metin **taslak:** §24.134 Ek 6, Ek 8–**Ek 12** (birlikte okunur; çelişkide son Ek), §24.120 **Ek 2–Ek 7** (yan ölçü; N'de ES). ⛔ Kilitlenene kadar zincir başlamaz.
-2. **Denetmen oturumu** (N-147…N-158). Sonra **ayrı oturumda red team** (liste: §24.134 Ek 11 m. 7, §24.120 Ek 3 m. 4, Ek 4 m. 3), Gemini 12 (N'nin tanımı: D-040 m. 3.5), ⚑ karar ve kilit: eski kolun yeni biçimdeki ΔF'si görülmeden. Sonra denetmen: AS-48.
+2. **Denetmen oturumu** (N-147…N-159; önce §24.154 E). Sonra **ayrı oturumda red team** (liste: §24.134 Ek 11 m. 7, §24.120 Ek 3 m. 4, Ek 4 m. 3), Gemini 12 (N'nin tanımı: D-040 m. 3.5), ⚑ karar ve kilit: eski kolun yeni biçimdeki ΔF'si görülmeden. Sonra denetmen: AS-48.
 3. **ES ve evrim hızı, iki duvarda,** zincirin şartı (Ek 9; önce kapsam kaydı, körlük kuralı (Ek 11 m. 3–4), kod; 1–2 ile koşut); koşu sayısı ve evrim sınırı ondan. Teknik pilot zincirden sonra. Sınırlar: zincir 240, yeni kol 110.
 4. ⚑ §24.134'ün kalan önerileri (Ek 2 m. 5): sürüm 7'nin kilidinden önce.
 5. Aşama C sürüm 7, zincir: §24.111, TOPLU 32. Önce ayrı inceleme (§24.136 E). Evrim hızı `--hiz`. Aşama D: §24.120.
@@ -23,13 +23,13 @@ Motor sürüm 12; AS-46 zincir bitene kadar değişmez. Çöken süreç §24.102
 Faz 1 Faz 0'dan sonra. Duman sınaması (E). Talimat s13'e Usul cümlesi (D-023 m. 8) ve bütçe ilkesi (D-029 Ek m. 3).
 
 ## Gündem (sonra)
-1d-ilişki (§24.150–§24.153; kodu 1b'den sonra). İkinci doğrulama zinciri (D-017 Ek). σ_ek / k_ek. Yön kararı, hareket geometrisi, literatür (N-110…N-112). Colab'ı Claude'un çalıştırması: önce talimat değişir.
+1d-ilişki (§24.150–§24.154; kodu 1b'den sonra). İkinci doğrulama zinciri (D-017 Ek). σ_ek / k_ek. Yön kararı, hareket geometrisi, literatür (N-110…N-112). Colab'ı Claude'un çalıştırması: önce talimat değişir.
 
 ## Kritik açık sorunlar
 ⛔ **AS-48 Kritik;** aşama kapısı kapalı, kapanış Ek 6 kilitlenince. Başka Kritik yok.
 
 ## Kullanıcıdan bekleyen
-RK-20: 18 Ocak'ta depo görünürlüğü. Gemini boşluk sorusu (§24.153).
+RK-20: 18 Ocak'ta depo görünürlüğü.
 
 ## Öbür açıklar
 AS-47, AS-45, AS-44, AS-46, AS-42, AS-43, AS-35, AS-33, AS-18, AS-22, AS-27. Toplam 32.
