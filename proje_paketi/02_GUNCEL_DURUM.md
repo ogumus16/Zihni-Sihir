@@ -1,7 +1,6 @@
 # Güncel durum (30 Aralık 2026, saat 21:10, araçtan)
 
 En çok 3 KB; tarihçe yazılmaz. Son denetim: D-036. Bekleyen not 2 (N-135, N-136).
-⛔ **Yedek eksik (bilgisayar bağlı değildi; ilk iş):** `3294f55`'ten sonra değişen dosyalar: 02, KOD_LISTESI, iki katalog, §24.111, §24.120, §24.140, §24.141, §24.146, N-135, N-136, d036_yinele.py.
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX.
 
 ## Neredeyiz
