@@ -1195,7 +1195,7 @@ Genom uzunluğu GL = 122. Bellekli aranan küme 88, belleksiz 21 (OLC-08).
 
 (değişti: 31 Aralık 2026, denetmen, D-041, N-143…N-145:) E'nin taslağı ara halkaları ve tabanı koruyor. Dal cümleleri değişmiyor, duvar kaydı ekleniyor; ekim yalnızca eski kolun tetiğiyle. Eski kolda Q4′ ile düşen λ'nın yeni kolda ne olacağı yazılı değil (öneri: koşulmaz). Zincirin 240 sınırı ↔ ES hızı bağı OLC-10'da. Karar yok.
 
-(değişti: 31 Aralık 2026, denetmen, D-041 Ek 2:) **Kullanıcı kararları (16:52 ve 17:01): D-041'in KARAR 1, 2 (a), 3 ve 5'i kabul.** D-041'in öbür satırlarındaki "Karar yok" bununla kapandı; tek istisna payın eğilimi (KARAR 4, KAR-09). Metni çalışma oturumu yazar (§24.134, §24.120); taslak kalır, kilit red team ve Gemini 12'den sonra.
+(değişti: 31 Aralık 2026, denetmen, D-041 Ek 2:) **Kullanıcı kararları (16:52 ve 17:01): D-041'in KARAR 1, 2 (a), 3 ve 5'i kabul.** D-041'in öbür satırlarındaki "Karar yok" bununla kapandı; tek istisna olan KARAR 4 de 1 Ocak 2027'de kabul edildi (D-041 Ek 4; KAR-09). Metni çalışma oturumu yazar (§24.134, §24.120); taslak kalır, kilit red team ve Gemini 12'den sonra.
 
 ### KAR-08 Yaşanamazlık kuralı
 
@@ -1243,6 +1243,8 @@ Genom uzunluğu GL = 122. Bellekli aranan küme 88, belleksiz 21 (OLC-08).
 (değişti: 31 Aralık 2026, denetmen, D-041, N-143…N-146:) Kollar arası ölçüt taslakta yazıldı (eğim ve havuz, Welch t, Holm; §24.134 Ek 6 m. 3.3); davranış tablosu ayrı kodla ≤ 0,01 farkla aynı. Özdeş iki tepeli kollarda hükümler, kısmi de sayılınca, 0,60 / 0,56 olasılıkla ayrılır (32 / 64 koşu; Ek 6'nın 0,41 / 0,46'sı iki sınıflı). **Çelişki:** Ek 6 koşu sayısını "yalnızca hıza bakılarak" kesinleştiriyor, §24.140 C ve §24.120 Ek m. 2 pilotun kayıp oranı ve dağılımını istiyor; pilot ise M_zaman'a kapalı. **Ana sınamanın gücü, iki tepeli** (M 0 ya da 0,8; en değerli koşulda ortalama 0,20; E3 yok), tam / kısmi / desteklenmedi: 32 koşu 0,32 / 0,22 / 0,46; 64 koşu 0,56 / 0,24 / 0,20; tek tepelide 0,96 ve 1,00. E3 varken 48 koşu 0,46. **Yeni bulgu:** "bellek kullanan koşu payı"nın eğilimi aynı veride 0,92 / 0,88 / 0,62 / 0,46 (ölçüm gürültüsü 0,03 / 0,05 / 0,10 / 0,15; 64 koşu); ikincil ölçü olarak önerildi, birincil değişmez (D-041 m. 3). Karar yok.
 
 (değişti: 31 Aralık 2026, denetmen, D-041 Ek 2:) **Koşu sayısı hıza, kayıp oranına ve kuşak süresine bakılarak kesinleşir; M_zaman'ın dağılımına bakılmaz** (kullanıcı). §24.140 C'nin "dağılımıyla" sözü uygulanamaz; karşılığı kabul edilen sınırlılık cümlesi (D-041 m. 3.3). Gerekçe: dağılıma bakmak Ö17'nin yanıtını önceden görmektir; 6 koşu, bellek dörtte bir koşuda evrilirken 0,18 olasılıkla hiç göstermez. Payın eğilimi (KARAR 4) bekliyor.
+
+(değişti: 1 Ocak 2027, denetmen, D-041 Ek 3, Ek 4:) **KARAR 4 kabul** (kullanıcı, 00:11), yeni biçimiyle: ikincil ölçü, hüküm vermez. M_zaman, koşulun kendi eşiğinin altındaysa 0 sayılır, üstündeyse olduğu gibi kalır; aynı sıra sınaması ve L şartı. Eşik = o koşulun ES genomlarında yinelenen ölçümün sd'sinin **iki katı;** oran şimdi sabit, sayılar evrimden önce yazılır. Tek ortak eşik kullanılamaz: gürültü ΔF ile artıyorsa bellek yokken 0,40–0,84 olasılıkla sahte artış üretir; koşul başına 0,03. Eşiğin altı "bellek yok" değil, "gösterilemedi"dir. Kilitli 0,10'lar (önem sınırı) ve ana sınama değişmez.
 
 ### KAR-10 Tutumluluk kuralı
 
@@ -1514,7 +1516,7 @@ Ortak tema (katman 1): **standart sınama seyrek, merkezde ve canlısız dengede
 
 ## 5. Özet: denetimin ana bulguları
 
-**31 Aralık 2026 beşinci denetimi (N-143…N-146; D-041).** Açık sorun sayısı 32, Kritik 1 (AS-48); açılan ve kapanan yok. KARAR 1, 2 (a), 3 ve 5 kabul (Ek, Ek 2), KARAR 4 bekliyor; metin kilitlenmedi.
+**31 Aralık 2026 beşinci denetimi (N-143…N-146; D-041).** Açık sorun sayısı 32, Kritik 1 (AS-48); açılan ve kapanan yok. KARAR 1–5'in hepsi kabul (Ek…Ek 4; 4'ü 1 Ocak 2027'de, yeni biçimiyle); metin kilitlenmedi.
 - **E'nin taslağı (§24.134 Ek 6–Ek 10)** kilitli metinlerle büyük ölçüde tutarlı; iki çelişki: koşu sayısının dayanağı (KAR-09) ve λ = 4'ün düşürülmesi (KAR-04).
 - **Körlük:** ön testin yazacağı nüfus ve kuşak belleği ele verebilir (OLC-20, AS-43).
 - **İki tepeli dağılım:** ana sınamanın gücü 64 koşuda ~0,55, doğrulandı; sınırlılık cümlesi ve ikincil ölçü önerildi (KAR-01, KAR-09).
