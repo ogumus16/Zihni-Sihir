@@ -1,20 +1,20 @@
-# Güncel durum (31 Aralık 2026, saat 12:22, araçtan)
+# Güncel durum (31 Aralık 2026, saat 14:51, araçtan)
 
-En çok 3 KB; tarihçe yazılmaz. Son denetim: D-039 (bekleyen not 0 bıraktı). Sonra yazılan 2: N-141, N-142.
+En çok 3 KB; tarihçe yazılmaz. Son denetim: D-040 (bekleyen not 0 bıraktı). Sonra yazılan 1: N-143.
 Depo ogumus16/Zihni-Sihir (açık); yedek YZ_Deney\yedek\<depo yolu>. Talimat s12. 15 Şubat 2027 GTX.
 
 ## Neredeyiz
 1b-bellek, aşama C'den sonra. Kilitli: A1 (b) κ_h = 100 birincil; c = 8,59; zincir A0B0 → A0B0' → A0B1 → A1B1 (+ A1aB1, taban); birincilde 'paylas'.
 A0B0 sağlamlık, L3 GEÇMEDİ; r–K (§24.45). T1, T2, T3, T2 × 'kopya', yön ↔ bellek okundu (§24.54, §24.124, §24.131, §24.132).
 **Kararlar (A'dan önce, §24.134 Ek 2):** ölçüt B (c); C1 b+ (geri dönüş şartlı); D tablosu; λ = 4 betimsel. Rakip öngörü ve Δ: **§24.134 Ek 3–Ek 5** (A okunmadan). (c) dalı: §24.140 Ek, Ek 2; ekim: §24.141 Ek 3–Ek 6 (kilitli). Zincir ~195–212, sınır **240** (§24.111 Ek 9, Ek 10).
-Duvar: eski duvarla devam (D-028 Ek 5, Ek 6).
+Duvar: birincil eski duvar (D-028 Ek 5); yeni duvar yalnızca ikinci kolda (aşağıda).
 J0 `jax_0.11.1` (`2ec6eba3139a249d`). Taban A1c12. ⛔ Eski T2 × 'kopya' (§24.108) **geçersiz: açılmaz, silinmez.**
 Motor sürüm 12; AS-46 zincir bitene kadar değişmez. Çöken süreç §24.102 A. Kod yalnızca depoda ve yedekte. Kart T4.
 
 ## Sıradaki adım
-1. **A okundu: F'nin 3. satırı** (§24.147). "Var": 1/256, 1/64, 1/16, 4; "yok": 1/1024, 1/4, 1, eğilim. ⛔ Zincir, yol seçilene kadar başlamaz.
-2. **Gemini 11 karşılaştırıldı** (§24.149; karar yok). E+ (ortak çekirdek + yeni duvarda yedi λ) 3/3 ilk sırada, incelenmemiş biçim.
-3. **Ayrı denetmen oturumu** (D-039'unki değil): N-141, N-142, §24.149 G. ⚑ Ancak ondan sonra D-039 KARAR 1–4 (yol, evrim pilotu, yolun metni, AS-25'e ek cümle). Yol seçilmedi. C1 b+ geçerli.
+1. **Yol seçildi: E ve betimsel tarama, altı λ** (D-040 Ek 3): eski duvar birincil, yanında yalnızca duvarı farklı yeni kol. Metin **taslak:** §24.134 Ek 6. ⛔ Kilitlenene kadar zincir başlamaz.
+2. **Ayrı oturumda red team** (Ek 6 m. 8), sonra Gemini 12 (N'nin doğru tanımı: D-040 m. 3.5), sonra ⚑ kullanıcı kararı ve kilit: eski kolun yeni biçimdeki ΔF'si görülmeden. Sonra denetmen: AS-48.
+3. **Evrim hızı** zincirden önce (önce kod; 1–2 ile koşut); koşu sayısı ve evrim sınırı ondan. Teknik pilot zincirden sonra. Sınırlar: zincir 240, yeni kol 110.
 4. ⚑ §24.134'ün kalan önerileri (Ek 2 m. 5): sürüm 7'nin kilidinden önce.
 5. Aşama C sürüm 7, zincir: §24.111, TOPLU 32. Önce ayrı inceleme (§24.136 E). Evrim hızı `--hiz`. Aşama D: §24.120.
 - gemini/ yolları depoda §24.142 tablosuyla.
@@ -26,7 +26,7 @@ Faz 1 Faz 0'dan sonra. Duman sınaması (E). Talimat s13'e Usul cümlesi (D-023 
 İkinci doğrulama zinciri (D-017 Ek). σ_ek / k_ek. Yön kararı, hareket geometrisi, literatür (N-110…N-112). Colab'ı Claude'un çalıştırması: önce talimat değişir.
 
 ## Kritik açık sorunlar
-⛔ **AS-48 Kritik** (D-039); aşama kapısı kapalı. Başka Kritik yok.
+⛔ **AS-48 Kritik;** aşama kapısı kapalı, kapanış Ek 6 kilitlenince. Başka Kritik yok.
 
 ## Kullanıcıdan bekleyen
 RK-20: 18 Ocak 2027'de depo görünürlüğü.
