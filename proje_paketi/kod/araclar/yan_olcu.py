@@ -1,7 +1,8 @@
-"""Yan ölçünün ve ana sınamanın davranışı, sürüm 3 (yardımcı; §24.134 Ek 11, §24.120 Ek 2, Ek 3, Ek 5).
+"""Yan ölçünün ve ana sınamanın davranışı, sürüm 4 (yardımcı; §24.134 Ek 11, §24.120 Ek 2, Ek 3, Ek 5, Ek 6).
 
 Sürüm 2: bölüm 7 (3 katı) ve 8 (A0B0'ın açık değişim katsayılarıyla gürültü). Bölüm 1-6 sürüm 1 ile aynı.
 Sürüm 3: bölüm 9 (koşu başına sınır); bölüm 1-8 sürüm 2 ile aynı.
+Sürüm 4: bölüm 10 (koşu sayısı ve bellekli koşu payı); bölüm 1-9 aynı.
 
 D-041 m. 2.2, m. 3.1, m. 3.4 ve Ek 3'ün sayılarını yalnızca kayıttaki tanımlardan
 yeniden hesaplar; denetmenin betikleri görülmedi. Bölüm 4 ve 5 bu oturumun sorusudur:
@@ -169,6 +170,17 @@ def main():
                 out[k, m] = huk(gr[k])[0].mean(), max(pay[k])
         for k in 'ABC':
             print(f'   {ad:28s} {k}: {out[k, 0.][1]:.4f} | {out[k, 0.][0]:.3f} | {out[k, .2][0]:.2f}')
+
+    print('10. iki tepeli, gürültü 0,05, sınır 0,15: yan ölçü | ana sınama ("tam")')
+    for n in (64, 96, 128, 192, 256):
+        r = np.array([[h[0].mean() for h in (huk(esik(g, .15)), huk(g))]
+                      for g in (veri(.2 * S, n, 3 * n // 4, 'tepe', .05, yin=500) for _ in range(6))]).mean(0)
+        print(f'   en değerli koşulda 4 koşudan 1\'i bellekli, λ başına {n:3d} koşu: {r[0]:.2f} | {r[1]:.2f}')
+    for k in (.1, .2, .3, .4):
+        g = veri(k * S, 64, 48, 'tepe', .05, yin=3000)
+        print(f'   64 koşu, bellekli koşu payı {k / .8:.3f}: {huk(esik(g, .15))[0].mean():.2f} | {huk(g)[0].mean():.2f}')
+    g = veri(.2 * S, 64, 48, 'tepe', 1e-6, yin=3000)
+    print(f'   64 koşu, pay 0,25, gürültüsüz ölçüm: {huk(esik(g, .01))[0].mean():.2f} | {huk(g)[0].mean():.2f}')
 
 
 if __name__ == '__main__':
