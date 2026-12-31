@@ -1,0 +1,165 @@
+Aşağıdaki değerlendirme yalnızca verilen metne dayanmaktadır. Metinde yer almayan motor ayrıntıları (ör. ağ/bellek kullanımının ek enerji maliyeti olup olmadığı, ileri hareket hızının nasıl belirlendiği, öğrenme kuralının matematiksel biçimi, "uyku"nun metabolik/algısal etkileri, sıcaklık ve besin tuzunun canlı fizyolojisindeki rolü, şimdiki deneyde yaşam içi öğrenme ve yavruya ağırlık aktarımının açık olup olmadığı) varsayılmamış, ilgili yerlerde **metinde eksik olduğu** açıkça belirtilmiştir.
+
+---
+
+# S1. Eksik veya Zayıf Kalan Temel Biyolojik Süreçler (Önem Sırasıyla)
+
+### 1. Biyotik Algı, Türler Arası / Tür İçi Etkileşim ve İletişim
+- **Süreç ve kısa tanımı:** Canlıların başka organizmaları (av, avcı, türdeş, akraba) algılayabilmesi, biyolojik sinyaller (feromon, *quorum sensing* vb.) üretip çözebilmesi ve bunlara bağlı davranışsal etkileşimlere (kaçma, kovalama, kaçınma, işbirliği) girebilmesi.
+- **Eksik olan yer:** **İkisi.** Modelde C ilkesi birleşmeden söz ediyor ancak genel biyotik sinyalizasyon, av-avcı eş-evrimi ve sosyal etkileşim yer almıyor. Motorda ise 9 algı girdisinin hiçbiri başka canlıları algılamıyor; saldırı davranışsal bir karar değil, genom payına bağlı sabit olasılıkla aynı hücreden rastgele bir bireye yapılıyor.
+- **Zekânın evrimi için önemi ve dayanağı:** Abiyotik çevreler çoğunlukla düşük boyutlu ve durağan/yavaş değişkendir; oysa başka canlılar sürekli strateji değiştiren, hareketli ve öngörülmesi güç dinamik seçilim baskıları oluşturur. Av-avcı eş-evrimi (Kızıl Kraliçe hipotezi, Van Valen 1973), çevresel karmaşıklık tezi (Godfrey-Smith 1996), sosyal/Makyavelci zekâ hipotezi (Byrne & Whiten 1988) ve tek hücrelilerde bile kolektif karar almayı sağlayan *quorum sensing* (Waters & Bassler 2005) bunun başlıca dayanaklarıdır. Özellikle ilişkisel öğrenme ve iç modeller, başka etmenlerin davranışlarını kestirme baskısı altında güçlenir.
+- **Hangi sonucu yanlış okutabilir:** Abiyotik bir ortamda ilişkisel öğrenme veya iç modelin evrilmemesi, "bu temel kurallardan zekâ doğmuyor" diye okunabilir; oysa eksik olan, bilişsel silahlanma yarışını tetikleyen dinamik biyotik çevredir.
+- **Hangi basamakta gerekli:** **Daha sonraki basamaklar** (ilişkisel öğrenme ve iç model için kritik; şimdiki bellek deneyi abiyotik ortamda da yürütülebilir).
+
+### 2. Bilişsel İşleme, Bellek ve Plastisitenin Metabolik Maliyeti ile Ödünleşimler
+- **Süreç ve kısa tanımı:** Duyusal algı, sinirsel/hesaplamalı işleme, bellek tutma ve öğrenme plastisitesinin ölçülebilir enerji ve bakım bedeli taşıması; bu yatırımın büyüme, hayatta kalma ve üreme pahasına (trade-off) evrimleşmesi.
+- **Eksik olan yer:** **İkisi.** Modelde sonlu enerji akışı vardır ama bilgi işlemenin kendisine özgü bir maliyet/ödünleşim ilkesi yoktur. Motorda donanım bütçesi yalnızca 4 beslenme yolunu bölüyor; 4 birimlik yinelemeli ağ ve öğrenme düzeneği tüm canlılarda sabit görünüyor (*bellek/öğrenme kullanımının ek bir enerji maliyeti olup olmadığı metinde belirtilmemiştir*).
+- **Zekânın evrimi için önemi ve dayanağı:** Biyolojide bilgi işleme ve öğrenme yüksek metabolik bedel taşır (Laughlin, de Ruyter van Steveninck & Anderson 1998; Niven & Laughlin 2008). *Drosophila* deneylerinde öğrenme ve uzun süreli belleğin üreme başarısı ile açlığa dayanıklılık pahasına evrildiği gösterilmiştir (Mery & Kawecki 2003, 2005). Gerçek evrimde bilişsel mekanizmalar yalnızca net yararı maliyetini aştığında seçilir; bu maliyet aynı zamanda sıkıştırılmış, verimli temsillerin (iç modellerin) evrimini zorlar.
+- **Hangi sonucu yanlış okutabilir:** Bellek ve öğrenme bedavaysa, uyum değeri olmayan ya da çok düşük olan durumlarda bile nötr sürüklenme veya yan etkiyle ağda bellek izleri kalabilir (yanlış pozitif); ayrıca belleğin evrimleşme eşiği doğadakinden yapay olarak çok daha kolay görünür.
+- **Hangi basamakta gerekli:** **Şimdiki bellek deneyi** ve sonraki tüm basamaklar.
+
+### 3. Ekolojik Zamansal-Mekânsal Dinamikler ve İçsel Biyolojik Saatler
+- **Süreç ve kısa tanımı:** Kaynakların, tehditlerin ve abiyotik koşulların canlının yaşam süresiyle uyumlu zaman ölçeklerinde (döngüler, kayan yamalar, gecikmeli neden-sonuç ilişkileri) değişmesi; canlıların da bu düzenli değişimleri önceden kestiren içsel salınımlar/biyolojik saatler evrimleştirmesi.
+- **Eksik olan yer:** **Motor.** Kuramsal model çevrenin değişim hızı / kuşak süresi oranını ve öngörülebilirliğini açıkça merkeze alıyor; ancak motorda şimdiki deneyde ışık kapalı ve enerji tabandaki *durağan* bir kaynaktan geliyor (yalnızca tükenme ve yayılım var; periyodik döngüler veya hareketli yamalar yok).
+- **Zekânın evrimi için önemi ve dayanağı:** Bellek ve bireysel öğrenmenin uyum değeri, çevrenin kuşak içi ölçekte değişmesine ama tamamen rastgele değil, otokorelasyonlu/öngörülebilir olmasına bağlıdır (Stephens 1991; Lachmann & Jablonka 1996; Dunlap & Stephens 2009 — *tam yıl için emin değilim*). Öngörülebilir döngüler (ör. ışık-karanlık), sirkadiyen saatler gibi en temel öngörüsel iç modellerin seçilimini tetikler.
+- **Hangi sonucu yanlış okutabilir:** Durağan bir kaynakta bellek veya öğrenme evrilmezse, "bu kurallarla bellek/öğrenme evrilmiyor" biçiminde yanlış negatif sonuç çıkarılabilir; oysa çevre, bellek ve öğrenmeye tepkisel stratejilerin ötesinde anlamlı bir avantaj sunmamıştır.
+- **Hangi basamakta gerekli:** **Şimdiki bellek deneyi** (deneyin "uyum değeri olduğu yerde" önkoşulunu gerçekten kurabilmesi için) ve sonraki tüm basamaklar.
+
+### 4. Yapısal Evrim, Gelişim (Ontojeni) ve Gen Düzenleyici Ağlar
+- **Süreç ve kısa tanımı:** Sabit uzunlukta sayı dizisi ve sabit topolojili ağ yerine; gen duplikasyonu, gen düzenleyici ağlar (GRN), gelişimsel programlar ve morfolojik/nöral mimarinin (duyu, bellek kapasitesi, efektör sayısı) evrimleşebilmesi.
+- **Eksik olan yer:** **Motor.** Model D "yapıyı belirleyen bilgi" der ve "gelişim"i bilgi saklama düzeylerinden biri olarak sayar; ancak motorda genom 122 sayıyla, karar ağı 4 iç birimle, algı 9 girdiyle ve çıktılar 4 eylemle sabittir; gelişim süreci yoktur.
+- **Zekânın evrimi için önemi ve dayanağı:** Sabit 4 birimlik bir yinelemeli ağın temsil ve bellek kapasitesi sert bir tavanla sınırlıdır. Doğada bilişsel kapasite artışı, gen duplikasyonu (Ohno 1970), modüler gen düzenleyici ağlar (Davidson 2001) ve gelişimsel plastisite (West-Eberhard 2003) aracılığıyla mimarinin büyüyüp uzmanlaşmasıyla mümkün olmuştur.
+- **Hangi sonucu yanlış okutabilir:** İlişkisel öğrenme ya da iç modelin ortaya çıkmaması, kuramsal ilkelerin yetersizliğine yorulabilir; oysa gerçek neden 4 birimlik ağın ve sabit genomun mimari darboğazı olabilir.
+- **Hangi basamakta gerekli:** **Daha sonraki basamaklar** (ilişkisel öğrenme ve iç model için zorunlu; şimdiki bellek deneyinde tekil bir bellek mekanizması 4 birimle sınanabilir).
+
+### 5. Aktif Bedenlenme, Eylem-Algı Döngüsü ve Aktif Algılama
+- **Süreç ve kısa tanımı:** Canlının kendi motor eylemleriyle (hareket hızı, yönelim, tarama, çevreye müdahale) duyusal girdilerini yapılandırılmış biçimde değiştirebilmesi; motor komutlar ile duyusal geri beslemeler arasında kestirilebilir bir döngünün (reafference / efference copy dahil) kurulabilmesi.
+- **Eksik olan yer:** **İkisi.** Modelin ilkelerinde bedenlenme ve eylem-algı kenetlenmesi açıkça yoktur. Motorda ışık kapalıyken hiçbir yönlü duyu kalmamakta, saldırı motor bir eylem olmamakta, ileri hareket/hız kontrolünün nasıl çalıştığı ise *metinde belirtilmemektedir*.
+- **Zekânın evrimi için önemi ve dayanağı:** Doğada zekâ pasif gözlem için değil, mekân-zamanda aktif hareketi yönetmek için evrilmiştir (Llinás 2001; Keijzer, van Duijn & Lyon 2013; Godfrey-Smith 2016). Özellikle "iç model" (ileri/forward model), esas olarak canlının kendi motor eyleminin duyusal sonucunu öngörmesi ilkesine dayanır (von Holst & Mittelstaedt 1950; Wolpert, Ghahramani & Jordan 1995).
+- **Hangi sonucu yanlış okutabilir:** Eylemlerin algıyı zengin ve düzenli biçimde dönüştürmediği bir motorda iç modelin evrilmemesi, kuramsal modelin başarısızlığı sanılabilir; oysa canlının modelleyeceği zengin bir motor-duyusal dünya yoktur.
+- **Hangi basamakta gerekli:** **Daha sonraki basamaklar** (özellikle iç model ve ilişkisel öğrenme için; şimdiki bellek deneyinde hareket fiziği belirsiz olduğu için yorum sınırlarını etkiler).
+
+### 6. Çok Boyutlu Homeostaz, Metabolik Plastisite ve Gerçek Otopoez
+- **Süreç ve kısa tanımı:** Canlının kendi sınırını ve bileşenlerini sürekli yeniden üretmesi (gerçek otopoez), tek bir enerji sayacı yerine birden fazla içsel fizyolojik değişkeni (enerji, besin tuzu/stokiyometri, toksin hasarı, sıcaklık dengesi) birlikte yönetmesi ve yaşam içinde metabolik yollarını (enzim indüksiyonu gibi) uyarlayabilmesi.
+- **Eksik olan yer:** **Motor.** Modelde A ilkesi otopoezi açıkça tanımlar. Motorda ise canlı kendi sınırını veya bileşenlerini üretmez; yalnızca enerji ve yaş sayacı taşır. Dört beslenme yolunun donanım bütçesi genomda donmuştur (yaşam içi metabolik uyum yoktur). Ayrıca ortamda "besin tuzu", algıda "sıcaklık" yer aldığı halde bunların canlı fizyolojisindeki işlevi *metinde belirtilmemiştir*.
+- **Zekânın evrimi için önemi ve dayanağı:** Otopoez ve uyarlanabilirlik (adaptivity), biyolojik değerin ve etmenliğin (agency) temelidir (Maturana & Varela 1980; Di Paolo 2005). Çok boyutlu içsel gereksinimleri dengelemek (Ashby 1952; Sterling 2012; Damasio 1994), çelişen ihtiyaçlar arasında bağlama duyarlı karar almayı zorunlu kılar. Üstelik tek hücrelilerde "bireysel uyum"un en köklü biyolojik biçimi sinirsel öğrenme değil, gen ekspresyonu/metabolik plastisitedir (*E. coli* *lac* operonu, Jacob & Monod 1961).
+- **Hangi sonucu yanlış okutabilir:** Tek boyutlu enerji maksimizasyonundan çıkan sonuçlar "otopoetik bir sistemden zekâ evrildi" diye yorumlanırsa yanlış kuramsal atıf yapılmış olur (çünkü A ilkesi motorda fiilen yoktur). Ayrıca metabolik uyum dışlandığında "bireysel uyum" yapay olarak yalnızca ağırlık değişimine indirgenir.
+- **Hangi basamakta gerekli:** **Daha sonraki basamaklar** (özellikle bireysel uyum ve ilişkisel öğrenme için; şimdiki bellek deneyinde A ilkesi test ediliyormuş gibi sunulmadığı sürece kapsamı daraltır).
+
+### 7. Homeostatik Değer Sistemi ve Nöromodülasyonun Biyolojik Kökeni (B İlkesinin Temellenmesi)
+- **Süreç ve kısa tanımı:** Yaşam içi plastisiteyi yönlendiren değer/ödül sinyalinin, baştan aksiyomatik "bilgi kazanımı ödülü" olarak dayatılması veya fizyolojiden kopuk bir ağ çıktısına bırakılması yerine, içsel homeostatik sapma ve hayatta kalma sinyallerinden (hasar, besin alımı, stres) evrilen biyolojik nöromodülasyonla temellenmesi.
+- **Eksik olan yer:** **İkisi.** Model B ("bilgi kazanımı içsel olarak ödüllendirilir") aslında evrimle açıklanması gereken üst düzey bir epistemik güdüyü en basit temel kural olarak varsayıyor. Motorda ise B ilkesi uygulanmamış; bunun yerine ağın kendi ürettiği bir "değer sinyali" var, fakat bunun fizyolojik durumu nasıl yansıttığı ve hangi öğrenme kuralını sürdüğü *metinde belirtilmemiştir*.
+- **Zekânın evrimi için önemi ve dayanağı:** Biyolojide öğrenmeyi güden değer sinyalleri önce fizyolojik zarar/yarar ve homeostatik ödül tahmin hatası üzerine kurulur (*Aplysia*'da serotonin aracılı plastisite, Kandel 2001; dopaminerjik ödül tahmin hatası, Schultz, Dayan & Montague 1997; ödül fonksiyonlarının evrimi, Singh, Lewis, Barto & Sorg 2010 — *yazar sırası ve yıldan emin değilim*). Epistemik merak (bilgi kazanımının kendi başına ödüllendirilmesi) ikincil bir evrimsel sonuçtur; başlangıç aksiyomu yapıldığında soruyu öncül haline getirme (begging the question) tehlikesi doğar.
+- **Hangi sonucu yanlış okutabilir:** B ilkesi motora doğrudan eklenirse, keşif ve öğrenme "kendiliğinden evrildi" diye yanlış okunabilir; oysa doğrudan tasarım olarak verilmiştir. Tersine motordaki gibi B uygulanmazsa, deneyin kuramsal modeli sınadığı iddiası kopar.
+- **Hangi basamakta gerekli:** **Daha sonraki basamaklar** (bireysel uyum, ilişkisel öğrenme ve iç model için kritik; şimdiki bellek deneyinde yaşam içi öğrenme açıksa onu da etkiler).
+
+### 8. Çok Hücrelilik, Hücre Farklılaşması ve Çok Düzeyli Seçilim
+- **Süreç ve kısa tanımı:** Bireysel birimlerin fiziksel olarak birleşmesi, işbölümü (duyusal, motor, metabolik, üreme uzmanlaşması) geliştirmesi ve çıkarlarını üst katmanla kısmen hizalaması.
+- **Eksik olan yer:** **Motor.** Modelde C ilkesi tam olarak bunu tanımlar ve bilgi saklama düzeyleri arasında "grup" yer alır; ancak motor kesin biçimde tek hücrelidir, birleşme ve farklılaşma mekanizması yoktur.
+- **Zekânın evrimi için önemi ve dayanağı:** Doğada gelişmiş ilişkisel öğrenme ve iç modeller, çok hücrelilik geçişi ve özelleşmiş hücre/sinir ağlarının ortaya çıkışıyla ölçeklenmiştir (Maynard Smith & Szathmáry 1995; Michod 1999; sinir sistemlerinin çok hücreli kökeni, Arendt, Tosches & Marlow 2016 — *yıldan emin değilim*). Tek bir hücre içinde metabolizma, hareket ve bilgi işleme aynı kısıtlı donanımı paylaşırken, çok hücrelilik işbölümüyle yeni bilişsel katmanlar açar.
+- **Hangi sonucu yanlış okutabilir:** Tek hücreli bir motorda tıkanan bilişsel karmaşıklık, modelin (A–D) genel sınırı sanılabilir; oysa C ilkesi hiç denenmemiştir.
+- **Hangi basamakta gerekli:** **Daha sonraki basamaklar** (özellikle iç model ve grup düzeyi bilgi saklama için; şimdiki tek hücreli bellek deneyi için gerekmez).
+
+### 9. Eşeyli Üreme, Rekombinasyon ve Yatay Gen Aktarımı (YGA)
+- **Süreç ve kısa tanımı:** Farklı soylarda bağımsız olarak ortaya çıkan faydalı özelliklerin eşeyli rekombinasyon ya da (tek hücrelilerde çok temel olan) yatay gen aktarımı yoluyla aynı genomda birleştirilebilmesi.
+- **Eksik olan yer:** **İkisi.** Model D yalnızca küçük değişikliklerle dikey aktarım tanımlar; motorda da yalnızca eşeysiz ikiye bölünme vardır (en çok 3000 birey, 900–2200 kuşak).
+- **Zekânın evrimi için önemi ve dayanağı:** Küçük ve tamamen eşeysiz popülasyonlar, klonal girişim (*clonal interference*) ve Muller mandalı nedeniyle çok parçalı uyarlanmaları (ör. doğru algı ağırlığı + doğru yinelemeli bellek + doğru öğrenme değer sinyali) birlikte keşfetmekte zorlanır (Muller 1932; Felsenstein 1974; Otto & Lenormand 2002; mikrobiyal evrimde yatay gen aktarımı, Ochman, Lawrence & Groisman 2000). 900–2200 kuşaklık kısa koşularda bu darboğaz özellikle belirginleşir.
+- **Hangi sonucu yanlış okutabilir:** Karmaşık bellek veya öğrenme mekanizmalarının 900–2200 kuşakta evrilmemesi, bunların uyum değerinin yokluğuna yorulabilir; oysa gerçek neden eşeysiz küçük popülasyonda evrimsel aramanın yerel optimumlara takılmasıdır.
+- **Hangi basamakta gerekli:** **Daha sonraki basamaklar** (çok parçalı öğrenme ve iç model mimarileri için çok önemli; şimdiki bellek deneyinde evrim hızını sınırlasa da tek başına engelleyici olmak zorunda değildir).
+
+### 10. Metabolik Çapraz Beslenme (Sintrofi), Simbiyoz ve Yapıcı Niş İnşası
+- **Süreç ve kısa tanımı:** Bir canlının metabolik atığının başka bir canlının kaynağı olabilmesi (sintrofi), karşılıklı bağımlılık/simbiyoz ve canlıların fiziksel çevreyi değiştirerek dışsal yapılar ya da izler (*stigmergy*) oluşturabilmesi.
+- **Eksik olan yer:** **İkisi.** Modelde çevrenin canlılarca yapılandırılması yer almıyor. Motorda atık ayrım gözetmeksizin *bütün* canlılara zarar veriyor; çapraz beslenme, simbiyoz veya çevreye anlamlı iz bırakma mekanizması yok.
+- **Zekânın evrimi için önemi ve dayanağı:** Niş inşası (Odling-Smee, Laland & Feldman 2003) ve *stigmergy* (Grassé 1959; Theraulaz & Bonabeau 1999), canlıların dışsal bellek ve kalıcı seçilim ortamları kurmasını sağlar. Çapraz beslenme ise ekolojik nişleri çeşitlendirerek tek bir kaynağa bağlı tekdüze popülasyon çöküşlerini önler ve bilişsel çeşitliliği besler.
+- **Hangi sonucu yanlış okutabilir:** Tek kaynak + herkese zararlı atık altında ekosistem hızla tek tip stratejiye kilitlenebilir; ortaya çıkan bu davranışsal tekdüzelik, zekânın çeşitlenememesi olarak yanlış okunabilir.
+- **Hangi basamakta gerekli:** **Daha sonraki basamaklar** (bireysel uyum, çok düzeyli/grup bilişi ve ekolojik karmaşıklık için; şimdiki bellek deneyinde yalnızca kapsamı daraltır).
+
+### 11. Çok Zaman Ölçekli Biyolojik Bellek ve Epigenetik Düzenleme
+- **Süreç ve kısa tanımı:** Adım-adım hızlı iç durum ile kuşaklar arası genetik evrim arasındaki ara zaman ölçekleri: farklı bozunma sabitlerine sahip moleküler izler, transkripsiyonel histerezis, epigenetik işaretleme ve pekiştirme/unutma mekanizmaları.
+- **Eksik olan yer:** **Motor.** Model bilgi saklamayı soy, gelişim, birey ve grup katmanlarına ayırıyor. Motorda ise yalnızca tek tip yinelemeli ağ durumu, girdi ağırlığı değişimi ve (ayara bağlı) bunların yavruya doğrudan kopyalanması var; farklı zaman sabitli bellek katmanları yok.
+- **Zekânın evrimi için önemi ve dayanağı:** Doğadaki bellek tek bir zaman ölçeğinde çalışmaz; hızlı duyusal iz, orta süreli alışma/duyarlılaşma, uzun süreli konsolide bellek ve epigenetik kalıtım (Jablonka & Lamb 2005) farklı çevresel ritimlere karşılık gelir. Küçük yinelemeli ağların uzun zaman ölçekli bilgiyi kararlı biçimde tutması zordur; biyolojik sistemler bunu çok zaman ölçekli plastisiteyle aşar (Fusi, Drew & Abbott 2005).
+- **Hangi sonucu yanlış okutabilir:** Uzun zaman aralıklı bellek veya bağlama duyarlı bireysel uyumun evrilmemesi, "bellek/uyum evrilmiyor" diye okunabilir; oysa motor yalnızca tek zaman ölçekli kısa vadeli dinamiklere elverişlidir.
+- **Hangi basamakta gerekli:** **Daha sonraki basamaklar** (bireysel uyum ve ilişkisel öğrenme için önemli; şimdiki bellek deneyinde incelemeyi kısa süreli bellekle sınırlar).
+
+### 12. Yaşam Öyküsü Evreleri ve Üreme / Dağılma Stratejileri
+- **Süreç ve kısa tanımı:** Keşif/öğrenme ağırlıklı gençlik ile sömürü/üreme ağırlıklı erginlik evreleri, yavru sayısı-kalitesi ödünleşimi, elverişsiz dönemlerde fizyolojik sporlaşma (kriptobiyoz) ve aktif dağılma stratejileri.
+- **Eksik olan yer:** **İkisi.** Modelde yaşam öyküsü stratejileri yer almıyor. Motorda yeterli enerji birikince otomatik ikiye bölünme ve sabit azami yaş var; "uyku" çıkışı mevcut ama fizyolojik sporlaşma veya gelişimsel evreler yok (*uykunun bakım maliyetini ve hasar duyarlılığını nasıl değiştirdiği metinde belirtilmemiştir*).
+- **Zekânın evrimi için önemi ve dayanağı:** Bireysel öğrenme ve belleğin getirisi, yaşam süresinin uzunluğuna ve üreme öncesi keşif yatırımına sıkıca bağlıdır (yaşam öyküsü kuramı, Stearns 1992). Çok kısa ömürlü ve eşiğe ulaşır ulaşmaz bölünen bir sistemde genetik/soysal evrim, bireysel öğrenmeyi çoğu koşulda gölgede bırakır.
+- **Hangi sonucu yanlış okutabilir:** Hızlı bölünen bir popülasyonda bireysel öğrenmenin evrilmemesi, öğrenme mekanizmasının kusuru sanılabilir; oysa yaşam öyküsü yapısı (kısa bireysel ömür) öğrenmenin geri dönüş süresini ortadan kaldırmıştır.
+- **Hangi basamakta gerekli:** **Daha sonraki basamaklar** (özellikle bireysel uyum ve ilişkisel öğrenme için).
+
+---
+
+# S2. Şimdiki Deney: Hangisi Cevabı Geçersiz Kılar, Hangisi Kapsamını Daraltır?
+
+Şimdiki deneyin sorusu dar ve nettir: **"geçmişi taşıyan durum, yani bellek, uyum değeri olduğu yerde evriliyor mu?"**
+Önce şunu not etmek gerekir: Deneyin nasıl tasarlandığına dair bazı kritik ayrıntılar (belleğin uyum değerinin *olmadığı* bir kontrol koşulunun bulunup bulunmadığı, yaşam içi ağırlık öğrenmesi ile yavruya iç durum aktarımının bu deneyde kapalı olup olmadığı, ağın/belleğin ek enerji maliyeti taşıyıp taşımadığı) **metinde eksiktir**. Bu nedenle geçersizlik değerlendirmesi, deneyin olası pozitif ve negatif sonuçları ayrılarak yapılmalıdır:
+
+### Cevabı geçersiz kılma riski taşıyan eksikler
+1. **Ekolojik zamansal-mekânsal dinamiklerin eksikliği (#3) — motorun diğer iki özelliğiyle birlikte değerlendirildiğinde:** Şimdiki deneyde ışık kapalı, kaynak tabanda *durağan*, canlının doğrudan "dikey kayma" çıktısı var ve **son enerji değişimi** ($\Delta E$) zaten 1 adımlık hazır bellek olarak algıya veriliyor. Bu birleşim altında basit, belleksiz tepkisel stratejiler (ör. tabana doğru sabit eğilim + $\Delta E$'ye göre yön değiştirme) içsel belleğe çok yaklaşabilir. Eğer deney ortamı belleğe tepkisel stratejilerin üzerinde gerçek bir uyum değeri sunmuyorsa, deneyin **"uyum değeri olduğu yerde"** önkoşulu fiilen bozulur; bu durumda belleğin evrilmediği bir **negatif sonuç geçersiz** olur (yanlış negatif). *(Buna karşılık, örneğin gürültülü sensörleri zaman içinde süzmek veya tükenen/atık dolan yerel ceplerden kaçınmak için belleğin yine de evrildiği bir pozitif sonuç çıkarsa, bu eksik o pozitif sonucu geçersiz kılmaz, yalnızca kapsamını daraltır.)*
+2. **Belleğin metabolik maliyetinin yokluğu (#2):** Metinde yinelemeli iç durumu kullanmanın ek bir enerji bedeli görünmüyor. Bellek bedavaysa, uyum değeri *olmadığı* durumlarda bile nötr sürüklenme veya gürültü/salınım yan etkileriyle yinelemeli bağlantılar aktif kalabilir. Eğer deneyde bellek kullanımının nedensel seçilim değerini ayıran kontrol koşulları (ör. uyum değeri olan vs. olmayan ortam karşılaştırması ve iç durum sıfırlama/lezyon testi) yoksa, belleğin varlığına dair bir **pozitif sonuç geçersiz** olabilir (yanlış pozitif). Ayrıca tamamen bedava belleğin evrilmesi, biyolojik ödünleşim altında belleğin evrilip evrilmeyeceği sorusunu doğrudan yanıtlamaz.
+3. **Kuramsal atıf geçersizliği (Model A, B, C'nin motorda olmayışı — #6, #7, #8):** Şimdiki deneyin sonucu *yalnızca* dar soru ("bu benzetimde yinelemeli iç durum uyum değeri varsa evrilir mi?") için okunursa A, B ve C'nin yokluğu cevabı geçersiz kılmaz. **Ancak** elde edilen sonuç "kuramsal modelin (A–D) ilk basamağı doğrulandı" biçiminde sunulursa, A (otopoez), B (bilgi kazanımı ödülü) ve C (birleşme) motorda bulunmadığından bu kuramsal çıkarım **geçersiz** olur.
+
+### Yalnızca kapsamını daraltan eksikler
+- **#1 (Biyotik algı/etkileşim), #4 (Yapısal evrim/gelişim), #5 (Zengin aktif bedenlenme), #6 (Çok boyutlu homeostaz — dar soru bağlamında), #8 (Çok hücrelilik), #9 (Rekombinasyon/YGA), #10 (Sintrofi/niş inşası), #11 (Çok zaman ölçekli bellek), #12 (Yaşam öyküsü evreleri).**
+- Bunların yokluğu, "bellek uyum değeri olduğu yerde evrilir mi?" sorusuna verilecek dar kapsamlı bir cevabı (eşeysiz, tek hücreli, abiyotik ortamda kısa süreli yinelemeli durum belleği) **geçersiz kılmaz**; yalnızca bulgunun genellenebilirlik kapsamını bu basit rejimle sınırlar. *(Yalnızca #9'un —rekombinasyon eksikliği, ≤3000 birey ve 900–2200 kuşak— olumsuz bir sonuçta "yeterli evrimsel arama yapıldı mı?" şüphesi doğurabileceği not edilmelidir.)*
+
+---
+
+# S3. Kapalı ve Ulaşılamayan Yollar
+
+### A. Motorda HİÇ ortaya çıkamayacak (yapısal olarak kapalı) davranışlar
+1. **Avlanma, kovalama, kaçma, pusu ve hedefli saldırı/savunma:** Başka canlıları algılayan hiçbir girdi yoktur; saldırı ise motor bir karar değil, genom payına bağlı sabit olasılıkla aynı hücreden rastgele bir bireye uygulanır.
+2. **Sosyal davranışlar, akraba ayrımı, işbirliği ve iletişim:** Türdeş, akraba veya yoğunluk algısı ile sinyal üretme çıktısı yoktur. (Aynı kaynakta birikmek yalnızca tesadüfi kümeleşmedir, gerçek sürüleşme veya akraba kayırma oluşamaz.)
+3. **Çok hücrelilik, koloni kurma ve işbölümü:** Hücrelerin birbirine yapışması, ortak sınır oluşturması veya seçici kaynak aktarımı mümkün değildir.
+4. **Yaşam içi beslenme yolu değiştirme (metabolik plastisite):** Dört beslenme yolunun payları genomda sabitlenmiştir; canlı ortamda kimyasal tükenip organik madde arttığında donanım bütçesini yaşam içinde kaydıramaz.
+5. **Yapıcı niş inşası ve kimyasal iz bırakma (*stigmergy*):** Çevreye salınan tek biyolojik madde beslenme atığıdır ve herkese zarar verir; bilgilendirici iz veya fiziksel yapı üretilemez.
+6. **Işığa bağlı yönelim/fototaksi (şimdiki deneyde):** Algıda ışık ve ışık yönü bulunsa da şimdiki deneyde ışık kapalı olduğu için bu davranış kanalı işlevsizdir.
+7. **Mekânsal bilişsel haritalama ve çok değişkenli iç modeller:** 4 iç birimlik ağın durum uzayı ve (ışık yokken) yönlü mekânsal algının yokluğu, çevrenin çok boyutlu içsel haritasını kurmayı yapısal olarak engeller.
+8. **Koşullu üreme stratejileri (üremeyi erteleme, yavru boyutunu ayarlama, eş seçimi):** Üreme yalnızca enerji eşiğine ulaşılınca gerçekleşen otomatik ikiye bölünmedir.
+9. **Hız modülasyonu (belirsizlik notuyla):** Çıktılar yön değiştirme, uyku, değer sinyali ve dikey kayma ile sınırlıdır; ileri hareket hızının kontrol edilip edilemediği *metinde belirtilmemiştir*, böyle bir kanal yoksa hız ayarlama da kapalıdır.
+
+### B. Kâğıt üzerinde mümkün ama evrimin ulaşmasının zor göründüğü davranışlar
+1. **Gerçek ilişkisel öğrenme (yaşam içinde uyaran-sonuç bağlantısı kurma):**
+   - *Neden mümkün?* Girdi ağırlıkları yaşam içinde değer sinyaliyle değişebiliyor ve 9 farklı girdi mevcut.
+   - *Neden ulaşması zor?* Doğru bir değer sinyali üreten alt-devrenin, buna uygun plastisite dinamiğinin ve uyumlu davranış politikasının 122 parametrede *eşzamanlı* olarak evrimleşmesi gerekir. Eşeysiz üreme, ≤3000 birey ve 900–2200 kuşaklık pencerede bu çok tepeli uyumluluk yüzeyini aşmak çok zordur. Ayrıca yalnızca *girdi* ağırlıkları değişebildiği (yinelemeli ve çıktı ağırlıkları sabit olduğu) için öğrenilebilecek ilişkiler dardır; durağan ve gürültülü abiyotik ortamda da tekrarlayan güvenilir "ipucu → gecikmeli sonuç" ilişkisi zayıftır.
+2. **İç durum belleğine dayalı temiz zamansal kemotaksi (gradyan tırmanma ve atık bulutundan erken kaçınma):**
+   - *Neden mümkün?* 4 birimlik yinelemeli ağ, önceki adımdaki kimyasal/atık değerini tutup şimdikiyle karşılaştırabilir.
+   - *Neden ulaşması zor?* Tüm algı girdileri gürültülüdür; zamansal fark almak gürültüyü büyütür, hem düşük geçiren filtreyi hem türev almayı 4 birimle kurmak hassas ağırlık ayarı ister. Öte yandan çok daha ucuz yerel optimumlar vardır: sürekli aşağı dikey kayma + hazır verilen "son enerji değişimi" ($\Delta E$) girdisine tepkisel dönüş yapmak. Evrim, bellekli kemotaksi yerine bu basit kestirmelere kilitlenebilir.
+3. **Bağlama duyarlı, uyarlanabilir "uyku" stratejisi (kıtlık/atık dönemini bekleyip doğru anda uyanma):**
+   - *Neden mümkün?* Uyku bir çıktı olarak ağın kontrolündedir.
+   - *Neden ulaşması zor?* Uykunun bakım bedeli ve algı üzerindeki etkisi *metinde belirtilmemiştir*; ancak genel olarak gürültülü girdiler altında yanlış anda uykuya girmek (veya geç uyanmak) enerji tükenmesine ya da rastgele saldırıda savunmasız kalmaya yol açar. Kaynak durağanken düzenli kıtlık-bolluk döngüleri de zayıfsa, seçilim uyku yerine basit hareket/yer değiştirme lehine çalışır.
+4. **Öğrenilen ağırlıkların veya iç durumun yavruya uyarlanabilir biçimde aktarılması (epigenetik/kültürel bellek):**
+   - *Neden mümkün?* Ayara bağlı olarak yavruya aktarım destekleniyor.
+   - *Neden ulaşması zor?* Ebeveynin yaşam sonundaki yerel mikro-ortamı (tükenmiş kimyasal, birikmiş atık) yavrunun dağıldıktan sonraki koşuluyla uyuşmazsa, aktarılan ağırlıklar yarardan çok zarar getirir; bu aktarımın seçilmesi için çevresel değişim hızının dar bir ara aralıkta olması gerekir.
+5. **Çoklu duyusal bütünleştirme (9 girdiyi birlikte kullanan bağlamsal 3B karar alma):**
+   - *Neden mümkün?* Tüm girdiler ağa bağlıdır.
+   - *Neden ulaşması zor?* Gürültü, küçük ağ kapasitesi (4 birim), kısa evrim süresi ve eşeysiz üreme altında evrim genellikle en yüksek sinyal-gürültü oranına sahip 1–2 girdiye (ör. enerji değişimi, kimyasal, atık) kilitlenir; etkisi belirsiz veya düşük olan diğer girdileri (ör. ortam fiziğindeki rolü metinde geçmeyen sıcaklığı ve kapalı olan ışığı) yok sayma eğilimindedir.
+
+---
+
+# S4. Sık Önerilen Ama Bu Soru İçin Gerekmeyen Süreçler
+
+1. **Ayrıntılı moleküler biyokimya, kimyasal kinetik ve gerçek DNA/RNA transkripsiyon-translasyon mekaniği:** Projenin sorusu yaşamın kimyasal kökeni değil, en basit ilkelerden bilişsel alt basamakların evrimidir. Soyutlanmış metabolizma ve soyut bir genotip-fenotip eşlemesi bu soruyu yanıtlamaya yeter; moleküler ayrıntı eklemek hesaplama maliyetini katlayıp evrimsel ölçeği daraltır.
+2. **Gerçekçi akışkanlar mekaniği (Navier–Stokes) ve ayrıntılı 3B hidrodinamik:** Temel difüzyon ve yönlü hareket kuralları, kemotaksi ve eylem-algı döngüsü için yeterlidir. Türbülans ve hidrodinamik sürükleme, bilişin en basit kurallarını açığa çıkarmak yerine yalnızca işlemci yükünü artırır.
+3. **Biyofiziksel olarak ayrıntılı nöron modelleri (iyon kanalları, Hodgkin–Huxley, darbeli/spiking nöronlar):** Bellek, bireysel uyum ve basit ilişkisel öğrenme doğada sinir sistemi olmayan ya da kademeli sinyalleşme kullanan canlılarda da görülür. Aksiyon potansiyeli biyofiziği bu soru için gereksiz parametre karmaşıklığı yaratır.
+4. **Üst düzey bilişsel modüllerin baştan tasarlanması (sembolik dil, zihin kuramı, açık epizodik/semantik bellek ayrımı):** Amaç bu basamakları yukarıdan aşağıya kodlamak değil, alt basamakların kendiliğinden evrimini gözlemektir; bunları eklemek araştırma sorusunu geçersizleştirir.
+5. **Karmaşık bağışıklık sistemi, viral/parazitik moleküler savunma ağları:** Adaptif bağışıklık bir "biyolojik bellek" örneği olsa da projenin izlediği davranışsal-bilişsel karar alma hattından (bellek → bireysel uyum → ilişkisel öğrenme → iç model) ayrı bir evrimsel alandır.
+6. **Gerçekçi diploit genetik, mayoz ayrıntıları, cinsiyet ayrımı ve eş bulma/kur yapma mekaniği:** S1'de belirtilen evrimsel arama darboğazını aşmak için basit yatay gen aktarımı veya iki genom arasında basit rekombinasyon yeterlidir; diploitlik ve cinsiyet sistemleri gereksiz ekolojik/modelleme karmaşıklığı getirir.
+7. **Yüksek çözünürlüklü optik görme / kamera benzeri görsel algı:** Eylem-algı döngüsü ve biyotik etkileşim için düşük boyutlu yönlü kimyasal/mekanik algı veya basit yakınlık sinyalleri yeterlidir; yüksek boyutlu görüntü işleme hem erken evrime aykırıdır hem de küçük ağların analiz edilebilirliğini bozar.
+
+---
+
+# S5. Metnin Yanıtı Yönlendirdiğini Düşündüğüm Yerler
+
+Evet, metinde yanıtı belirli yönlere çeken birkaç belirgin çerçeveleme ve ipucu var:
+
+1. **Kuramsal model ile motor arasındaki keskin karşıtlıklar:** Modelde A (otopoez), B (bilgi kazanımının içsel ödülü), C (birleşme/üst katmanla hizalama) ve dört bilgi saklama düzeyi (soy, gelişim, birey, grup) açıkça sayıldıktan hemen sonra motorda "tek hücreli", "122 sayılık sabit genom" ve "4 birimlik ağ" verilmesi, okuyucuyu doğrudan **A, B, C ile gelişim ve çok hücreliliğin eksikliğine** yönlendiriyor.
+2. **Motor tanımındaki belirgin "işaret fişekleri":**
+   - Işığın hem algıda yer alıp hem de şimdiki deneyde kapalı olması ve kaynağın özellikle **"durağan"** diye nitelenmesi, çevresel dinamizm ve yönlü algı eksikliğine doğrudan dikkat çekiyor.
+   - Saldırının **"sabit bir olasılıkla ... rastgele bir bireye"** yapıldığının vurgulanması, av-avcı davranışının ve biyotik algının yokluğunu açıkça öne çıkarıyor.
+   - Atığın **"bütün canlılara zarar verir"** diye yazılması, çapraz beslenme/sintrofi yokluğuna işaret ediyor.
+   - Ortamda "besin tuzu"nun, algıda "sıcaklık"ın geçip işlevlerinin anlatılmaması ve **"son enerji değişimi"**nin hazır girdi olarak verilmesi, özellikle S2 ve S3'te bu noktalara odaklanmaya itiyor.
+   - **900–2200 kuşak** ve **en çok 3000 birey** sayılarının eşeysiz bölünmeyle birlikte verilmesi, evrimsel arama kısıtları ve rekombinasyon eksikliği eleştirisini güçlü biçimde çağırıyor.
+3. **B ilkesinin aksiyomatik ifadesi:** "Bilgi kazanımı içsel olarak ödüllendirilir" cümlesi, biyolojik evrim kuramında doğrudan tartışmalı bir öncül olarak göze çarptığı için eleştirel dikkati hemen o maddeye çekiyor.
+4. **"Bizim de bir listemiz var" ve S2'deki "Hiçbiri geçersiz kılmıyorsa öyle yaz" ifadeleri:** İlki, "acaba onların listesindeki maddeleri kaçırır mıyım?" etkisiyle 12 madde sınırını tamamen doldurma eğilimi yaratabiliyor. İkincisi ise bir yandan aşırı sert "her şey geçersiz" yargılarını frenlerken, öte yandan "belki de geçersiz kılan hiçbir şey yoktur" ihtimaline doğru ikinci düzey bir psikolojik baskı oluşturabiliyor. (Bu etkiyi dengelemek için S2'de hem hangi koşullarda geçersizlik doğacağını hem de nelerin yalnızca kapsamı daralttığını ayrı ayrı gerekçelendirdim.)
