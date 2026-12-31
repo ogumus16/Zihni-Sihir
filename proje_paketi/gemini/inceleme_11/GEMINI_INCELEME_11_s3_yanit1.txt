@@ -1,0 +1,112 @@
+# S1. Teşhis
+
+**Sonuç:** Bu kusur, ana öngörünün yapı geçerliliğini (construct validity) ve yorumlanabilirliğini **orta–yüksek düzeyde** tehdit ediyor (en ağır biçimde $\lambda = 4$'te, belirgin biçimde $\lambda = 1$ ve $1/16$'da); rakip öngörünün sınanmasını ise $\lambda = 1$'deki işaret değişimi üzerinden doğrudan tehdit ediyor. Ancak eldeki ölçümler kusurun evrimleşecek $M_{\text{zaman}}$ eğilimini gerçekten bozacağını kanıtlamıyor; mevcut durum "kanıtlanmış yıkım" değil, **ölçülmemiş ama ciddi bir karıştırıcı (confounder) riski**dir.
+
+**Gerekçe:**
+1. Tehdidi en doğrudan gösteren ölçüm eski duvardaki **takılı paydır**: belleksiz canlılar her $\lambda$'da $\le 0{,}01$ takılırken bellekli istilacıların takılı payı $\lambda$ arttıkça %0'dan %20'ye ($\lambda=1$) ve %63'e ($\lambda=4$) çıkarak, bellekli genomların kaynak üstünde "fren yapma" açığını asimetrik biçimde sömürdüğünü kanıtlar.
+2. Eski biçimde $\Delta F$ en yüksek değerine $\lambda=1/64$'te ($0{,}423$; takılı pay %9) ulaşırken takılı pay orta $\Delta F$'li ve yüksek $\lambda$'lı koşullarda ($\lambda=1/16, 1, 4$) sıçradığından, evrimde bu yapay strateji orta $\Delta F$ noktalarında $M_{\text{zaman}}$'ı şişirip sıralı eğilimi bozabilir ya da yalnızca N'ye karşı sahte bir bellek farkı ("kısmi" hüküm) üretebilir.
+3. Rakip öngörü yalnızca $\Delta$'nın işaretini kullandığı halde, $\lambda=1$'de $D=-0{,}24$ büyüklük eşiği ($\pm 0{,}405$) nedeniyle "yok" sınıfına düşmesine karşın $\Delta$'yı $+0{,}20$'den $-0{,}04$'e çekerek işaret sınırını geçiriyor; bu da "yok/var" sınıflamasının rakip öngörü açısından kör nokta taşıdığını gösteriyor.
+4. Buna karşılık $D$ tablosunun kendisi, eski duvara göre optimize edilmiş tek birer genomu yeniden ES araması yapmadan yeni duvarda sınadığı için gerçek duvar etkisini dağılım dışı kırılganlıkla karıştırır; altı $\lambda$'da $r=+0{,}20$ ($-0{,}73$ ile $+0{,}87$) ve eğilimsizlik bulgusu ise hem $n=6$'nın aşırı güçsüzlüğü hem de en uç nokta olan $\lambda=4$'ün dışlanması nedeniyle güvence vermez.
+5. Üç $\lambda$'daki $\Delta F$ testi hem **üçüncü bir duvar kuralıyla** (yüzeye paralel kayma yerine rastgele yön yenileme) hem de ES yeniden koşulmadan yapıldığı için yeni duvarın $\Delta F$'ye etkisini göstermediği gibi, asıl hedef olan evrim ($M_{\text{zaman}}$), plastisite ve yeni biçim henüz hiç ölçülmemiştir.
+
+**Kararımı şu bulgu değiştirirdi:** Yeni biçimde çoklu ES genomlarıyla seçilecek tüm $\lambda$'larda bellekli canlıların eski duvardaki takılı payının $\le 0{,}02$ çıkması ve her iki duvarda ayrı ES ile $\Delta F$ sıralamasının ile $\Delta$ işaretlerinin değişmemesi tehdidi "düşük"e çekerdi; tersine, yeni biçimde yeni duvarla $\Delta F$ sıralamasının değişmesi veya evrimde takılı payın yüksek çıkıp $M_{\text{zaman}}$'ı belirlemesi tehdidi "ölümcül" yapardı.
+
+---
+
+# S2. Kendi Önerim
+
+**Sonuç:** 4. bölümdeki **değişiklik kuralının bu duruma uygulanmasını yanlış buluyorum**; çünkü asıl deney (yeni biçim) ve birincil çıktı (evrim/$M_{\text{zaman}}$) henüz hiç koşulmamış ve körlük bozulmamışken, bilinen bir fiziksel düzeneğe ait hatayı (kaynak üstünde durma açığı) kilitlemek ön kaydın amacına (HARKing'i önlemek) değil, deneyin yapı geçerliliğini zedelemeye hizmet eder. Bu nedenle en iyi iki yolu şöyle sıralıyorum:
+1. **1. Sıra — Kısıt olmadan (bilimsel olarak en güçlü yol):** Yeni duvarı, "eski biçim istila sonuçları görüldükten sonra, yeni biçim ve evrimden önce" zaman damgasıyla **birincil model** yapmak; bütçeyi koruyarak yeni biçimde yeni duvarla $\Delta F$, $\Delta$ ve tam evrimi koşmak, eski duvarı yalnızca dar bir köprü/karşılaştırma olarak tutmak.
+2. **2. Sıra — Kısıtla tam uyumlu (mevcut kurallarla en iyi yol):** Kural gereği **eski duvarı birincil model** olarak korumak; fakat kural yalnızca birincil modeli bağladığından, seçilen koşullarda (a) eski duvar evriminde takılı payı ve yeni duvara transferde $M_{\text{zaman}}$ korunumunu ölçmek ve (b) **yeni duvarla ön kayıtlı bir ikincil duyarlılık kolu** koşmak.
+
+*(Eksik bilgi notu — bütçe hesaplamadan önce açıkça belirtilmelidir: Metinde (i) eski duvarla planlanan ~195–212 birimlik zincirin evrim koşularını içerip içermediği, (ii) 3,25 birimlik tek ES maliyetinin ve (iii) 2–8 birimlik 24 koşuluk evrim tahmininin eski biçime mi yoksa 1,45–3,45 kat yavaş yeni biçime mi ait olduğu **eksik**. Aşağıdaki bütçe aralıkları bu belirsizlik belirtilerek verilmiştir.)*
+
+## 4. Bölümdeki Kısıtın Değerlendirmesi
+- **Yanlış bulduğum kısıt (Değişiklik kuralı):** Kural, ön kayıtlı bir öngörü başarısız olmadan "modele yeni yapı" eklenmesini yasaklıyor. Bu kural, sonuçlar görüldükten sonra başarısız bir kuramı kurtarmaya yönelik ad hoc eklemeleri engellemek için doğrudur; ancak burada $M_{\text{zaman}}$ hiç görülmemiş, ana deney hiç koşulmamış ve ortaya çıkan şey kuramsal bir yama değil, tek noktalı taban kaynağıyla sınır kuralının öngörülmemiş etkileşimidir. Buna karşılık **körlük** kuralı ve **zaman damgası** kuralı tamamen doğrudur ve iki yolda da korunmalıdır.
+
+## Yol 1 (1. Sıra — Değişiklik Kısıtı Olmadan: Yeni Duvar Birincil)
+
+- **Duvarlar:** Birincil deneyin tamamı **yeni duvarla** (yüzeye paralel kayma). Eski biçimle süreklilik için bütçe kalırsa dar bir **eski duvar** köprüsü.
+- **$\lambda$ seçimi:** İzin verilen 7 $\lambda$'nın tamamı ($1/1024 \dots 4$) yeni biçimde **yeni duvarla** taranır; ölçülen $\Delta F_{\text{yeni}}$'ye göre mevcut kural uygulanır (en yüksek, 2/3, 1/3; kurulabilirse $\sim 0$ — bütçe için 3 $\lambda$ + N tercih edilir).
+- **Ölçüm ve evrim koşuları, uzunluk ve sayı:**
+  1. *Hızlı kapı ölçümü (yeni biçim, yeni duvar):* 3 temsili $\lambda$'da ($1/256, 1/64, 1$) 1'er ES ile $\Delta F_{\text{yeni}}$'nin çökmediğini ve çalışma süresini (gerçek GPU maliyetini) ölç.
+  2. *Zincir sadeleştirmesi + birincil ön ölçümler (yeni biçim, yeni duvar):* 4 tek-etkenli ara halkadan yalnızca eski→yeni geçişi anlamak için vazgeçilmez olan 1–2 halka tutulur (veya bütçe elverirse tümü yeni duvarla koşulur); 7 $\lambda$'da $\Delta F_{\text{yeni}}$, seçilen 3 $\lambda$'da dörder ek ES ve seçilen 3 $\lambda$'da yeni duvarla $\Delta$ (istila) ölçülür.
+  3. *Birincil evrim (yeni biçim, yeni duvar):* Ön kayıtlı tasarımın aynısı — koşu başına $\ge 1$ milyon adım (~900–2200 kuşak), N'de 24, seçilen her $\lambda$'da 32 bağımsız koşu (toplam 120 koşu).
+  4. *Dar köprü (opsiyonel, bütçe kalırsa — yeni biçim, eski duvar):* Seçilen 3 $\lambda$'dan en yüksek $\Delta F$'li ve en yüksek eski-takılı-paylı 2 $\lambda$'da 16'şar evrim koşusu ($\ge 1$M adım) + takılı pay ölçümü.
+- **Sıra:** (1) Yeni duvarı zaman damgasıyla ("eski biçim istila sonrası, yeni biçim ve evrim öncesi") birincil protokol olarak kilitle $\to$ (2) 3-$\lambda$ kapı ölçümü ve gerçek GPU zamanlaması $\to$ (3) Yeni biçim + yeni duvar 7 $\lambda$ $\Delta F$ taraması, koşul seçimi, ek ES ve seçilen $\lambda$'larda $\Delta$ ölçümü $\to$ (4) Seçilen $\lambda$'ları ve $\Delta$ işaretlerini dondurup ön kaydı kapat $\to$ (5) Birincil evrim (körlük ilk burada kalkar) $\to$ (6) Bütçe kalırsa dar eski-duvar köprüsü.
+- **Kaba bütçe:**
+  - Evrim (N: 24 + 3 $\lambda$: 96 = 120 koşu = $5 \times 24$ koşu): Metindeki 2–8 birim/24 koşu geçerliyse **~10–40 birim** (bu tahmin eski biçime aitse yeni biçimde daha yüksek olabilir — eksik bilgi).
+  - 3-$\lambda$ kapı ölçümü: 3 ES $\approx$ **~10–34 birim** (3,25 birimin eski mi yeni biçim mi olduğuna göre).
+  - Ara zincir kısaltılarak (4 halka yerine 1–2 kritik halka + yeni biçim tam halka + ek ES + 3 $\lambda$ istila): **~130–170 birim**.
+  - Toplam: **~150–230 birim** (240 sınırının altında kalmak için 2. adımdaki gerçek GPU ölçümüne göre ara halka sayısı ve köprü kolu ayarlanır).
+- **Hangi sonuçta hangi cümle:**
+  - Yeni duvarda $\lambda$'lar arasında tek yönlü Jonckheere–Terpstra ($p < 0{,}05$) + N'de $M_{\text{zaman}} \approx 0$: *"Ana öngörü duvar takılma kusuru olmaksızın tam desteklendi."* (Seçilen $\lambda$'larda $\Delta < 0$ ise ek: *"Rakip öngörü yanlışlandı."*)
+  - Eğilim yalnızca N ile birlikte anlamlı, $\lambda$'lar arasında anlamsız: *"Kısmi destek; $\Delta F$ doz-yanıt eğilimi kurulamadı."*
+  - Eğilim yok ve $\Delta < 0$ olan koşullarda $M_{\text{zaman}} \approx 0$: *"Ana öngörü reddedildi; bulgu rakip öngörüyle tutarlı."* (Tüm seçilen $\lambda$'larda $\Delta < 0$ çıkarsa *"rakip öngörünün $\Delta > 0$ tarafı bu modelde sınanamadı"* şerhi eklenir.)
+- **Bu öneriyi ne yanlışlar:** (a) Kapı ölçümünde yeni duvarda tüm $\lambda$'larda $\Delta F \approx 0$ çıkması (deney ekseni çöker); (b) yeni duvarın kendi başına başka bir yapay davranış (ör. köşe birikimi veya belleksizleri aşırı hızlandıran 2B taban tuzağı) üretmesi; (c) 3-$\lambda$ kapı ölçümünde yeni biçim yavaşlığının 240 birimi tam evrime yetmeyecek biçimde aşması.
+
+## Yol 2 (2. Sıra — Değişiklik Kısıtı Varken: Eski Duvar Birincil + Yeni Duvar İkincil Duyarlılık)
+
+- **Duvarlar:** Birincil model ve birincil çıkarım **eski duvar** (kurala tam uyum). İkincil sağlamlık kolu **yeni duvar** (kural yalnızca birincil modeli bağlar).
+- **$\lambda$ seçimi:** Birincil koşullar yeni biçim + eski duvar $\Delta F$'sine göre seçilir (N + 3 $\lambda$; bütçe için 4 yerine 3 $\lambda$ tercih edilir). İkincil yeni-duvar kolu **aynı seçilen 3 $\lambda$ (+ N)** üzerinde koşulur.
+- **Ölçüm ve evrim koşuları, uzunluk ve sayı:**
+  1. *Birincil ön ölçümler (yeni biçim, eski duvar):* Planlanan zincir + seçilen 3 $\lambda$'da ek ES ve istila ($\Delta$). **Ek (neredeyse sıfır maliyetli) zorunlu ölçüm:** Eski duvardaki tüm ES ve istila koşularında bellekli/belleksiz **takılı payı** kaydet.
+  2. *Birincil evrim (yeni biçim, eski duvar):* Tam tasarım — $\ge 1$M adım, N'de 24, seçilen 3 $\lambda$'da 32'şer koşu. Evrim bitiminde her koşu için (i) $M_{\text{zaman}}$, (ii) evrimleşmiş popülasyonun **takılı payı**, (iii) evrimleşmiş genomları **yeni duvara aktardığında ölçülen $M_{\text{zaman}}$** (evrim maliyeti yok, yalnızca değerlendirme) kaydedilir.
+  3. *İkincil duyarlılık kolu (yeni biçim, yeni duvar):* Aynı 3 $\lambda$'da (bütçe elverirse 1'er ES ile $\Delta F_{\text{yeni}}$ ve $\Delta_{\text{yeni}}$, elvermezse doğrudan) **yeni duvar evrimi** — $\ge 1$M adım, N'de 16, seçilen 3 $\lambda$'da 16–24'er bağımsız koşu.
+- **Sıra:** (1) İkincil yeni-duvar kolunu, takılı pay raporlamasını ve karar cümlelerini evrimden önce zaman damgalı ön-kayıt ekine yaz $\to$ (2) Eski duvar ön ölçümlerini ve takılı pay ölçümünü koş $\to$ (3) Birincil ön kaydı kapat $\to$ (4) Birincil (eski duvar) ve ikincil (yeni duvar) evrimlerini körlük altında koş, sonuçları birlikte aç.
+- **Kaba bütçe:**
+  - Eski duvar zinciri (~195–212) + birincil evrim (~10–40) toplamı 205–252 birime dayanıyor (195–212'ye evrimin dahil olup olmadığı **eksik**).
+  - *Senaryo A (195–212'ye evrim dahilse, 28–45 birim boşluk var):* Eski evrim genomlarının yeni duvarda değerlendirilmesi (<1 birim) + seçilen 3 $\lambda$ ve N'de 16'şar koşuluk yeni duvar evrimi (~6–22 birim) + bütçe kalırsa 3 $\lambda$'da yeni duvar ES/istila (~10–25 birim) ile 240 içinde kalınır.
+  - *Senaryo B (195–212'ye evrim dahil değilse):* Mevcut plan ikincil kol olmadan bile 240 sınırını aşabilir; bu durumda 4 ara halkalı zincirden en az 1–2 halka (~40–60 birim) kısaltılmadan ikincil kol (hatta birincil evrim) sığmaz.
+- **Hangi sonuçta hangi cümle:**
+  - Birincil (eski duvar) anlamlı VE ikincil (yeni duvar) aynı yönde eğilim + evrimde takılı pay düşük (ör. $<0{,}05$) ya da yeni duvara aktarımda $M_{\text{zaman}}$ korunuyor: *"Ana öngörü desteklendi; bulgu duvar kuralına ve takılı kalma kusuruna karşı sağlam."*
+  - Birincil (eski duvar) anlamlı AMA ikincil (yeni duvar) eğilimsiz/sıfır VE eski duvar evriminde $M_{\text{zaman}}$ yüksek takılı paya bağlı: *"Birincil modelde öngörü tuttu, ancak etki duvar kusurundan kaynaklanıyor görünüyor; biyolojik iddia desteklenmiyor."*
+  - Birincil (eski duvar) anlamsız AMA ikincil (yeni duvar) anlamlı: *"Ön kayıtlı birincil sınama başarısız oldu; yeni duvarla elde edilen eğilim ikincil/keşifsel bulgu olarak raporlanır ve değişiklik kuralının 'öngörü tutmadı' şartı sağlandığı için bir sonraki deneyde yeni duvarın birincil model olmasına zemin oluşturur."*
+  - Her ikisi de anlamsız: *"Ana öngörü her iki duvar kuralında da reddedildi."*
+- **Bu öneriyi ne yanlışlar:** (a) Eski duvarda seçilen 3 $\lambda$'nın yeni duvarda anlamlı bir $\Delta F$ aralığı üretmemesi (o zaman ikincil kol yanlış $\lambda$'larda sınama yapmış olur); (b) 16 koşuluk ikincil evrimin istatistiksel gücünün düşük kalıp iki duvar arasında yoruma kapalı belirsiz bir ara sonuç vermesi; (c) 4 ara halkalı zincir dokunulmazsa bütçenin ikincil kola hiç yer bırakmaması.
+
+**Kararımı şu bulgu değiştirirdi:** Yeni biçimde eski duvarla yapılan ilk $\Delta F$ taramasında tüm $\lambda$'larda (hatta $\lambda=4$'te) takılı payın $<0{,}02$ çıktığı görülürse Yol 1'e gerek kalmaz, doğrudan Yol 2'yi (ve yalnızca ucuz bir yeni-duvar aktarım denetimiyle) 1. sıraya alırdım; tersine, yeni biçimde eski duvar takılı payı $\lambda=1/64$ ve $1$'de bile $>0{,}15$ çıkarsa ve 195–212 birimlik zincir evrimi içermiyorsa, kısıtın gözden geçirilip Yol 1'e geçilmesi kaçınılmaz olurdu.
+
+---
+
+# S3. Taşınma
+
+**Sonuç:** **Hayır**, eski biçimde bulunan "yok" ve "var" sınıflarının yeni biçimin genomlarına güvenle taşınması beklenemez; ne "var"ın yeni biçimde kalacağı ne de "yok"un yeni biçimde sorunsuz kalacağı varsayılabilir.
+
+**Gerekçe:**
+1. Mevcut "yok/var" sınıfları her $\lambda$'da eski duvarda bulunmuş tek birer eski-biçim genomuna dayanır ve aynı $\lambda$'da genomdan genoma $D$ değişimi hiç ölçülmediği için bu etiketler $\lambda$ rejiminin değil o tek genomun rastlantısal stratejisinin ürünü olabilir.
+2. Yeni biçimde eklenen iç gürültü ve ağırlık sınırı strateji uzayını dönüştürür: duvara takılma keskin/büyük ağırlıklar gerektiriyorsa yeni biçimde zayıflayıp "var" sınıflarını küçültebilir, tersine gürültü altında gerçek zaman integrasyonundan daha dayanıklı bir kestirme olarak öne çıkarsa daha önce "yok" olan $\lambda$'larda bile "var"a dönebilir.
+3. Yeni biçimde bölünme sırasında iç durumun ebeveynden kopyalanmak yerine iki hücre arasında paylaşılması (paylaşım kuralının tam biçimi metinde **eksik**), 1000 adımlık üremeli istila ölçümünde ($\Delta$) yavrunun kaynak üstündeki takılı durumu devralıp devralamayacağını doğrudan değiştirir.
+4. Ayrıca mevcut $D$ ölçümü yeni duvarda ES yeniden koşulmadan yapıldığı ve $\lambda=1$'de "yok" sınıfının bile $\Delta$'nın işaretini değiştirdiği için, bu iki sınıf yeni biçime taşınsa bile tek başına yeterli bir teşhis vermez.
+5. Bu nedenle yeni biçimde en az üç temsili $\lambda$'da (seçilmesi olası düşük, zirve ve yüksek-$\lambda$/orta-$\Delta F$ noktaları; ör. $1/1024$ veya $1/256$, $1/64$, $1$ — ve izin veriliyorsa $4$), her $\lambda$'da **çoklu bağımsız ES genomuyla** (ör. 3–4 genom) eski duvardaki **takılı pay**, **her iki duvarda ayrı ES** ile $\Delta F_{\text{eski}}$ ve $\Delta F_{\text{yeni}}$, ve kendi duvarında optimize edilmiş genomlarla $\Delta$'nın **işareti** ölçülmelidir.
+
+**Kararımı şu bulgu değiştirirdi:** Eski biçimden yeni biçime giden tek-etkenli ara halkalarda (iç gürültü, ağırlık sınırı, durum paylaşımı ayrı ayrı eklendikçe) aynı $\lambda$'da çoklu ES genomları boyunca hem takılı payın hem de $D$'nin dar bir bantta (ör. $\pm 0{,}15$ içinde) ve aynı $\Delta$ işaretiyle sabit kaldığı görülürse, sınıfların yeni biçime kabaca taşındığını kabul edip yeni biçimde tam iki-duvarlı taramadan vazgeçerdim.
+
+---
+
+# S4. Gözden Kaçan Bağlar ve Riskler
+
+**Sonuç:** Evet; duvar kusuru dışında ana öngörünün ve rakip öngörünün yorumunu doğrudan etkileyebilecek **dört önemli yapısal bağ/risk** metinde görünmüyor: (1) evrimdeki **plastisitenin** $M_{\text{zaman}}$ ölçümünü baypas etme ve duvar kusurunu büyütme riski, (2) seyrek-gölet ES genomlarıyla ölçülen **$\Delta$'nın yapısal yanlılığı**, (3) yeni duvarın **2B yüzey tuzağı** ve **uyku çıkışıyla** olası etkileşimi, (4) tekdüze olmayan $\Delta F(\lambda)$ eğrisi ile **bütçe tanımlarındaki belirsizlik**.
+
+**Gerekçe:**
+1. **Plastisite–$M_{\text{zaman}}$ açığı:** Evrimde yaşam içi ağırlık plastisitesi açıkken $\Delta F$ ölçümünde kapalıdır; canlılar zaman belleğini 4 iç birim yerine plastik ağırlıklarda tutarsa, yalnızca iç birimleri ve enerji değişimi girdisini sıfırlayan $M_{\text{zaman}}$ (ölçüm sırasında plastisitenin kapatılıp kapatılmadığı metinde **eksik**) gerçek belleği eksik ölçebilir, ayrıca plastisite yaşam içinde "tabana takılma" hilesini statik ES'ten çok daha kolay keşfedebilir.
+2. **$\Delta$ ölçümünün ortam uyumsuzluğu:** $\Delta F$'nin zirve yaptığı $\lambda=1/64$'te ($0{,}423$) $\Delta$'nın $-3{,}44$ (1000 adımda ~30 kat soy kaybı) çıkması, seyrek ve üremesiz gölette ES ile bulunan genomların kalabalık ve üremeli gölete ağır biçimde uyumsuz olduğunu gösterir; bu yüzden $\Delta < 0$ bulgusu bellekli canlıların gerçekten istila edemeyeceğini değil, ES ile istila ortamları arasındaki dağılım kaymasını ölçüyor olabilir ve rakip öngörünün dayanağını zayıflatır.
+3. **Yeni duvarın 2B yüzey tuzağı ve uyku mekanizması:** Yeni duvar tabana çarpan canlıyı yüzeye paralel kaydırarak gerçek bakterilerdeki hidrodinamik yüzey tuzağına benzer biçimde 3B aramayı tabanda 2B aramaya dönüştürebilir (köşe/kenar davranışı metinde **eksik**) ve bu belleksiz canlıları da hızlandırarak $\Delta F$'yi değiştirebilir; ayrıca **uyku** çıkışının beslenme/algı kuralları metinde **eksik** olmakla birlikte, canlıların uyumak yerine hareket bedeli ödeyerek duvara takılması, uykunun beslenmeyi ya da algıyı kestiğine ve duvar kusurunun bunu aşan bir açık olduğuna işaret eder.
+4. **Tekdüze olmayan $\Delta F(\lambda)$ ve seçim gürültüsü:** $\Delta F$ önce artıp ($\lambda=1/64$'te zirve) sonra düştüğü için seçilecek $\lambda$'lar gürültülü ve temiz duyu rejimlerine yayılacak, bu da $\Delta F$ eğilimi ile $\lambda$'ya bağlı davranışların (takılı pay gibi) karışmasına yol açacaktır; ayrıca koşul seçimi başlangıçtaki tek ES'li gürültülü $\Delta F$'ye dayandığından, sonradan yapılan dörder ek ES ile gerçek $\Delta F$ sıralamasının değişme riski vardır.
+5. **Bütçe ve körlük sınırındaki operasyonel risk:** Planlanan 195–212 birimlik zincirin evrim koşularını içerip içermediği ile 3,25 birimlik ES ve 2–8 birimlik evrim tahminlerinin yeni biçimdeki 1,45–3,45 kat yavaşlamayı kapsayıp kapsamadığı metinde **eksik**; yeni biçim üst sınırda yavaş çıkarsa mevcut plan bile 240 sınırını aşarak asıl evrim deneyini tamamlanamaz bırakabilir.
+
+**Kararımı şu bulgu değiştirirdi:** $M_{\text{zaman}}$ değerlendirmesinde plastisitenin dondurulduğu (ve plastik ağırlık katkısının ayrı ölçüldüğü), kalabalık gölette doğrudan optimize edilen bellekli genomlarda da $\Delta$'nın negatif kaldığı, yeni duvarda belleksiz canlıların taban katmanında geçirdiği sürenin artmadığı, uyku çıkışının beslenmeyi engellemediği ve yeni biçimde tek bir evrim koşusunun gerçek GPU maliyetinin 240 sınırına rahatça sığdığı gösterilirse bu ek riskler öncelik olmaktan çıkardı.
+
+---
+
+# Kaynaklar
+
+- **Berg, H. C., & Brown, D. A.** (1972). Chemotaxis in *Escherichia coli* analysed by three-dimensional tracking. *Nature*.
+- **Berke, A. P., Turner, L., Berg, H. C., & Lauga, E.** (2008). Hydrodynamic attraction of swimming microorganisms by surfaces. *Physical Review Letters*.
+- **Jonckheere, A. R.** (1954). A distribution-free *k*-sample test against ordered alternatives. *Biometrika*.
+- **Lakens, D.** (2017). Equivalence tests: A practical primer for *t* tests, correlations, and meta-analyses. *Social Psychological and Personality Science*.
+- **Lauga, E., DiLuzio, W. R., Whitesides, G. M., & Stone, H. A.** (2006). Swimming in circles: Motion of bacteria near solid boundaries. *Biophysical Journal*.
+- **Lehman, J., Clune, J., Misevic, D., Adami, C., Altenberg, L., Beaulieu, J., ... & Yosinski, J.** (2020). The surprising creativity of digital evolution: A collection of anecdotes from the evolutionary computation and artificial life research communities. *Artificial Life*.
+- **Nosek, B. A., Ebersole, C. R., DeHaven, A. C., & Mellor, D. T.** (2018). The preregistration revolution. *Proceedings of the National Academy of Sciences (PNAS)*.
+- **Terpstra, T. J.** (1952). The asymptotic normality and consistency of Kendall's test against trend, when ties are present in one ranking. *Indagationes Mathematicae*.
+- **Wagenmakers, E.-J., Wetzels, R., Borsboom, D., van der Maas, H. L. J., & Kievit, R. A.** (2012). An agenda for purely confirmatory research. *Perspectives on Psychological Science*. *(yazar sırasındaki son yazarlarda emin değilim)*
