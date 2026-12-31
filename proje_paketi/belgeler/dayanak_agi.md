@@ -1071,6 +1071,8 @@ Genom uzunluğu GL = 122. Bellekli aranan küme 88, belleksiz 21 (OLC-08).
 
 (değişti: 31 Aralık 2026, denetmen, D-040, N-142:) "Yok" kümesinin gücü koşuyla kısmen geri alınıyor (M = 0,20, tek tepeli): 32 / 64 / 96 / 128 koşuda 0,51 / 0,77 / 0,89 / 0,96; iki tepelide 0,12 / 0,20 / 0,27 / 0,34. Yeni biçimde ΔF aralığı daralırsa altı λ'lı kümenin gücü de düşer: 0,15–0,35 ise 0,69; 0,20–0,32 ise 0,36 (32 koşu; D-040 m. 1, m. 3.4). Karar yok.
 
+(değişti: 31 Aralık 2026, denetmen, D-040 Ek 2:) **Katalogda olmayan bağ:** A0B0 sayılarıyla "yok" kümesinde ΔF, Δ'nın işareti ve takılı pay aynı yönde sıralı: rakip doğruyken 0,60, bellek yalnızca takılı payla artarken 0,98 olasılıkla yanlış "tam" hüküm; altı λ'lı kümede 0,03 ve 0,58 (32 koşu, tek tepeli). Koşu artışı düzeltmez. Altı λ'nın üstünlüğü orantılılık varsayımına bağlı değil. Karar yok.
+
 ### KAR-04 L3
 
 - **Tanım:** L3 = λ = 4; yaşanamazsa ön kayıttan önce karar verilir.
@@ -1213,6 +1215,8 @@ Genom uzunluğu GL = 122. Bellekli aranan küme 88, belleksiz 21 (OLC-08).
 (değişti: 31 Aralık 2026, denetmen, D-039, N-139, N-140:) Holm'u geçemeyen "var" "M belirsiz" sayılır (§24.134 Ek 5 no 3). Dar kümenin eğilim gücü KAR-03'te; (c) dalının "değişiyor" gücü de düşer (ES sd 0,06 iken 1,00 → 0,88; 0,08 iken 0,99 → 0,64).
 
 (değişti: 31 Aralık 2026, denetmen, D-040, N-141, N-142:) **Kollar arası ölçüt** (ayrı kodla, 32 koşu, tek tepeli): havuz ±0,10 özdeş kollarda 0,98, uç farkı 0,04 "aynı" der; ama havuz eğilimdeki farka kör (tepe koşul 0,10 düşse 0,86 "aynı"). Havuz seçilirse cümle yalnızca düzey için kurulabilir. "Farklı" ile "aynı" birlikte çıkabilir, hükümler ayrıyken de "aynı" çıkabilir (M = 0,10'da 0,48); öncelik yazılı değil. Tek koşulda eşdeğerlik için iki tepelide ~125–280 koşu (§24.149'un 210'u düşük). Karar yok (D-040 m. 2, m. 3.2, m. 3.6).
+
+(değişti: 31 Aralık 2026, denetmen, D-040 Ek 2:) Kollar arası ölçü: eğim, belleğin yeni duvarda topluca kaybolmasını kaçırabilir (rakip biçiminde 0,05), havuz eğilimin düzleşmesini (0,05). Öneri: ikisi eş birincil, düzeltmeli; "aynı" ilan edilmez. Karar yok.
 
 ### KAR-10 Tutumluluk kuralı
 
