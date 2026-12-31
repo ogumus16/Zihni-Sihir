@@ -1,0 +1,149 @@
+# 1. Her Yol Nerede Yıkılır?
+
+- **A:** İki yerden birden yıkılır. En somutu **eksen ve güç çöküşüdür**: yeni biçimde de $1/4$ ($0{,}252$) ile $1$ ($0{,}261$) benzer $\Delta F$ verirse eğilim testi fiilen iki düzeye iner (tam hüküm gücü $k=0{,}20$'de %51'e, iki tepelide %12'ye düşer); isteğe bağlı yeniden sınıflama yapılırsa da üç $\lambda$'nın birden "yok" kalma olasılığı en iyi durumda %57, $\lambda$ bilgi taşımıyorsa ~%10'dur — biri bile "var"a düşerse üç koşullu eğilim tasarımı kurulamaz.
+- **B:** **Eksen kaymasında yıkılır (D4).** Yeni biçimde yeni duvarla ES baştan aranmadığı için, yeni duvar $\Delta F(\lambda)$ sıralamasını (veya $\Delta$ işaretlerini) eski duvardan farklılaştırırsa yeni duvar evrimi kendi ortamına ait olmayan yanlış bir $\Delta F$ eksenine karşı okunur; iki kol ayrıştığında bunun "duvarın evrime etkisi" mi yoksa "yanlış $\lambda$ ekseni" mi olduğu çözülemez.
+- **C:** **Hem güçsüzlük hem yanlış gösterge yüzünden yıkılır.** 3 gölette 0 artış görülmesi evrimin göletlerin %63'ünde takılmayı artırdığını dışlayamaz; daha önemlisi $\lambda=1/256$'da $0{,}064$ takılı payla "var" çıkıp $\lambda=1/4$'te $0{,}157$ payla "yok" çıkması (D5), takılı pay $<0{,}05$ çıksa bile duvarın kaynaktan tek adımda yan tarafa itme etkisinin $M_{\text{zaman}}$'ı değiştirebileceğini gösterir — yani pilot "geçti" dese de duvar sorununu çözmez, "kaldı" derse de çıkış yolu tanımlı değildir.
+- **D:** **Karşılaştırmada nedensel karıştırıcıyla yıkılır (D6).** İki çalışma farklı sonuç verdiğinde (ya da etki büyüklükleri ayrıştığında), yeni çalışma farklı $\lambda$'lar, farklı koşu uzunluğu veya ölçüler kullandığı için farkın duvar kuralından mı yoksa tasarım farklarından mı doğduğu ayrılamaz.
+- **E:** **İki somut sınırda yıkılır:** (1) Yeni duvarda baştan aranan $\Delta F_{\text{yeni}}(\lambda)$ eski duvardan farklı bir zirve veya aralık verirse ortak çekirdek yeni kolu alt-optimal $\lambda$'lara kilitler (D7); (2) 240 birim tüm proje için sert tavan ise (~195–212 + ~55–75 + iki kat evrim) bütçeyi açıkça aşar; ayrıca dağılım iki tepeli çıkarsa 32 koşuyla eşdeğerlik göstermek imkânsıza yakınlaşır (D8).
+- **F:** **Maliyet/fayda dengesinde yıkılır.** Eski duvarın yanına tam ikinci zincir kurmak (~415–452 birim + iki kat evrim) duvar sorusuyla ilgisiz olan 4 ara halkayı gereksiz yere yinelerken, asıl istatistiksel darboğaz olan evrim koşusu sayısını ve gücünü (D8, iki tepelilik) hiç artırmaz.
+- **G:** **Prosedürel meşruiyet ve kıyas kaybında yıkılır.** Bağımsız kör inceleyicinin "modele yeni yapı" hükmüne karşın istila sonuçları görüldükten sonra eski kolu tamamen atmak kilitli değişiklik kuralını açıkça çiğner (D11); ayrıca yeni duvarda beklenmedik/düz bir sonuç çıkarsa eski duvarla karşılaştırma köprüsü kalmadığından başarısızlığın nedeni teşhis edilemez.
+- **H:** **Kural ihlali ve savunmasızlıkta yıkılır.** Önceden yazılmış dışlama korumasını sonuç görüldükten sonra ve gücü artıracak yönde kaldırıp (D3) yerine hiçbir yeni-duvar verisi koymadığı için, ana öngörü tutsa bile "sonuç duvar kusurunun ürünü" itirazını (D12) çürütecek tek bir ölçüm bulunmaz.
+
+---
+
+# 2. Sıralama (En İyiden En Kötüye)
+
+*(Not: İlk yanıtımdaki **Yol 1** [kısıt yokken: yeni duvar birincil, ara zincir daraltmalı + dar eski-duvar köprülü] ve **Yol 2** [kısıt varken: eski duvar birincil + yeni duvar duyarlılık kolu] ayrı ayrı sıraya kondu; ayrıca E ile D'nin birleşimi olan **E+** eklendi.)*
+
+1. **E+ (E–D Hibriti: Eski kol birincil + ara halkasız yeni-duvar kolu; ortak çekirdek + yeni duvar kendi kuralıyla farklı $\lambda$ seçerse yalnızca 1 ek $\lambda$; D8'e uygun doğrudan fark ölçütüyle):** Kilitli değişiklik kuralını bozmadan (D11), yeni duvarın kendi $\Delta F$ eksenini baştan kurarak (D4), ortak çekirdekle nedensel duvar kıyasını koruyarak (D6) ve koşullu tek ek $\lambda$ ile yeni duvarın optimal aralığını yitirmeden (D7) en güçlü bilimsel ve prosedürel bütünü sağlar.
+2. **E (Ortak çekirdekli iki kol; yeni kolda ara halkasız, genomlar yeni duvarda baştan aranır):** Kurala uyarak eski kolu birincil tutar, F'nin ara-halka israfından kaçınarak ~55–75 birimle yeni duvarda genomları baştan arar ve tek değişenin duvar olduğu temiz bir karşılaştırma üretir (yalnızca D7 açısından E+'tan biraz geridedir).
+3. **İlk yanıtım Yol 1 (Yeni duvarı v2 birincil yapma + bütçeyi korumak için ara zinciri daraltma + dar eski-duvar köprüsü):** Bütçe ~240 birimle katı biçimde sınırlıysa (ve E/E+ maddi olarak yapılamıyorsa) kusuru kökten giderip karşılaştırma köprüsünü de koruyan en verimli yoldur, ancak kilitli değişiklik kuralıyla çatıştığı için bütçe elverdiğince E+ ve E'nin gerisinde kalır.
+4. **G (Eski kolu bırakıp ana deneyi tam zincirle yeni duvarda baştan kurmak)**
+5. **D (Eski kol + kendi tasarımına sahip ayrı yeni-duvar çalışması)**
+6. **İlk yanıtım Yol 2 (Eski duvar birincil + takılı pay/transfer ölçümü + seçilen koşullarda yeni-duvar evrimi — ancak 2. bölüm hesapları gereği 16–24 yerine $\ge 32$ koşuya çıkarılmak şartıyla)**
+7. **B (Tek zincir eski duvar, yalnızca evrim iki duvarda)**
+8. **F (Eski duvar zincirinin yanına tam ikinci yeni-duvar zinciri)**
+9. **A (Eski duvar, yalnızca "yok" $\lambda$'lar $\pm$ yeniden sınıflama)**
+10. **C (Kısa evrim pilotu: takılı pay $<0{,}05$ ise eski duvar + altı $\lambda$)**
+11. **H (Eski duvar, altı $\lambda$; duvar yalnızca raporda sınırlılık) — SONUNCU:** Önceden yazılmış karar tablosunun "duvara duyarlı $\lambda$'ları dışlama" korumasını sonuç görüldükten sonra ve gücü artıracak yönde kaldırıp (D3) yerine hiçbir yeni-duvar verisi koymadığı için, olumlu sonuçta bile duvar kusuru itirazına (D12) karşı tamamen savunmasızdır.
+
+---
+
+# 3. D ile E (Ve Aradaki Biçim)
+
+**Sonuç:** Saf D ya da saf E yerine **aradaki biçim (E+ — ortak çekirdek + koşullu esnek kenar)** seçilmelidir.
+
+- Saf **D**, yeni çalışmayı kendi en iyi tasarımıyla kurar ama eski kolla sonuç ayrıştığında farkın duvardan mı yoksa $\lambda$/koşu uzunluğu/ölçü farkından mı geldiği çözülemez (D6).
+- Saf **E**, nedensel kıyas için temizdir ama yeni duvarda $\Delta F_{\text{yeni}}(\lambda)$ sıralaması değişirse (ya da $\lambda = 4$ yeni duvarda en iyi orta/yüksek nokta olursa) yeni kolu eski kolun seçimine mahkûm eder (D7).
+- **Aradaki biçim (E+):**
+  1. *Sabit çekirdek:* Koşu uzunluğu ($\ge 1$M adım), koşu sayısı ($\ge 32$, N'de 24), $M_{\text{zaman}}$ tanımı ve istatistiksel analiz iki kolda **birebir aynı** tutulur.
+  2. *Yarı-ortak $\lambda$ kümesi:* Yeni kolda izin verilen tüm $\lambda$'larda ($\lambda = 4$ dahil 7 $\lambda$) yeni duvarla ES ve $\Delta F_{\text{yeni}}$ ölçülür. Yeni duvar evrimi, **(a) eski kolun seçtiği aynı 3 $\lambda$'yı** (birebir duvar kıyas çekirdeği) **+ (b) yeni duvarın kendi seçim kuralı farklı bir $\lambda$ seçiyorsa yalnızca o 1 (en çok 2) ek $\lambda$'yı** koşar.
+  3. *Ön kayıtlı ikili okuma:* Duvar etkisi kıyası yalnızca ortak çekirdek üzerinde yapılır; yeni duvarın kendi ana öngörü testi ise yeni duvarın kendi kuralıyla seçtiği küme üzerinde yapılır. Ek maliyet yalnızca 0–1 (en çok 2) ek evrim koşuludur; hem D6 hem D7 aynı anda çözülür.
+
+---
+
+# 4. D, E ya da F'de Eski Kolun $\lambda$ Kümesi
+
+**Sonuç:** Eski kol **altı $\lambda$** ile sürmelidir — ancak D3 itirazını gizlemeden, açık zaman damgalı ve gerekçeli bir sapma olarak.
+
+- Eski kolu "yok" $\lambda$'larla ($1/1024, 1/4, 1$) yürütmek 2. bölümdeki hesaplara göre birincil testi işlevsizleştirir: $1/4$ ($0{,}252$) ve $1$ ($0{,}261$) neredeyse aynı $\Delta F$'de çakıştığı için tam hüküm gücü $k=0{,}20$'de %51'e, iki tepelide %12'ye düşer (D1); yeni genomlarla üçünün birden "yok" kalma olasılığı en iyi durumda %57, $\lambda$ bilgi taşımıyorsa ~%10'dur; üstelik "yok" sayılan $\lambda=1$ hem %20 takılı paya sahiptir hem de rakip öngörünün $\Delta = 0$ sınırını geçmektedir (D2).
+- Ayrıca **E**'de eski kol "yok" $\lambda$'lara kilitlenirse ortak çekirdek yüzünden yeni duvar kolu da en değerli zirve $\Delta F$'lerini ($\lambda=1/64, 1/256, 1/16$) kaybeder.
+- **D3'e karşı meşruiyet şartı:** Altı $\lambda$'ya geçiş, evrimden önce "önceden yazılmış karar tablosundan sapma" damgasıyla kaydedilmeli ve bu sapmanın H'deki gibi denetimsiz olmadığı, eski koldaki "var" koşuluna ($\lambda=1/64$) karşılık yeni duvar kolunun aynı koşulda doğrudan denetim sağladığı baştan yazılmalıdır.
+
+---
+
+# 5. İki Kolu Karşılaştırma Ölçütü (D8'e Karşı)
+
+- **Birincil ölçü (hüküm kıyası yerine doğrudan etki farkı):**
+  1. *Ana öngörü için eğilim/farklar-farkı ($\Delta\Delta M$):* İki kolun ortak çekirdek $\lambda$'larındaki en yüksek ve en düşük $\Delta F$ koşulları arasındaki artış farkı, $\Delta\Delta M = (\bar{M}_{\text{yeni,yüksek}} - \bar{M}_{\text{yeni,düşük}}) - (\bar{M}_{\text{eski,yüksek}} - \bar{M}_{\text{eski,düşük}})$ (veya üç koşul boyunca $\Delta F$ eğimi farkı; parametrik olmayan bootstrap/permütasyon GA ile).
+  2. *Koşul düzeyinde fark ($\delta_j = \bar{M}_{\text{yeni},j} - \bar{M}_{\text{eski},j}$, $j = 1,2,3$):* Üç koşul için aile-içi düzeltmeli %95 GA (fark testi) ve %90 GA (eşdeğerlik testi — TOST).
+  3. *İki tepelilik (bimodality) ayrıştırması:* Dağılım 0 ve ~0,8'de iki tepeli çıkarsa ortalama farkı gürültüye boğulduğundan, ön kayıtlı ikincil ayrıştırma olarak (a) **bellek kazanma oranı farkı** $P(M_{\text{zaman}} > 0{,}20)_{\text{yeni}} - P(M_{\text{zaman}} > 0{,}20)_{\text{eski}}$ ve (b) **koşullu büyüklük farkı** $E[M_{\text{zaman}} \mid M_{\text{zaman}} > 0{,}20]$ birlikte raporlanır.
+- **Sınır (SESOI — en küçük anlamlı fark):**
+  - Eşdeğerlik sınırı hem $\Delta\Delta M$ hem de $\delta_j$ için **$\pm 0{,}10$** (%90 GA tamamen $[-0{,}10; +0{,}10]$ içinde). *(Not: $k=0{,}10$ gibi çok küçük etkilerde $\pm 0{,}10$ göreli olarak geniştir; bu durumda $\Delta\Delta M$ için sınır ayrıca ana etkinin yarısıyla kıyaslanarak yorumlanır.)*
+  - Fark sınırı: $\Delta\Delta M$ için %95 GA'nın 0'ı dışlaması **veya** üç koşuldan en az birinde Bonferroni/Holm düzeltmeli %95 GA'nın 0'ı dışlaması.
+- **Koşu sayısı:**
+  - Tek tepeli dağılımda ($\text{sd} = 0{,}17$), koşul başına 32 koşu ile $\pm 0{,}10$ eşdeğerlik gücü yalnızca **%50**'dir; koşul başına **%80 eşdeğerlik gücü** için kol başına **~50–52 koşu**, 3 koşul düzeltmeli 0,10 fark gücü için **~60–65 koşu** gerekir.
+  - Bütçe **32 koşuyla** sınırlıysa, eşdeğerlik değerlendirmesi tek tek koşullar yerine öncelikle **3 koşul birleştirilmiş ortalama düzey farkı** ($n_{\text{etkin}} = 96$ / kol) ve **$\Delta\Delta M$** üzerinde yüksek güçle yapılmalı; tek tek koşullardaki 32 koşuluk kıyasın yalnızca $\ge 0{,}20$ farkları yüksek güçle yakalayabileceği baştan belirtilmelidir. İki tepeli dağılımda $\pm 0{,}10$ eşdeğerlik ~200 koşu gerektireceğinden eşdeğerlik iddiası baştan hedeflenmemeli, güven aralığı genişliği ve keşif-oranı farkı raporlanmalıdır.
+- **Üç sonuçta yazılacak cümleler:**
+  - **Aynı (eşdeğer):** *"İki duvar kuralı arasında $\Delta F$ artış farkı ($\Delta\Delta M$) ve koşul düzeyindeki $M_{\text{zaman}}$ farkları önceden belirlenen $\pm 0{,}10$ eşdeğerlik sınırları içindedir (%90 GA sınır içinde); ana sonuç duvar kuralına karşı bu ölçekte sağlamdır."*
+  - **Farklı:** *"Duvar kuralı $M_{\text{zaman}}$'da istatistiksel olarak anlamlı bir fark üretmiştir (etki yönü ve düzeltilmiş %95 GA verilir); eski duvardaki bulgu duvar kuralından bağımsız genellenemez ve sonuçlar iki duvar arasındaki mekanizma farkıyla birlikte yorumlanır."*
+  - **Ayırt edilemedi:** *"Mevcut örneklemle iki duvar kuralı arasında ne sıfırdan farklı bir etki ne de $\pm 0{,}10$ içinde eşdeğerlik gösterilebilmiştir (%90/%95 GA hem 0'ı hem eşdeğerlik sınırını kesmektedir); duvar etkisi dışlanamaz ve belirsizlik güven aralığı genişliğiyle birlikte aktarılır."*
+
+---
+
+# 6. İtirazların Değerlendirmesi (D1–D12)
+
+- **D1:** **Yerinde.** $1/4$ ($0{,}252$) ve $1$ ($0{,}261$) neredeyse aynı $\Delta F$'de yığıldığından A yolu eğilim testini fiilen iki düzeye indirir ve tam hüküm gücünü $k=0{,}20$'de %51'e, iki tepelide %12'ye çökertir.
+- **D2:** **Yerinde.** Büyüklük eşiği ($\pm 0{,}405$) rakip öngörünün tek karar sınırı olan $\Delta = 0$'ı koruyamadığından, A yolu "yok" etiketi altında tam da işaret değiştiren $\lambda=1$'i içeride bırakır.
+- **D3:** **Yerinde** *(şiddeti yola göre değişir)*. Önceden yazılmış dışlama kuralını sonuç sonrası gücü artıran yönde gevşetmek gerçek bir post-hoc sapmadır; H'de telafisiz bir sorunken E/E+'ta açık zaman damgası ve aynı $\lambda$'daki yeni-duvar denetimiyle yönetilebilir.
+- **D4:** **Yerinde.** Yeni duvarda ES yeniden aranmadığı ve önceki 3-$\lambda$ $\Delta F$ testi üçüncü bir duvar kuralıyla yapıldığı için, yeni duvar evrimini eski duvarın $\Delta F$ eksenine göre okumak ciddi bir eksen kayması riskidir.
+- **D5:** **Yerinde.** Takılı pay duvarla etkileşimin yalnızca bir bileşeni olduğundan (kaynaktan tek adımda yan tarafa itilme veya yerleşik yoğunluk değişimini yakalamadığından) $0{,}064$ payda "var" çıkarken $0{,}157$ payda "yok" çıkabilmektedir.
+- **D6:** **Yerinde.** Duvar kuralıyla birlikte $\lambda$ seçimi, koşu uzunluğu veya ölçü de değiştiğinde iki çalışma arasında çıkacak fark nedensel olarak duvara bağlanamaz.
+- **D7:** **Kısmen.** Yeni duvarda $\Delta F(\lambda)$ zirvesi veya en bilgilendirici aralık kayarsa ortak çekirdek yeni kolu kısıtlar, ancak ortak çekirdeğe yeni duvarın kendi seçtiği 1 ek $\lambda$ eklenerek (E+) bu kayıp ucuza giderilebilir.
+- **D8:** **Yerinde.** İki koldan birinin anlamlı öbürünün anlamsız çıkması aralarında fark olduğunu kanıtlamaz (aynıyken %50'ye varan ayrışma), 32 koşuluk doğrudan kıyas da özellikle iki tepeli dağılımda eşdeğerlik için güçsüzdür.
+- **D9:** **Yerinde** *(önlenebilir)*. İki koldan hangisinin birincil olduğu evrimden önce kilitlenmez ve sonuçlar birlikte açılıp raporlanmazsa seçici raporlama riski doğar; baştan tek birincil tanımlayıp ortak açılış ve ortak karar matrisi yazmak bu riski kapatır.
+- **D10:** **Kısmen.** İkinci tam zincirde 4 ara halkayı yeni duvarla yinelemenin maliyet/fayda açısından israf olduğu kısmı tamamen doğrudur; ancak gerekçede anılan 3-$\lambda$ $\Delta F$ ölçümü *farklı bir duvar kuralıyla* ve *ES yeniden aranmadan* yapıldığı için yeni duvarın $\Delta F$'ye etkisiz olduğu kanıtı olarak kullanılamaz.
+- **D11:** **Kısmen.** Eski ölçümlerin yeni zincire taban olamaması (+~26 birim) ve kilitli değişiklik kuralıyla çatışma tespiti doğrudur; ancak önceden yazılmış tabloda F'nin "yanına mı yerine mi" olduğu açık bırakıldığı ve $M_{\text{zaman}}$ hiç görülmediği için G'yi yalnızca fırsatçı bir kural dolanma saymak eksiktir.
+- **D12:** **Kısmen.** A, C ve H için tamamen yerindedir çünkü gerçekçi duvarda hiç evrim verisi üretmezler; ancak B yeni duvarda doğrudan evrim koştuğu için soruyu tümüyle açık bırakmaz (yalnızca D4 nedeniyle eksik bırakır).
+
+---
+
+# 7. Pilot
+
+- **Takılı paya bakan kısa evrim pilotu (C) duvar sorununu çözer mi?** **Hayır.** Üç gölette 0 artış görülmesi göletlerin %63'üne kadarında artış olduğunu dışlayamaz, takılı pay zaten duvar etkisini tek başına yakalamaz (D5) ve iki tepeli/seyrek keşifli bir evrimde 3 göletlik kısa pilot, 32 göletlik ana deneyde ortaya çıkacak duvar sömürüsünü kolayca kaçırır.
+- **Körlüğü bozmayan daha iyi bir gösterge var mı?** Evet, ancak bunlar $M_{\text{zaman}}$'a etkisini değil **mekanizma ve ön-koşul farkını** teşhis eder:
+  1. *Evrimden önce (yeni biçimde):* İki duvarda ayrı ayrı ES ile bulunan çoklu genomların $\Delta F_{\text{eski}}$ vs $\Delta F_{\text{yeni}}$ profili, $\Delta$ işaret tutarlılığı ve yalnızca takılı pay yerine **kaynak hücresinde ardışık kalış süresi** ile **taban katmanı ($z=0$) kalış oranı** (hem eski duvardaki "park etme"yi hem yeni duvardaki "2B yüzeyde kalma"yı yakalar).
+  2. *Evrim pilotunda ($M_{\text{zaman}}$ hesaplanmadan):* Kaynak hücresinde ardışık kalış süresi dağılımı, uyku oranı ile tabana doğru yürüyerek durma oranı ve iki duvarlı göletlerde ortalama enerji kazancı / uzamsal dağılım farkı.
+- **Evrim pilotu seçilen yoldan bağımsız olarak başka bir iş için gerekli mi?** **Evet, kesinlikle gerekli — ama "takılı pay kapısı" olarak değil, teknik kalibrasyon pilotu olarak.** Bu düzenekte evrim hiç koşulmadığı ve 2–8 birim/24 koşu tahmini hiç ölçülmediği için, ön kaydı kapatmadan önce $M_{\text{zaman}}$'a hiç bakmadan küçük bir teknik pilot (ör. N ve 1–2 $\lambda$'da 2–4 gölet) şunları doğrulamalıdır:
+  1. **Gerçek GPU hızı ve maliyet:** Yeni biçimdeki gerçek evrim süresini ölçerek 240/toplam bütçenin patlamayacağını görmek;
+  2. **Koşu kaybı (soy tükenmesi) oranı:** 1 milyon adıma ulaşmadan çöken gölet oranını ölçmek;
+  3. **Kuşak sayısı ve durağanlık:** 1 milyon adımın gerçekten ~900–2200 kuşak üretip nüfus/enerjiyi dengeye getirdiğini doğrulamak;
+  4. **Dağılım/iki tepelilik sinyali (körlüğü bozmadan):** Seçilecek koşulların $M_{\text{zaman}}$'ına kesinlikle bakmadan, $M_{\text{zaman}}$ dışı davranış özetlerinin (ortalama kazanç, yuvarlanma/uyku oranı, kaynak uzaklığı) göletler arası iki tepeli ayrışıp ayrışmadığını görmek (veya yalnızca betimsel $\lambda=4$ üzerinde teknik yakınsama testi yapmak).
+
+---
+
+# 8. Değişiklik Kuralı
+
+- **Kural burada doğru sonucu mu veriyor?** **Hayır, tam olarak doğru sonucu vermiyor; ama kuralın koruduğu sınır da hafife alınmamalı.** Kuralın amacı, birincil sonuç ($M_{\text{zaman}}$) görüldükten sonra kuramı kurtarmak için ad hoc yapı eklemeyi önlemektir. Burada birincil evrim hiç koşulmadı, yeni biçim hiç koşulmadı, körlük tam ve ortaya çıkan şey kuramsal bir yama değil, kaynak konumuyla sınır koşulunun öngörülmemiş fiziksel etkileşimidir; kural bu durumda ekibi bilinen bir düzenek kusuruyla ~200+ birimlik birincil deneyi koşmaya zorlayarak aşırı katı (yanlış hizalanmış) bir sonuç üretiyor.
+- **Yine de yeni duvarı doğrudan birincil yapmak (G) sonuca göre kural değiştirmek olur mu?** **Kısmen evet.** Çünkü istila sonuçları ($D$ ve özellikle $\lambda=1$'deki $\Delta$ işaret değişimi) görüldü ve kör inceleyici yeni duvarı "modele yeni yapı" saydı. Bu noktada aynı deneyin içinde kuralı esnetmek, niyet temiz olsa bile dışarıdan bakıldığında "sonuca göre kural değiştirme" kusuru taşır.
+- **Haklı bir yol var mı?** İki meşru yol vardır:
+  1. **Kuralı hiç bozmadan (tercihim — E / E+):** Kilitli birincil deneyi (eski duvar) koruyup, evrimden önce eşzamanlı ve ayrı kayıtlı ikinci bir doğrulayıcı kol (yeni duvar) açmak; böylece ne kural çiğnenir ne de gerçekçi duvar yalnızca "sonraki keşifsel adım"a ertelenir.
+  2. **Tek birincil olarak yeni duvara geçilecekse (G'nin tek meşru biçimi):** Mevcut deneyi değiştirmek yerine, eski protokolü **"düzenek kusuru nedeniyle birincil veri toplanmadan önce durdurulmuş v1"** olarak resmen kapatıp arşivlemek ve yeni duvarı **"v2 — eski biçim istila verisi görüldükten sonra, yeni biçim ve evrim öncesi ön kayıt"** etiketiyle baştan açmak (bu bile kuralın kör inceleyici hükmünü aşma damgasını tamamen silmez, yalnızca şeffaflaştırır).
+
+---
+
+# 9. Dönüş (İlk Yanıtımdan Farklı Düşündüklerim)
+
+| Konu | Eski görüş (1. ileti) | Yeni görüş (2. ileti) | Beni döndüren cümle / bulgu |
+|---|---|---|---|
+| **1. sıradaki yol** | Kısıtsız **G / M1-Yol1** 1. sıradaydı; kısıtlı **B benzeri M1-Yol2** 2. sıradaydı. | **E+** 1. sırada, **E** 2. sırada; G / M1-Yol1 bütçe çok sıkışık değilse 3.–4. sıraya indi. | **E**'nin ara halkasız yalnızca ~55–75 birimle genomları yeni duvarda baştan araması ve **D11**'in G'de eski ölçümlerin taban olamayacağını (+~26 birim) göstermesi. |
+| **İkincil kol koşu sayısı ve kıyas ölçütü** | M1-Yol2'de ikincil yeni-duvar evrimi için **16–24 koşu** önermiş, kısmen hüküm (anlamlı/anlamsız) kıyası kurmuştum. | 16–24 koşu kesinlikle yetersiz; hüküm kıyası geçersiz, en az 32 (eşdeğerlik için ~50+) koşu ve doğrudan fark/eğim GA'sı gerekir. | **2. bölüm ve D8:** Aynı iki kolda hüküm ayrışması %50'ye (iki tepelide %48'e) çıkıyor; 32 koşuda eşdeğerlik gücü %50 (iki tepelide %0–32). |
+| **Yeni duvarda ES yeniden arama** | Bütçe sıkışırsa yeni duvarda ES yapmadan doğrudan yeni duvar evrimine geçmeyi kabul edilebilir yedek saymıştım. | Bunu artık zayıf buluyorum; yeni duvar kolunda genomlar ve $\Delta F$ yeni duvarda baştan aranmalı (E / E+). | **D4:** *"Koşullar ve ΔF ekseni eski duvarın genomlarından geliyor. Yeni duvarın evrimi, kendi ortamında ölçülmemiş bir eksene karşı okunur."* |
+| **Takılı payın yeterliliği** | Takılı payın $<0{,}02$–$0{,}05$ çıkmasını duvar riskini büyük ölçüde kapatan bir eşik olarak görmüştüm. | Takılı pay yararlı bir mekanizma göstergesidir ama duvar etkisinin yokluğunu kanıtlayan bir kapı olamaz. | **D5:** *"1/16 ile 1/4'ün payı benzer, D'leri ayrı (3,4 standart hata); 'var' 0,064 payda bile çıktı."* |
+| **Altı $\lambda$ seçiminin prosedürel statüsü** | Altı $\lambda$ ile sürmeyi prosedürel açıdan sorunsuz varsaymıştım (karar tablosunu bilmiyordum). | Güç nedeniyle hâlâ altı $\lambda$ gerekli, ama bunun D3 kapsamında açık zaman damgalı bir sapma olduğu kaydedilmeli. | **D3:** *"Önceden yazılmış tablo, duvara duyarlı λ'ların koşul olmasını önlemek içindi. Bu yasak, sonuç görüldükten sonra ve gücü artıran yönde kaldırılıyor."* |
+
+- **İlk yanıtımdan hâlâ geçerli olanlar:** S1 teşhisi, S3 taşınma analizi (2. bölümdeki %57 / ~%10 hesabıyla nicel olarak desteklendi), S4'teki plastisite–$M_{\text{zaman}}$ / seyrek-ES–kalabalık-istila / 2B yüzey tuzağı riskleri, $\lambda=1$'deki işaret kör noktası (D2) ve bütçe 240 birimle katı biçimde sınırlıysa ara zinciri daraltma fikri hâlâ geçerlidir.
+
+---
+
+# 10. Yazılı Olmayan Ek Bağlar ve Riskler
+
+1. **Sert bütçe tavanı belirsizliği ("evrim hariç" açığı):** 1. iletide eski duvar zinciri için 240 birim sınırı verilmişti; 2. iletide ise bütün yolların bedellerinin **evrim hariç** olduğu yazıldı. 240 birim tüm proje için sert bir tavan ise (bu metinde **eksik**), E (~250–287 + 2× evrim), F (~415–452 + 2× evrim), G (~220–240 + evrim) ve hatta B (~195–212 + 2× evrim) 240 sınırını aşabilir; bu durumda 4 ara halkalı zincirden budama yapmadan E/E+ veya G fiilen uygulanamaz.
+2. **İki tepeli dağılımın (bimodality) deneyin asıl büyük tehlikesi olması:** 2. bölümdeki tablo, $M_{\text{zaman}}$ iki tepeli çıkarsa **altı $\lambda$'lı tam deneyde bile** $k=0{,}20$'de tam hüküm gücünün %96'dan **%33'e** çöktüğünü gösteriyor. Bu, dijital evrimde sık görülen bir olgudur (popülasyonların bir kısmı bellek vadisini aşar, bir kısmı sıfırda kalır). Eğer evrim 1 milyon adımda iki tepeliyse, duvar seçimine ~200+ birim (F gibi) harcamak yerine bütçeyi daha fazla evrim koşusuna veya daha uzun evrim süresine kaydırmak çok daha kritik olabilir; oysa A–H yollarının hiçbiri bu riski ele almıyor.
+3. **2. bölüm güç hesaplarının eski biçim $\Delta F$'lerine dayanması:** Hem altı $\lambda$'nın ($1/1024, 1, 1/64$) hem "yok" $\lambda$'ların ($1/1024, 1/4, 1$) seçimi ve güç farkı eski biçimin $\Delta F$'lerine göre hesaplanmış. Yeni biçimde (iç gürültü, sınırlı ağırlık, durum paylaşımı) $\Delta F(\lambda)$ eğrisi kayabilir; özellikle yüksek gürültüde ($1/1024$) $\Delta F \approx 0$'a inebilir ya da zirve $1/64$'ten başka bir $\lambda$'ya geçerek hem seçilen kümeyi hem güç farkını değiştirebilir.
+4. **Betimsel $\lambda = 4$'ün gizli maliyeti:** Eski duvarlı tüm kollarda $\lambda = 4$'ün "yalnızca betimsel" koşulacağı yazılmış. Bu betimsel koşunun evrim içerip içermediği ve kaç koşu tutacağı metinde **eksik**; 32 evrim koşusuyla yapılırsa yeni biçimde azımsanmayacak bir GPU payını birincil teste katkı vermeyen bir koşula harcayabilir.
+5. **E/E+'ta "bir kol anlamlı, öbürü anlamsız, doğrudan fark belirsiz" durumu için yorum kilitlenmesi eksikliği:** İki kol gerçekte aynıyken bile %30–%50 olasılıkla hükümler ayrışabilir ve doğrudan karşılaştırma "ayırt edilemedi" çıkabilir. Bu tam senaryoda makalenin ana hükmünün ne olacağı (hangi kolun başlığı belirleyeceği) evrimden önce tek bir karar matrisiyle kilitlenmezse, D9 riski sonuçlar birlikte açıldıktan sonra yorum aşamasında geri döner.
+
+---
+
+# Kaynaklar
+
+- **Clopper, C. J., & Pearson, E. S.** (1934). The use of confidence or fiducial limits illustrated in the case of the binomial. *Biometrika*.
+- **Gelman, A., & Stern, H.** (2006). The difference between "significant" and "not significant" is not itself statistically significant. *The American Statistician*.
+- **Jonckheere, A. R.** (1954). A distribution-free *k*-sample test against ordered alternatives. *Biometrika*.
+- **Lakens, D.** (2017). Equivalence tests: A practical primer for *t* tests, correlations, and meta-analyses. *Social Psychological and Personality Science*.
+- **Lakens, D.** (2024). When and how to deviate from a preregistration. *Collabra: Psychology*. *(yayın yılı ayrıntısında emin değilim)*
+- **Nosek, B. A., Ebersole, C. R., DeHaven, A. C., & Mellor, D. T.** (2018). The preregistration revolution. *Proceedings of the National Academy of Sciences (PNAS)*.
+- **Schuirmann, D. J.** (1987). A comparison of the Two One-Sided Tests procedure and the Power approach for assessing the equivalence of average bioavailability. *Journal of Pharmacokinetics and Biopharmaceutics*.
+- **Simmons, J. P., Nelson, L. D., & Simonsohn, U.** (2011). False-positive psychology: Undisclosed flexibility in data collection and analysis allows presenting anything as significant. *Psychological Science*.
+- **Terpstra, T. J.** (1952). The asymptotic normality and consistency of Kendall's test against trend, when ties are present in one ranking. *Indagationes Mathematicae*.
